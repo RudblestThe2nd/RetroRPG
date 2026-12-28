@@ -1,0 +1,1965 @@
+{
+  "schemaVersion": 1,
+  "timeModel": {
+    "realClock": "Session.Flags[\"world:hour\"], 0 ile 23 arası",
+    "proposedDayCounter": "Session.Flags[\"world:day\"]",
+    "roadRule": "Oyuncunun geçtiği her harita alanı 1 saat. roadHours bu kurala göre Roads.txt üzerinden hesaplandı.",
+    "nextInnRule": "Haber başka yerleşime en erken 24 saatte varır. Yol daha uzunsa travelHours geçerlidir.",
+    "departureRule": "Taşıyıcı everyDays günde bir, departHour saatinde çıkar. En geç varış, taşıyıcı yeni kaçırılmışsa oluşur.",
+    "playerRule": "Oyuncu haberden hızlıdır. Kendi haberini kendisi götürürse kanal face olur ve süre 0 saattir."
+  },
+  "channels": [
+    {
+      "id": "face",
+      "name": "Yüz yüze konuşma",
+      "reliabilityFactor": 0.98,
+      "distortionFactor": 0.0,
+      "rule": "İki kişi aynı yerde ve aynı saatte olmalı. Oyuncu da bu yolla haber taşır."
+    },
+    {
+      "id": "inn",
+      "name": "Han sohbeti",
+      "reliabilityFactor": 0.9,
+      "distortionFactor": 0.1,
+      "rule": "Handa oturan herkes duyar. Akşam 18.00 ile 24.00 arası en yoğun zamandır."
+    },
+    {
+      "id": "merchant",
+      "name": "Tüccarlar",
+      "reliabilityFactor": 0.88,
+      "distortionFactor": 0.1,
+      "rule": "Fiyatı ilgilendiren kısmı doğru, geri kalanı aceleyle taşırlar."
+    },
+    {
+      "id": "traveler",
+      "name": "Gezginler",
+      "reliabilityFactor": 0.75,
+      "distortionFactor": 0.22,
+      "rule": "Yürüyerek gelirler, bildiklerini ilk handa anlatırlar."
+    },
+    {
+      "id": "caravan",
+      "name": "Kervanlar",
+      "reliabilityFactor": 0.82,
+      "distortionFactor": 0.15,
+      "rule": "Belirli günlerde kalkar. Yol kapalıysa haber de yolda bekler."
+    },
+    {
+      "id": "letter",
+      "name": "Mektuplar",
+      "reliabilityFactor": 0.97,
+      "distortionFactor": 0.0,
+      "rule": "Yalnız adı yazan kişi öğrenir. Mektup yüksek sesle okunursa çevredekiler de duyar."
+    },
+    {
+      "id": "guard",
+      "name": "Muhafızlar",
+      "reliabilityFactor": 0.85,
+      "distortionFactor": 0.12,
+      "rule": "Nöbet değişimiyle taşınır. Kışlayı ilgilendirmeyen ayrıntı düşer."
+    },
+    {
+      "id": "official",
+      "name": "Resmî duyurular",
+      "reliabilityFactor": 0.99,
+      "distortionFactor": 0.0,
+      "rule": "Mühürlü kâğıt han panosuna asılır. Kâğıtta yazan kadar bilgi verir."
+    },
+    {
+      "id": "faith",
+      "name": "Dini topluluklar",
+      "reliabilityFactor": 0.86,
+      "distortionFactor": 0.1,
+      "rule": "Hacılar, manastır kuryeleri ve şapeller. Ölüm, kayıp ve yemin haberini önce onlar taşır."
+    },
+    {
+      "id": "guild",
+      "name": "Meslek loncaları",
+      "reliabilityFactor": 0.93,
+      "distortionFactor": 0.04,
+      "rule": "Un, kayık, maden ve bakır işlerini kendi adamlarına yazılı bildirirler."
+    },
+    {
+      "id": "gossip",
+      "name": "Dedikodular",
+      "reliabilityFactor": 0.55,
+      "distortionFactor": 0.35,
+      "rule": "Kimseye görev verilmemiştir. En hızlı yerel yol budur, en çok da burada bozulur."
+    }
+  ],
+  "settlements": [
+    {
+      "id": "greenford",
+      "locationId": "greenford",
+      "hasInn": true,
+      "carrierStop": "inn",
+      "busyHours": {
+        "from": 0,
+        "to": 24
+      },
+      "residents": [
+        "emine",
+        "hanci",
+        "ciftci",
+        "tuccar",
+        "sifaci",
+        "yolcu"
+      ]
+    },
+    {
+      "id": "citadel",
+      "locationId": "quest-castle",
+      "hasInn": true,
+      "carrierStop": "market",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "citadel-yerli"
+      ]
+    },
+    {
+      "id": "windmill",
+      "locationId": "windmill-fort",
+      "hasInn": true,
+      "carrierStop": "market",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "windmill-yerli"
+      ]
+    },
+    {
+      "id": "birch",
+      "locationId": "birch-ford-village",
+      "hasInn": true,
+      "carrierStop": "inn",
+      "busyHours": {
+        "from": 6,
+        "to": 24
+      },
+      "residents": [
+        "birch-yerli"
+      ]
+    },
+    {
+      "id": "amber",
+      "locationId": "amber-market",
+      "hasInn": true,
+      "carrierStop": "market",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "amber-yerli"
+      ]
+    },
+    {
+      "id": "roots",
+      "locationId": "root-delta-village",
+      "hasInn": true,
+      "carrierStop": "market",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "roots-yerli"
+      ]
+    },
+    {
+      "id": "reeds",
+      "locationId": "reed-delta",
+      "hasInn": true,
+      "carrierStop": "market",
+      "busyHours": {
+        "from": 5,
+        "to": 18
+      },
+      "residents": [
+        "reeds-yerli"
+      ]
+    },
+    {
+      "id": "port",
+      "locationId": "gold-port",
+      "hasInn": true,
+      "carrierStop": "market",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "port-yerli"
+      ]
+    },
+    {
+      "id": "salt",
+      "locationId": "salt-road-caravanserai",
+      "hasInn": true,
+      "carrierStop": "inn",
+      "busyHours": {
+        "from": 6,
+        "to": 24
+      },
+      "residents": [
+        "salt-yerli"
+      ]
+    },
+    {
+      "id": "slate",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "square",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "slate-yerli"
+      ]
+    },
+    {
+      "id": "ash",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "square",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "ash-yerli"
+      ]
+    },
+    {
+      "id": "glacier",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "square",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "glacier-yerli"
+      ]
+    },
+    {
+      "id": "frost",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "square",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "frost-yerli"
+      ]
+    },
+    {
+      "id": "lantern",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "08-07",
+      "busyHours": {
+        "from": 6,
+        "to": 24
+      },
+      "residents": [
+        "lantern-yerli"
+      ]
+    },
+    {
+      "id": "weir",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "pier",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "weir-yerli"
+      ]
+    },
+    {
+      "id": "coral",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "square",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "coral-yerli"
+      ]
+    },
+    {
+      "id": "bay",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "square",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "bay-yerli"
+      ]
+    },
+    {
+      "id": "aqueduct",
+      "locationId": null,
+      "hasInn": false,
+      "carrierStop": "square",
+      "busyHours": {
+        "from": 6,
+        "to": 18
+      },
+      "residents": [
+        "aqueduct-yerli"
+      ]
+    }
+  ],
+  "localRules": [
+    {
+      "id": "same-place",
+      "rule": "İki NPC aynı saatte aynı yerdeyse ve ikisi de haberin canLearn listesindeyse haber geçebilir."
+    },
+    {
+      "id": "shop-visit",
+      "rule": "Fırına 06.00 ile 17.00 arası meydan ve pazardan, şifacıya 06.00 ile 18.00 arası han, meydan ve pazardan uğranır."
+    },
+    {
+      "id": "greenford-carriers",
+      "rule": "Yeşilgeçit’e gelen taşıyıcı haberi handa anlatır. 08.00 ile 18.00 arası meydanda yük indirirken orada olanlar da duyar."
+    },
+    {
+      "id": "inn-evening",
+      "rule": "18.00 ile 24.00 arası handa oturan herkes açık haberi birlikte duyar. Gizlilik 2 ve üstü haber handa yüksek sesle söylenmez."
+    },
+    {
+      "id": "single-resident",
+      "rule": "Diğer 17 yerleşimde bir profilli NPC var. Taşıyıcı halka anlatır, NPC han, pazar, meydan, iskele, tapınak, demirci ya da atölyedeki ilk saatinde duyar."
+    },
+    {
+      "id": "closed-road",
+      "rule": "waitsWhen koşulu sürüyorsa taşıyıcı bekler. Haber silinmez, geçen süre varışa eklenir. Bu koşulların oyunda karşılığı yok, öneridir."
+    },
+    {
+      "id": "unheard",
+      "rule": "Tanığı, sağ kalanı, makbuzu ya da duyurusu olmayan olay hiçbir kanala girmez."
+    },
+    {
+      "id": "player-tells",
+      "rule": "Mühürlü sır yalnız oyuncu söylerse geçer. social:told:<eventId>:<npcId> kaydı kaynağı oyuncu olarak gösterir."
+    }
+  ],
+  "greenfordMeetings": [
+    {
+      "npcIds": [
+        "emine",
+        "hanci"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "ciftci"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "tuccar"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "sifaci"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 12,
+          "to": 17,
+          "place": "square"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "yolcu"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "hanci",
+        "ciftci"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "hanci",
+        "tuccar"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "hanci",
+        "sifaci"
+      ],
+      "bakeryState": "default",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "hanci",
+        "yolcu"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 0,
+          "to": 12,
+          "place": "inn"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "ciftci",
+        "tuccar"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 12,
+          "to": 18,
+          "place": "market"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "ciftci",
+        "sifaci"
+      ],
+      "bakeryState": "default",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "ciftci",
+        "yolcu"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 20,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "tuccar",
+        "sifaci"
+      ],
+      "bakeryState": "default",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "tuccar",
+        "yolcu"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "sifaci",
+        "yolcu"
+      ],
+      "bakeryState": "default",
+      "windows": [
+        {
+          "from": 12,
+          "to": 17,
+          "place": "square"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "hanci"
+      ],
+      "bakeryState": "flour:waiting",
+      "windows": [
+        {
+          "from": 0,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "ciftci"
+      ],
+      "bakeryState": "flour:waiting",
+      "windows": [
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "tuccar"
+      ],
+      "bakeryState": "flour:waiting",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "sifaci"
+      ],
+      "bakeryState": "flour:waiting",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "emine",
+        "yolcu"
+      ],
+      "bakeryState": "flour:waiting",
+      "windows": [
+        {
+          "from": 0,
+          "to": 12,
+          "place": "inn"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "hanci"
+      ],
+      "bakeryState": "flour:active",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 12,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "ciftci"
+      ],
+      "bakeryState": "flour:active",
+      "windows": [
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "tuccar"
+      ],
+      "bakeryState": "flour:active",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "sifaci"
+      ],
+      "bakeryState": "flour:active",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "emine",
+        "yolcu"
+      ],
+      "bakeryState": "flour:active",
+      "windows": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "place": "inn"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "hanci"
+      ],
+      "bakeryState": "flour:closed",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "emine",
+        "ciftci"
+      ],
+      "bakeryState": "flour:closed",
+      "windows": [
+        {
+          "from": 5,
+          "to": 12,
+          "place": "square"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "tuccar"
+      ],
+      "bakeryState": "flour:closed",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "emine",
+        "sifaci"
+      ],
+      "bakeryState": "flour:closed",
+      "windows": [
+        {
+          "from": 12,
+          "to": 17,
+          "place": "square"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "yolcu"
+      ],
+      "bakeryState": "flour:closed",
+      "windows": [
+        {
+          "from": 12,
+          "to": 20,
+          "place": "square"
+        }
+      ]
+    },
+    {
+      "npcIds": [
+        "emine",
+        "hanci"
+      ],
+      "bakeryState": "flour:bread",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "emine",
+        "ciftci"
+      ],
+      "bakeryState": "flour:bread",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "emine",
+        "tuccar"
+      ],
+      "bakeryState": "flour:bread",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "emine",
+        "sifaci"
+      ],
+      "bakeryState": "flour:bread",
+      "windows": []
+    },
+    {
+      "npcIds": [
+        "emine",
+        "yolcu"
+      ],
+      "bakeryState": "flour:bread",
+      "windows": []
+    }
+  ],
+  "legs": [
+    {
+      "id": "kisla-nobet",
+      "a": "citadel",
+      "b": "greenford",
+      "bothWays": true,
+      "channel": "guard",
+      "carrier": "Kale nöbetçileri (Garrick bu yolda)",
+      "roadHours": 5,
+      "travelHours": 8,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 1,
+      "departHour": 6,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": null
+    },
+    {
+      "id": "dogu-devriye",
+      "a": "citadel",
+      "b": "windmill",
+      "bothWays": true,
+      "channel": "guard",
+      "carrier": "Doğu devriyesi",
+      "roadHours": 58,
+      "travelHours": 87,
+      "newsArrivesAfterHours": 87,
+      "everyDays": 4,
+      "departHour": 6,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": null
+    },
+    {
+      "id": "gecit-kuryesi",
+      "a": "windmill",
+      "b": "frost",
+      "bothWays": true,
+      "channel": "guard",
+      "carrier": "Geçit kuryesi",
+      "roadHours": 38,
+      "travelHours": 76,
+      "newsArrivesAfterHours": 76,
+      "everyDays": 7,
+      "departHour": 6,
+      "speed": "roadHours x 2",
+      "waitsWhen": "Ayazçam yolunda fırtına"
+    },
+    {
+      "id": "kale-ilani-koy",
+      "a": "citadel",
+      "b": "greenford",
+      "bothWays": false,
+      "channel": "official",
+      "carrier": "Kale habercisi",
+      "roadHours": 5,
+      "travelHours": 7,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 1,
+      "departHour": 8,
+      "speed": "roadHours x 1.25",
+      "waitsWhen": null
+    },
+    {
+      "id": "kale-ilani-dogu",
+      "a": "citadel",
+      "b": "windmill",
+      "bothWays": false,
+      "channel": "official",
+      "carrier": "Kale habercisi",
+      "roadHours": 58,
+      "travelHours": 73,
+      "newsArrivesAfterHours": 73,
+      "everyDays": 3,
+      "departHour": 8,
+      "speed": "roadHours x 1.25",
+      "waitsWhen": null
+    },
+    {
+      "id": "kale-ilani-liman",
+      "a": "citadel",
+      "b": "port",
+      "bothWays": false,
+      "channel": "official",
+      "carrier": "Kale habercisi",
+      "roadHours": 39,
+      "travelHours": 49,
+      "newsArrivesAfterHours": 49,
+      "everyDays": 3,
+      "departHour": 8,
+      "speed": "roadHours x 1.25",
+      "waitsWhen": null
+    },
+    {
+      "id": "kale-ilani-akhus",
+      "a": "citadel",
+      "b": "birch",
+      "bothWays": false,
+      "channel": "official",
+      "carrier": "Kale habercisi",
+      "roadHours": 47,
+      "travelHours": 59,
+      "newsArrivesAfterHours": 59,
+      "everyDays": 3,
+      "departHour": 8,
+      "speed": "roadHours x 1.25",
+      "waitsWhen": null
+    },
+    {
+      "id": "liman-ilani-tuz",
+      "a": "port",
+      "b": "salt",
+      "bothWays": false,
+      "channel": "official",
+      "carrier": "Liman habercisi",
+      "roadHours": 21,
+      "travelHours": 27,
+      "newsArrivesAfterHours": 27,
+      "everyDays": 3,
+      "departHour": 8,
+      "speed": "roadHours x 1.25",
+      "waitsWhen": null
+    },
+    {
+      "id": "tuz-ilani-vaha",
+      "a": "salt",
+      "b": "amber",
+      "bothWays": false,
+      "channel": "official",
+      "carrier": "Liman habercisi",
+      "roadHours": 28,
+      "travelHours": 35,
+      "newsArrivesAfterHours": 35,
+      "everyDays": 3,
+      "departHour": 8,
+      "speed": "roadHours x 1.25",
+      "waitsWhen": null
+    },
+    {
+      "id": "kuzey-ilani",
+      "a": "citadel",
+      "b": "frost",
+      "bothWays": false,
+      "channel": "official",
+      "carrier": "Kale habercisi",
+      "roadHours": 57,
+      "travelHours": 86,
+      "newsArrivesAfterHours": 86,
+      "everyDays": 7,
+      "departHour": 8,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": "Ayazçam yolunda fırtına"
+    },
+    {
+      "id": "gezici-esnaf",
+      "a": "greenford",
+      "b": "port",
+      "bothWays": true,
+      "channel": "merchant",
+      "carrier": "Pazar arabası",
+      "roadHours": 34,
+      "travelHours": 102,
+      "newsArrivesAfterHours": 102,
+      "everyDays": 5,
+      "departHour": 7,
+      "speed": "roadHours x 3",
+      "waitsWhen": null
+    },
+    {
+      "id": "kasikci-yolu",
+      "a": "greenford",
+      "b": "birch",
+      "bothWays": true,
+      "channel": "merchant",
+      "carrier": "Akhuş arabası",
+      "roadHours": 42,
+      "travelHours": 126,
+      "newsArrivesAfterHours": 126,
+      "everyDays": 6,
+      "departHour": 7,
+      "speed": "roadHours x 3",
+      "waitsWhen": null
+    },
+    {
+      "id": "cam-arabasi",
+      "a": "ash",
+      "b": "greenford",
+      "bothWays": true,
+      "channel": "merchant",
+      "carrier": "Cam yükü taşıyan araba",
+      "roadHours": 47,
+      "travelHours": 141,
+      "newsArrivesAfterHours": 141,
+      "everyDays": 10,
+      "departHour": 7,
+      "speed": "roadHours x 3",
+      "waitsWhen": "Kül yağmuru"
+    },
+    {
+      "id": "cevher-yolu",
+      "a": "slate",
+      "b": "lantern",
+      "bothWays": true,
+      "channel": "merchant",
+      "carrier": "Cevher ve fren yayı arabası",
+      "roadHours": 38,
+      "travelHours": 114,
+      "newsArrivesAfterHours": 114,
+      "everyDays": 7,
+      "departHour": 7,
+      "speed": "roadHours x 3",
+      "waitsWhen": null
+    },
+    {
+      "id": "ayna-yolu",
+      "a": "lantern",
+      "b": "birch",
+      "bothWays": true,
+      "channel": "merchant",
+      "carrier": "Ayna camı taşıyan araba",
+      "roadHours": 23,
+      "travelHours": 69,
+      "newsArrivesAfterHours": 69,
+      "everyDays": 5,
+      "departHour": 7,
+      "speed": "roadHours x 3",
+      "waitsWhen": null
+    },
+    {
+      "id": "kiyi-tuz",
+      "a": "port",
+      "b": "salt",
+      "bothWays": true,
+      "channel": "caravan",
+      "carrier": "Tuz kervanı",
+      "roadHours": 21,
+      "travelHours": 63,
+      "newsArrivesAfterHours": 63,
+      "everyDays": 4,
+      "departHour": 5,
+      "speed": "roadHours x 3",
+      "waitsWhen": "Kum fırtınası"
+    },
+    {
+      "id": "tuz-vaha",
+      "a": "salt",
+      "b": "amber",
+      "bothWays": true,
+      "channel": "caravan",
+      "carrier": "Tuz kervanı",
+      "roadHours": 28,
+      "travelHours": 84,
+      "newsArrivesAfterHours": 84,
+      "everyDays": 4,
+      "departHour": 5,
+      "speed": "roadHours x 3",
+      "waitsWhen": "Kum fırtınası"
+    },
+    {
+      "id": "vaha-kemer",
+      "a": "amber",
+      "b": "aqueduct",
+      "bothWays": true,
+      "channel": "caravan",
+      "carrier": "Su tulumcuları",
+      "roadHours": 9,
+      "travelHours": 27,
+      "newsArrivesAfterHours": 27,
+      "everyDays": 1,
+      "departHour": 5,
+      "speed": "roadHours x 3",
+      "waitsWhen": null
+    },
+    {
+      "id": "vaha-yel",
+      "a": "amber",
+      "b": "windmill",
+      "bothWays": true,
+      "channel": "caravan",
+      "carrier": "Bozkır kervanı",
+      "roadHours": 48,
+      "travelHours": 144,
+      "newsArrivesAfterHours": 144,
+      "everyDays": 8,
+      "departHour": 5,
+      "speed": "roadHours x 3",
+      "waitsWhen": "Kum fırtınası"
+    },
+    {
+      "id": "tuz-koy",
+      "a": "salt",
+      "b": "bay",
+      "bothWays": true,
+      "channel": "caravan",
+      "carrier": "Tuz develeri",
+      "roadHours": 19,
+      "travelHours": 57,
+      "newsArrivesAfterHours": 57,
+      "everyDays": 5,
+      "departHour": 5,
+      "speed": "roadHours x 3",
+      "waitsWhen": null
+    },
+    {
+      "id": "sabah-kayigi",
+      "a": "reeds",
+      "b": "port",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Balık mezadına giden kayık",
+      "roadHours": 21,
+      "travelHours": 10,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 1,
+      "departHour": 5,
+      "speed": "boat",
+      "waitsWhen": "Sis çanı çalınca"
+    },
+    {
+      "id": "saz-kayigi",
+      "a": "reeds",
+      "b": "weir",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Saz kayığı",
+      "roadHours": 36,
+      "travelHours": 16,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 2,
+      "departHour": 6,
+      "speed": "boat",
+      "waitsWhen": "Sis çanı çalınca"
+    },
+    {
+      "id": "bent-kayigi",
+      "a": "weir",
+      "b": "roots",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Sepet kayığı",
+      "roadHours": 23,
+      "travelHours": 12,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 3,
+      "departHour": 6,
+      "speed": "boat",
+      "waitsWhen": "Bent kapağı açıkken"
+    },
+    {
+      "id": "kok-kayigi",
+      "a": "reeds",
+      "b": "roots",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Kök kayığı",
+      "roadHours": 54,
+      "travelHours": 12,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 2,
+      "departHour": 6,
+      "speed": "boat",
+      "waitsWhen": null
+    },
+    {
+      "id": "dalgic-kayigi",
+      "a": "port",
+      "b": "coral",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Dalgıç kayığı",
+      "roadHours": 29,
+      "travelHours": 14,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 2,
+      "departHour": 6,
+      "speed": "boat",
+      "waitsWhen": "Yüksek dalga"
+    },
+    {
+      "id": "koy-kayigi",
+      "a": "port",
+      "b": "bay",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Fener kayığı",
+      "roadHours": 26,
+      "travelHours": 14,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 3,
+      "departHour": 6,
+      "speed": "boat",
+      "waitsWhen": "Yüksek dalga"
+    },
+    {
+      "id": "ada-kayigi",
+      "a": "coral",
+      "b": "bay",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Kıyı kayığı",
+      "roadHours": 29,
+      "travelHours": 14,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 4,
+      "departHour": 6,
+      "speed": "boat",
+      "waitsWhen": "Yüksek dalga"
+    },
+    {
+      "id": "maden-yolcusu",
+      "a": "ash",
+      "b": "slate",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Ocaktan ocağa geçen işçiler",
+      "roadHours": 24,
+      "travelHours": 48,
+      "newsArrivesAfterHours": 48,
+      "everyDays": 5,
+      "departHour": 6,
+      "speed": "roadHours x 2",
+      "waitsWhen": "Kül yağmuru"
+    },
+    {
+      "id": "kuzey-yolcusu",
+      "a": "frost",
+      "b": "greenford",
+      "bothWays": true,
+      "channel": "traveler",
+      "carrier": "Dağdan inen yolcular",
+      "roadHours": 59,
+      "travelHours": 118,
+      "newsArrivesAfterHours": 118,
+      "everyDays": 7,
+      "departHour": 6,
+      "speed": "roadHours x 2",
+      "waitsWhen": "Ayazçam yolunda fırtına"
+    },
+    {
+      "id": "maden-postasi",
+      "a": "slate",
+      "b": "greenford",
+      "bothWays": true,
+      "channel": "letter",
+      "carrier": "Maden postası",
+      "roadHours": 58,
+      "travelHours": 87,
+      "newsArrivesAfterHours": 87,
+      "everyDays": 7,
+      "departHour": 6,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": null
+    },
+    {
+      "id": "buzul-postasi",
+      "a": "glacier",
+      "b": "greenford",
+      "bothWays": true,
+      "channel": "letter",
+      "carrier": "Manastır kuryesi",
+      "roadHours": 47,
+      "travelHours": 188,
+      "newsArrivesAfterHours": 188,
+      "everyDays": 14,
+      "departHour": 6,
+      "speed": "roadHours x 4",
+      "waitsWhen": "Çığ uyarısı"
+    },
+    {
+      "id": "sirt-postasi",
+      "a": "glacier",
+      "b": "frost",
+      "bothWays": true,
+      "channel": "letter",
+      "carrier": "Kızaklı kurye",
+      "roadHours": 50,
+      "travelHours": 100,
+      "newsArrivesAfterHours": 100,
+      "everyDays": 10,
+      "departHour": 6,
+      "speed": "roadHours x 2",
+      "waitsWhen": "Çığ uyarısı"
+    },
+    {
+      "id": "buzul-hacisi",
+      "a": "glacier",
+      "b": "greenford",
+      "bothWays": true,
+      "channel": "faith",
+      "carrier": "İnen hacılar",
+      "roadHours": 47,
+      "travelHours": 188,
+      "newsArrivesAfterHours": 188,
+      "everyDays": 20,
+      "departHour": 6,
+      "speed": "roadHours x 4",
+      "waitsWhen": "Çığ uyarısı"
+    },
+    {
+      "id": "tapinak-kayigi",
+      "a": "port",
+      "b": "bay",
+      "bothWays": true,
+      "channel": "faith",
+      "carrier": "Mum taşıyan kayık",
+      "roadHours": 26,
+      "travelHours": 14,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 7,
+      "departHour": 6,
+      "speed": "boat",
+      "waitsWhen": "Yüksek dalga"
+    },
+    {
+      "id": "vaha-hacisi",
+      "a": "amber",
+      "b": "port",
+      "bothWays": true,
+      "channel": "faith",
+      "carrier": "Vahadan gelen hacılar",
+      "roadHours": 45,
+      "travelHours": 90,
+      "newsArrivesAfterHours": 90,
+      "everyDays": 15,
+      "departHour": 6,
+      "speed": "roadHours x 2",
+      "waitsWhen": "Kum fırtınası"
+    },
+    {
+      "id": "firinci-loncasi",
+      "a": "greenford",
+      "b": "port",
+      "bothWays": true,
+      "channel": "guild",
+      "carrier": "Lonca kâtibi",
+      "roadHours": 34,
+      "travelHours": 51,
+      "newsArrivesAfterHours": 51,
+      "everyDays": 10,
+      "departHour": 8,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": null
+    },
+    {
+      "id": "bakirci-loncasi",
+      "a": "port",
+      "b": "amber",
+      "bothWays": true,
+      "channel": "guild",
+      "carrier": "Lonca kâtibi",
+      "roadHours": 45,
+      "travelHours": 68,
+      "newsArrivesAfterHours": 68,
+      "everyDays": 10,
+      "departHour": 8,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": "Kum fırtınası"
+    },
+    {
+      "id": "kayikci-loncasi",
+      "a": "port",
+      "b": "weir",
+      "bothWays": true,
+      "channel": "guild",
+      "carrier": "Kayıkçı loncasının teknesi",
+      "roadHours": 55,
+      "travelHours": 24,
+      "newsArrivesAfterHours": 24,
+      "everyDays": 4,
+      "departHour": 6,
+      "speed": "boat",
+      "waitsWhen": "Yüksek dalga"
+    },
+    {
+      "id": "maden-loncasi",
+      "a": "slate",
+      "b": "lantern",
+      "bothWays": true,
+      "channel": "guild",
+      "carrier": "Ocak loncası kâtibi",
+      "roadHours": 38,
+      "travelHours": 57,
+      "newsArrivesAfterHours": 57,
+      "everyDays": 7,
+      "departHour": 8,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": null
+    },
+    {
+      "id": "nalbant-loncasi",
+      "a": "citadel",
+      "b": "windmill",
+      "bothWays": true,
+      "channel": "guild",
+      "carrier": "Nalbantlar loncası kâtibi",
+      "roadHours": 58,
+      "travelHours": 87,
+      "newsArrivesAfterHours": 87,
+      "everyDays": 10,
+      "departHour": 8,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": null
+    },
+    {
+      "id": "akhus-loncasi",
+      "a": "greenford",
+      "b": "birch",
+      "bothWays": true,
+      "channel": "guild",
+      "carrier": "Köprü ve değirmen kâtibi",
+      "roadHours": 42,
+      "travelHours": 63,
+      "newsArrivesAfterHours": 63,
+      "everyDays": 8,
+      "departHour": 8,
+      "speed": "roadHours x 1.5",
+      "waitsWhen": null
+    }
+  ],
+  "personalLetters": [
+    {
+      "fromNpcId": "hanci",
+      "toNpcId": "slate-yerli",
+      "viaLegs": [
+        "maden-postasi"
+      ],
+      "minHours": 87,
+      "maxHours": 255
+    },
+    {
+      "fromNpcId": "tuccar",
+      "toNpcId": "lantern-yerli",
+      "viaLegs": [
+        "akhus-loncasi",
+        "ayna-yolu"
+      ],
+      "minHours": 132,
+      "maxHours": 444
+    },
+    {
+      "fromNpcId": "sifaci",
+      "toNpcId": "coral-yerli",
+      "viaLegs": [
+        "gezici-esnaf",
+        "dalgic-kayigi"
+      ],
+      "minHours": 126,
+      "maxHours": 294
+    },
+    {
+      "fromNpcId": "ash-yerli",
+      "toNpcId": "salt-yerli",
+      "viaLegs": [
+        "cam-arabasi",
+        "gezici-esnaf",
+        "kiyi-tuz"
+      ],
+      "minHours": 306,
+      "maxHours": 762
+    },
+    {
+      "fromNpcId": "ciftci",
+      "toNpcId": "birch-yerli",
+      "viaLegs": [
+        "akhus-loncasi"
+      ],
+      "minHours": 63,
+      "maxHours": 255
+    },
+    {
+      "fromNpcId": "roots-yerli",
+      "toNpcId": "reeds-yerli",
+      "viaLegs": [
+        "kok-kayigi"
+      ],
+      "minHours": 24,
+      "maxHours": 72
+    },
+    {
+      "fromNpcId": "roots-yerli",
+      "toNpcId": "weir-yerli",
+      "viaLegs": [
+        "bent-kayigi"
+      ],
+      "minHours": 24,
+      "maxHours": 96
+    },
+    {
+      "fromNpcId": "bay-yerli",
+      "toNpcId": "port-yerli",
+      "viaLegs": [
+        "koy-kayigi"
+      ],
+      "minHours": 24,
+      "maxHours": 96
+    },
+    {
+      "fromNpcId": "windmill-yerli",
+      "toNpcId": "bay-yerli",
+      "viaLegs": [
+        "dogu-devriye",
+        "kisla-nobet",
+        "gezici-esnaf",
+        "koy-kayigi"
+      ],
+      "minHours": 237,
+      "maxHours": 549
+    },
+    {
+      "fromNpcId": "glacier-yerli",
+      "toNpcId": "frost-yerli",
+      "viaLegs": [
+        "sirt-postasi"
+      ],
+      "minHours": 100,
+      "maxHours": 340
+    },
+    {
+      "fromNpcId": "glacier-yerli",
+      "toNpcId": "yolcu",
+      "viaLegs": [
+        "buzul-postasi"
+      ],
+      "minHours": 188,
+      "maxHours": 524
+    },
+    {
+      "fromNpcId": "yolcu",
+      "toNpcId": "glacier-yerli",
+      "viaLegs": [
+        "buzul-postasi"
+      ],
+      "minHours": 188,
+      "maxHours": 524
+    },
+    {
+      "fromNpcId": "yolcu",
+      "toNpcId": "frost-yerli",
+      "viaLegs": [
+        "kuzey-yolcusu"
+      ],
+      "minHours": 118,
+      "maxHours": 286
+    },
+    {
+      "fromNpcId": "citadel-yerli",
+      "toNpcId": "windmill-yerli",
+      "viaLegs": [
+        "dogu-devriye"
+      ],
+      "minHours": 87,
+      "maxHours": 183
+    },
+    {
+      "fromNpcId": "port-yerli",
+      "toNpcId": "coral-yerli",
+      "viaLegs": [
+        "dalgic-kayigi"
+      ],
+      "minHours": 24,
+      "maxHours": 72
+    }
+  ],
+  "roadHours": {
+    "greenford": {
+      "citadel": 5,
+      "windmill": 60,
+      "birch": 42,
+      "amber": 53,
+      "roots": 72,
+      "reeds": 28,
+      "port": 34,
+      "salt": 40,
+      "slate": 58,
+      "ash": 47,
+      "glacier": 47,
+      "frost": 59,
+      "lantern": 54,
+      "weir": 54,
+      "coral": 44,
+      "bay": 55,
+      "aqueduct": 62
+    },
+    "citadel": {
+      "greenford": 5,
+      "windmill": 58,
+      "birch": 47,
+      "amber": 51,
+      "roots": 77,
+      "reeds": 33,
+      "port": 39,
+      "salt": 38,
+      "slate": 63,
+      "ash": 52,
+      "glacier": 45,
+      "frost": 57,
+      "lantern": 59,
+      "weir": 59,
+      "coral": 49,
+      "bay": 53,
+      "aqueduct": 60
+    },
+    "windmill": {
+      "greenford": 60,
+      "citadel": 58,
+      "birch": 102,
+      "amber": 48,
+      "roots": 132,
+      "reeds": 81,
+      "port": 63,
+      "salt": 51,
+      "slate": 95,
+      "ash": 87,
+      "glacier": 52,
+      "frost": 38,
+      "lantern": 103,
+      "weir": 114,
+      "coral": 74,
+      "bay": 66,
+      "aqueduct": 57
+    },
+    "birch": {
+      "greenford": 42,
+      "citadel": 47,
+      "windmill": 102,
+      "amber": 90,
+      "roots": 61,
+      "reeds": 37,
+      "port": 51,
+      "salt": 70,
+      "slate": 42,
+      "ash": 41,
+      "glacier": 73,
+      "frost": 101,
+      "lantern": 23,
+      "weir": 43,
+      "coral": 61,
+      "bay": 75,
+      "aqueduct": 99
+    },
+    "amber": {
+      "greenford": 53,
+      "citadel": 51,
+      "windmill": 48,
+      "birch": 90,
+      "roots": 113,
+      "reeds": 64,
+      "port": 45,
+      "salt": 28,
+      "slate": 106,
+      "ash": 95,
+      "glacier": 68,
+      "frost": 73,
+      "lantern": 102,
+      "weir": 98,
+      "coral": 56,
+      "bay": 39,
+      "aqueduct": 9
+    },
+    "roots": {
+      "greenford": 72,
+      "citadel": 77,
+      "windmill": 132,
+      "birch": 61,
+      "amber": 113,
+      "reeds": 54,
+      "port": 73,
+      "salt": 89,
+      "slate": 85,
+      "ash": 84,
+      "glacier": 119,
+      "frost": 131,
+      "lantern": 73,
+      "weir": 23,
+      "coral": 74,
+      "bay": 86,
+      "aqueduct": 116
+    },
+    "reeds": {
+      "greenford": 28,
+      "citadel": 33,
+      "windmill": 81,
+      "birch": 37,
+      "amber": 64,
+      "roots": 54,
+      "port": 21,
+      "salt": 40,
+      "slate": 61,
+      "ash": 60,
+      "glacier": 75,
+      "frost": 82,
+      "lantern": 49,
+      "weir": 36,
+      "coral": 30,
+      "bay": 40,
+      "aqueduct": 73
+    },
+    "port": {
+      "greenford": 34,
+      "citadel": 39,
+      "windmill": 63,
+      "birch": 51,
+      "amber": 45,
+      "roots": 73,
+      "reeds": 21,
+      "salt": 21,
+      "slate": 76,
+      "ash": 62,
+      "glacier": 81,
+      "frost": 77,
+      "lantern": 63,
+      "weir": 55,
+      "coral": 29,
+      "bay": 26,
+      "aqueduct": 54
+    },
+    "salt": {
+      "greenford": 40,
+      "citadel": 38,
+      "windmill": 51,
+      "birch": 70,
+      "amber": 28,
+      "roots": 89,
+      "reeds": 40,
+      "port": 21,
+      "slate": 95,
+      "ash": 81,
+      "glacier": 63,
+      "frost": 66,
+      "lantern": 82,
+      "weir": 74,
+      "coral": 32,
+      "bay": 19,
+      "aqueduct": 37
+    },
+    "slate": {
+      "greenford": 58,
+      "citadel": 63,
+      "windmill": 95,
+      "birch": 42,
+      "amber": 106,
+      "roots": 85,
+      "reeds": 61,
+      "port": 76,
+      "salt": 95,
+      "ash": 24,
+      "glacier": 61,
+      "frost": 93,
+      "lantern": 38,
+      "weir": 67,
+      "coral": 85,
+      "bay": 100,
+      "aqueduct": 115
+    },
+    "ash": {
+      "greenford": 47,
+      "citadel": 52,
+      "windmill": 87,
+      "birch": 41,
+      "amber": 95,
+      "roots": 84,
+      "reeds": 60,
+      "port": 62,
+      "salt": 81,
+      "slate": 24,
+      "glacier": 44,
+      "frost": 85,
+      "lantern": 37,
+      "weir": 66,
+      "coral": 72,
+      "bay": 86,
+      "aqueduct": 104
+    },
+    "glacier": {
+      "greenford": 47,
+      "citadel": 45,
+      "windmill": 52,
+      "birch": 73,
+      "amber": 68,
+      "roots": 119,
+      "reeds": 75,
+      "port": 81,
+      "salt": 63,
+      "slate": 61,
+      "ash": 44,
+      "frost": 50,
+      "lantern": 69,
+      "weir": 101,
+      "coral": 91,
+      "bay": 82,
+      "aqueduct": 77
+    },
+    "frost": {
+      "greenford": 59,
+      "citadel": 57,
+      "windmill": 38,
+      "birch": 101,
+      "amber": 73,
+      "roots": 131,
+      "reeds": 82,
+      "port": 77,
+      "salt": 66,
+      "slate": 93,
+      "ash": 85,
+      "glacier": 50,
+      "lantern": 101,
+      "weir": 113,
+      "coral": 90,
+      "bay": 87,
+      "aqueduct": 82
+    },
+    "lantern": {
+      "greenford": 54,
+      "citadel": 59,
+      "windmill": 103,
+      "birch": 23,
+      "amber": 102,
+      "roots": 73,
+      "reeds": 49,
+      "port": 63,
+      "salt": 82,
+      "slate": 38,
+      "ash": 37,
+      "glacier": 69,
+      "frost": 101,
+      "weir": 55,
+      "coral": 73,
+      "bay": 87,
+      "aqueduct": 111
+    },
+    "weir": {
+      "greenford": 54,
+      "citadel": 59,
+      "windmill": 114,
+      "birch": 43,
+      "amber": 98,
+      "roots": 23,
+      "reeds": 36,
+      "port": 55,
+      "salt": 74,
+      "slate": 67,
+      "ash": 66,
+      "glacier": 101,
+      "frost": 113,
+      "lantern": 55,
+      "coral": 60,
+      "bay": 70,
+      "aqueduct": 100
+    },
+    "coral": {
+      "greenford": 44,
+      "citadel": 49,
+      "windmill": 74,
+      "birch": 61,
+      "amber": 56,
+      "roots": 74,
+      "reeds": 30,
+      "port": 29,
+      "salt": 32,
+      "slate": 85,
+      "ash": 72,
+      "glacier": 91,
+      "frost": 90,
+      "lantern": 73,
+      "weir": 60,
+      "bay": 29,
+      "aqueduct": 59
+    },
+    "bay": {
+      "greenford": 55,
+      "citadel": 53,
+      "windmill": 66,
+      "birch": 75,
+      "amber": 39,
+      "roots": 86,
+      "reeds": 40,
+      "port": 26,
+      "salt": 19,
+      "slate": 100,
+      "ash": 86,
+      "glacier": 82,
+      "frost": 87,
+      "lantern": 87,
+      "weir": 70,
+      "coral": 29,
+      "aqueduct": 30
+    },
+    "aqueduct": {
+      "greenford": 62,
+      "citadel": 60,
+      "windmill": 57,
+      "birch": 99,
+      "amber": 9,
+      "roots": 116,
+      "reeds": 73,
+      "port": 54,
+      "salt": 37,
+      "slate": 115,
+      "ash": 104,
+      "glacier": 77,
+      "frost": 82,
+      "lantern": 111,
+      "weir": 100,
+      "coral": 59,
+      "bay": 30
+    }
+  }
+}

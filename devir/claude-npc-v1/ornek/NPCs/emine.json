@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "npcId": "emine",
+  "name": "Marta",
+  "race": "human",
+  "settlement": "greenford",
+  "job": "Fırıncı",
+  "goal": "Sabah ilk somunu çıraklara ayırmak.",
+  "secret": "Veresiye çentiklerinin bir kısmını kendi payından siliyor.",
+  "voice": "Vakti fırına giren tepsilerle ölçer.",
+  "knowledge": "Kendi teslimatını bilir. Kaledeki görüşmelere tanık olmadı.",
+  "sources": [
+    "FlourCartQuest.cs",
+    "Halkı ve kişisel ayrıntıları örnek öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "hanci",
+      "name": "Hancı",
+      "note": "Boş un çuvallarını saklar."
+    },
+    {
+      "npcId": "ciftci",
+      "name": "Çiftçi",
+      "note": "Öğütme sırası yüzünden tartışırlar."
+    }
+  ]
+}

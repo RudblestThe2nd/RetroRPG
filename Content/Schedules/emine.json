@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "npcId": "emine",
+  "plans": [
+    {
+      "when": [
+        "flour:waiting"
+      ],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Köşe masasında başını koluna dayayıp uyuklar"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "inn",
+          "activity": "Kapı her açıldığında başını kaldırır"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "inn",
+          "activity": "Hancının bakliyatını ayıklar, boş durmaz"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Boş çanağı önünde, araba haberi bekler"
+        }
+      ]
+    },
+    {
+      "when": [
+        "flour:active"
+      ],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Ocağın başında, kapıya yakın sedirde uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Köprü yolunu gören duvarın dibinde bekler"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "inn",
+          "activity": "Mayayı besler, kavanozu sıcakta tutar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Dönen nöbetçilere arabayı sorar"
+        }
+      ]
+    },
+    {
+      "when": [
+        "flour:closed"
+      ],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "square",
+          "activity": "Fırının kapalı kepengi önündeki sedirde oturur, uyku tutmaz"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Boş çuvalları yamar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Greta’nın iplerini sarar, veresiye tahtasını sayar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "square",
+          "activity": "Mangal başında komşularla oturur"
+        }
+      ]
+    },
+    {
+      "when": [
+        "flour:bread"
+      ],
+      "slots": [
+        {
+          "from": 0,
+          "to": 4,
+          "place": "bakery",
+          "activity": "Fırının üstündeki sıcak odada uyur"
+        },
+        {
+          "from": 4,
+          "to": 12,
+          "place": "bakery",
+          "activity": "Hamur açar, ilk üç tepsiyi çıkarır"
+        },
+        {
+          "from": 12,
+          "to": 17,
+          "place": "bakery",
+          "activity": "Tezgâhta durur, Tess’e hamur tutmayı gösterir"
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "place": "bakery",
+          "activity": "Külü eler, rafları çentikler"
+        },
+        {
+          "from": 18,
+          "to": 21,
+          "place": "inn",
+          "activity": "Tezgâhı kapattı. Handa ertesi günün ekmek siparişlerini topluyor."
+        },
+        {
+          "from": 21,
+          "to": 24,
+          "place": "bakery",
+          "activity": "Mayayı örttü. Fırının üstündeki odasına çekildi."
+        }
+      ]
+    },
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Ocağa yakın sedirde uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Komşularla yakacak ayırır"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Duvar dibinde maya kavanozunu güneşlendirir"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Hancıyla günün hesabını konuşur"
+        }
+      ]
+    }
+  ]
+}

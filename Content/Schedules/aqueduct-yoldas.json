@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "aqueduct-yoldas",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Dinleniyor."
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Kova sayılarını karşılaştırıyor."
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Bakır ölçüleri denetliyor."
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "local",
+          "activity": "İşini bitirdi. Günün yorgunluğunu atıyor."
+        }
+      ]
+    }
+  ]
+}

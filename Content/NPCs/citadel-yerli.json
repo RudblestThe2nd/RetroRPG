@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "npcId": "citadel-yerli",
+  "name": "Agnes Ward",
+  "race": "human",
+  "settlement": "citadel",
+  "job": "Kaput dikicisi",
+  "goal": "Kışlaya teslim ettiği her kaputta askerin eve dönüş parası bulunmasını sağlamak.",
+  "secret": "Her kaputun astarına kayıt dışı bir cep dikiyor, içine iki akçe ve adsız bir mektup kâğıdı koyuyor. Kumaş hesabındaki dokuz arşın eksik oradan geliyor.",
+  "voice": "Ağzında iğne varken konuşur, cümleleri kısa tutar. İğneyi çıkarınca durdurulamaz.",
+  "knowledge": "Kumaş vergisini, kışlanın sipariş sayılarını ve eski savaşta iki tarafa da dikiş dikildiğini aile defterinden bilir. Enver’in ayrılıkçılarını bir ordunun komutanları olarak bilir. Kızıl Gece’nin herkesçe anlatılan hâlinden fazlasını bilmez.",
+  "sources": [
+    "SettlementDrawings.cs Kumaş pazarı",
+    "Halklar belgesi, İnsanlar · İki kolun astarı",
+    "Adı, levazım kâtibi Oswin ve kaput cebi öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "windmill-yerli",
+      "name": "Toran Bakırsap",
+      "note": "Önlüğüne üçüncü yamayı yapmayı reddediyor."
+    },
+    {
+      "npcId": "port-yerli",
+      "name": "Cora Vael",
+      "note": "İpliğini onun iskelesinden alır, yük kâğıdındaki arşın yazısını beğenmez."
+    },
+    {
+      "npcId": null,
+      "name": "Oswin",
+      "note": "Levazım kâtibi. Eksik kumaşı arıyor, üstündeki ceketi de Agnes dikti."
+    }
+  ]
+}

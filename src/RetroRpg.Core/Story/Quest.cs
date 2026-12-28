@@ -23,7 +23,7 @@ public abstract class Quest
     public string Id { get; }
     public string Title { get; }
     public string Description { get; }
-    public IReadOnlyList<QuestObjective> Objectives { get; }
+    public virtual IReadOnlyList<QuestObjective> Objectives { get; }
     public QuestStatus Status { get; private set; } = QuestStatus.NotStarted;
     public string? Note { get; protected set; }
     public IReadOnlyCollection<string> CompletedObjectives => _completedObjectives;
@@ -59,6 +59,8 @@ public abstract class Quest
         Note = note ?? Note;
         foreach (QuestObjective objective in Objectives) _completedObjectives.Add(objective.Id);
     }
+
+    internal void Remark(string note) => Note = note;
 
     public virtual void Fail(string note)
     {
@@ -123,7 +125,7 @@ public sealed class WaystoneQuest(string id, string stoneId, string title, strin
 }
 
 // Ana hikâyeyi kilitlemeyen yan görev; başarısız kalabilir.
-public sealed class SideQuest(string id, string title, string description, params QuestObjective[] objectives)
+public class SideQuest(string id, string title, string description, params QuestObjective[] objectives)
     : Quest(id, title, description, objectives)
 {
     public override string KindName => "YAN GÖREV";

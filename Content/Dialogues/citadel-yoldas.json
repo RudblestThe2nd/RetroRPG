@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "citadel-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Askıya dikersem ister sağa ister sola takarlar. Çok iyi! Hemen başlıyorum. Şu iki tokayı tutar mısın?",
+      "choices": [
+        {
+          "text": "Tuttum. Kolay gelsin.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Askılı keçe işe yaradı. Sağ elini kullananlar da istedi. Birinin omzu haftalardır ağrıyormuş, utandığı için söylememiş.",
+      "choices": [
+        {
+          "text": "Şu ceketlerin neden tek omzu dar olmuştu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Hep askerleri mi giydirirsin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Kırmızı şerit omuzda hoş durur. Kullanmak için yüzbaşının yazılı izni gerekiyor. Neyse ki izin kâğıtlarını da ben hazırlıyorum.",
+      "choices": [
+        {
+          "text": "Kolay gelsin.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Yüzbaşı kırmızı omuzları uzaktan görünce altısını da özel muhafız sanıp selam vermiş. Çocuklar bir haftadır bunu anlatıyor.",
+      "choices": [
+        {
+          "text": "Şu ceketlerin neden tek omzu dar olmuştu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Hep askerleri mi giydirirsin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Ben Orren, kışlanın giysilerinden ben sorumluyum. Şu ceketi bir dener misin? Altı tanesinin aynı omzu dar geldi, nedenini bulmaya çalışıyorum.",
+      "choices": [
+        {
+          "text": "Neden yalnız bir omzu dar?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Hep askerleri mi giydirirsin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Yeni askerlere ne vereceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Buldum aslında. Kalkan sol kolda taşınır diye o omza kalın keçe dikeriz. Bu sabah gelen altı yeni askerin altısı da solak. Kalkanı sağda taşıyacaklar, keçe yanlış tarafta kaldı.",
+      "choices": [
+        {
+          "text": "Hep askerleri mi giydirirsin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Şimdi ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Çocukluğumdan beri. Annem de askerlere dikerdi. Sefere gidenin boyunu kapı kenarına çizer, dönenin ceketini ona göre hazırlardı. Çoğu zayıflamış dönerdi, ceketler bol gelirdi.",
+      "choices": [
+        {
+          "text": "Şu ceketlerin neden tek omzu dar?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Yeni askerlere ne vereceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Altı ceketi yarına yetiştirmem gerek. Keçeyi söksem kumaşta delik kalıyor. Bırakırsam çocukların omzu kalkanın altında ezilecek. Sence ne yapayım?",
+      "choices": [
+        {
+          "text": "Keçeyi askıya dik. Herkes kendi omzuna göre taksın.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Keçeyi sök, delikleri alayın kırmızı şeridiyle kapat.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

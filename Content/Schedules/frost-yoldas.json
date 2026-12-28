@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "frost-yoldas",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Dinleniyor."
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Geçitteki kazıkları yokluyor."
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Sığınağa yolcu götürüyor."
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "local",
+          "activity": "İşini bitirdi. Günün yorgunluğunu atıyor."
+        }
+      ]
+    }
+  ]
+}

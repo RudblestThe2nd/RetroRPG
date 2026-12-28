@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "npcId": "aqueduct-yerli",
+  "entries": [
+    {
+      "node": "armut-odendi",
+      "when": [
+        "end:vapor-ledger:paid-share"
+      ]
+    },
+    {
+      "node": "armut-duyuldu",
+      "when": [
+        "end:vapor-ledger:told"
+      ]
+    },
+    {
+      "node": "pay-oldu",
+      "when": [
+        "end:vapor-ledger:pear-share"
+      ]
+    },
+    {
+      "node": "pay-oldu",
+      "when": [
+        "memory:pay-yaz"
+      ]
+    },
+    {
+      "node": "kucuk-kol",
+      "when": [
+        "memory:kacagi-kapat"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Bir saniye, dinle. Şu damla sesini duydun mu? Dört yüz on ikinci adımda bir yer su kaçırıyor. Merhaba. Ben Dorna, su yolunu ben kontrol ederim.",
+      "choices": [
+        {
+          "text": "Su hesabı neden iki ayrı deftere yazılıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "defter",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Dört yüz on ikinci adımda ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kacak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Duydum, evet.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Geleceğim demiştin, geldin. Sözünü tutanı severim. Katırım Çakıl da seni tanıdı.",
+      "choices": [
+        {
+          "text": "Kaçağı buldun mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kacak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kulağını neden taşa dayıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dinle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çakıl’a selam söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "defter",
+      "dialogue": "Biri gelen suyu yazar, öteki dağıtılanı. İki ayrı evde durur. Sayılar tutmazsa hemen anlaşılır. Tek defter tek kişide olsa, insan kendi hatasını görmez ya da saklar.",
+      "choices": [
+        {
+          "text": "Akıllıca.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "dinle",
+      "dialogue": "Suyun sesinden arızayı anlarım. İnce ses gelirse çatlak vardır, ses kesilirse tıkanmıştır. Annemden öğrendim. O da uyuyan bebeklerin nefesini böyle dinlerdi.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kacak",
+      "dialogue": "Her gün iki kova su eksik geliyor. Köylüler akşamları fenerle çatlak arıyor. Ben deftere “buhar” yazdım. Çöl burası, su buharlaşır.",
+      "choices": [
+        {
+          "text": "Gece de aynı miktar eksiliyor. Bu buhar olamaz.",
+          "when": [
+            "!memory:armut-sirri",
+            "!memory:armut-soruldu"
+          ],
+          "check": {
+            "stat": "int",
+            "dc": 12
+          },
+          "success": {
+            "next": "armut",
+            "remember": "armut-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "armut-kacti",
+            "remember": "armut-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Bu kadar su nereye buharlaşır?",
+          "when": [
+            "!memory:armut-sirri",
+            "!memory:armut-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "armut-kacti",
+            "remember": "armut-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Dört yüz on ikinci adıma birlikte gidelim.",
+          "when": [
+            "memory:armut-soruldu",
+            "!memory:armut-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "armut",
+            "remember": "armut-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Deftere hâlâ “buhar” mı yazıyorsun?",
+          "when": [
+            "memory:armut-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çok sıcak, doğru.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "armut-kacti",
+      "dialogue": "Gece de olur. Az bilinir. Affedersin, adımlarımı sayıyordum, şimdi baştan başlamam gerek.",
+      "choices": [
+        {
+          "text": "Kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "armut",
+      "dialogue": "Gel, sana göstereyim. Şu ağacı görüyor musun? Yaşlı Grimvek’in armut ağacı, onu ölen karısı dikmiş. Çatlaktan sızan suyla yaşıyor. Çatlağı kapatırsam ağaç kurur. Doğrusunu yazarsam ona ceza keserler. İki yıldır yalan yazıyorum.",
+      "choices": [
+        {
+          "text": "Açıkça yaz. “Grimvek’in payı, iki kova.”",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "pay-yol",
+            "remember": "pay-yaz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çatlağı kapat, ağaca küçük bir su yolu ayır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapat-yol",
+            "remember": "kacagi-kapat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bir armut alabilir miyim?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Evet, her gün. Dün komşu ev kendi defterine “Dorna’nın buharı” diye yazmış. Biliyorlar. Doğrusunu benden duymak istiyorlar.",
+      "choices": [
+        {
+          "text": "Açıkça yaz. “Grimvek’in payı.”",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "pay-yol",
+            "remember": "pay-yaz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çatlağı kapat, ağaca küçük bir su yolu ayır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapat-yol",
+            "remember": "kacagi-kapat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "pay-yol",
+      "dialogue": "Yazarım. O adam bu kemeri kendi elleriyle yaptı, iki kova suyu hak etti. İki evin önünde yüksek sesle okurum. Sen de tanığım ol.",
+      "choices": [
+        {
+          "text": "Olurum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapat-yol",
+      "dialogue": "Çatlağı kapatır, ağaca parmak kadar bir kol açarım. Günde bir kova yeter. Meclisten de izin alırım. Bu kez gizli yapmayacağım.",
+      "choices": [
+        {
+          "text": "Doğrusu bu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "pay-oldu",
+      "dialogue": "Herkesin önünde okudum. Önce kimse konuşmadı. Sonra komşu da kendi defterinde sakladığı bir kovayı açıkladı. Hesap ilk kez tuttu. Grimvek hepimize armut yolladı, onu da yazdık.",
+      "choices": [
+        {
+          "text": "Komşunun sakladığı kova ne içinmiş?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kedi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hesabın tutmasına sevindim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kucuk-kol",
+      "dialogue": "Çatlağı kapattım, ağaca küçük bir su yolu açtım. O adımda artık ses yok, geçerken tuhaf geliyor. Ağaç önce birkaç yaprak döktü, bu sabah çiçek açtı.",
+      "choices": [
+        {
+          "text": "Payını deftere de yaz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "pay-yol",
+            "remember": "pay-yaz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kulağını neden hâlâ taşa dayıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dinle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kedi",
+      "dialogue": "Kedileri için. Sokaktaki on iki kediye su veriyorlarmış, utandıkları için yazmamışlar. Deftere bir satır da onlar için açtık. Tanık yerine kedinin patisini bastılar.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "armut-odendi",
+      "dialogue": "Bu yılın farkını ödediğin için hesap kapandı. Ama deftere hâlâ “buhar” yazıyorum. Gelecek yıl aynı satıra yine bakacağım. Bir gün doğrusunu yazmam gerek.",
+      "choices": [
+        {
+          "text": "Şimdi yaz. “Grimvek’in payı.”",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "pay-yol",
+            "remember": "pay-yaz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kulağını neden taşa dayıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dinle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "armut-duyuldu",
+      "dialogue": "Vashar her şeyi biliyor. Sen söylemişsin. Kızmadı, suyu helal etti, bunun için sana borçluyum. Ama bunu ona ben söylemek istiyordum.",
+      "choices": [
+        {
+          "text": "Haklısın, önce sana sormalıydım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Su hesabı neden iki ayrı deftere yazılıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "defter",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

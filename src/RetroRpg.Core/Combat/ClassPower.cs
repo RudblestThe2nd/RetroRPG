@@ -34,8 +34,13 @@ public sealed class AttackClassPower : ClassPower
     public int AttackAdjustment { get; }
     public bool IsRanged => Id is "marked-shot" or "thorn-burst" or "nature-magic" or "chaos-bolt"
         or "dragon-breath" or "arcane-bolt" or "hell-ray" or "dark-ray" or "evocation-bolt";
+    // Yakın güçler eldeki silahla vurur. İşaretli Atış ancak elde arbalet varsa gerçek bir silah atışıdır, öteki menzilli güçler büyüdür.
+    public bool UsesWeapon(PlayerCharacter player) => !IsRanged || Id == "marked-shot" && player.EquippedWeapon?.Technique is Items.RangedTechnique;
     public int DamageDieAdjustment { get; }
     public int DamageBonusAdjustment { get; }
+    // Menzilli güç elde ne olursa olsun gözle nişan alır. Yakın güç silahın cezasını taşır.
+    public int HitAdjustment(PlayerCharacter player) => AttackAdjustment +
+        (IsRanged ? player.Injuries.Weapon(player.EquippedWeapon) - player.Injuries.Ranged : 0);
     public int DamageDie(PlayerCharacter player) => Math.Clamp(player.DamageDie + DamageDieAdjustment, 4, 20);
 }
 

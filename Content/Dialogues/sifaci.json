@@ -1,0 +1,716 @@
+{
+  "version": 1,
+  "npcId": "sifaci",
+  "entries": [
+    {
+      "node": "haber-mor",
+      "when": [
+        "seen",
+        "flour:closed",
+        "flour:purple",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "haber-kapali",
+      "when": [
+        "seen",
+        "flour:closed",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "haber-acik",
+      "when": [
+        "seen",
+        "flour:bread",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "mektup-yazdi",
+      "when": [
+        "memory:izin-istedi"
+      ]
+    },
+    {
+      "node": "kendi-sesi",
+      "when": [
+        "memory:kendi-ezgi"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. Ben Ilvane, buranın şifacısıyım. Yaralıysan masaya geç. Değilsen şuraya otur, yalnız sağdaki iskemleyi boş bırak.",
+      "choices": [
+        {
+          "text": "O iskemle neden boş duruyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yüzündeki beyaz çizgi ne?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "cizgi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ayakta dururum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Derin bir nefes al ve ver. Güzel, ciğerlerin temiz. Demek hasta değilsin, konuşmaya geldin.",
+      "choices": [
+        {
+          "text": "Boş iskemle hâlâ burada.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hastaya mırıldandığın ezgi ne?",
+          "when": [
+            "!memory:ezgi-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "ezgi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Mektuba bir cevap yazdın mı?",
+          "when": [
+            "memory:ezgi-sirri",
+            "!memory:izin-istedi",
+            "!memory:kendi-ezgi"
+          ],
+          "check": null,
+          "success": {
+            "next": "ezgi-karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hanın gürültüsü azaldı mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "gurultu",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cizgi",
+      "dialogue": "Un. Marta’nın bileğini sarmıştım, elimden yüzüme bulaşmış. Benim halkımda beyaz çizgi yas demektir. Bir kez gerçekten yastaydım, kimse sormadı. Bugün un ve üç kişi sordu.",
+      "choices": [
+        {
+          "text": "Kusura bakma, bilmiyordum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "cizgi-iyi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "O iskemle neden boş duruyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cizgi-iyi",
+      "dialogue": "Kusur yok. Bir komşu yastayım sanıp helva getirdi. O kadar güzeldi ki çizgiyi akşama kadar silmedim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "iskemle",
+      "dialogue": "Hastalar bana hep başka birini anlatır. Ölen babasını, giden oğlunu. Ben de o kişi için bir iskemle koyarım. Yanlarında oturuyormuş gibi konuşunca rahatlıyorlar.",
+      "choices": [
+        {
+          "text": "Bizim buralarda boş iskemle başka anlama gelir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle-yanlis",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Vark iskemlesini geri istiyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle-barkan",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İyi düşünmüşsün.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "iskemle-yanlis",
+      "dialogue": "Sonradan öğrendim. Burada ölmek üzere olan birinin yanına boş iskemle konurmuş. Nezle olan bir adamın ailesi iskemleyi görünce ağlamaya başladı. Adam korkudan ayağa kalktı, iki günde iyileşti.",
+      "choices": [
+        {
+          "text": "Demek işe yaramış.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "iskemle-barkan",
+      "dialogue": "Haklı, sormadan aldım. Bir hastam her gece ölen ağabeyini anlatıyor. Anlatacağı bitince iskemleyi kendi elimle geri götüreceğim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "gurultu",
+      "dialogue": "Azalmadı. Bir de Zarek var, her akşam aynı adı bağırıyor. İlk gece camı kapattım. İkinci gece biri cevap verecek mi diye açtım. O günden beri açık bırakıyorum.",
+      "choices": [
+        {
+          "text": "Cevap veren oldu mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "gurultu-cevap",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "gurultu-cevap",
+      "dialogue": "Olmadı. Ama bir hastam o sesi dinlerken ağrısını unuttu. “Birini bu kadar arayan varsa, dünya kötü değildir,” dedi. Artık Zarek’ten şikâyet etmiyorum.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ezgi",
+      "dialogue": "Nefes çalıştırıyorum, o kadar. Dört sayarken al, altı sayarken ver. Mırıldandığımın farkında bile değilim.",
+      "choices": [
+        {
+          "text": "Bir yerinde durdun, sanki söylemek istemediğin bir söz vardı.",
+          "when": [
+            "!memory:ezgi-soruldu"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 12
+          },
+          "success": {
+            "next": "sir",
+            "remember": "ezgi-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-kacti",
+            "remember": "ezgi-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Hastan hemen uyudu. Ona ne söyledin?",
+          "when": [
+            "memory:ezgi-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir",
+            "remember": "ezgi-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel bir ezgi.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-kacti",
+      "dialogue": "Ellerimi yıkamam lazım. Sen de yıka, yoldan geldin.",
+      "choices": [
+        {
+          "text": "Yıkarım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir",
+      "dialogue": "Bu bir annenin ninnisi. Benim şehrimde hatıralar taşlarda saklanır, izinle kullanılır. Ninninin sahibi artık söylenmesini istemiyor. Mektubu üç aydır cebimde. Dün gece yine söyledim, çünkü çocuk nefes alamıyordu.",
+      "choices": [
+        {
+          "text": "Sahibine yaz. Nedenini anlat, izin iste.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "izin-yol",
+            "remember": "izin-istedi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "O ninni olmadan da yapabilirsin. Kendi ezgini bul.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ses-yol",
+            "remember": "kendi-ezgi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çocuk iyileşti mi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ezgi-karar",
+      "dialogue": "Yazmadım. Mektubu açıp açıp okuyorum. Cevap vermedikçe o ninniyi izinsiz söylemeye devam ediyorum. Bu da bir karar aslında, hem de kötüsü.",
+      "choices": [
+        {
+          "text": "Yaz ve izin iste.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "izin-yol",
+            "remember": "izin-istedi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kendi ezgini bul.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ses-yol",
+            "remember": "kendi-ezgi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "izin-yol",
+      "dialogue": "Yazacağım. İzin vermezse bir daha söylemem. Hastalarıma da anlatırım, onları kimin ninnisiyle uyuttuğumu bilsinler. Bunu daha önce yapmam gerekirdi.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ses-yol",
+      "dialogue": "Sesim kötüdür. Annem, “Sen söyleme, sen say,” derdi. Yine de denerim. Gülen hasta da derin nefes alır.",
+      "choices": [
+        {
+          "text": "Denemeye değer.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "mektup-yazdi",
+      "dialogue": "Mektubu yolladım. Cevap gelene kadar o ninniyi söylemiyorum. Hastalara nefesi parmağımla vurarak gösteriyorum. Yavaş oluyor ama oluyor.",
+      "choices": [
+        {
+          "text": "Beklemek zor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bekle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "bekle",
+      "dialogue": "Halkım uzun yaşar, cevaplar da uzun sürer. Benim vaktim var ama hastalarımın yok. Yine de beklemek zorundayım. O ninni benim değil.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kendi-sesi",
+      "dialogue": "Artık kendi ezgimi söylüyorum. İkinci satırda hep şaşırıyorum. Hastalar gülüp düzeltiyor. Düzeltmek için de derin nefes almaları gerekiyor, istediğim de buydu.",
+      "choices": [
+        {
+          "text": "Sesin dediğin kadar kötü mü?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapak",
+      "dialogue": "Daha kötü. Marta dinledi ve hamurunun çökeceğini söyledi. Ertesi gün bileğini sarmaya geldi. Bir baktım, aynı ezgiyi mırıldanıyor.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-kapali",
+      "dialogue": "Fırın kapanalı Marta’nın bileği iyileşti. Yıllardır ilk kez ağrımıyor. Bana bunu söylerken ağladı. İyileşmesine sevinemedim.",
+      "choices": [
+        {
+          "text": "Bana kızgın mısın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kizgin",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Onunla ilgilendiğin için sağ ol.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kizgin",
+      "dialogue": "Kimin haklı olduğuna ben bakmam, yaraya bakarım. Ama bir öğüt vereyim. Benimle değil, Marta’yla konuş.",
+      "choices": [
+        {
+          "text": "Haklısın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-acik",
+      "dialogue": "Fırın açılmış. Marta’nın bileği yeniden ağrıyor, sarmaya geldiğinde ikimiz de güldük. Bazı ağrılar iyi haberdir.",
+      "choices": [
+        {
+          "text": "Yüzünde yine un var.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Buna sevindim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-mor",
+      "dialogue": "Dört evin kapısını çaldım o gece. Üç kişiyi kurtardım. Wendel’e geç kaldım. Undaki mor kırıntıyı tanıyorsun artık, değil mi? Bir daha görürsen kimseye yedirme.",
+      "choices": [
+        {
+          "text": "Bunu hiç unutmayacağım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bana kızgın mısın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kizgin",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

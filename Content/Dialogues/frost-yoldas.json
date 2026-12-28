@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "frost-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Konuşmadan söylemek… Bu tam bize göre. Biraz parlatayım, karanlıkta görünsün.",
+      "choices": [
+        {
+          "text": "Görecektir.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Sabah halka yoktu. Yerinde iki kişilik yol azığı duruyordu. Yani beni de yanında istiyor. Yarın birlikte çıkıyoruz, önde o yürüyecek.",
+      "choices": [
+        {
+          "text": "Odunu onun bıraktığını nasıl anlamıştın?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Neden gizli gizli geliyordu?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Önde yürüyen, arkadakilerden de sorumludur. Bakalım dönüp beni sayacak mı? Sayarsa hazır demektir.",
+      "choices": [
+        {
+          "text": "Sayacaktır.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "İlk dönemeçte durdu, arkasına baktı ve yüksek sesle, “Bir!” diye bağırdı. Arkasında yalnız ben vardım. Bütün vadi duydu. Halkayı o akşam taktım.",
+      "choices": [
+        {
+          "text": "Odunu onun bıraktığını nasıl anlamıştın?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Neden gizli gizli geliyordu?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Ben Dorrik, dağda yol gösteririm. Garip bir şey oluyor. Her akşam sobanın yanına bir odun bırakıyorum, sabah iki tane buluyorum. Üç gecedir böyle.",
+      "choices": [
+        {
+          "text": "Kimin bıraktığını gösteren bir iz var mı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Kızın neden gizli gizli geliyor?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Ona ne söyleyeceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Karda ayak izi kalmaz ama balta izi kalır. Bu odun soldan kesilmiş. Bu dağda baltayı sol eliyle kullanan bir tek kişi var. Kızım.",
+      "choices": [
+        {
+          "text": "Kızın neden gizli gizli geliyor?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Ona ne söyleyeceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Geçidi tek başına aşmak istedi, izin vermedim. Kızdı. O da her gece gizlice tek başına buraya çıkıp odun bırakıyor. Yani izin vermediğim yolu üç kez geçti bile.",
+      "choices": [
+        {
+          "text": "Odunu onun bıraktığını nasıl anladın?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Ona ne söyleyeceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Bizde dağı ilk kez tek başına aşan kişinin baltasına bakır bir halka takılır. Halkayı üç yıldır cebimde taşıyorum. Hazır olduğunu gördüm ama bunu nasıl söyleyeceğimi bilmiyorum.",
+      "choices": [
+        {
+          "text": "Halkayı bu gece odunun üstüne bırak. Alınca anlar.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Sabah aşağıda bekle ve ona, “Bugün yolu sen aç,” de.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

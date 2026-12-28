@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "glacier-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "08-03",
+          "activity": "Tuğla ocağın karşısındaki sedirde uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Avlunun ve basamakların karını süpürür"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "05-09",
+          "activity": "Bram’ın fırınında odun istifler, boğazını buhara tutar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "08-03",
+          "activity": "Rüzgâr perdesinin arkasında kısık sesle ad çalışır"
+        }
+      ]
+    }
+  ]
+}

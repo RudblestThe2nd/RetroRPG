@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "id": "living-unsalted-fish",
+      "size": "side",
+      "category": "economicCrisis",
+      "title": "Tuzsuz Balık",
+      "settlementKey": "reeds",
+      "npcIds": [
+        "reeds-yerli",
+        "salt-yerli"
+      ],
+      "reason": "Tuz kervanı gecikti. Sazlık Köyü tuttuğu balığı saklayamıyor.",
+      "start": {
+        "when": [
+          {
+            "kind": "worldEventActive",
+            "eventId": "living-salt-caravan-late",
+            "stageId": "shortage"
+          }
+        ],
+        "discovery": [
+          {
+            "via": "npcTopic",
+            "npcId": "reeds-yerli",
+            "newsId": null,
+            "placeId": null,
+            "dialogueId": "living-unsalted-fish-open"
+          }
+        ]
+      },
+      "timing": {
+        "mode": "worldEvent",
+        "eventId": "living-salt-caravan-late",
+        "limitHours": null,
+        "minOfferHours": 120,
+        "warnHoursLeft": [
+          72,
+          24
+        ],
+        "expiredOutcomeId": "expired",
+        "lateDialogueId": "living-unsalted-fish-late"
+      },
+      "cancellation": {
+        "when": [
+          {
+            "kind": "worldEventEnded",
+            "eventId": "living-salt-caravan-late",
+            "oneOf": [
+              "substituted"
+            ]
+          }
+        ],
+        "outcomeId": null,
+        "text": "Sazlık’ın balığı bozulmadan tuz işi çözüldü. Bana ihtiyaç kalmadı."
+      },
+      "abandonOutcomeId": "abandoned",
+      "questItems": [
+        {
+          "id": "living-item-salt-sack",
+          "name": "Yarım tuz çuvalı",
+          "description": "Erlin’in tezgâhını üç gün idare eder."
+        }
+      ],
+      "counters": [],
+      "firstStageId": "ask",
+      "stages": [
+        {
+          "id": "ask",
+          "mode": "talk",
+          "placeId": "reeds",
+          "npcId": "reeds-yerli",
+          "journalText": "Erlin’in tezgâhında balık çok, tuz yok. Bir yol bulmalıyım.",
+          "options": [
+            {
+              "id": "find-caravan",
+              "label": "Kervanı arayayım.",
+              "when": [],
+              "cost": null,
+              "check": null,
+              "combat": null,
+              "maxTries": 1,
+              "retryAfterHours": null,
+              "success": {
+                "text": "“Bul da gel. Ben o arada yarı fiyata satarım.”",
+                "effects": [],
+                "nextStageId": "caravan",
+                "outcomeId": null
+              },
+              "failure": null
+            },
+            {
+              "id": "smoke-fish",
+              "label": "Tuz yoksa isleyelim.",
+              "when": [],
+              "cost": null,
+              "check": {
+                "stat": "wis",
+                "dc": 12
+              },
+              "combat": null,
+              "maxTries": 1,
+              "retryAfterHours": null,
+              "success": {
+                "text": "Saz dumanı tuttu. İlk sıra akşama hazır.",
+                "effects": [],
+                "nextStageId": null,
+                "outcomeId": "smoked"
+              },
+              "failure": {
+                "text": "Yaş saz tüttü ama ısıtmadı. Bir sepet balık gitti.",
+                "effects": [
+                  {
+                    "id": "burnt-basket",
+                    "type": "loseGold",
+                    "amount": 3
+                  }
+                ],
+                "nextStageId": "ask",
+                "outcomeId": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "caravan",
+          "mode": "talk",
+          "placeId": "salt",
+          "npcId": "salt-yerli",
+          "journalText": "Kervanın kılavuzu parasını almadan yola çıkmıyor. Vashar arada kalmış.",
+          "options": [
+            {
+              "id": "split-load",
+              "label": "Yükü bölün, yarısı bugün çıksın.",
+              "when": [],
+              "cost": null,
+              "check": {
+                "stat": "cha",
+                "dc": 12
+              },
+              "combat": null,
+              "maxTries": 1,
+              "retryAfterHours": null,
+              "success": {
+                "text": "“Yarım yük, yarım dert. Peki.”",
+                "effects": [],
+                "nextStageId": null,
+                "outcomeId": "salted"
+              },
+              "failure": {
+                "text": "“Yarım yükle çıkan devenin gönlü kalır.”",
+                "effects": [],
+                "nextStageId": "caravan",
+                "outcomeId": null
+              }
+            },
+            {
+              "id": "pay-guide",
+              "label": "Kılavuzun parasını vereyim.",
+              "when": [],
+              "cost": {
+                "gold": 8,
+                "items": []
+              },
+              "check": null,
+              "combat": null,
+              "maxTries": 1,
+              "retryAfterHours": null,
+              "success": {
+                "text": "Kervan ertesi sabah yola çıktı.",
+                "effects": [],
+                "nextStageId": null,
+                "outcomeId": "salted"
+              },
+              "failure": null
+            },
+            {
+              "id": "carry-sack",
+              "label": "Bir çuvalı ben taşırım.",
+              "when": [],
+              "cost": null,
+              "check": null,
+              "combat": null,
+              "maxTries": 1,
+              "retryAfterHours": null,
+              "success": {
+                "text": "“Yarısını doldurdum. Tamamı seni taşır.”",
+                "effects": [
+                  {
+                    "id": "take-sack",
+                    "type": "giveItem",
+                    "itemId": "living-item-salt-sack",
+                    "count": 1
+                  }
+                ],
+                "nextStageId": "deliver",
+                "outcomeId": null
+              },
+              "failure": null
+            }
+          ]
+        },
+        {
+          "id": "deliver",
+          "mode": "talk",
+          "placeId": "reeds",
+          "npcId": "reeds-yerli",
+          "journalText": "Çuval ıslanmadan Sazlık’a dönmeliyim.",
+          "options": [
+            {
+              "id": "hand-over",
+              "label": "Çuvalı tezgâha bırak.",
+              "when": [],
+              "cost": {
+                "gold": 0,
+                "items": [
+                  {
+                    "itemId": "living-item-salt-sack",
+                    "count": 1
+                  }
+                ]
+              },
+              "check": null,
+              "combat": null,
+              "maxTries": 1,
+              "retryAfterHours": null,
+              "success": {
+                "text": "Erlin tuzu avucuyla ölçtü. İlk kez saymadı.",
+                "effects": [],
+                "nextStageId": null,
+                "outcomeId": "half-salted"
+              },
+              "failure": null
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "salted",
+          "result": "success",
+          "journalText": "Tuz geldi. Sazlık’ın mezadı yeniden kuruldu.",
+          "effects": [
+            {
+              "id": "end-late",
+              "type": "endWorldEvent",
+              "eventId": "living-salt-caravan-late",
+              "endingId": "delivered"
+            },
+            {
+              "id": "rep-reeds",
+              "type": "changeReputation",
+              "audienceId": "reeds",
+              "amount": 10,
+              "reasonText": "Sazlık’a tuz getirdin."
+            },
+            {
+              "id": "mahur-trust",
+              "type": "changeNpcRelation",
+              "npcId": "salt-yerli",
+              "dimension": "trust",
+              "amount": 5
+            },
+            {
+              "id": "fish-discount",
+              "type": "grantDiscount",
+              "settlementKey": "reeds",
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": 240
+            }
+          ]
+        },
+        {
+          "id": "smoked",
+          "result": "success",
+          "journalText": "Sazlık balığını artık isleyebiliyor. Kervan bekleyebilir.",
+          "effects": [
+            {
+              "id": "smokehouse",
+              "type": "setLivingFlag",
+              "key": "living:reeds-smokehouse",
+              "value": "built"
+            },
+            {
+              "id": "end-late",
+              "type": "endWorldEvent",
+              "eventId": "living-salt-caravan-late",
+              "endingId": "substituted"
+            },
+            {
+              "id": "erlin-trust",
+              "type": "changeNpcRelation",
+              "npcId": "reeds-yerli",
+              "dimension": "trust",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "half-salted",
+          "result": "partial",
+          "journalText": "Bir çuval tuz üç günlük balığı kurtardı. Kervan hâlâ yolda.",
+          "effects": [
+            {
+              "id": "erlin-close",
+              "type": "changeNpcRelation",
+              "npcId": "reeds-yerli",
+              "dimension": "closeness",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "abandoned",
+          "result": "abandoned",
+          "journalText": "Erlin’e başka birini bulmasını söyledim.",
+          "effects": [
+            {
+              "id": "erlin-close",
+              "type": "changeNpcRelation",
+              "npcId": "reeds-yerli",
+              "dimension": "closeness",
+              "amount": -2
+            }
+          ]
+        },
+        {
+          "id": "expired",
+          "result": "expired",
+          "journalText": "Söz verdim, yetişemedim. Kervan benden önce geldi.",
+          "effects": [
+            {
+              "id": "erlin-trust",
+              "type": "changeNpcRelation",
+              "npcId": "reeds-yerli",
+              "dimension": "trust",
+              "amount": -5
+            }
+          ]
+        }
+      ],
+      "redemption": {
+        "outcomeIds": [
+          "abandoned",
+          "expired"
+        ],
+        "afterHours": 48,
+        "when": [],
+        "dialogueId": "living-unsalted-fish-later",
+        "maxUses": 1
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "living-salt-caravan-late",
+      "kind": "supplyShortage",
+      "title": "Tuz kervanı gecikti",
+      "settlementKeys": [
+        "reeds",
+        "port"
+      ],
+      "stackGroup": "food-supply",
+      "start": {
+        "when": [{"kind":"always"}],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 720,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:reeds-smokehouse",
+            "oneOf": [
+              "built"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "rumor",
+          "afterHours": 0,
+          "text": "Tuz Yolu’ndan beklenen kervan görünmedi.",
+          "effects": [
+            {
+              "id": "news-first",
+              "type": "startNews",
+              "newsId": "living-news-salt-late",
+              "onlyRun": 1
+            },
+            {
+              "id": "news-again",
+              "type": "startNews",
+              "newsId": "living-news-salt-late-again",
+              "onlyRun": 2
+            }
+          ]
+        },
+        {
+          "id": "shortage",
+          "afterHours": 72,
+          "text": "Tuz bitti. Yiyecek pahalandı.",
+          "effects": [
+            {
+              "id": "food-up",
+              "type": "changePrice",
+              "settlementKeys": [
+                "reeds",
+                "port"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "food-low",
+              "type": "changeStock",
+              "settlementKeys": [
+                "reeds"
+              ],
+              "priceCategory": "food",
+              "level": "scarce",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "delivered",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Kervan yetişti.",
+          "effects": [
+            {
+              "id": "food-down",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "food",
+              "percent": -25,
+              "durationHours": 120
+            }
+          ]
+        },
+        {
+          "id": "substituted",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Sazlık tuzsuz idare etmeyi öğrendi.",
+          "effects": []
+        },
+        {
+          "id": "recovered",
+          "cause": "time",
+          "afterHours": 336,
+          "text": "Geciken kervan kendi geldi.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-unsalted-fish"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "living-vapor-ledger-dispute",
+      "title": "Buhar Yazan Defter",
+      "partyNpcIds": [
+        "aqueduct-yerli",
+        "salt-yerli"
+      ],
+      "cause": "Vashar eksik suyun hesabını soruyor. Dorna deftere iki yıldır “buhar” yazıyor.",
+      "positions": [
+        {
+          "npcId": "aqueduct-yerli",
+          "says": "Buhar bu. Güneşe tanık mı yazayım?",
+          "authorNote": "Suyun Grimvek’in ağacına gittiğini biliyor."
+        },
+        {
+          "npcId": "salt-yerli",
+          "says": "Bu kadar buhara benim devem yüzerek gelirdi.",
+          "authorNote": "Emanet şişesinde boyalı su var. Bu sahnede açılmaz."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          },
+          {
+            "kind": "playerInSettlement",
+            "settlementKey": "salt"
+          }
+        ]
+      },
+      "linkedNewsIds": [
+        "news-buhar-secret"
+      ],
+      "linkedQuestId": "living-vapor-ledger",
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "keep-quiet",
+          "atNpcId": "salt-yerli",
+          "label": "Karışma.",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Vashar defterin kapağına baktı, sonra sana.",
+            "effects": [
+              {
+                "id": "mahur-doubt",
+                "type": "changeNpcBond",
+                "fromNpcId": "salt-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": -10
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "tell-mahur",
+          "atNpcId": "salt-yerli",
+          "label": "Suyun nereye gittiğini söyle.",
+          "when": [
+            {
+              "kind": "playerKnowsNews",
+              "newsId": "news-buhar-secret"
+            }
+          ],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vashar bu kez fiyat sormadı.",
+            "effects": [
+              {
+                "id": "share-secret",
+                "type": "tellNews",
+                "shareId": "living-share-vapor-to-mahur"
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "ask-dorna",
+          "atNpcId": "aqueduct-yerli",
+          "label": "Vashar’a sen söyle.",
+          "when": [
+            {
+              "kind": "playerKnowsNews",
+              "newsId": "news-buhar-secret"
+            }
+          ],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 13
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "“Kervanla yazarım. Tanığım sensin.”",
+            "effects": [
+              {
+                "id": "letter-later",
+                "type": "scheduleEffects",
+                "afterHours": 37,
+                "cancelWhen": [],
+                "effects": [
+                  {
+                    "id": "owner-tells",
+                    "type": "tellNews",
+                    "shareId": "living-share-vapor-by-dorna"
+                  },
+                  {
+                    "id": "mahur-softens",
+                    "type": "changeNpcBond",
+                    "fromNpcId": "salt-yerli",
+                    "toNpcId": "aqueduct-yerli",
+                    "dimension": "trust",
+                    "amount": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Yarın.” Dün de yarın demişti.",
+            "effects": []
+          }
+        },
+        {
+          "id": "stop-asking",
+          "atNpcId": "salt-yerli",
+          "label": "Hesabı bugünlük kapatın.",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vashar defteri kapattı. Bakışı kapanmadı.",
+            "effects": []
+          },
+          "failure": null
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "living-unsalted-fish-open",
+      "npcId": "reeds-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "npcRelation",
+              "npcId": "reeds-yerli",
+              "dimension": "trust",
+              "min": 10
+            }
+          ],
+          "nodeId": "friend"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "friend",
+          "text": "Sana sayarak konuşmayacağım. Tuz bitti.",
+          "choices": [
+            {
+              "id": "help",
+              "text": "Anlat.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-unsalted-fish",
+              "nextNodeId": null
+            },
+            {
+              "id": "not-now",
+              "text": "Şimdi olmaz.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "text": "Bir balık, iki balık, sıfır tuz. Alan var mı?",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Tuz nerede?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "friend"
+            },
+            {
+              "id": "leave",
+              "text": "Balık almayacağım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "settlements": [
+    {
+      "settlementKey": "reeds",
+      "locationId": "reed-delta",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    }
+  ],
+  "audiences": [
+    {
+      "id": "reeds",
+      "name": "Sazlık Köyü",
+      "kind": "settlement",
+      "settlementKey": "reeds",
+      "npcIds": [
+        "reeds-yerli"
+      ],
+      "affectsPrices": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "food",
+      "name": "Yiyecek",
+      "service": "Market",
+      "offerIds": [
+        "ration"
+      ],
+      "essential": true
+    }
+  ],
+  "limits": {
+    "eventPercentMin": -25,
+    "eventPercentMax": 50,
+    "discountPercentMax": 25,
+    "stockUnits": {
+      "none": 0,
+      "scarce": 2,
+      "normal": 6,
+      "plenty": 10
+    },
+    "restockEveryHours": 24,
+    "restockUnits": 2,
+    "questReputationMax": 25,
+    "questRelationMax": 15,
+    "questGoldMax": {
+      "side": 25,
+      "major": 60
+    }
+  },
+  "secretShares": [
+    {
+      "id": "living-share-vapor-to-mahur",
+      "newsId": "news-buhar-secret",
+      "teller": "player",
+      "ownerNpcId": "aqueduct-yerli",
+      "toNpcId": "salt-yerli",
+      "reactionId": "living-re-vapor-mahur",
+      "when": [
+        {
+          "kind": "conflictStatus",
+          "conflictId": "living-vapor-ledger-dispute",
+          "oneOf": [
+            "open",
+            "inQuest"
+          ]
+        }
+      ],
+      "breach": "existingPenalty",
+      "warningText": "Dorna bunu sana emanet etti. Söylersen güveni 25, yakınlığı 15 azalır."
+    },
+    {
+      "id": "living-share-vapor-by-dorna",
+      "newsId": "news-buhar-secret",
+      "teller": "owner",
+      "ownerNpcId": "aqueduct-yerli",
+      "toNpcId": "salt-yerli",
+      "reactionId": "living-re-vapor-mahur",
+      "when": [],
+      "breach": "none",
+      "warningText": null
+    }
+  ],
+  "reactions": [
+    {
+      "id": "living-re-salt-late-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-salt-late",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Kervan yok, tuz yok. Balık var. Bir, iki… bugün saymayayım.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-vapor-mahur",
+      "npcId": "salt-yerli",
+      "eventId": "news-buhar-secret",
+      "heardFrom": "player",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Bir ağaç mı? Ben iki yıldır o deftere hırsız arıyorum. Armudu bari iyi mi?",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "İyi. Suyun hakkını veriyor."
+        },
+        {
+          "stance": "deny",
+          "text": "Belki de gerçekten buhardır."
+        },
+        {
+          "stance": "explain",
+          "text": "Ağacın sahibi yaşlı. Dorna ona acıdı."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bunu bildiğimi unutma. Tuzu ucuza alırım."
+        }
+      ]
+    }
+  ]
+}

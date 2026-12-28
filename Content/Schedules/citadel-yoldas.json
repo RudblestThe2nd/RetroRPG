@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "citadel-yoldas",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Dinleniyor."
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Kumaş toplarını sayıyor."
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Kışlık kaputları dağıtıyor."
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "local",
+          "activity": "İşini bitirdi. Günün yorgunluğunu atıyor."
+        }
+      ]
+    }
+  ]
+}

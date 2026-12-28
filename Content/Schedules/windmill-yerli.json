@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "windmill-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Değirmen hanında, ahıra bakan yatakta uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "blacksmith",
+          "activity": "Ocağı yakar, çivileri boya göre dizer"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "market",
+          "activity": "Ova pazarında at ayağına bakar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "blacksmith",
+          "activity": "Alçak kapının önünde oturup toynak sesi bekler"
+        }
+      ]
+    }
+  ]
+}

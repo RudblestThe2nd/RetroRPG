@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "weir-yerli",
+  "name": "Nell Reed",
+  "race": "human",
+  "settlement": "weir",
+  "job": "Yılan balığı sepetçisi",
+  "goal": "Bent kıyısında bir çocuğun daha ayağının kaymaması.",
+  "secret": "Gece korkuluğa iki kere vuranın bir su samuru olduğunu biliyor. Çocuklar bende gelmesin diye korkutucu hikâyeyi kendisi büyütüyor.",
+  "voice": "Korkunç şeyleri yemek tarifi gibi sakin anlatır. Gülünce eliyle ağzını kapatır.",
+  "knowledge": "Bentleri, saz ipini ve gece âdetini bilir. Alden’le Tomas arasındaki çan meselesinin sonucunu anlatmaz. Sudan gelen her sesi açıklayabildiğini iddia etmez.",
+  "sources": [
+    "SettlementCustom.cs weir",
+    "SettlementDrawings.cs Bent kulübesi ve iskele",
+    "Halklar belgesi, İnsanlar",
+    "Adı, su samuru ve çocukların ip yolu öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "roots-yerli",
+      "name": "Liora Köksaran",
+      "note": "Saz ipi verir, düğüm öğrenir. Liora’nın “biraz bekle”si bir mevsim sürer."
+    },
+    {
+      "npcId": null,
+      "name": "Milo",
+      "note": "Bentte yaşayan çocuk. Hikâyenin her gece uzadığını ilk o fark etti."
+    },
+    {
+      "npcId": "reeds-yerli",
+      "name": "Erlin Sazdamar",
+      "note": "Yılan balıklarını onun mezadına yollar. Hangisinin satıldığını öğrenene kadar üçü daha gider."
+    }
+  ]
+}

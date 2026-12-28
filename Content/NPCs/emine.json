@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "npcId": "emine",
+  "name": "Marta",
+  "race": "human",
+  "settlement": "greenford",
+  "job": "Fırıncı",
+  "goal": "Çırağı Tess’in ilk tepsisini tek başına çıkardığını görmek ve küreğin sapına onun adını kazıtmak.",
+  "secret": "Dul komşusu Greta’nın veresiye çentiklerini her akşam kendi payından siliyor. Rafın altındaki yarım sıra onun.",
+  "voice": "Vakti fırına giren tepsilerle ölçer. Üzüldüğünde sesini yükseltmez, elindeki işi anlatır.",
+  "knowledge": "Kendi çuvallarını, köprüde durdurulduklarını ve handa konuşulanları bilir. Köprüdeki pazarlığı ve kaledeki görüşmeleri görmedi, onları nöbetçi Garrick’ten ya da hancıdan duyar. Silinen yolun sebebini bilmez.",
+  "sources": [
+    "FlourCartQuest.cs",
+    "RoomDetails.cs 02-10",
+    "Halklar belgesi, İnsanlar · İki kolun astarı",
+    "Halkı, çırağı Tess, komşusu Greta ve kürek ayrıntısı öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "hanci",
+      "name": "Vark",
+      "note": "Boş un çuvallarını onun kilerinde saklar. Vark borcunu hiç sormaz, Marta da her seferinde bunu fark ettiğini söyler."
+    },
+    {
+      "npcId": "ciftci",
+      "name": "Tilda Karaharman",
+      "note": "Öğütme sırası yüzünden konuşmuyorlar. Marta çuvallarının neden sona kaldığını hâlâ anlamadı."
+    },
+    {
+      "npcId": "tuccar",
+      "name": "Tovin Çeyrek",
+      "note": "Onun ambarında çuvallar ağır tartınca Marta’nın adı çıktı. Terazinin değiştiğini bilmiyor."
+    },
+    {
+      "npcId": null,
+      "name": "Tess",
+      "note": "Çırağı. Üçüncü tepsiyi hep o yakar."
+    },
+    {
+      "npcId": null,
+      "name": "Greta",
+      "note": "Dikiş diken dul komşusu. Borcunun silindiğinden haberi yok."
+    }
+  ]
+}

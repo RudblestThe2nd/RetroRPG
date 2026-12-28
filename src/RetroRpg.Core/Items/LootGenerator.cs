@@ -18,7 +18,7 @@ public static class LootGenerator
     public static Item? Roll(EnemyNpc enemy, int playerLevel, int seed)
     {
         var random = new Random(seed);
-        int dropChance = enemy is MainBossNpc ? 100 : enemy is MiniBossNpc ? 90 : enemy.MaxHealth >= 20 ? 75 : 55;
+        int dropChance = enemy is MainBossNpc ? 100 : enemy is MiniBossNpc ? 90 : enemy.MaxHealth >= 20 ? 65 : 40;
         if (random.Next(100) >= dropChance) return null;
         return Create(RollRarity(enemy, playerLevel, random), random.Next());
     }

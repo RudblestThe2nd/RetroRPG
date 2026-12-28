@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "amber-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Aynı ses ama sayısı farklı. İkisi de tasını değiştirmek zorunda kalmaz. Bu kadar basit bir şeyi üç gündür bulamadım!",
+      "choices": [
+        {
+          "text": "Bazen dışarıdan bakmak gerekir.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Kavga bitti. Küçük kız her sabah önünden geçerken bana iki kez selam veriyor. “Benim sesim iki,” diyor.",
+      "choices": [
+        {
+          "text": "Aynı ses çıkarmaları neden sorundu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Senin tasının sesi nasıl?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Birlikte gelip birlikte içerler. Kural sırayı söylüyor, yalnız içmelerini söylemiyor. Su nöbetçisine bunu birlikte anlatalım.",
+      "choices": [
+        {
+          "text": "Anlatırız.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Artık yan yana oturup içiyorlar. Küçüğü son yudumunu hep ablasına bırakıyor, ablası da görmemiş gibi yapıp ona geri veriyor.",
+      "choices": [
+        {
+          "text": "Aynı ses çıkarmaları neden sorundu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Senin tasının sesi nasıl?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Şu iki tasa sırayla vurur musun? Sesleri birbirinin aynısı, değil mi? Ben Neris, Sabine’in çırağıyım. Bu iki tas başıma iş açtı.",
+      "choices": [
+        {
+          "text": "Aynı ses çıkarmaları neden sorun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Senin tasının sesi nasıl?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Kardeşleri nasıl ayıracaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Burada su sırası gelen, tasının sesiyle çağrılır. Uzaktan bile kendi sesini tanırsın. İki kız kardeş aynı sesi seçmiş. Üç gündür ikisi birden geliyor ve sırada kavga çıkıyor.",
+      "choices": [
+        {
+          "text": "Senin tasının sesi nasıl?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Kardeşleri nasıl ayıracaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Biraz tok. Annem kenarına ilk dişimin izini bastırmış. Su içerken dudağım o ize gelir. Uzakta olduğumda bile o izi hissedince evde gibi oluyorum.",
+      "choices": [
+        {
+          "text": "Aynı ses çıkarmaları neden sorun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Kardeşleri nasıl ayıracaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Yeni tas yapayım dedim, ikisi de istemedi. Küçüğü, “Ablamın sesini seviyorum,” diyor. Ablası da tasını değiştirmiyor. Onları üzmeden nasıl çağıracağım?",
+      "choices": [
+        {
+          "text": "Küçük için iki kez vur, ablası için bir kez.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "İkisini birlikte çağır, suyu iki tasa böl.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

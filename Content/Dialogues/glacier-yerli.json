@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "npcId": "glacier-yerli",
+  "entries": [
+    {
+      "node": "yola-cikacak",
+      "when": [
+        "memory:adi-gotur"
+      ]
+    },
+    {
+      "node": "mektup-yazdi",
+      "when": [
+        "memory:adi-yolla"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Merhaba. Yaklaş… sesim kısık. Basamaklar buzlu, dikkat et. Ben Kethri. Yolu ben süpürürüm.",
+      "choices": [
+        {
+          "text": "Boğazın mı ağrıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ses",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Az önce kendi kendine ne söylüyordun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ad",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Dikkat ederim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Hoş geldin. Süpürgeyle iki kez vurursam… “geçebilirsin” demek. Üç kez vurursam dur.",
+      "choices": [
+        {
+          "text": "Sesin düzeliyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ses",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hangi adı çalışıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ad",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sağ ol, aklımda.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ses",
+      "dialogue": "Geçen kış dağda dondum. Sesim o günden beri böyle. Fırıncı Bram, “Sessizlik sana yakıştı,” dedi. Süpürgeyle kovaladım. Ertesi sabah kapıma iki ekmek bıraktı.",
+      "choices": [
+        {
+          "text": "Geçmiş olsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ad",
+      "dialogue": "Bir ad. Dağda herkes bir başkasının adını taşır, sayımda onu söyler. Bana Zarek’in adı verilmişti. Ona geri vermem gerek. Her gece çalışıyorum… sesim yetsin diye.",
+      "choices": [
+        {
+          "text": "Neden hâlâ götürmedin?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "neden",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel söylüyorsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "neden",
+      "dialogue": "Kar vardı. Sonra yol kapandı. Sonra süpürülecek yer çoktu.",
+      "choices": [
+        {
+          "text": "Bunların hiçbiri gerçek neden değil.",
+          "when": [
+            "!memory:sis-sirri",
+            "!memory:sis-soruldu"
+          ],
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "success": {
+            "next": "sis",
+            "remember": "sis-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "neden-kacti",
+            "remember": "sis-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Anlatmak istemiyor musun?",
+          "when": [
+            "!memory:sis-sirri",
+            "!memory:sis-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "neden-kacti",
+            "remember": "sis-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Süpürgeyi bana ver. Sen biraz dinlen.",
+          "when": [
+            "memory:sis-soruldu",
+            "!memory:sis-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "sis",
+            "remember": "sis-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Zarek’e ne yapacaksın?",
+          "when": [
+            "memory:sis-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Haklısın, zor bir yol.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "neden-kacti",
+      "dialogue": "İşim var. Buz… beklemez.",
+      "choices": [
+        {
+          "text": "Peki. Kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sis",
+      "dialogue": "Siste sayım yapılıyordu. Adımı söylediler. Bağırdım ama sesim çıkmadı. Sonra Zarek’in sesini duydum. “Burada,” dedi, benim yerime. Ve yürüdüler. Ben oradaydım. Beni bıraktılar.",
+      "choices": [
+        {
+          "text": "Belki ötekiler donmasın diye söyledi.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sis-belki",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ona kızgın mısın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sis-kizgin",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çok üzüldüm.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sis-belki",
+      "dialogue": "Belki. On dört kişi vardı. Dursalardı… hepsi ölürdü. Bunu biliyorum. Ama benim orada olduğumu biliyor muydu? Bunu ona sormak istiyorum.",
+      "choices": [
+        {
+          "text": "O zaman git, kendin sor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "git-yol",
+            "remember": "adi-gotur",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce yaz. Yaşadığını bilsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yaz-yol",
+            "remember": "adi-yolla",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sis-kizgin",
+      "dialogue": "Sabahları evet. Geceleri adını çalışırken geçiyor. Bir insanın adını her gün düzgün söylemeye çalışırsan… ona uzun süre kızamıyorsun.",
+      "choices": [
+        {
+          "text": "Git, adını yüzüne söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "git-yol",
+            "remember": "adi-gotur",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce yaz. Yaşadığını bilsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yaz-yol",
+            "remember": "adi-yolla",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Dün gece ilk kez sesim çatlamadı. “Zarek Zerha.” Tam çıktı. Artık götürebilirim… ama korkuyorum. Ya beni görünce sevinmezse?",
+      "choices": [
+        {
+          "text": "Git, kendin öğren.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "git-yol",
+            "remember": "adi-gotur",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce yaz. Yaşadığını bilsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yaz-yol",
+            "remember": "adi-yolla",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "git-yol",
+      "dialogue": "Karşısına geçeceğim ve adını söyleyeceğim. O da benimkini söylerse… sayım biter. Söylemezse de yaşadığımı görmüş olur.",
+      "choices": [
+        {
+          "text": "Yolun açık olsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yaz-yol",
+      "dialogue": "“Yaşıyorum. Bu kez kendim söylüyorum. Buradayım.” Bu kadar yeter mi? Nerede olduğunu bilmiyorum. Bütün geçit hanlarına birer tane yollarım.",
+      "choices": [
+        {
+          "text": "Fazlasıyla yeter.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yola-cikacak",
+      "dialogue": "Yol açılınca iniyorum. Bram yirmi günlük ekmek hazırladı, yol sekiz gün. “Aradığın adam da aç olabilir,” dedi. Her handa Zarek’i soracağım.",
+      "choices": [
+        {
+          "text": "Sesin yetecek mi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yeter-mi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yolun açık olsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "mektup-yazdi",
+      "dialogue": "Altı mektup yolladım. Daha cevap yok. Ama artık her sabah merdiveni iki kişinin sığacağı kadar geniş süpürüyorum.",
+      "choices": [
+        {
+          "text": "Bekleme. Git, onu ara.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "git-yol",
+            "remember": "adi-gotur",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sesin nasıl oldu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yeter-mi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yeter-mi",
+      "dialogue": "Bir ad için yetiyor. İki ad söyleyince çatlıyor. Önce hangisini söyleyeceğimi biliyorum… onunkini. O yüzden sorun değil.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

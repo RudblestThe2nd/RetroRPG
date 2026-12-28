@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "aqueduct-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Ortak paydan olursa kimsenin hakkı eksilmez, çocuk da gizlenmez. Bunu Dorna’ya söyleyeyim, suluğun yerini birlikte seçelim.",
+      "choices": [
+        {
+          "text": "İyi olur.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Suluğu koyduk, iki defter de tutuyor. Şimdi üç köpek, bir kedi, bir de çok kızgın bir kaz geliyor. Çocuk hepsine ad vermiş.",
+      "choices": [
+        {
+          "text": "Kova nereye gidiyordu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Eksiği nasıl fark etmiştin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Açıkça yazılırsa saklanacak bir şey kalmaz. Ölçmeyi de o çocuğa öğreteyim. Nasıl olsa her sabah orada.",
+      "choices": [
+        {
+          "text": "Buna çok sevinir.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Çocuk çok dikkatli ölçüyor. İlk gün eksik iki tas çıktı. Birini köpek içmiş, ötekini kendisi. Utanarak söyledi, onu da yazdık. Defterdeki en dürüst satır o oldu.",
+      "choices": [
+        {
+          "text": "Kova nereye gidiyordu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Eksiği nasıl fark etmiştin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Ben Veldra, dağıtılan suyu yazarım. Bugün iki defterde de otuz kova yazıyor ama havuzda yirmi dokuz kova var. Biri eksik ve nerede olduğunu biliyorum.",
+      "choices": [
+        {
+          "text": "Kova nereye gidiyor?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Eksiği nasıl fark ettin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çocuğu deftere yazacak mısın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Küçük bir çocuk her sabah kemerin ortasında bir kova suyu sokak köpeğine veriyor. Sonra boş kovayı saklayıp gidiyor. Onu iki gündür izliyorum, beni görmedi.",
+      "choices": [
+        {
+          "text": "Eksiği nasıl fark ettin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çocuğu deftere yazacak mısın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Sesinden. Dolu kovanın bakır ölçüye çarpması başkadır, eksiğin başka. Babamın madeninde taş ayıklardım, kulağım oradan alışık. Dorna suyu dinler, ben kabı dinlerim.",
+      "choices": [
+        {
+          "text": "Kova nereye gidiyor?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çocuğu deftere yazacak mısın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Yazarsam ailesinin payından bir kova keserler. Yazmazsam yarın herkes kemerde çatlak arar. Çocuk da yanlış bir şey yapmıyor, susamış bir köpeğe su veriyor.",
+      "choices": [
+        {
+          "text": "Yola bir suluk koyun, suyu ortak paydan yazılsın.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "İki uçta da suyu ölçün, eksiği açıkça “köpeğin payı” diye yazın.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

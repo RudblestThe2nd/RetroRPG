@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "windmill-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Avucumdaki pullar kapanır, parmaklarımı da görür. Deneyelim. Bak, burnunu uzattı! Hiç bu kadar yaklaşmamıştı.",
+      "choices": [
+        {
+          "text": "Seni sevdi galiba.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Tay artık peşimden ayrılmıyor. Avucuma sardığım deriyi de çok sevdi, dün ikincisini yedi. Üçüncüsünü dikiyorum.",
+      "choices": [
+        {
+          "text": "Eskiden senden neden kaçıyordu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Atları nasıl sakinleştiriyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Değirmen susunca başlarım, dönünce dururum. Şimdi dinle… Duydun mu? Burnundan bana karşılık verdi!",
+      "choices": [
+        {
+          "text": "Seni duydu.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Dün rüzgâr kesildi, değirmen durdu. İlk kez uzun uzun mırıldandım. Tay gelip başını göğsüme dayadı ve öyle uyudu.",
+      "choices": [
+        {
+          "text": "Eskiden senden neden kaçıyordu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Atları nasıl sakinleştiriyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Mavi yuları birden çekme, kısrak ürker. Ben Varesh, atlara bakarım. Bir haftadır yeni doğan bir tayla uğraşıyorum, bana bir türlü yaklaşmıyor.",
+      "choices": [
+        {
+          "text": "Senden neden kaçıyor?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Atları nasıl sakinleştiriyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Tay için bir fikrim var.",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Avucumdaki pullar yüzünden. Burnunu okşarken canını yaktım. Eldiven giyince de beni nalbant sanıp ayağını kaldırıyor. Çok akıllı ama beni hep yanlış anlıyor.",
+      "choices": [
+        {
+          "text": "Atları nasıl sakinleştiriyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bir fikrim var.",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Babam göğsünden derin bir ses çıkarırdı, atlar onu duyunca yatışırdı. Bizim halkın sesi buna uygundur. Benim de sesim iyi ama değirmenin gürültüsü her şeyi bastırıyor.",
+      "choices": [
+        {
+          "text": "Bu tay senden neden kaçıyor?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Tay için bir fikrim var.",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Toran bana yumuşak bir deri verdi, ondan bir şey dikebilirim. Ya da babam gibi sesimle denerim. Sen olsan hangisini yapardın?",
+      "choices": [
+        {
+          "text": "Deriyi yalnız avucuna sar, parmakların açık kalsın.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Değirmenin iki vuruşu arasında alçak sesle mırıldan.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

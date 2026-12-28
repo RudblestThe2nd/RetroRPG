@@ -1,0 +1,130 @@
+{
+  "reports": [
+    {
+      "town": "windmill",
+      "a": "Yelhisar’da tayı çamurlu yoldan getirtmişsin. Nalının içinden bir avuç toprak çıkmış ama tay ürkmemiş.",
+      "b": "Toran artık iki ıslık duyunca çekici bırakıyormuş. Bizim ocakta da denesek mi?",
+      "both": "Tay zincirin sesinden korkuyormuş meğer. Bizim ahırdaki zinciri de keçeyle sardım.",
+      "leave": "Yelhisar’da ikisini kendi hâline bırakmışsın. Şimdi biri erken kalkıyor, öteki geç, hiç karşılaşmıyorlarmış."
+    },
+    {
+      "town": "greenford",
+      "a": "Zarek’in yevmiyesinden iki tas un kesilmiş. Bizde yük almadan önce çuvalın altına bakılır.",
+      "b": "Tovin teraziyi yeniden ayarlamış. Peki çuvalın altına bakan oldu mu?",
+      "both": "Unu eksilten köprüdeki bir kıymıkmış. Biz de iskelenin tahtalarını kontrol ettik, iki tane çıktı.",
+      "leave": "Tovin ile Zarek’in eksik unu çözülmemiş ama Zarek iğneyle iplik uzatmış. Barışırlar."
+    },
+    {
+      "town": "birch",
+      "a": "On iki kaşık yüzünden bir kazan çorba dökülmüş. Yazık olmuş, tadına bakan var mıymış?",
+      "b": "Merrin acı kaşıkları geri almış. Keşke yalnız almasaydı da nedenini bulsaydı.",
+      "both": "Çorba değil, yaş kaşıklar acıymış. Biz de tahta kapları sobanın yanında kurutmaya başladık.",
+      "leave": "Pella ile Merrin hâlâ hangisinin haklı olduğunu bilmiyormuş. İkisi de çorbayı kâseden içiyormuş."
+    },
+    {
+      "town": "citadel",
+      "a": "Kızılburç’ta askerler kendi düğmesini dikmeyi öğreniyormuş. Bizimkilere de lazım.",
+      "b": "Düğmeleri çift iplikle dikmişler. Kesen şey yerinde duruyorsa o da dayanmaz.",
+      "both": "Düğmeleri kalkan kayışı kesiyormuş. Biz de eyer kayışlarına baktık, aynısı bizde de varmış.",
+      "leave": "Agnes askerlere bir sepet düğme bırakmış. Düğmeler neden kopuyor, hâlâ bilen yok."
+    },
+    {
+      "town": "amber",
+      "a": "Vaha’da sağlam bir tası eritmişler. İki ses çıkarıyor diye. Nedenine bakan olmamış.",
+      "b": "İki ses çıkaran tası olduğu gibi satışa koymuşlar. Alan geri getirirse şaşırmam.",
+      "both": "Tas çatlak değilmiş, altındaki tasa değiyormuş. Ben de kapları artık arasına bez koyup taşıyorum.",
+      "leave": "Sabine ile Neris iki tası iki ayrı köşeye koymuş. Sesin nereden geldiğini hâlâ arıyorlarmış."
+    },
+    {
+      "town": "roots",
+      "a": "Kökiskele köprüsü yüklü geçişe kapanmış. Bu sabah bütün sepetleri kayıkla geçirdik.",
+      "b": "Köprüye daha kalın halat bağlamışlar. Umarım ağacın kabuğunu düşünen olmuştur.",
+      "both": "Bir düğüm daha atıp ağacı kurtarmışsın. Kayıkçılar o düğümü öğrenmek istiyor.",
+      "leave": "Köprüden tek tek geçiliyormuş. Kuyruk iskeleye kadar uzamış."
+    },
+    {
+      "town": "reeds",
+      "a": "Maelis eksik balığı kendi payından vermiş. Balığın eksik olduğundan emin misiniz?",
+      "b": "Erlin ilk tartıyı kabul etmiş. Bir sepet suya da balık parası vermiş oldu.",
+      "both": "Eksilen balık değil, suymuş. Biz de artık balığı süzdürüp öyle tartıyoruz.",
+      "leave": "Sazlık’ta bir sepet balığın nereye gittiği bulunamamış. İkisi de sepetleri ters asıp bakıyormuş."
+    },
+    {
+      "town": "port",
+      "a": "Cael fazladan aldığı harcı geri vermiş. Ama çanı neden iki kez duyduğunu hâlâ bilmiyormuş.",
+      "b": "Altın Liman’da bir kayıktan iki kez para almışlar. Ben karadan giderim artık.",
+      "both": "İkinci çan yankıymış! Çocuklar şimdi o kayalığa kendi adlarını bağırıyormuş.",
+      "leave": "Cael kıyıda çanı dinliyormuş, Cora da kayda bakıyormuş. Hâlâ anlaşamamışlar."
+    },
+    {
+      "town": "salt",
+      "a": "Kervan bir çuval tuzu bırakıp yola çıkmış. Son köye biz biraz ayırdık.",
+      "b": "Develer tam yükle gelmiş, çok yorgunlardı. Kervancılar yokuşu yürüyerek çıkmış.",
+      "both": "Ağır gelen tuz değil, ıslak halatmış. Biz de halatları tartmadan önce güneşe seriyoruz.",
+      "leave": "Tuzun yarısı geldi, yarısını bekliyoruz. Neden böldüklerini sordum, kendileri de emin değildi."
+    },
+    {
+      "town": "slate",
+      "a": "Arduvaz’da hat kapanmış, mektuplar gelmedi. Tamirci ne zaman gelecekmiş?",
+      "b": "Brakka mektupları sırtında getirdi. O yokuşta o çantayla nasıl yürüdü, bilmiyorum.",
+      "both": "Koca vagonu bir parça kumaş çekiyormuş. Ben de kuşağımı makineden uzak tutmaya başladım.",
+      "leave": "Mektupları bir nöbetçi getirdi. Vagonun neden sağa çektiğini daha bulamamışlar."
+    },
+    {
+      "town": "lantern",
+      "a": "Fenerli Maden’de bir kuşun parasını geri vermişler. Müşteri çıkınca kuş ötmeye başlamış.",
+      "b": "Müşteriye kuşu kurmayı öğretmişler. Eve gidince yine ötmemiş diye duydum.",
+      "both": "Kuş bozuk değilmiş, kadife sesini kesiyormuş. Altına iki pul koyunca düzelmiş. Çok güldüm.",
+      "leave": "Pivvik’in kuşu omzunda ötüyor, vitrinde susuyormuş. Brindle nedenini hâlâ arıyormuş."
+    },
+    {
+      "town": "ash",
+      "a": "Rhez’in şişesini kullanmamışlar, başkasını almışlar. Şişe sağlamsa yazık olmuş.",
+      "b": "Rhez’in şişesini kullanmışlar. Ama lekenin nereden geldiğini kimse bulamamış, Ivara hâlâ tedirginmiş.",
+      "both": "Leke şişede değil, altındaki bezdeymiş. Biz de camı artık temiz bezin üstünde kontrol ediyoruz.",
+      "leave": "Ivara komşudan kap almış. Rhez hâlâ camda olmayan bir lekeyi arıyormuş."
+    },
+    {
+      "town": "glacier",
+      "a": "Manastırda yan kapıyı kullanmaya başlamışlar. Tipide o kapıya ulaşmak zor olur.",
+      "b": "Basamağa kül serpmişler. İçeri taşınan külü de biri temizlemek zorunda kalır.",
+      "both": "Suyu oluğa çevirmişler, basamak kurumuş. Biz de geçitteki kulübeye aynısını yaptık.",
+      "leave": "Zhevi bütün gün kapıda durup herkesi uyarıyormuş. Basamak ise hâlâ buz tutuyormuş."
+    },
+    {
+      "town": "frost",
+      "a": "Geçitteki kırmızı bezi sökmüşler. Tipi çıkınca yolu nasıl bulacağız?",
+      "b": "Dorrik yolcuların önünden gidiyormuş. O hastalanırsa kim gidecek?",
+      "both": "Bezi taşa sarmışsın, artık yanlış yönü göstermiyor. Dün geçitten rahatça geçtim.",
+      "leave": "Dorrik önden yürüyor, Borga karı temizliyormuş. İşaret hâlâ uçurumu gösteriyormuş ama."
+    },
+    {
+      "town": "weir",
+      "a": "Odel sepeti baştan örmüş. Yanlışı bulmadıysa yenisi de aynı olur.",
+      "b": "Sepetin ağzına bir bağ daha atmışlar. Balığı çıkarırken çok uğraşacaklar.",
+      "both": "Sepetin iç ağzı ters takılıymış. Eve gidince benimkine baktım, o da tersmiş!",
+      "leave": "Odel balık sepetinde ekmek taşıyormuş. En azından ekmek kaçmıyor."
+    },
+    {
+      "town": "coral",
+      "a": "Nyssara defteri altı kulaç diye düzeltmiş. Neden yanıldığını hâlâ merak ediyormuş.",
+      "b": "Defterde yedi kulaç kalmış. Ben o kayalığın üstünden yüklü gemi geçirmem.",
+      "both": "Fazla çıkan kulaç havaymış, ip sudan önce başlıyormuş. Biz de ölçüyü suyun yüzünden alıyoruz artık.",
+      "leave": "Defterde o satır boş kalmış. Deniz durulunca yeniden ölçeceklermiş."
+    },
+    {
+      "town": "bay",
+      "a": "Ad taşını başka yere taşıyacaklarmış, vinç arıyorlar. Işık neden düşmüyormuş, bakan olmamış.",
+      "b": "Fenere ikinci bir nöbetçi koymuşlar. Taş yine karanlıktaymış diye duydum.",
+      "both": "Camın içindeki isi temizleyince taş aydınlanmış. Dün tekneden adı okudum.",
+      "leave": "Khorren geceleri el feneriyle taşın yanına iniyormuş. Koca fener orada dururken."
+    },
+    {
+      "town": "aqueduct",
+      "a": "Defterden kayıp satırını silmişler. Suyun gerçekten kaybolup kaybolmadığını kimse bilmiyor.",
+      "b": "Kemerde sızıntı arıyorlar. Bizden de iki fener istediler, üç gün sürermiş.",
+      "both": "Ölçü çubuğu çamura batıyormuş, su eksik değilmiş. Bizim payımız da doğru çıktı.",
+      "leave": "Defterde o satır boş kalmış. Bugün ne kadar su dağıtacağımı ben de bilmiyorum."
+    }
+  ]
+}

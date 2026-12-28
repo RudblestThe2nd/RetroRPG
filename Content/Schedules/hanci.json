@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "hanci",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Tezgâhın arkasındaki yatakta uyur, bir kulağı kapıdadır"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "inn",
+          "activity": "Çorbayı kurar, odaları havalandırır"
+        },
+        {
+          "from": 12,
+          "to": 17,
+          "place": "inn",
+          "activity": "Tezgâhta durur, bardakları kurular"
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "place": "inn",
+          "activity": "Masalar arasında dolaşır, kavga çıkmadan hesap getirir"
+        }
+      ]
+    }
+  ]
+}

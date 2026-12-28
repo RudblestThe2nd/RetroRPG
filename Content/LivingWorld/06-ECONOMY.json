@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "settlements": [
+    {
+      "settlementKey": "greenford",
+      "locationId": "greenford",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "citadel",
+      "locationId": "quest-castle",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "weapons",
+        "armor",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "windmill",
+      "locationId": "windmill-fort",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "weapons",
+        "armor",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "amber",
+      "locationId": "amber-market",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "weapons",
+        "armor",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "port",
+      "locationId": "gold-port",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "weapons",
+        "armor",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "roots",
+      "locationId": "root-delta-village",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "birch",
+      "locationId": "birch-ford-village",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "reeds",
+      "locationId": "reed-delta",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "salt",
+      "locationId": "salt-road-caravanserai",
+      "hasTrade": true,
+      "linkedMarketKey": null,
+      "categories": [
+        "food",
+        "medicine",
+        "tools",
+        "lodging"
+      ],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "slate",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "greenford",
+      "categories": [],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "lantern",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "birch",
+      "categories": [],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "ash",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "greenford",
+      "categories": [],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "glacier",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "greenford",
+      "categories": [],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "frost",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "windmill",
+      "categories": [],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "weir",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "roots",
+      "categories": [],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "coral",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "port",
+      "categories": [],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "bay",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "port",
+      "categories": [],
+      "defaultStock": "normal"
+    },
+    {
+      "settlementKey": "aqueduct",
+      "locationId": null,
+      "hasTrade": false,
+      "linkedMarketKey": "amber",
+      "categories": [],
+      "defaultStock": "normal"
+    }
+  ],
+  "categories": [
+    {
+      "id": "food",
+      "name": "Yiyecek",
+      "service": "Market",
+      "offerIds": [
+        "ration"
+      ],
+      "essential": true
+    },
+    {
+      "id": "medicine",
+      "name": "İlaç",
+      "service": "Market",
+      "offerIds": [
+        "healing-potion",
+        "greater-healing",
+        "antidote",
+        "bandage"
+      ],
+      "essential": true
+    },
+    {
+      "id": "tools",
+      "name": "Araç gereç",
+      "service": "Market",
+      "offerIds": [
+        "lockpicks",
+        "torch"
+      ],
+      "essential": false
+    },
+    {
+      "id": "weapons",
+      "name": "Silah",
+      "service": "Blacksmith",
+      "offerIds": [
+        "dagger",
+        "mace",
+        "rapier",
+        "warhammer",
+        "greatsword",
+        "light-crossbow"
+      ],
+      "essential": false
+    },
+    {
+      "id": "armor",
+      "name": "Zırh",
+      "service": "Blacksmith",
+      "offerIds": [
+        "padded-vest",
+        "chain-shirt",
+        "iron-helmet"
+      ],
+      "essential": false
+    },
+    {
+      "id": "lodging",
+      "name": "Konaklama",
+      "service": "Inn",
+      "offerIds": [],
+      "essential": true
+    }
+  ],
+  "audiences": [
+    {
+      "id": "greenford",
+      "name": "Yeşilgeçit",
+      "kind": "settlement",
+      "settlementKey": "greenford",
+      "npcIds": [
+        "emine",
+        "hanci",
+        "ciftci",
+        "tuccar",
+        "sifaci",
+        "yolcu"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "citadel",
+      "name": "Kızılburç",
+      "kind": "settlement",
+      "settlementKey": "citadel",
+      "npcIds": [
+        "citadel-yerli"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "windmill",
+      "name": "Yelhisar",
+      "kind": "settlement",
+      "settlementKey": "windmill",
+      "npcIds": [
+        "windmill-yerli"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "amber",
+      "name": "Vaha Pazarı",
+      "kind": "settlement",
+      "settlementKey": "amber",
+      "npcIds": [
+        "amber-yerli"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "port",
+      "name": "Altın Liman",
+      "kind": "settlement",
+      "settlementKey": "port",
+      "npcIds": [
+        "port-yerli"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "roots",
+      "name": "Kökiskele",
+      "kind": "settlement",
+      "settlementKey": "roots",
+      "npcIds": [
+        "roots-yerli"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "birch",
+      "name": "Akhuş",
+      "kind": "settlement",
+      "settlementKey": "birch",
+      "npcIds": [
+        "birch-yerli"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "reeds",
+      "name": "Sazlık Köyü",
+      "kind": "settlement",
+      "settlementKey": "reeds",
+      "npcIds": [
+        "reeds-yerli"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "salt",
+      "name": "Tuz Yolu Kervansarayı",
+      "kind": "settlement",
+      "settlementKey": "salt",
+      "npcIds": [
+        "salt-yerli"
+      ],
+      "affectsPrices": true
+    },
+    {
+      "id": "slate",
+      "name": "Arduvaz",
+      "kind": "settlement",
+      "settlementKey": "slate",
+      "npcIds": [
+        "slate-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "lantern",
+      "name": "Fenerli Maden",
+      "kind": "settlement",
+      "settlementKey": "lantern",
+      "npcIds": [
+        "lantern-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "ash",
+      "name": "Kül Yaylası",
+      "kind": "settlement",
+      "settlementKey": "ash",
+      "npcIds": [
+        "ash-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "glacier",
+      "name": "Buzul Manastırı",
+      "kind": "settlement",
+      "settlementKey": "glacier",
+      "npcIds": [
+        "glacier-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "frost",
+      "name": "Ayazçam",
+      "kind": "settlement",
+      "settlementKey": "frost",
+      "npcIds": [
+        "frost-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "weir",
+      "name": "Saz Bentleri",
+      "kind": "settlement",
+      "settlementKey": "weir",
+      "npcIds": [
+        "weir-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "coral",
+      "name": "Mercan Köprüleri",
+      "kind": "settlement",
+      "settlementKey": "coral",
+      "npcIds": [
+        "coral-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "bay",
+      "name": "Fener Koyu",
+      "kind": "settlement",
+      "settlementKey": "bay",
+      "npcIds": [
+        "bay-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "aqueduct",
+      "name": "Kızıl Su Kemeri",
+      "kind": "settlement",
+      "settlementKey": "aqueduct",
+      "npcIds": [
+        "aqueduct-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "garrison",
+      "name": "Kızılburç Garnizonu",
+      "kind": "faction",
+      "settlementKey": "citadel",
+      "npcIds": [],
+      "affectsPrices": false
+    },
+    {
+      "id": "port-office",
+      "name": "Liman İdaresi",
+      "kind": "faction",
+      "settlementKey": "port",
+      "npcIds": [
+        "port-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "kharzug-herders",
+      "name": "Kharzug çobanları",
+      "kind": "faction",
+      "settlementKey": null,
+      "npcIds": [],
+      "affectsPrices": false
+    },
+    {
+      "id": "couriers",
+      "name": "Postacılar ve ulaklar",
+      "kind": "profession",
+      "settlementKey": null,
+      "npcIds": [
+        "slate-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "caravan-keepers",
+      "name": "Kervancılar",
+      "kind": "profession",
+      "settlementKey": null,
+      "npcIds": [
+        "salt-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "lantern-workers",
+      "name": "Fenerli Maden işçileri",
+      "kind": "profession",
+      "settlementKey": "lantern",
+      "npcIds": [],
+      "affectsPrices": false
+    },
+    {
+      "id": "fishers",
+      "name": "Balıkçılar ve kayıkçılar",
+      "kind": "profession",
+      "settlementKey": null,
+      "npcIds": [
+        "reeds-yerli"
+      ],
+      "affectsPrices": false
+    },
+    {
+      "id": "healers",
+      "name": "Şifacılar",
+      "kind": "profession",
+      "settlementKey": null,
+      "npcIds": [
+        "sifaci"
+      ],
+      "affectsPrices": false
+    }
+  ],
+  "limits": {
+    "eventPercentMin": -25,
+    "eventPercentMax": 50,
+    "discountPercentMax": 25,
+    "stockUnits": {
+      "none": 0,
+      "scarce": 2,
+      "normal": 6,
+      "plenty": 10
+    },
+    "restockEveryHours": 24,
+    "restockUnits": 2,
+    "questReputationMax": 25,
+    "questRelationMax": 15,
+    "questGoldMax": {
+      "side": 25,
+      "major": 60
+    }
+  }
+}

@@ -42,6 +42,7 @@ public static class EndingRules
         string rescued = story.PrisonerRescued
             ? $"{person} seninle birlikte kuleden çıkıyor."
             : $"{person} Mercek'in yankısında kalıyor; adı yalnız senin hafızanda yaşıyor.";
+        if (story.PrisonerRescued && story.HasFlag("post:sent")) rescued += " Kuzgun son mektubu getirdi. İçinde tek sözcük vardı. “Üç.”";
         string vaelor = story.VaelorState switch
         {
             VaelorState.Killed => "Vaelor'un adı haritalardan silindi.",
@@ -57,7 +58,7 @@ public static class EndingRules
             Destroy => "Kader Merceği paramparça oldu. Büyülü yol ağı çöktü; dünya özgür ama yolculuk zor. Bazı silinen anılar hiç geri gelmeyecek.",
             _ => $"Kuleyi ve Mercek'i ele geçirdin. Dünya seni {WatcherTone(session)} olarak anıyor."
         };
-        return $"{body} {rescued} {vaelor}";
+        return $"{body} {rescued} {vaelor} {RootsQuest.Epilogue(session)}".TrimEnd();
     }
 
     // Yeni Gözcü finalinin tonu sınıf, amaç ve geçmiş kararlarından çıkar.

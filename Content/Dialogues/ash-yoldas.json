@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "npcId": "ash-yoldas",
+  "entries": [
+    {
+      "node": "changed",
+      "when": [
+        "ash:spill"
+      ]
+    },
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "changed",
+      "dialogue": "Köy gitti, ocağım da onunla. Aileler köylere dağılmadan her çocuğun boncuğunu kontrol ediyorum, ipi gevşeyen varsa bağlıyorum. Elimden gelen bu.",
+      "choices": [
+        {
+          "text": "Az şey değil.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "dialogue": "Rengi değil, sesi eşitlerim. İçine de aynı kumdan koyarım. Dinle… Bu birincisi, bu ikincisi. Gözünü kapatınca ben bile ayıramıyorum.",
+      "choices": [
+        {
+          "text": "Çok güzel oldular.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Bebekler doğdu. Anneleri hangi boncuğu sallasa ikisi birden başını çeviriyor. Hangisi kimin, şimdiden karıştırdık. Kimse de dert etmiyor.",
+      "choices": [
+        {
+          "text": "Boncukların içinde ne vardı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Neden bir tanesine cam yetmemişti?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "İki beşik, bir ip, ortada tek boncuk. Biri kıpırdayınca öteki de sesi duyar. İpini uzun yapayım.",
+      "choices": [
+        {
+          "text": "Güzel fikir.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Anneleri ipi ayağına bağlamış, yattığı yerden sallıyor. İkisi birden uyuyor. Renkli camım gelince ikinciyi de yapacağım ama kimse istemiyor artık.",
+      "choices": [
+        {
+          "text": "Boncuğun içinde ne vardı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Neden bir tanesine cam yetmişti?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Şu boncuğu kulağına tut ve salla. İçindeki sesi duydun mu? Ben Rhez, cam üflerim. Bunu yeni doğacak ikizler için yapıyorum.",
+      "choices": [
+        {
+          "text": "İçinde ne var?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "İki bebeğe bir boncuk mu?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "İkinci boncuğu nasıl yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Bir kum tanesi. Bizde her bebeğe böyle bir boncuk yapılır. Annesi sallar, bebek sesini tanır. Büyüyüp boynuzları çıkınca da o boncuk ilk oraya takılır.",
+      "choices": [
+        {
+          "text": "İki bebeğe bir boncuk mu?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "İkinci boncuğu nasıl yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Renkli camım ancak bir tanesine yetti. Ivara bebeklerin ikiz olduğunu yeni öğrendi. Biri boncuklu, öteki boncuksuz olmaz. Ömür boyu bunun kavgasını yaparlar, bu yaylada örneği var.",
+      "choices": [
+        {
+          "text": "İçinde ne var?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "İkinciyi nasıl yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Elimde bir parça renksiz cam kaldı. Ondan yaparsam biri kırmızı, biri saydam olacak. Yapmazsam tek boncuğu paylaşacaklar. İkisi de içime sinmedi. Sence?",
+      "choices": [
+        {
+          "text": "İkincisini de yap. Rengi farklı ama sesi aynı olsun.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Tek boncuğu iki beşiğin arasına as, ikisi de duysun.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3794 @@
+{
+  "schemaVersion": 1,
+  "dialogues": [
+    {
+      "id": "living-unsalted-fish-open",
+      "npcId": "reeds-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "npcRelation",
+              "npcId": "reeds-yerli",
+              "dimension": "trust",
+              "min": 10
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Yirmi kasa balığım var, bir avuç tuzum yok. Yarın bu tezgâhın yanından geçemezsin, kokudan.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Tuza ne oldu?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Balık almayacağım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Kervan Tuz Yolu’nda duruyor, neden kalkmadığını bilen yok. Tuzsuz balık iki gün dayanır. Ya kervanı yola çıkar ya da balığı tuzsuz saklamanın bir yolunu göster. Balık kurtulursa on iki altın veririm. Kervan kendiliğinden gelirse sana borcum kalmaz, o yüzden elini çabuk tut.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Bu işi ben alayım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-unsalted-fish",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Vaktim yok.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "Sana mezatçı gibi konuşmayacağım, dost olarak söylüyorum. Köyün bütün kazancı bu kasalarda ve tuz kalmadı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Tuza ne oldu?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Balıktan anlamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-unsalted-fish-late",
+      "npcId": "reeds-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Artık gitme. Sen Tuz Yolu’na varana kadar bu balık çoktan çürür. Bu seferkini zarara yazdık.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-unsalted-fish-later",
+      "npcId": "reeds-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "O hafta tutulan balığın hepsini denize geri döktük. Bugün yeniden ava çıktılar ama iskelede fıçıları taşıyacak adam eksik.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Fıçıları ben taşırım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-unsalted-fish",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-vapor-ledger-open",
+      "npcId": "salt-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Şu su defterine bakar mısın? Her satırda aynı sözcük var. Buhar, buhar, buhar.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Bunun nesi tuhaf?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bu ikinizin hesabı.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Yazın da iki kova eksik, kışın da. Buhar soğukta aynı kalmaz. Dorna’yı severim, yalan söylediğini düşünmek istemiyorum. Ama parasını ben ödüyorum ve kervanım susuz kalıyor. Kendim sorarsam kavga çıkar. Git, su nereye gidiyor, sen öğren. Hesap kapanınca on altın veririm.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Defteri bana göster.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-vapor-ledger",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bunu Dorna’ya sen sor.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-vapor-ledger-later",
+      "npcId": "salt-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Bu ay eksik üç kovaya çıktı. Dorna hâlâ buhar yazıyor. Ya hesabı kapatacağız ya da ben artık kemerden su almayacağım.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Bir yıllık farkı ben ödeyeyim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-vapor-ledger",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-idle-wheel-open",
+      "npcId": "weir-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Bu sabah ekmeği dilimlerken fark ettim. Eskiden yedi kişiye yeterdi, şimdi beşine yetiyor. Un kalmadı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Değirmen neden çalışmıyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bunu Alden düşünsün.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Alden çanın başına geçti, değirmeni kapattı. Ona kızmıyorum, orada işi önemli. Ama dört köy unu iki günlük yoldan taşıyor. Değirmenin anahtarı kapının üstünde asılı, herkes biliyor, kimse dokunmaya cesaret edemiyor. Çark sağlam mı, kim çalıştırabilir, sen bir bak. Köyler aralarında on iki altın topladı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Değirmene bakayım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-idle-wheel",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Şimdi olmaz.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-idle-wheel-later",
+      "npcId": "weir-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Çark hâlâ dönmüyor. Bu hafta un getirecek arabacı da hasta. Çuvalları taşıyacak biri bulunmazsa pazara kadar ekmek yok.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Bu haftanın çuvallarını ben taşırım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-idle-wheel",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-whose-iron-open",
+      "npcId": "citadel-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Son iğnem kırıldı. Yenisini alacak yer yok, çünkü kışla çarşıdaki bütün demiri topladı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Bu kadar demiri ne yapacaklar?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Kışlayla uğraşamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "“Yeni kılıç,” diyorlar. İki yüz askerimiz var, topladıkları demirle dört yüz kılıç çıkar. Yelhisar’da nalbant Toran’ın ocağı da boş kaldı, atlar nalsız. Levazım kapısındaki sipariş kâğıdını oku, sayılar neden tutmuyor, bul. Demir geri gelirse on beş altın veririm. Yalnız kışlanın siparişi dolmadan yetiş.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Siparişi inceleyeceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-whose-iron",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Şimdi olmaz.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-whose-iron-late",
+      "npcId": "citadel-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Kışla toplayacağı demiri topladı. İğne başka şehirden geliyor artık, üç katı fiyata.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Geç kaldım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-thin-bowls-open",
+      "npcId": "amber-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Şu iki kâseye vur ve dinle. Birincisi çınlar, ikincisi tok ses verir. İkincisini bu hafta kırk kişi satın aldı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Aralarındaki fark ne?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Ucuzsa iyidir.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "İkincisinin içinde kalay yok. Sıcak çorba koyarsan bakır çorbaya geçer, yiyen hasta olur. Yarı fiyatına satılıyor diye herkes ondan alıyor. İki bakırcı dükkânını kapattı bile. Kim yapıyor, neden kalaylamıyor, bul. Pazarı bu maldan kurtarana çarşı on iki altın verecek.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Kâselerin izini süreceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-thin-bowls",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Pazar işine karışmam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-thin-bowls-late",
+      "npcId": "amber-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Ucuz mal bitti, yapanlar da ortadan kayboldu. Geriye on hasta ve iki kapalı dükkân kaldı.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-bitter-root-open",
+      "npcId": "roots-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Köprünün ayağındaki kökler sararıyor. Şifa evinde de yedi kişi o kökten yapılacak ilacı bekliyor.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Hastalar daha önemli değil mi?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bitkiden anlamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Önemli. Ama köprünün ayağını tutan da o kök. Kesersek üstünden araba geçemez, kasabaya ilaç da erzak da gelmez. Önce köklerin neden azaldığını bul, sonra yedi hasta için başka bir yol arayalım. Başka yerde yetişen kök varsa daha da iyi. Şifa evi bu iş için on iki altın ayırdı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Köklere bakayım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-bitter-root",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu işi alamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-bitter-root-late",
+      "npcId": "roots-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Yağmurdan sonra yeni kökler çıktı, köprü kurtuldu. Hastalardan biri beklemedi, komşu köye götürüldü.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-bitter-root-later",
+      "npcId": "roots-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Yeni kökleri saksılara ayırıyorum, köprüden uzağa dikeceğiz. Bir daha aynı sıkıntı olmasın istiyorum. Taşıyacak bir çift kol eksik.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Saksıları ben taşırım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-bitter-root",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-lantern-oil-open",
+      "npcId": "bay-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Yağ fıçısının dibi göründü. Yağ gemisi de geç kalacak. Bu akşam hangi ışığı söndüreceğime karar vermem gerekiyor.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Hangilerinin arasında kaldın?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bunu fenerciye sor.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Evlerde kandil ışığında bakılan hastalar var. Denizde üç gemi var, fener sönerse kayalığı göremezler. Kapı kapı dolaştım, herkes, “Önce ötekilere ver,” dedi. Güzel söz ama fıçıyı doldurmuyor. Yağı benimle hesapla ya da başka yerden bul. Koy bunun için on iki altın topladı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Fıçıya birlikte bakalım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-lantern-oil",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu kararı ben veremem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-lantern-oil-late",
+      "npcId": "bay-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Yağ gemisi bu sabah geldi. Dün gece bir balıkçı teknesi karanlıkta kayaya sürttü. Ucuz atlattık.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-twelve-days-horse-open",
+      "npcId": "windmill-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "windmill-yerli",
+              "memory": "civi-sirri"
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Penceredeki çocuk çırağım Drazek. On iki gündür yemeğini orada yiyor, yolu gözlüyor.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Kimi bekliyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "At bu, yolunu bulur.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Drazek ilk kez bir atı tek başına nalladı. Binici üç günlüğüne çıktı, on iki gün oldu, ikisi de dönmedi. Çocuk nalı kötü çaktığını düşünüyor. Ben ocağı bırakıp gidemem. Kuzeydeki tepelere gittiler. Atı ve biniciyi bulup getirirsen sana on iki altın veririm.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Atı ve binicisini ararım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-twelve-days-horse",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu işi alamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "O atın son çivisinin eğri girdiğini gördüğümü sana anlatmıştım. Çocuk bunu bilmiyor. On iki gündür pencerede atı bekliyor ve ben hâlâ bir şey söylemedim.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Atı aramaya giden oldu mu?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bunu ona sen anlatmalısın.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-twelve-days-horse-later",
+      "npcId": "windmill-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "At dün gece kendi döndü. Bir ayağını yere basamıyor, binicisi de iki gün sonra yaya geldi. Yaşıyorlar ama atın tırnağı iltihap kapmış.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Tırnağını iyileştirecek ilacı ben vereyim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-twelve-days-horse",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-fourth-petition-open",
+      "npcId": "port-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "port-yerli",
+              "memory": "ret-sirri"
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Buyurun. Resmî bir işiniz yoksa sizden özel bir ricam olacak. Bu masada bunu ilk kez söylüyorum.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Nedir ricanız?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Resmî işlere karışmam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Sairen adında biri dördüncü kez kayık izni istiyor. İlk üç dilekçesinde eksik bulup geri çevirdim. Bunda eksik yok ama mührü yine basamıyorum. Doğru karar verebildiğimden emin değilim. Kâğıtları okuyun, kendisiyle konuşun, bana ne yapmam gerektiğini söyleyin. Danışma ücreti olarak sekiz altın ayırdım.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Dilekçeyi okuyayım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-fourth-petition",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu kararı siz verin.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "Dördüncü dilekçe geldi. Sairen’in kim olduğunu ve onu neden üç kez geri çevirdiğimi siz biliyorsunuz. Başka kimseye soramam.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Bu kez ne yapacaksınız?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bunu babanızla konuşun.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-fourth-petition-later",
+      "npcId": "port-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Beşinci dilekçe geldi. Zarfı açmadım. İçinde yine kusursuz bir form var, biliyorum ve yine bir eksik uyduracağım.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Zarfı birlikte açalım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-fourth-petition",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-forty-year-sister-open",
+      "npcId": "ash-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "ash-yerli",
+              "memory": "ikiz-sirri"
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Kapımdaki bağrışmayı duydun mu? İkizler Vessara ile Rhava. Sabahtan beri benden bir cevap bekliyorlar.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Ne soruyorlar?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Aile işine girmem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Yeni fırının bacasına ailenin büyüğünün adı yazılacak. İkisi de ben büyüğüm diyor. Büyük sayılan evin söz sahibi olur, küçük sayılan kırk yıldır onun bulaşığını yıkıyor. Onları ben doğurttum ama bu soruya cevap vermek bana zor geliyor. İkisini dinle, sonra gel konuşalım. Fırının parasından sana on altın ayırdılar.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "İkizleri dinleyeyim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-forty-year-sister",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Aile işine girmem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "Kapıyı ört. O gece ne olduğunu bir sana anlattım. İkizler yine kapıda ve bacacı yarın geliyor. Artık bir cevap vermek zorundayım.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Onlara ne söyleyeceksin?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bunu senin söylemen gerek.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-forty-year-sister-later",
+      "npcId": "ash-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Bacaya kimsenin adı yazılmadı. İkizler birbirine küs, fırın da yakılmıyor. Bacacı bir gün daha çalışırsa iki adı birden yazacak ama parası bitti.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Bacacının bir günlük parasını ben vereyim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-forty-year-sister",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-rent-in-the-jar-open",
+      "npcId": "hanci",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Bir derdim var. Bunu yalnız sana söyleyebilirim, çünkü küpteki paradan bir tek senin haberin var.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Anlat, ne oldu?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi vaktim yok.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Üst katta Osric Pell diye biri kalıyor. Hanın sahibi Elspeth Hanım’dan kira alacağını satın almış, elinde mühürlü kâğıdı var. Dokuz yılın kirasını benden istiyor. Param küpte hazır ama yanlış adama verirsem hanım dönünce ona ne derim? Kâğıdı incele, sahteyse yüzüne söyleyelim. Karşılığında on altın ve ucuz oda veririm.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Kâğıdı inceleyeyim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-rent-in-the-jar",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu işe karışmayayım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-rent-in-the-jar-later",
+      "npcId": "hanci",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Sen vazgeçince Osric’e bir aylık kira ödedim, karşılığında makbuz imzaladı. Sonra kâğıda bir daha baktım. Elspeth Hanım’ın o tarihte burada olması mümkün değil. Adam hâlâ yolun başındaki çiftlikte kalıyor.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Makbuzu bana ver, parayı ondan geri alayım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-rent-in-the-jar",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-two-tollbooths-open",
+      "npcId": "roots-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Köprüden geçerken iki kez para verdin mi? Herkes veriyor. Arabacılar artık uzun yoldan dolaşmaya başladı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Köprü kimin, para neden iki yere gidiyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Ben öderim, geçerim.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Bir uçta Saelith oturuyor. “Köprüyü biz yetiştirdik,” diyor. Öbür uçta Fenwick var. “Ağırlığını biz yaptık, o olmasa devrilir,” diyor. İkisi de haklı, meclis bu yüzden karar veremiyor. İkisini dinle, paranın nereye gittiğine bak ve kabul edecekleri tek bir düzen bul. Arabacılar on iki altın topladı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "İkisiyle de konuşurum.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-two-tollbooths",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu kavgaya girmem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-two-tollbooths-late",
+      "npcId": "roots-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Fenwick gişesini akşamları kapatmaya başladı. Sorun çözülmedi ama en azından gece geçen bir kez ödüyor.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-two-maps-open",
+      "npcId": "salt-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Bugün bir kervancı bana iki makbuz gösterdi. Aynı gün, aynı yol, iki ayrı şehir. Adam kazandığını yola bırakmış.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "O yol hangi şehrin?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Harita işine karışmam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Altın Liman kendisinin olduğunu söylüyor, Vaha Pazarı da kendisinin. İkisinin de haritası var. Eskiden bir sınır taşı dikilmişti, belki doğrusunu o söyler. Taşa bak, iki şehrin haritasını gör, sonra gel. İki elçiyi soframa çağıracağım, onlara kanıtla konuşalım. Kervancılar on dört altın topladı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Eski sınırı bulacağım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-two-maps",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu iş uzun sürer.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-two-maps-late",
+      "npcId": "salt-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Limanın deposu boşalınca harcı kendileri kaldırdı. Ama iki harita da duvarda asılı. Gelecek yıl aynı kavga yeniden çıkar.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-two-payrolls-open",
+      "npcId": "slate-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Okuman var mı? İyi. Kırk madenci bu akşam bir kâğıda parmak basacak. Çoğu ne yazdığını bilmiyor.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Kâğıtta ne yazıyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Madenci işini bilir.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "İki sözleşme var. Bizim ocağınki az para veriyor. Drakmorlu Murga Dath’ınki iki kat. Bana okuttular. En altta küçük harflerle bir satır var, onu yüksek sesle okuyamadım. Kimseyi korkutmak istemedim. Sen ikisini de oku, Murga’yla konuş, sonra bana ne diyeceğimi söyle. Madenciler sana on iki altın topladı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "İki sözleşmeyi de okurum.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-two-payrolls",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Kendileri karar versin.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-two-payrolls-later",
+      "npcId": "slate-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Gidenlerden ilk mektup geldi. İçinde yardım isteyen satırlar var, ailelerine okuyamadım. Tek başıma okuyamam. Bu kez hiçbirini atlamamam gerek.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Mektupları birlikte okuyalım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-two-payrolls",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-unclosed-pass-open",
+      "npcId": "frost-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Geçidin ağzına bir direk dikmişler. Haldor’un işi. Yarın zinciri de takacak ve ilkbahara kadar kimseyi geçirmeyecek.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Neden kapatıyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Kapalı yol güvenlidir.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Geçen kış iki kişi dondu. Haldor onları kendi elleriyle taşıdı, haklı. Ama Yelhisar’ın kışlık ilacı da bu yoldan gider. Kapatırsa orada da insan ölür. Yolu gez, bu iki kişinin neden dönemediğini bul. Haldor’la ikimizin kabul edeceği bir düzen kur. Yelhisar bunun için on dört altın yolladı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Geçidi gezip bakayım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-unclosed-pass",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu iki kişinin işi.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-unclosed-pass-late",
+      "npcId": "frost-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Kar eridi, direği söktüler. Bu kış geçti ama gelecek kış aynı kavga yeniden başlar.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-nine-ells-open",
+      "npcId": "citadel-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "citadel-yerli",
+              "memory": "cep-sirri"
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Çırağımı aldılar. Kışlanın kumaşından dokuz arşın eksikmiş, çocuk çalmış diyorlar.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Çaldı mı?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bu işe karışamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Çalmadı. Çocuk iğne taşır, kumaş deposuna girmez bile. Oswin sabaha kadar bir suçlu bulamazsa çocuğu kışlaya hesap vermeye yollayacak. Levazım odasına git, kumaşın nereye gittiğine kendin bak. Bana da gel, bildiğimi o zaman konuşuruz. Çırağım dönerse on iki altın veririm.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Çırağını oradan çıkaracağım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-nine-ells",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Başka birini bul.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "Eksik kumaşın nerede olduğunu bilen iki kişiyiz, sen ve ben. Oswin bilmiyor ve benim yerime çırağımı tuttu.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Çocuğu nasıl çıkarırız?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bunu senin söylemen gerek.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-nine-ells-later",
+      "npcId": "citadel-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Kaputları geri getirdiler. Astarlarını söküp cepleri aldılar, dönüş parası da gitti. Yeniden dikebilirim ama bu kez kumaşı kendi paramla almam gerek.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Kumaşın parasını ben vereyim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-nine-ells",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-left-shoe-crate-open",
+      "npcId": "port-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Size garip bir şey göstereceğim. Şu sandığı açın ve bana neyin eksik olduğunu söyleyin.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Bunların hepsi sol tek mi?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Ayakkabıya ihtiyacım yok.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Kırk çocuk ayakkabısı, kırkı da sol. Gümrükte harç çift başına alınıyor. Birisi harç ödememek için çiftleri ayırıp iki ayrı yoldan getirmiş. Kaçakçılık bu. Ama kış geliyor ve bu ayakkabılar kırk çocuğun. Sağ tekleri bulun, sahibini de öğrenin. İşin sonunda on dört altın veririm.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Sağ tekleri bulayım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-left-shoe-crate",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu iş gümrüğün.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-false-lamp-slips-open",
+      "npcId": "lantern-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Şu iki fişe bak. Biriyle yağ alırsın, ötekiyle kapıdan dönersin. Dün gece bir aile iki çocuğuyla karanlıkta kaldı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "İkisinin arasındaki fark ne?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bu işi maden çözsün.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Kenarındaki dişleri say. Gerçeğinde on iki diş var, sahtesinde on üç. Oymacılığı çok temiz, ben bile zor fark ettim. Üç aile iki akçe verip bunlardan almış, şimdi Arduvaz’da Zorka’nın yanındalar. Kim oyuyor, kim satıyor, bul. Maden bu işi bitirene on iki altın verecek.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Sahte fişlerin izini sürerim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-false-lamp-slips",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Vaktim yok.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-false-lamp-slips-late",
+      "npcId": "lantern-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Artık fiş soran yok, herkes ona güvenini kaybetti. Satan adam parasını alıp gitti. Üç aile zararıyla kaldı.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-cut-nets-open",
+      "npcId": "reeds-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Mezatı bugün açamadım. Yedi balıkçı geldi, yedisi de ötekinin yanında durmak istemedi.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Aralarında ne oldu?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Balıkçı kavgasına girmem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Dar geçitte her gece bir ağ kesiliyor. Herkes komşusundan şüpheleniyor. Dün iki kişi bıçak çekti. Biri orada gece nöbet tutsun ve keseni kendi gözüyle görsün istiyorum. Kim olduğunu bulup bu işi bitirirsen balıkçılar sana on dört altın verecek.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Gece nöbeti ben tutarım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-cut-nets",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu iş bana uymaz.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-cut-nets-late",
+      "npcId": "reeds-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Ağlar artık kesilmiyor. Kim kesmiş, neden kesmiş, öğrenemedik. O yüzden kimse komşusuna güvenmiyor.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-cut-nets-later",
+      "npcId": "reeds-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Wren’in kayığını hâlâ bağlı tutuyorlar. Bent köylerinde hastalanan artık buraya yaya geliyor. Balıkçılar, zararları ödenirse kayığı bırakmaya razı.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Zararın kalanını ben ödeyeyim, kayığı çözün.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-cut-nets",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-ninth-handful-open",
+      "npcId": "birch-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Ambar kapısının önündeki sekiz çocuğu gördün mü? Üç gündür orada bekliyorlar.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Neyi bekliyorlar?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Çocuk işine karışmam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Köyde eski bir kural var. Kış ambarını dokuz çocuk açar, her biri içeri bir avuç tohum taşır. Dokuzuncumuz Tobin’di, ailesi Yeşilgeçit’e taşındı. Büyükler dokuzuncu olmadan kapıyı açmıyor ama yiyeceğimiz içeride. Tobin’i getir ya da kurala uyan başka bir yol bul. Karşılığında on altın ve ucuz yiyecek veririz.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Dokuzuncu çocuk işini çözeyim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-ninth-handful",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Siz aranızda çözün.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-ninth-handful-later",
+      "npcId": "birch-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Büyükler sonunda ambarı sekiz çocukla açtı. Tobin’in tohum tası hâlâ kapının önünde duruyor. Çocuk kendisini unuttuğumuzu sanmasın istiyorum.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Tası Tobin’e ben götüreyim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-ninth-handful",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-empty-chair-open",
+      "npcId": "coral-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Şurada, beşinci iskemle. Kimse oturmasın lütfen. Bugün onu kaldırmamız gerekiyordu ama kaldıramadık.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Neden kaldıramadınız?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bu size ait bir iş.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Bizde denizden dönmeyenin iskemlesi bir yıl boş kalır, sonra sofraya geri verilir. Oriel’in yılı bugün doldu. Ama Vaeris bir yıldır iskelede oturuyor, onun ipini tutuyor. Hâlâ çekmesini bekliyor. Bana kızar diye söyleyemiyorum. Seni dinler belki. Sana verecek param yok. Yine de konuşur musun?",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Vaeris’le konuşurum.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-empty-chair",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bunu ona siz söylemelisiniz.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-empty-chair-later",
+      "npcId": "coral-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "İskemleyi kaldırdık. Vaeris bir şey söylemedi. Kızsaydı, ağlasaydı daha iyiydi. Üç gündür kimseyle konuşmuyor.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Yanında biraz oturayım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-empty-chair",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-low-door-open",
+      "npcId": "ash-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Yarım saat önce bir gelinin alnını sardım. Bu hafta altıncı. Aynı kapı, aynı alın.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Kapıyı neden yükseltmiyorlar?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Eğilsin, geçsin.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Ejderdoğanlarda çocuk eve girerken kapının üstündeki tahtaya üç kez vurur, içeriden de ona cevap verilir. O yüzden kapı alçaktır. Gelin uzun. Damat tahtayı kesmek istiyor, kaynata elinde bıçakla kapının önünde oturuyor. İkisini de dinle, kimseyi kırmadan bir çözüm bul. Aile on altın verecek.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Kapıya bakayım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-low-door",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Aile işine girmem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-who-takes-the-chair-open",
+      "npcId": "glacier-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Salonda… bir hasta var. Yerde. İki saattir. Kimse bakmıyor, çünkü tartışıyorlar.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Neyi tartışıyorlar?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Biri otursun işte.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Rahibe Maelis bir sandalye getirdi. “Hasta otursun,” diyor. Başhekim, “Kural hekimin oturmasıdır,” diyor. Hasta göğsünü tutuyor ama… “İyiyim,” diyor herkese. İyi değil. Ben konuşunca dinlemiyorlar. Sen ikisini dinle, bir karar versinler. Hastane kesesinden on altın verirler.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "İkisiyle de konuşurum.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-who-takes-the-chair",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu benim işim değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-follow-the-shells-open",
+      "npcId": "aqueduct-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Avucumdaki ne, görüyor musun? Deniz kabuğu. En yakın deniz günlerce uzakta ve ben bunu kemerin kuru kolunda buldum.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Oraya nasıl gelmiş?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Çölde deniz aramam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Biri dizmiş. Eskiden kuyu bekçileri suyun yolunu kabuklarla işaretlermiş. Masal sanırdım. Ama üç tane buldum, üçü de aynı yöne bakıyor. Kemerin suyu her yıl azalıyor, yeni bir göz bulursak kasaba nefes alır. İşimi bırakıp gidemem. Kabukları izle, suya çıkarsa on iki altın veririm.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Kabukları izleyeceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-follow-the-shells",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Çöle giremem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-stair-into-the-ceiling-open",
+      "npcId": "slate-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Dün bir duvar çöktü. Arkasından merdiven çıktı. Kırk iki basamak yukarı gidiyor ve tavanda bitiyor.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Merdiven tavanda neden bitsin?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Beni ilgilendirmez.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Usta, “Birinin şakasıdır,” diyor. Kimse kırk iki basamak taş oyup şaka yapmaz. Bizim ocağın tek çıkışı var. Geçen yıl orası göçünce iki gün içeride kaldık. Bu merdiven bir yere çıkıyorsa ikinci çıkışımız olur. Çık bak, neden bitmemiş, öğren. Madenciler on iki altın topladı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Merdivene çıkarım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-stair-into-the-ceiling",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Karanlık merdiven sevmem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-wandering-buoy-open",
+      "npcId": "bay-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Şamandıranın üstündeki sayıyı ben kazıdım. Dün gece onu üç ayrı yerde gördüm. Zincirli bir şamandıra kendi başına yürümez.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Akıntı taşımış olamaz mı?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Denizden anlamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Akıntı bir yöne taşır. Bu her gece başka yere gidiyor. Geçen hafta bir gemi haritaya baktı, şamandıranın eski yerinden geçti ve kuma oturdu. Biri bunu bilerek yapıyor. Bir gece izle, kim olduğunu ve neden yaptığını öğren. Kaptanlar yolu yeniden güvenli yapana on iki altın verecek.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Bu gece izlerim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-wandering-buoy",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Vaktim yok.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-wandering-buoy-late",
+      "npcId": "bay-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Dünkü fırtına şamandırayı koparıp kapımın önüne attı. Yenisini takana kadar kimse koya giremez.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-under-the-patch-open",
+      "npcId": "birch-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "storyFlag",
+              "key": "ford:end",
+              "oneOf": [
+                "bribe"
+              ]
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Köprüyle ilgili kötü bir haberim var. Onarım parası çıkmayıp yama çakıldığında sen de buradaydın.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Yama mı söküldü?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "O köprüyle işim bitti.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Yama sağlam, altındaki ana kiriş çatlıyor. Geceleri sesi köyden duyuluyor. Üç gün sonra hasat arabaları geçecek. Yük altındayken kırılırsa insan ölür. Köprünün altına in, çatlağın neden büyüdüğüne bak. Sonra ne yapacağımıza birlikte karar verelim. Köyün parası yok, sana ücret veremeyiz. Bunu baştan söyleyeyim.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Kirişe bakacağım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-under-the-patch",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Şimdi olmaz.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "Köprünün hesabı kapandığında sen de oradaydın. Geçiş parasını artık baron topluyor ama köprüye tek çivi çakmadı. Şimdi ana kiriş çatlıyor.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Çatlak ne kadar kötü?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bu benim sorunum değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-under-the-patch-later",
+      "npcId": "birch-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Köylüler köprünün altına üç direk dayadı. Arabalar tek tek geçiyor ama her geçişte direkler oynuyor. Yeni kiriş için para topluyoruz, daha yarısındayız.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Eksik parayı ben tamamlarım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-under-the-patch",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-upper-road-families-open",
+      "npcId": "hanci",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Avludaki arabaları gördün mü? İçlerinde on bir aile var. Dün geceden beri orada yatıyorlar.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Kim bunlar, nereden geldiler?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi uğraşamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Kül Yaylası’ndan geldiler. Bent yıkılmış, köyleri lavın altında kalmış. Avluda bir hafta kalırlar ama kışı geçiremezler. Fırıncı Marta’yla ne yiyeceklerini, çiftçi Tilda’yla nerede kalacaklarını konuşur musun? Hepsinin parası bitmiş, benim de sana verecek param yok. Bunu bil de öyle kabul et.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Ücret istemem. Konuşayım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-upper-road-families",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu iş beni aşar.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-upper-road-families-later",
+      "npcId": "hanci",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Beklemekten yorulan iki aile yola çıktı. Kalanlar hâlâ avluda ve geceler soğudu. En azından ateşleri sönmese iyi olurdu.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Kalanlara odun taşıyayım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-upper-road-families",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-tomas-slate-open",
+      "npcId": "weir-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Sen Tomas’ı çandan kurtaranlardansın. O yüzden bunu sana söylüyorum. Üç gündür kimseyle tek kelime konuşmadı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Tahtasına da mı yazmıyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Biraz yalnız bırakın.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Tahtaya taş bağlayıp suya attı. Neden yaptığını kimseye anlatmadı. Milo da yanından ayrılmıyor ve durmadan konuşuyor, sessizlik olmasın diye. İkisi de iyi değil. İskelede oturuyorlar. Git, biraz yanlarında dur. Sana verecek param yok, ama soframda yerin var.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Yanlarına gideyim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-tomas-slate",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bunu aralarında çözsünler.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-tomas-slate-later",
+      "npcId": "weir-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Tomas’ın tahtası kıyıya vurmuş, yılan balığı sepetinin yanında buldum. Ben götürürsem utanır. Belki senden alır.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Tahtayı ona ben götüreyim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-tomas-slate",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-dark-branch-open",
+      "npcId": "amber-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "storyFlag",
+              "key": "waystone:sun:mode",
+              "oneOf": [
+                "steal"
+              ]
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Üç haftadır üç köyden tek müşteri gelmedi. Bugün anladım ki gelmek istemedikleri için değil, gelemedikleri için.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Yol mu kapandı?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "O taşla işim bitti.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Eski yol gündüz yürünmez, sıcaktan ölürsün. Herkes gece gelirdi, Güneş Taşı’nın ışığında. O ışık artık oraya düşmüyor. Taşın kararını sen verdin. Seni suçlamak için söylemiyorum ama düzeltmek de sana düşer. Yolu gece bir yürü, köylülerle konuş, nasıl aydınlatacağımızı birlikte bulalım. Bunun için para veremem.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Yolu yürüyeceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-dark-branch",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Şimdi yapamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "Güneş Taşı’nı alıp götürdüğünden beri eski yol karanlık. Üç köyden kimse gelemiyor. Taşı geri istemiyorum. Ama o yolu görmeni istiyorum.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Yol mu kapandı?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "O taşla işim bitti.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-dark-branch-later",
+      "npcId": "amber-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Üç köyden biri taşındı. Geride kalan ikisinin gece yakacak kandili yok. Çocuklar karanlıkta yola çıkmasın diye okula da göndermiyorlar.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Kalan iki köye kandil götüreceğim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-dark-branch",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-floor-behind-mirrors-open",
+      "npcId": "lantern-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Yedinci kuyuda çalışanlar aşağı inmek istemiyor. Aynaya bakınca arkalarında bir kapı görüyorlar. Dönünce kapı yok.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Bir ayna oyunu olmasın?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Aynaya fazla bakmasınlar.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "İlk çırağım Tilly gördü, inanmadım. Sonra ben de gördüm. Ayna olmayan bir şeyi gösteremez. Demek ışık bir yerden dönüp gizli bir kapıya vuruyor. İçeride ne olduğunu bilmiyoruz. Aşağısı karanlık, taşıdığın ışık kadar yolun var. Ayna ustaları kapıyı bulana otuz altın verecek.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Kapıyı arayacağım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-floor-behind-mirrors",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Kuyuya inemem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-floor-behind-mirrors-later",
+      "npcId": "lantern-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Kapı hâlâ aynada duruyor. Tilly her gün gidip bakıyor. Tek başına içeri girmesinden korkuyorum. Yarığın ağzına bir kandil assak belki rahatlar.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Kandili ben asayım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-floor-behind-mirrors",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-six-hours-of-tide-open",
+      "npcId": "coral-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Su bugün çekilecek. Yılda bir kez oluyor. Bu yıl oraya birinin girmesi gerek, ben artık giremiyorum.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Nereye girmek gerekiyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bu bana fazla.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Kumun üstünde yan yatmış bir gemi görünecek. On dokuz yolcusu vardı. Gemi şirketi ailelerine, “O gemi hiç kalkmadı,” dedi. Kalktı. Halatını ben çözdüm. Yolcu defteri hâlâ yazı odasında. Altı saatin var, sonra su geri gelir. Defteri Altın Liman’a götür. Aileler otuz beş altın topladı, cevap getirene verecekler.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Defteri çıkaracağım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-six-hours-of-tide",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bunu göze alamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-six-hours-of-tide-later",
+      "npcId": "coral-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Su geri geldi, gemi kapandı. Ama halatın ucuna bir düğme takılmış. Kimin ceketinden olduğunu biliyorum. Annesi Altın Liman’da oturuyor. Ben gidemem.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Düğmeyi annesine ben götürürüm.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-six-hours-of-tide",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-man-in-the-ledger-open",
+      "npcId": "frost-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "frost-yerli",
+              "memory": "defter-sirri"
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Sana tuhaf bir şey soracağım. Hiç var olmayan bir adam, bir deftere imza atabilir mi?",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Baştan anlat.",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Rüzgâr defteri açmıştır.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Dağda bir sığınağım var. Kimse gelmeyince odun payını keserler diye deftere uydurma yolcular yazdım. Biri Joss Arden. Dün gece biri o adla imza atmış. Soba yanmış, tabak yıkanmış. Haldor öğrenirse sığınak kapanır. Git, kim olduğunu öğren. Kenarda yirmi altınım var, senin olsun.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Sığınakta nöbet tutarım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-man-in-the-ledger",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bunu Haldor’a anlat.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "Deftere uydurma yolcular yazdığımı biliyorsun. Onlardan biri geldi. Yani adını kullanan biri. Joss Arden diye imza atmış.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Baştan anlat.",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bunu Haldor’a anlat.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-man-in-the-ledger-later",
+      "npcId": "frost-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Sığınağa çıktım. Soba soğuk, tabak masada kirli duruyordu. Üç gündür kimse gelmemiş. O adamın başına bir şey gelmiş olabilir.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Bir gece daha orada beklerim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-man-in-the-ledger",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-muddy-feet-open",
+      "npcId": "roots-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Köprüye bak. Her sabah üstü çamurlu ayak izleriyle dolu. Dün gece geçen en az kırk kişi saydım, içlerinde çocuk da var.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Geceleri nereye gidiyorlar?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bu beni ilgilendirmez.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Aşağı evlerden geliyorlar. Orayı her yağmurda su basıyor ve her yıl biraz daha yükseliyor. Sordum, kimse cevap vermiyor. Yakında büyük yağmur var. Ne yaptıklarını ve suyun neden yükseldiğini bul, kırk evi kurtarmanın bir yolunu bulalım. Mahalle kendi arasında otuz altın toplamış. Evler ayakta kalırsa senin.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "İzleri takip edeceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-muddy-feet",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu işi alamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-muddy-feet-later",
+      "npcId": "roots-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Aşağı evlerin önünde hâlâ diz boyu çamur var. Herkes kendi kapısını kürüyor ama yaşlılara kimse yetişemiyor.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Bu gece çamuru ben taşırım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-muddy-feet",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-four-course-war-open",
+      "npcId": "citadel-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Otur, ölçünü alayım. Bu akşam Aldous Merrin’in evine yemeğe gidiyorsun.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "O adam beni neden çağırsın?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Şık yemekleri sevmem.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Adını duymuş, yanında görünmek istiyor. Merrin demir satar. Bana dört ceket diktirdi. İkisi bizim ordunun, ikisi karşı tarafın renginde. İki tarafa da silah sattığını düşünüyorum ama elimde kanıt yok. Yemek dört tabak sürüyor. Her tabakta bir fırsatın olacak. Çok kurcalarsan seni kapı dışarı eder. Kanıtı getirene kırk altın topladık.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Davete gideceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-four-course-war",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Başkası gitsin.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-four-course-war-later",
+      "npcId": "citadel-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Merrin dört ceketi aldırdı ve parasını yolladı. O parayı harcamaya elim varmıyor. Sattığı silahla kör olan bir asker var, iki sokak ötede oturuyor.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Parayı o askere ben götüreyim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-four-course-war",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-twelfth-chair-open",
+      "npcId": "windmill-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Ovadaki on iki atı gördün mü? Kharzug çobanlarının elçileri. On bir binici var, on ikinci atın eyeri boş.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Neden buradalar?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Devlet işine karışmam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Ataları altı yüz yıl önce savaşta Kızılburç’un yanında durmuş. Karşılığında mecliste bir sandalye ve kışlık otlak sözü almışlar. Kızılburç şimdi, “Böyle bir söz yok,” diyor. Kar gelince sürüleri aç kalacak. Anlaşmanın bir kopyası Kızılburç’ta, biri Ayazçam’da taşa kazılı, biri de Buzul Manastırı’nda. Üçünü karşılaştır. Elçi Urzha doğruyu bulana otuz altın verecek.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Üç kopyayı da inceleyeceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-twelfth-chair",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu iş bana göre değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-twelfth-chair-later",
+      "npcId": "windmill-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Elçiler gitti ama atlarından biri yolu şaşırıp geri dönmüş. Boş eyerli olan. Onu sahiplerine götürecek kimse çıkmadı.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Atı Kharzug yolunun başına kadar ben götürürüm.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-twelfth-chair",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-unpaid-guards-open",
+      "npcId": "windmill-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Baskından kaçan bir at kapıma geldi. Nalını tanıdım, ben çakmıştım. Bu atlar kışlanın atları.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Yani kervanları askerler mi basıyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Askerin işine karışmam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Eski muhafızlar. Dokuz aydır ücret almamışlar. Komutanları Halvard Grehn kervanlardan aldığı her çuvalı deftere borç diye yazıyor. Daha kimseyi öldürmediler ama kervancılar da silahlandı, yakında öldürürler. Kervancılar yolu açana kırk altın verecek, nasıl açtığını sormuyorlar. Önce Kızılburç’ta Agnes’le konuş, ücret bordrosunun yerini bilebilir.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Halvard’ı bulacağım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-unpaid-guards",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu işi alamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-unpaid-guards-late",
+      "npcId": "windmill-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Geç kaldın. Halvard’ın adamları kış için kuzeye çekildi. Baskınlar durdu ama ne ücretler ödendi ne de kervancıların zararı karşılandı.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-unpaid-guards-later",
+      "npcId": "windmill-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Halvard’ın adamları geçerken kapıma iki akçe bırakmış, eski nal borçlarıymış. Yolda ölen yirmi arkadaşlarının adını da bir kâğıda yazmışlar. Aileleri hâlâ haber bekliyor.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Yirmi aileye haberi ben götüreyim.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-unpaid-guards",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-once-a-year-bloom-open",
+      "npcId": "port-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "İzin masası bugün kapalı. Binayı hastaneye çevirdik. Kırk iki yatak, bir şifacı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Bu hastalığın ilacı yok mu?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bulaşmadan gideyim.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Var. Fener Koyu’nun açığındaki adada Kan Orkidesi yılda bir gece açar, özü bu ateşi keser. O gece çok yakın. Kırk yıl önce dört kişi gitmiş, yalnız Ysmere dönmüş. Hâlâ Fener Koyu’nda yaşıyor. Önce onu dinleyin, çiçeğe hazırlıksız yaklaşan ölüyor. Şehir özü getirene kırk beş altın verecek.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Özü getireceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-once-a-year-bloom",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bunu göze alamam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-once-a-year-bloom-late",
+      "npcId": "port-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Ateş düştü, yeni hasta gelmiyor. Çiçeğe gerek kalmadı. Kırk iki kişinin üçünü gömdük.",
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Anladım.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-once-a-year-bloom-later",
+      "npcId": "port-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Şifacı üç gündür ayakta uyuyor. Hastaların başında bekleyecek birine ihtiyacımız var. İlaç getirmeseniz de bunu yapabilirsiniz.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Üç gece nöbeti ben tutarım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-once-a-year-bloom",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-red-thread-letters-open",
+      "npcId": "slate-yerli",
+      "entries": [
+        {
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "slate-yerli",
+              "memory": "mektup-sirri"
+            }
+          ],
+          "nodeId": "known"
+        },
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Bugün bir mektup dağıttım. Yazan adam iki yıl önce öldü. Onu madenden ben çıkardım.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Adında bir karışıklık olmasın?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Eski bir mektuptur, gecikmiştir.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Karışıklık yok. “İyiyim, ücretim iyi, kışın gelemem,” yazmış. İçinde para da vardı. Annesi sevinçten ağladı, ben bir şey diyemedim. Baktım, on bir aile aynı şeyi yaşıyor. Hepsinin ipi kırmızı. Kim yazıyor, neden yazıyor, parayı nereden buluyor, bul. Madenciler sandığından otuz beş altın ayrıldı.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Yazanı bulacağım.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-red-thread-letters",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Bu işe karışmam.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "known",
+          "text": "Mektuplardaki kötü haberleri çıkardığımı biliyorsun. Bu kez başka biri mektup uyduruyor. Ölenlerin ağzından. Benden daha ileri gitmiş.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Kimlerin adına yazıyor?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Sen de aynısını yapmıyor musun?",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-red-thread-letters-later",
+      "npcId": "slate-yerli",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Mektuplar kesildi. On bir aile her sabah kapıda bekliyor. Onlara gerçeği yazmam gerek, elim gitmiyor. Birlikte yazarsak bitirebilirim.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Gerçeği birlikte yazalım.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-red-thread-letters",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-house-left-to-a-donkey-open",
+      "npcId": "hanci",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Wendel Harrow’un cenazesinden beri köyde aynı şey konuşuluyor. Adam evini eşeğine bıraktı.",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Bir ev eşeğe nasıl bırakılır?",
+              "when": [],
+              "action": "none",
+              "questId": null,
+              "nextNodeId": "detail"
+            },
+            {
+              "id": "leave",
+              "text": "Bu iş bana göre değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "text": "Vasiyet imzalı ve mühürlü, muhtar kabul etti. “Ev Barnaby’nindir. Barnaby kime giderse...” diye başlıyor, gerisini eşek yemiş. Crispin Loame bu boşluktan yararlanıp evi ucuza almak istiyor. Barnaby her sabah aynı yolu dolaşıyor. Onu izle, Wendel’in ne istediğini öğren. Masraf için ayrılan paradan sana otuz altın düşer.",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "Barnaby’yi izleyeceğim.",
+              "when": [],
+              "action": "acceptQuest",
+              "questId": "living-house-left-to-a-donkey",
+              "nextNodeId": null
+            },
+            {
+              "id": "later",
+              "text": "Başkasını bul.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living-house-left-to-a-donkey-later",
+      "npcId": "hanci",
+      "entries": [
+        {
+          "when": [],
+          "nodeId": "start"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "text": "Barnaby bugün ahırdan hiç çıkmadı. Wendel öldüğünden beri ona düzgün bakan olmadı. Ahırı temizleyecek biri lazım, ben handan ayrılamıyorum.",
+          "choices": [
+            {
+              "id": "redeem",
+              "text": "Ahırı ben temizlerim, yemini de veririm.",
+              "when": [],
+              "action": "redeem",
+              "questId": "living-house-left-to-a-donkey",
+              "nextNodeId": null
+            },
+            {
+              "id": "leave",
+              "text": "Şimdi değil.",
+              "when": [],
+              "action": "leave",
+              "questId": null,
+              "nextNodeId": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

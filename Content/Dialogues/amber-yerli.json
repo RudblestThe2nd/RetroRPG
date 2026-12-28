@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "npcId": "amber-yerli",
+  "entries": [
+    {
+      "node": "barisik",
+      "when": [
+        "memory:kapisina-git"
+      ]
+    },
+    {
+      "node": "cekic-gitti",
+      "when": [
+        "memory:cekic-yolla"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin, gölgeye geç, bakır güneşte el yakar. Ben Sabine, buranın bakırcısıyım. Yalnız şu ters duran kâseye dokunma, sahibi var.",
+      "choices": [
+        {
+          "text": "Kâsenin ters durması ne demek?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ters",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İki kapı öteden de çekiç sesi geliyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "abla",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Gölge iyi geldi.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Geldin mi? Otur, şu kabı bitireyim. Çekiç sesi rahatsız ederse söyle.",
+      "choices": [
+        {
+          "text": "Karşıdaki çekiç de seninle aynı anda vuruyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "abla",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kâsenin ters durması ne demekti?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ters",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ters",
+      "dialogue": "Burada su sırayla alınır. Sırası biten kâsesini ters çevirir ve altında bir avuç su bırakır. O su, sıradaki ailenindir. Susuzluktan ölsen başkasının kâsesine dokunmazsın.",
+      "choices": [
+        {
+          "text": "Güzel bir kural.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "abla",
+      "dialogue": "Ablam Odette. O da bakırcı. On bir yıldır konuşmuyoruz. Her sabah su başında karşılaşıyoruz, kâsesini gözümün içine bakarak ters çeviriyor. Bizim evde bu, “Seninle konuşmuyorum,” demekti.",
+      "choices": [
+        {
+          "text": "O kâsenin altına hiç baktın mı?",
+          "when": [
+            "!memory:kase-baktin",
+            "!memory:kase-soruldu"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 11
+          },
+          "success": {
+            "next": "kase",
+            "remember": "kase-baktin",
+            "action": null
+          },
+          "failure": {
+            "next": "kase-kizdi",
+            "remember": "kase-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Sen kendi kâseni nasıl bırakıyorsun?",
+          "when": [
+            "!memory:kase-baktin",
+            "!memory:kase-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "kase-ayna",
+            "remember": "kase-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yarın kâseyi kaldır da bak.",
+          "when": [
+            "memory:kase-soruldu",
+            "!memory:kase-baktin"
+          ],
+          "check": null,
+          "success": {
+            "next": "kase",
+            "remember": "kase-baktin",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Babanızdan kalan çekiç ne olacak?",
+          "when": [
+            "memory:kase-baktin"
+          ],
+          "check": null,
+          "success": {
+            "next": "cekic-karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Uzun bir küslükmüş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kase-kizdi",
+      "dialogue": "Bakılmaz! Başkasının kâsesi kaldırılmaz, dedim ya. Aile işimize de karışma.",
+      "choices": [
+        {
+          "text": "Peki, karışmam.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kase-ayna",
+      "dialogue": "Ben de ters bırakıyorum. Altına bir avuç su koyuyorum, çocukları susuz kalmasın diye. O bunu küslük sanıyordur ama… Bir dakika. Belki o da benim için aynısını yapıyordur.",
+      "choices": [
+        {
+          "text": "Yarın onunkini kaldır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kase",
+            "remember": "kase-baktin",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bunu bir düşün.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kase",
+      "dialogue": "Geçen yaz bir kez kaldırdım. Altında su vardı, bir de hurma. En sevdiğim cinsten. Hurmayı yedim, yine de gidip konuşmadım. Çünkü haksız olan benim. Babamın çekici bende.",
+      "choices": [
+        {
+          "text": "Hangi çekiç?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "cekic",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hurma güzel miydi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cekic",
+      "dialogue": "Babamın ince iş çekici. Vasiyetinde, “Odette’indir,” yazıyordu. Kâğıdı sakladım, on bir yıldır körüğün altında. Çekici verirsem ince iş yapamam. Vermezsem her gün hırsızlık yapmış oluyorum.",
+      "choices": [
+        {
+          "text": "Kâğıdı da çekici de al, kapısına git.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "git-yol",
+            "remember": "kapisina-git",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çekici su başına, onun kâsesinin yanına bırak.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yolla-yol",
+            "remember": "cekic-yolla",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Buna sen karar vereceksin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cekic-karar",
+      "dialogue": "Dün o çekici elime almadım, kaba olanla çalıştım. Ablam karşıda durup dinledi. Çekicin sesinden anladı. On bir yıldır konuşmuyoruz ama birbirimizi hâlâ duyuyoruz.",
+      "choices": [
+        {
+          "text": "Kâğıdı da çekici de al, kapısına git.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "git-yol",
+            "remember": "kapisina-git",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çekici onun kâsesinin yanına bırak.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yolla-yol",
+            "remember": "cekic-yolla",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "git-yol",
+      "dialogue": "İki kapı ötede oturuyor, on bir yıldır gidemedim. Bugün gideceğim. Önce özür dilerim, sonra kâğıdı veririm. Tersini yaparsam kapıyı kapatır.",
+      "choices": [
+        {
+          "text": "Biraz hurma götür.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yolla-yol",
+      "dialogue": "Yüzüne söyleyemem ama çekici bırakabilirim. Sabah su başına ondan önce giderim. Görünce anlar.",
+      "choices": [
+        {
+          "text": "Hiç yoktan iyidir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "barisik",
+      "dialogue": "Duydun mu? İki çekiç, tek dükkân. Ablamla artık yan yana çalışıyoruz. Vasiyeti okudu, ağladı, sonra çekici ortaya koydu. “İkimizin olsun,” dedi. On bir yılı bir çekiç yüzünden kaybetmişiz.",
+      "choices": [
+        {
+          "text": "Kâseleriniz hâlâ ters mi duruyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ters-simdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İkinize de kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cekic-gitti",
+      "dialogue": "Çekici aldı. Yerine bebekken kullandığım kâseyi bırakmış, demek yıllarca saklamış. Hâlâ konuşmadık. Ama dün ikimiz de kâsemizi düz bıraktık.",
+      "choices": [
+        {
+          "text": "Artık kapısına git.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "git-yol",
+            "remember": "kapisina-git",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kâseleriniz hâlâ ters mi duruyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ters-simdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ters-simdi",
+      "dialogue": "Kural gereği yine ters çeviriyoruz. Yalnız karışmasın diye altlarına çizik attık. Benimkinde iki, onunkinde üç var. Neden onunki üç, bunu da tartıştık. Kavga etmeyi bile özlemişim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

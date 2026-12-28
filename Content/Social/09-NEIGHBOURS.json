@@ -1,0 +1,567 @@
+{
+  "people": [
+    {
+      "npcId": "windmill-yoldas",
+      "confirm": "Anlattığın gibi oldu demek. Atlara bakınca ben de öyle anlamıştım.",
+      "deny": "Demek yanlış duymuşum.",
+      "explain": "Şimdi anladım. Atın neden ürktüğünü bilmeden konuşmuşum.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 58,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "citadel-yoldas",
+      "confirm": "Teşekkür ederim. Adını kayda geçiriyorum.",
+      "deny": "O zaman kayıttan siliyorum.",
+      "explain": "Anladım. Dikişi görünce ben de merak etmiştim.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 66,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "birch-yoldas",
+      "confirm": "Biliyordum! Otur, sana bir tabak koyayım.",
+      "deny": "O zaman yanlış kişiye teşekkür etmişim.",
+      "explain": "Demek öyle olmuş. Hikâyenin yarısını duymuştum.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 40,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "amber-yoldas",
+      "confirm": "Tahmin etmiştim. Eline sağlık.",
+      "deny": "O zaman bana yanlış anlatmışlar.",
+      "explain": "Şimdi oldu. Baş tarafını duymamıştım.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 52,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "roots-yoldas",
+      "confirm": "Güzel iş çıkarmışsın.",
+      "deny": "Peki, başka birine sorarım.",
+      "explain": "Anlatınca oturdu. Bana eksik anlatmışlar.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 68,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "weir-yoldas",
+      "confirm": "Karşı kıyıdan da böyle duymuştum.",
+      "deny": "O zaman yanlış adama selam yollamışım.",
+      "explain": "Şimdi anladım, sıra böyleymiş.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 56,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "reeds-yoldas",
+      "confirm": "Bunu bir de senden duymak iyi oldu.",
+      "deny": "Olsun, yanlış haber de olur.",
+      "explain": "Mezatta anlatırken sonunu da eklerim artık.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 46,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "port-yoldas",
+      "confirm": "Doğru duymuşum demek.",
+      "deny": "Peki, gelen gemiye bir daha sorarım.",
+      "explain": "O kısmı kimse söylememişti. Sağ ol.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 61,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "coral-yoldas",
+      "confirm": "Teşekkür ederim. İkinci tanık olarak yazıyorum.",
+      "deny": "O zaman adını yazmıyorum.",
+      "explain": "Güzel, eksik kalan yer tamamlandı.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 73,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "bay-yoldas",
+      "confirm": "İyi, haber doğruymuş.",
+      "deny": "Buraya gelene kadar haber değişmiş olabilir.",
+      "explain": "Şimdi işin öteki yüzünü de gördüm.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 71,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "salt-yoldas",
+      "confirm": "Sevindim. Yolda herkese anlatırım.",
+      "deny": "Kervanla gelen haber bazen böyle bozulur.",
+      "explain": "Şimdi iki tarafı da dinlemiş oldum.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 63,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "slate-yoldas",
+      "confirm": "Tamam. Haberi senin adınla iletirim.",
+      "deny": "O zaman haberi yanlış taşımışım.",
+      "explain": "Bir satırı eksik gelmiş demek.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 54,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "ash-yoldas",
+      "confirm": "Demek doğruymuş, sevindim.",
+      "deny": "O zaman bir yanlışlık var.",
+      "explain": "Öteki yanını da öğrenince anlam kazandı.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 49,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "glacier-yoldas",
+      "confirm": "Senden duyunca emin oldum.",
+      "deny": "Haberi getirene bir daha sorarım.",
+      "explain": "Bu kısmı bana anlatmamışlar.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 60,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "frost-yoldas",
+      "confirm": "Biliyordum. Senin işine benziyordu.",
+      "deny": "Karıştırmışım o zaman, olur böyle.",
+      "explain": "Demek öyle olmuş. Yolunu şimdi anladım.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 74,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "lantern-yoldas",
+      "confirm": "Tam tahmin ettiğim gibi! Ben de deneyeceğim.",
+      "deny": "O zaman kimin fikriymiş bu?",
+      "explain": "Eksik parça buymuş. Şimdi nasıl çalıştığını anladım.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 45,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    },
+    {
+      "npcId": "aqueduct-yoldas",
+      "confirm": "Güzel, ikinci deftere de yazıyorum.",
+      "deny": "O zaman o satırı boş bırakıyorum.",
+      "explain": "Aradaki farkı şimdi anladım.",
+      "exploit": "Bunun için benden bir şey isteme lütfen.",
+      "traits": {
+        "skepticism": 79,
+        "embellishment": 40
+      },
+      "interests": [
+        "craft"
+      ]
+    }
+  ],
+  "relays": [
+    {
+      "town": "windmill",
+      "to": "citadel",
+      "route": "dogu-devriye",
+      "first": {
+        "title": "Seyisin avuçluğu",
+        "local": "Varesh avucuna deri sardı, tay artık ondan kaçmıyor. Senin fikrinmiş. Tay deriyi yiyip duruyor, üçüncüsünü kestim.",
+        "remote": "Yelhisar’daki seyisin deri avuçluğunu duydum. Artan parçaları atmayacağım, bizim seyislere de yollayacağım.",
+        "homeRep": 3,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Tayı uyutan ses",
+        "local": "Tayı nallarken Varesh’in mırıltısını denedim, olduğu yerde uyudu. İyi fikirmiş, teşekkür ederim.",
+        "remote": "Yelhisar’da bir tayı mırıldanarak uyutmuşlar. Bizim nöbetçiler de öğrenmiş, sabah sayımda üçü uyuyordu.",
+        "homeRep": 4,
+        "awayRep": 1
+      }
+    },
+    {
+      "town": "citadel",
+      "to": "windmill",
+      "route": "dogu-devriye",
+      "first": {
+        "title": "Sökülen omuzluk",
+        "local": "Askılı omuzluğu altı yeni askere de taktım. Altısı da kalkanını rahat taşıyor. İyi ki söylemişsin.",
+        "remote": "Kızılburç’taki askılı omuzluğu gördüm. Eyer keçesini de böyle bağlasam tek başıma değiştirebilirim.",
+        "homeRep": 4,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Kırmızı omuzlar",
+        "local": "Kırmızı şeritler güzel durdu ama onları alay deposundan aldık. Depo memuru bana üç gündür soru soruyor.",
+        "remote": "Yolda kırmızı omuzlu bir askere komutan sanıp selam verdim. Yeni gelmiş bir çocukmuş, ikimiz de utandık.",
+        "homeRep": 2,
+        "awayRep": -1
+      }
+    },
+    {
+      "town": "birch",
+      "to": "lantern",
+      "route": "ayna-yolu",
+      "first": {
+        "title": "Saplı çörekler",
+        "local": "Gelin benden yirmi dört kısa kaşık istedi, hepsi çörek için. Pella fikrin senden çıktığını söyledi. Bana iş çıkardın!",
+        "remote": "Akhuş’tan saplı çörek geldi. Çöreği yedim, sapını kuşuma kuyruk yaptım. Tam uydu.",
+        "homeRep": 4,
+        "awayRep": 1
+      },
+      "second": {
+        "title": "Kapıdaki küçük aşçılar",
+        "local": "Çocuklar kapıda konuklara çörek dağıttı. En küçüğü ilkini bana getirdi. Onlara iyi bir iş bulmuşsun.",
+        "remote": "Köprüden geçerken çocuklar bana çörek verdi. Sapından küçük bir yelkenli yaptım, yarın onlara götüreceğim.",
+        "homeRep": 3,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "amber",
+      "to": "aqueduct",
+      "route": "vaha-kemer",
+      "first": {
+        "title": "İki kez vurulan tas",
+        "local": "Kız kardeşler artık sırada kavga etmiyor. Neris bunu senin bulduğunu söyledi. Dükkân ilk kez sakin.",
+        "remote": "Vaha’da kardeşleri tek ve çift vuruşla çağırıyorlarmış. Biz de kalabalık günlerde aynısını yapacağız.",
+        "homeRep": 3,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Bir pay, iki tas",
+        "local": "Kardeşler artık birlikte su alıyor. Bunu duyan üç aile daha aynısını istedi. Güzel bir şey başlattın.",
+        "remote": "Vaha’da bir payı iki kardeşe bölmüşler. Deftere nasıl yazacağımı düşündüm, “bir pay, iki gülümseme” yazdım.",
+        "homeRep": 4,
+        "awayRep": 1
+      }
+    },
+    {
+      "town": "roots",
+      "to": "weir",
+      "route": "bent-kayigi",
+      "first": {
+        "title": "Renkli düğüm",
+        "local": "Sylven’in renkli ipini gördüm. Yıllardır elimin bildiğini ilk kez gözümle gördüm. Çok iyi düşünmüşsün.",
+        "remote": "Kökiskele’den renkli düğüm örneği geldi. Islak sazda bile sırayı şaşırmadan yapabiliyorum.",
+        "homeRep": 3,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Çırağın dersi",
+        "local": "Çırak ustasına ders vermiş. Sylven’in bir yanlışı bende de varmış, yıllardır fark etmemişim.",
+        "remote": "Kökiskele’de çırak ustayı sınamış. Yarın ben de sepetimi en küçük çırağa göstereceğim. Biraz çekiniyorum.",
+        "homeRep": 4,
+        "awayRep": 1
+      }
+    },
+    {
+      "town": "weir",
+      "to": "reeds",
+      "route": "saz-kayigi",
+      "first": {
+        "title": "Salınan yılan balığı",
+        "local": "Odel o balığı bırakmış, iyi etmiş. Sepetine baktım, vura vura sazı inceltmiş. Bir hafta daha dursa delerdi.",
+        "remote": "Bentlerde siste vuruşlar karışıyormuş, balık yüzündenmiş. Bıraktığından beri kimse yanlış saymıyor.",
+        "homeRep": 4,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Sırasını bekleyen davulcu",
+        "local": "Çocuklar her akşam balığın vuruşunu bekliyordu. Kaçınca benden davul istediler. Bir sepeti ters çevirip verdim.",
+        "remote": "Bentlerden gelen vuruşu çağrı sanıp kayığımı boşuna çevirdim. Çocuklarmış. Bir dahakine haber versinler.",
+        "homeRep": 3,
+        "awayRep": -1
+      }
+    },
+    {
+      "town": "reeds",
+      "to": "roots",
+      "route": "kok-kayigi",
+      "first": {
+        "title": "Dedenin uzun sesi",
+        "local": "Maelis dedesinin düdüğünü çaldı. O sesi en son iki yüz yıl önce duymuştum. İşi bırakıp dinledim.",
+        "remote": "Sazlık’tan gelen o uzun ses köklerin altında yankılandı. Çırağım kimin çağırdığını hâlâ soruyor.",
+        "homeRep": 4,
+        "awayRep": 1
+      },
+      "second": {
+        "title": "Mezadın ilk çağrısı",
+        "local": "Mezadı Maelis’e açtırdım, yedi kayık birden geldi. O gün iyi sattık. Fikir seninmiş, sağ ol.",
+        "remote": "Yıllardır yedi kayığı bir arada görmemiştim. Eski düdüğü duyunca hepsi yola çıkmış.",
+        "homeRep": 3,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "port",
+      "to": "coral",
+      "route": "dalgic-kayigi",
+      "first": {
+        "title": "Martı’nın kaydı",
+        "local": "Cael’i yanlışlıkla kayık diye yazmışız. Düzelttim. Sizden ricam, bir daha bana böyle bir fikir vermeyin.",
+        "remote": "Altın Liman’da bir kılavuzu kayık diye yazmışlar. Şimdi üç tayfa daha harç ödememek için kendine kayık diyor.",
+        "homeRep": 2,
+        "awayRep": -1
+      },
+      "second": {
+        "title": "İki kıyının yolu",
+        "local": "Cael’in çizdiği yolu duvara astım. Yol soranlar azaldı. Güzel bir fikirdi, teşekkür ederim.",
+        "remote": "Cael’in haritasının kopyası geldi. Ben de batıktan çıkan eşyaların geldiği yolu çizmeye başladım.",
+        "homeRep": 4,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "coral",
+      "to": "bay",
+      "route": "ada-kayigi",
+      "first": {
+        "title": "Batıktaki ışık",
+        "local": "O ışığı yol işareti yapmışsınız. Yeni dalgıçlar oraya kadar yüzüp dönüyor, kimse kaybolmuyor.",
+        "remote": "Batıktaki ışığı yol işareti diye yazmışsınız. Ya yerinden oynarsa? Gemiler yanlış yöne gider. Bunu düşünmeliydiniz.",
+        "homeRep": 3,
+        "awayRep": -1
+      },
+      "second": {
+        "title": "İkinci dalış",
+        "local": "İkinci tanığı beklemeniz iyi oldu. Işık bir denizanasıymış, önümden yüzüp gitti. Görmeni isterdim.",
+        "remote": "Kandil sandıkları denizanasıymış. İkinci tanığı beklemeseler ben de deftere yanlış ışık yazacaktım.",
+        "homeRep": 4,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "bay",
+      "to": "salt",
+      "route": "tuz-koy",
+      "first": {
+        "title": "Fenerin karanlık köşesi",
+        "local": "Khorren fenerin bir camını kapattı. Artık gece çalışırken ışık gözüme girmiyor, taşımı rahat kazıyorum.",
+        "remote": "Fener Koyu’nda bir köşe karanlık kalmış. Kıyıdan işaret bekleyen adamımız bizi göremedi. Ona haber verseydiniz.",
+        "homeRep": 3,
+        "awayRep": -1
+      },
+      "second": {
+        "title": "İğne ışığı",
+        "local": "Feneri ödünç alan adam bana teşekkür için bir önlük dikti. Artık taş tozu üstüme gelmiyor.",
+        "remote": "Koydan kapağında iğne saklı bir fener geldi. Çadırları gece onarıyoruz, çok işimize yaradı.",
+        "homeRep": 4,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "salt",
+      "to": "port",
+      "route": "kiyi-tuz",
+      "first": {
+        "title": "En küçük sucu",
+        "local": "Çocuk suyu dağıtma işini çok ciddiye aldı. Bana bile, “Bugün az içtin,” dedi. Haklıydı.",
+        "remote": "Suyu, dağıtan çocuğa önce tattırmışsınız. Bizim gemide de su veren çocuk kendi payını hep unutur. Deneyeceğim.",
+        "homeRep": 3,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Kervanın sonundaki çocuk",
+        "local": "Suyu arkadan dağıtınca kaç kişinin susuz kaldığını ilk kez gördük. Bunu daha önce yapmalıydık.",
+        "remote": "Kervana suyu sondan başlayarak dağıtmışsın. Biz de limanda en son gelen kayığa öncelik vermeyi deneyeceğiz.",
+        "homeRep": 4,
+        "awayRep": 1
+      }
+    },
+    {
+      "town": "slate",
+      "to": "ash",
+      "route": "maden-yolcusu",
+      "first": {
+        "title": "Kopyalanan boy çizgileri",
+        "local": "Kapı tahtasının aynısını çıkardık. Kömür tozundan her yer karardı ama iki aile de mutlu. İyi oldu.",
+        "remote": "Arduvaz’da çocukların boy çizgilerini kopyalamışlar. Ben de ikizlerin boncuklarının izini kile bastım, annelerine verdim.",
+        "homeRep": 3,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Duraktaki tahta",
+        "local": "Tahtayı durağa taktık. Bütün çocuklar boyunu ölçtürmeye geliyor. Fren mi tutayım, çocuk mu ölçeyim, şaşırdım.",
+        "remote": "Arduvaz’da boy tahtasını herkesin geçtiği yere asmışlar. Biz de köy meydanına bir tane dikelim diyoruz.",
+        "homeRep": 4,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "ash",
+      "to": "slate",
+      "route": "maden-yolcusu",
+      "first": {
+        "title": "Farklı renk, aynı ses",
+        "local": "Rhez ikizlere iki boncuk yaptı. Gözümü kapattım, seslerini ayıramadım. Bebekler de ayıramıyor.",
+        "remote": "Kül Yaylası’ndan iki boncuk gördüm, rengi ayrı, sesi aynı. İki kardeşe mektup götürürken bunu anlatacağım.",
+        "homeRep": 4,
+        "awayRep": 1
+      },
+      "second": {
+        "title": "Beşiklerin ortak ipi",
+        "local": "Boncuğu iki beşiğin arasına astık. Annelerinin iki eli de boş kaldı. İlk işi bana çorba koymak oldu.",
+        "remote": "İki beşiği bir iple bağlamışlar. Bizim galeride de iki komşu kapısını böyle bağlar, biri çekince öteki duyar.",
+        "homeRep": 3,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "glacier",
+      "to": "frost",
+      "route": "sirt-postasi",
+      "first": {
+        "title": "Ters çevrilen eldivenler",
+        "local": "Eldivenleri… ters çevirmişler. Artık çırakların elleri donmuyor. Benimkini de denedim, sıcak.",
+        "remote": "Manastırda eldivenleri ters giyiyorlarmış. Dikişi buza takılır diye üstüne bir kat daha ördürdüm.",
+        "homeRep": 3,
+        "awayRep": 1
+      },
+      "second": {
+        "title": "İki kişilik odun",
+        "local": "Artık odunu iki kişi taşıyorlar. Dün arkadaki çırak… bana önümdeki basamağı haber verdi. Yalnız yürümüyorum artık.",
+        "remote": "Odunu iki kişi taşımayı öğrenmişler. Öndeki hızlanınca arkadaki yorulur. Bunu bütün rehberlere anlatırım.",
+        "homeRep": 4,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "frost",
+      "to": "glacier",
+      "route": "sirt-postasi",
+      "first": {
+        "title": "Odunun üstündeki halka",
+        "local": "Dorrik’in kızının baltasında artık bakır halka var. Üç yıldır cebinde taşıyordu. Sonunda vermesine sen neden olmuşsun.",
+        "remote": "Geçitten genç bir rehber geldi. Baltasındaki halkayı gösterdi, babasının nasıl bıraktığını anlattı. Gözleri parlıyordu.",
+        "homeRep": 3,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Öndeki rehber",
+        "local": "Dorrik deftere bugün adını ikinci sıraya yazdı. Birinci sırada kızı var. Yıllardır o yeri kimseye vermemişti.",
+        "remote": "Genç bir rehber arkasındaki tek kişiyi, babasını, yüksek sesle saymış. Biz de çalışmada son kişiyi artık böyle sayıyoruz.",
+        "homeRep": 4,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "lantern",
+      "to": "birch",
+      "route": "ayna-yolu",
+      "first": {
+        "title": "Süzülen kuş",
+        "local": "Pivvik’in kuşu artık hiçbir şeyi kırmadan iniyor. Dün omzuma kondu, çocuklar alkışladı.",
+        "remote": "Yavaş inen oyuncak kuşu duyduk. Bizim çocuklar ona hamurdan yuva yaptı. Fırına vermeden zor kurtardım.",
+        "homeRep": 4,
+        "awayRep": 1
+      },
+      "second": {
+        "title": "Uçan tünek",
+        "local": "Kuş ilk tüneği söküp götürdü, ikincisini ben çaktım. Şimdi üstünde gerçek kuşlar oturuyor, kovamıyorum.",
+        "remote": "Madende oyuncak kuşa tünek asmışlar. Ben de mutfağa astım, kuşlar yere düşen kırıntıları temizliyor.",
+        "homeRep": 3,
+        "awayRep": 2
+      }
+    },
+    {
+      "town": "aqueduct",
+      "to": "amber",
+      "route": "vaha-kemer",
+      "first": {
+        "title": "Yol üstündeki suluk",
+        "local": "Suluğu koyduk, hesap tuttu. Yalnız o kızgın kaz her geçişimde beni ısırıyor. Buna sen çare bul.",
+        "remote": "Kemerdeki suluk için bizden bir tas istediler. Kenarını kıvırdım, köpeklerin burnu çizilmesin.",
+        "homeRep": 4,
+        "awayRep": 2
+      },
+      "second": {
+        "title": "Küçük ölçücü",
+        "local": "Veldra’nın küçük yardımcısı bugün benim kovamı da ölçtü. Kırk yıldır iki tas eksik taşıyormuşum.",
+        "remote": "Kemerde suyu bir çocuk ölçüyormuş. Eline uygun küçük bir ölçü yaptım, sapına da adını kazıdım.",
+        "homeRep": 3,
+        "awayRep": 1
+      }
+    }
+  ]
+}

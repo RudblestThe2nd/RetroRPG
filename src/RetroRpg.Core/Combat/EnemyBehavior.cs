@@ -38,6 +38,14 @@ public sealed class CowardlyBehavior : EnemyBehavior
             : new("TEMKİNLİ VURUŞ", AttackAdjustment: 1, DamageDieAdjustment: -2);
 }
 
+// Oyuncuyu tanıyan zayıf haydut bir tur siper alır, sonra çekilir.
+public sealed class FrightenedBehavior : EnemyBehavior
+{
+    public FrightenedBehavior() : base("Ürkmüş") { }
+    public override EnemyAction Choose(EnemyNpc enemy, ICombatant target, int turn) =>
+        turn > 1 ? new("GERİ ÇEKİLİYOR", EnemyActionKind.Flee) : new("SENİ TANIDI", EnemyActionKind.Guard);
+}
+
 public sealed class GuardianBehavior : EnemyBehavior
 {
     public GuardianBehavior() : base("Muhafız") { }

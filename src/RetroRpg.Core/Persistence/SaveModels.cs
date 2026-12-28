@@ -8,7 +8,7 @@ namespace RetroRpg.Core.Persistence;
 public sealed record ItemSaveData(
     string Kind, string Name, int Value, double Weight,
     string? AssetId = null, int Amount = 0, EquipmentSlot? Slot = null, string? QuestKey = null, bool Equipped = false,
-    ItemRarity Rarity = ItemRarity.Common, int Bonus = 0, string? EffectId = null);
+    ItemRarity Rarity = ItemRarity.Common, int Bonus = 0, string? EffectId = null, int Stolen = 0);
 
 // Items, sürüm 1 kayıtlarında yoktur ve null okunur.
 public sealed record CharacterSaveData(
@@ -18,7 +18,16 @@ public sealed record CharacterSaveData(
     IReadOnlyList<ItemSaveData>? Items = null,
     int Level = 1,
     int Experience = 0,
-    int PowerPoints = -1);
+    int PowerPoints = -1,
+    IReadOnlyList<InjurySaveData>? Injuries = null,
+    string? Scar = null,
+    IReadOnlyList<MasterySaveData>? Mastery = null);
+
+// Silah ailesi ve puanı. Eski kayıtlarda yoktur ve boş okunur. Seviye ve teknikler yazılmaz, puandan hesaplanır.
+public sealed record MasterySaveData(string Family, int Points);
+
+// Yaralar eski kayıtlarda yoktur ve boş okunur. Cezalar yazılmaz, yükleyince yeniden hesaplanır.
+public sealed record InjurySaveData(string Part, bool Deep, bool Tended, int Left, string Source);
 
 // Story, sürüm 1 ve 2 kayıtlarında yoktur ve null okunur; oyun güvenli başlangıç değerlerini kurar.
 public sealed record GameSaveData(
@@ -30,7 +39,9 @@ public sealed record GameSaveData(
     IReadOnlyDictionary<string, string> Flags,
     string StorySlotId,
     DateTimeOffset SavedAt,
-    StoryProgressSaveData? Story = null);
+    StoryProgressSaveData? Story = null,
+    int? RoadKey = null,
+    IReadOnlyList<World.CompanionSaveData>? Companions = null);
 
 public sealed record QuestSaveData(
     string Id, QuestStatus Status, IReadOnlyList<string>? CompletedObjectives, string? Note, bool UsedAlternative);

@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "npcId": "roots-yerli",
+  "entries": [
+    {
+      "node": "umut-adi",
+      "when": [
+        "memory:ustaya-soyle"
+      ]
+    },
+    {
+      "node": "umut-kendi",
+      "when": [
+        "memory:umut-baglasin"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. Köprüye rahat bas, sağlamdır. Yalnız şu ince köke dikkat et, o daha yüz kırk yaşında. Ben Liora, köprüyü büyüten ustalardan biriyim.",
+      "choices": [
+        {
+          "text": "Bu köprüyü sen mi yaptın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kopru",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapılardaki düğümler ne işe yarıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dugum",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Basmadım, merak etme.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Bak, dün geçtiğin yer bir tırnak uzamış. Sen göremezsin tabii. Ben her sabah ölçüyorum.",
+      "choices": [
+        {
+          "text": "Bugün canını sıkan bir şey var.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "elrin",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapılardaki düğümler ne işe yarıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dugum",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "dugum",
+      "dialogue": "Kilit yerine kullanırız. Her evin düğümü ayrıdır. Çözüp giren misafirdir, kesip giren hırsız. Benimki biraz karışık oldu, iki kez kendi kapımda sabahladım.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kopru",
+      "dialogue": "Tek başıma değil. Annem başladı, ben sürdürüyorum. Kökü zorla çekersen kırılır. Gideceği yeri gösterirsin, her gün biraz bağlarsın, yıllar sonra köprü olur. Sabırsız insana göre iş değil.",
+      "choices": [
+        {
+          "text": "Yanında çırak yetişiyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "elrin",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel bir iş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "elrin",
+      "dialogue": "Çırağım Rowan’a üzülüyorum. On iki yıldır ip taşıyor. Ustamız Elrin her bahar, “Seneye başlar,” diyor. Bir elf için on iki yıl kısa. Rowan insan, ömrü geçiyor.",
+      "choices": [
+        {
+          "text": "Köprüdeki şu yeni düğümü kim attı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yeni",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Belki gerçekten hazır değildir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "hazir",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Haklısın, uzun süre.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "hazir",
+      "dialogue": "Nereden bileceğiz? Kimse ona denemesi için fırsat vermedi. Bana da kırk yıl vermediler. Kırk birinci yıl elime makası tutuşturdular, heyecandan düşürdüm.",
+      "choices": [
+        {
+          "text": "Köprüdeki şu yeni düğümü kim attı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yeni",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yeni",
+      "dialogue": "O mu? Elrin önünde bir saat durdu. “Yüz yılın en iyi düğümü, eline sağlık Liora,” dedi. Ben de… teşekkür ettim.",
+      "choices": [
+        {
+          "text": "Teşekkür ettin ama o düğüm senin değil.",
+          "when": [
+            "!memory:dugum-sirri",
+            "!memory:dugum-soruldu"
+          ],
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "success": {
+            "next": "sir",
+            "remember": "dugum-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-kacti",
+            "remember": "dugum-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Bunu gerçekten sen mi attın?",
+          "when": [
+            "!memory:dugum-sirri",
+            "!memory:dugum-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir-kacti",
+            "remember": "dugum-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bana aynısından bir tane atar mısın?",
+          "when": [
+            "memory:dugum-soruldu",
+            "!memory:dugum-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir",
+            "remember": "dugum-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Elrin’e ne diyeceksin?",
+          "when": [
+            "memory:dugum-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel düğüm.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-kacti",
+      "dialogue": "Köprü hepimizin, düğüm de öyle. Kimin attığının ne önemi var? Şey, benim şu ipi germem gerek.",
+      "choices": [
+        {
+          "text": "Peki.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir",
+      "dialogue": "O düğümü Rowan attı. Parmakları kısa olduğu için ipi başka türlü dolaştırıyor, ben aynısını atamam. Ona geceleri gizlice ders veriyorum. Elrin beni övünce doğrusunu söyleyemedim. Hakkını yemiş oldum.",
+      "choices": [
+        {
+          "text": "Elrin’e gerçeği sen söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "ustaya-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Rowan aynı düğümü Elrin’in önünde atsın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bagla-yol",
+            "remember": "umut-baglasin",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Rowan ne dedi buna?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Üç yüz yıllık ağacı eğmeyi biliyorum, bir ihtiyarın fikrini değiştirmeyi bilmiyorum. Rowan dün, “Boş ver, alıştım,” dedi. Asıl buna alışmasına üzüldüm.",
+      "choices": [
+        {
+          "text": "Elrin’e gerçeği sen söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "ustaya-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Rowan aynı düğümü onun önünde atsın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bagla-yol",
+            "remember": "umut-baglasin",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "soyle-yol",
+      "dialogue": "Söyleyeceğim, hem de bütün meclisin önünde. Bana kızacaklar. Olsun, Rowan’ın adı doğru düğümün yanında dursun.",
+      "choices": [
+        {
+          "text": "Rowan da orada olsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "bagla-yol",
+      "dialogue": "Elrin her sabah çayını köprüde içer. Rowan o sırada karşısında düğüm atar, hiçbir şey söylemez. Elrin iyi iş görünce dayanamaz, yanına gider.",
+      "choices": [
+        {
+          "text": "Bunu görmek isterdim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "umut-adi",
+      "dialogue": "Söyledim. Elrin üç gün benimle konuşmadı. Dördüncü gün Rowan’a kendi makasını verdi. Bana da ceza olarak ip taşıtıyor. Hiç şikâyetim yok.",
+      "choices": [
+        {
+          "text": "Rowan şimdi ne yapıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "umut-simdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapılardaki düğümler ne işe yarıyordu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dugum",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "umut-kendi",
+      "dialogue": "Rowan düğümü attı. Elrin çayını elinde unuttu, köprüye döktü. Sonra Rowan’ın elini tutup uzun uzun baktı. Özür dilemedi. Ama ertesi sabah merdiveni onun için kendisi tuttu.",
+      "choices": [
+        {
+          "text": "Rowan şimdi ne yapıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "umut-simdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapılardaki düğümler ne işe yarıyordu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dugum",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "umut-simdi",
+      "dialogue": "Kısa parmaklılar için ders açtı. İki gnom, bir çocuk, bir de Elrin geliyor. Elrin düğümü bir türlü beceremiyor. Rowan da ona, “Seneye olur,” diyor. Bunu her gün keyifle anlatıyor.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

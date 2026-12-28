@@ -26,12 +26,15 @@ public static class ShopCatalog
         new("healing-potion", "İyileştirme İksiri", 10, "+6 CAN yeniler.",
             "items/item-pack-01/icons/consumables-loot/01-health-potion.png",
             () => new Consumable("İyileştirme İksiri", 10, .5, 6)),
-        new("greater-healing", "Güçlü İyileştirme", 22, "+12 CAN yeniler.",
+        new("greater-healing", "Güçlü İyileştirme", 18, "+12 CAN yeniler.",
             "items/item-pack-01/icons/consumables-loot/04-stamina-tonic.png",
-            () => new Consumable("Güçlü İyileştirme İksiri", 22, .6, 12)),
+            () => new Consumable("Güçlü İyileştirme İksiri", 18, .6, 12)),
         new("antidote", "Panzehir", 8, "Basit zehirlenmeler için; +2 CAN.",
             "items/item-pack-01/icons/consumables-loot/03-antidote.png",
             () => new Consumable("Panzehir", 8, .2, 2, curesStatusId: "poison")),
+        new("bandage", Consumable.BandageName, 5, "Derin yarayı bağlar, kanamayı durdurur. CAN vermez.",
+            "items/item-pack-02/icons/materials/09-linen-cloth.png",
+            () => new Consumable(Consumable.BandageName, 5, .1, 0, curesStatusId: "bleeding")),
         new("ration", "Yol Azığı", 4, "Kampta veya yolda +3 CAN.",
             "items/item-pack-01/icons/consumables-loot/12-ration-bag.png",
             () => new Consumable("Yol Azığı", 4, .4, 3)),
@@ -56,6 +59,7 @@ public static class ShopCatalog
         new("chain-shirt", "Zincir Gömlek", 30, "Gövde zırhı, AC +2.",
             "items/item-pack-01/icons/armor/08-chainmail-shirt.png",
             () => new Armor("Zincir Gömlek", 30, 10, 2, EquipmentSlot.Torso)),
+        WeaponOffer("light-crossbow", "Hafif Arbalet", 25, 8, "items/item-pack-01/icons/weapons/15-crossbow.png"),
         new("iron-helmet", "Demir Miğfer", 18, "Baş zırhı, AC +1.",
             "items/item-pack-01/icons/armor/02-iron-helmet.png",
             () => new Armor("Demir Miğfer", 18, 3, 1, EquipmentSlot.Head))
@@ -71,12 +75,21 @@ public static class ShopCatalog
 
 public sealed class ShopService
 {
+    public bool AlreadyOwned(PlayerCharacter player, ShopOffer offer) =>
+        offer.CreateItem() is QuestItem tool && player.Inventory.Items.OfType<QuestItem>().Any(item => item.QuestKey == tool.QuestKey);
+
     public bool TryPurchase(PlayerCharacter player, ShopOffer offer, out string message)
         => TryPurchase(player, offer, offer.Price, out message);
 
     public bool TryPurchase(PlayerCharacter player, ShopOffer offer, int price, out string message)
     {
-        price = Math.Max(1, price);
+        if (AlreadyOwned(player, offer))
+        {
+            message = "Bu araç zaten çantanda.";
+            return false;
+        }
+        var item = offer.CreateItem();
+        price = Math.Max(item.CanBeSold ? SellPrice(item) : 1, price);
         if (player.Gold < price)
         {
             message = $"Yetersiz altın. {price} altın gerekiyor.";
@@ -84,12 +97,13 @@ public sealed class ShopService
         }
 
         player.Gold -= price;
-        player.Inventory.Add(offer.CreateItem());
+        player.Inventory.Add(item);
         message = $"{offer.Name} envantere eklendi.";
         return true;
     }
 
-    public int SellPrice(Item item) => Math.Max(1, item.Value / 2);
+    // Çalıntı mal soru sorulmadan ancak dörtte birine alınır.
+    public int SellPrice(Item item) => Math.Max(1, item.Value / (item.StolenCase > 0 ? 4 : 2));
 
     public bool TrySell(PlayerCharacter player, Item item, out string message)
     {

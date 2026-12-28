@@ -1,0 +1,507 @@
+{
+  "version": 1,
+  "npcId": "coral-yerli",
+  "entries": [
+    {
+      "node": "vaeris-yok",
+      "when": [
+        "end:empty-chair:rope-cut"
+      ]
+    },
+    {
+      "node": "tas-acildi",
+      "when": [
+        "memory:tasi-ac"
+      ]
+    },
+    {
+      "node": "tas-kapali",
+      "when": [
+        "memory:tasi-birak"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Merhaba. Kusura bakma, nefesimi çalışıyordum. Yüz otuza kadar saydım, seni görünce güldüm ve kaçırdım. Ben Neyra, burada dalgıcım.",
+      "choices": [
+        {
+          "text": "İpindeki düğümler ne anlatıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dugum",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Üçüncü iskelede neden kimse yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskele",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Seni bölmeyeyim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Bu kez yüz kırka kadar tuttum. Otur, dalışa daha vakit var.",
+      "choices": [
+        {
+          "text": "Üçüncü iskeleye indin mi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskele",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bugün kaç kez daldın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dugum",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "dugum",
+      "dialogue": "Her dalıştan önce ipe bir düğüm atarım. Çıkınca Vaeris düğümleri sayar. Sayı benimkini tutmazsa hemen peşimden atlar. Bir kez yanlış saydı ve atladı, ben arkasında kahve içiyordum.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "iskele",
+      "dialogue": "Ben de bilmiyorum. Her yere dalarım ama oraya inemiyorum. Basamağa kadar geliyorum, sonra ayaklarım geri dönüyor. Nedenini Vaeris’e sorunca konuyu değiştiriyor.",
+      "choices": [
+        {
+          "text": "Birlikte nefes tutalım. İlk bırakan doğruyu söylesin.",
+          "when": [
+            "!memory:tas-sirri",
+            "!memory:tas-soruldu"
+          ],
+          "check": {
+            "stat": "con",
+            "dc": 12
+          },
+          "success": {
+            "next": "tas",
+            "remember": "tas-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "nefes-bitti",
+            "remember": "tas-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Elinde çevirdiğin taş ne?",
+          "when": [
+            "!memory:tas-sirri",
+            "!memory:tas-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "tas-kacti",
+            "remember": "tas-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "O taş, iskeleyle mi ilgili?",
+          "when": [
+            "memory:tas-soruldu",
+            "!memory:tas-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "tas",
+            "remember": "tas-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Taşı açtın mı?",
+          "when": [
+            "memory:tas-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Belki bir nedeni vardır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "nefes-bitti",
+      "dialogue": "Kırk saniye dayandın, fena değil. Ben kazandım, yani anlatmak zorunda değilim. Şu taşı uzatır mısın? Düşürmüşüm. Önemli bir şey değil.",
+      "choices": [
+        {
+          "text": "Buyur.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "tas-kacti",
+      "dialogue": "Bu mu? Yastığımın altında buldum, elimde çevirmek iyi geliyor. Başka bir şey soracak mıydın?",
+      "choices": [
+        {
+          "text": "Hayır, sormayacaktım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "tas",
+      "dialogue": "Bizde insan, taşıyamadığı bir hatırayı kendi isteğiyle taşa bırakabilir, sonra onu unutur. Bu taşın üstünde benim yazım var. “Hazır olunca aç.” İçinde ne var, bilmiyorum. Sanırım o iskeleyle ilgili.",
+      "choices": [
+        {
+          "text": "Vaeris biliyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sedat",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Aç ve öğren. Ne olduysa bilmek hakkın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ac-yol",
+            "remember": "tasi-ac",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "O gün kendin böyle istemişsin. Kapalı kalsın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "birak-yol",
+            "remember": "tasi-birak",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Acele etme.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sedat",
+      "dialogue": "Biliyor. Sordum. “Bana anlatma diye söz verdirdin,” dedi. Sözünü tutuyor. Bunun için ona hem kızıyorum hem teşekkür ediyorum.",
+      "choices": [
+        {
+          "text": "Aç ve öğren.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ac-yol",
+            "remember": "tasi-ac",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapalı kalsın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "birak-yol",
+            "remember": "tasi-birak",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Açmadım. Dün gece elimde tuttum, sıcacıktı. İçindeki her neyse, bir zamanlar benimmiş. Onu özlüyorum ama neyi özlediğimi bilmiyorum.",
+      "choices": [
+        {
+          "text": "Aç ve öğren.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ac-yol",
+            "remember": "tasi-ac",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapalı kalsın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "birak-yol",
+            "remember": "tasi-birak",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ac-yol",
+      "dialogue": "Açacağım. Taşı suya bırakınca çatlıyor. Yanımda Vaeris olsun, ipimi tutsun. Karada olsam bile.",
+      "choices": [
+        {
+          "text": "Yalnız kalma, evet.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "birak-yol",
+      "dialogue": "O günkü ben, bugünkü beni düşünüp bunu yapmış. Ona güveneceğim. Belki bir gün hazır olurum, belki de hiç olmam.",
+      "choices": [
+        {
+          "text": "İkisi de olur.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "tas-acildi",
+      "dialogue": "Açtım. Bir kardeşim varmış, adı Sevral. Üçüncü iskelede dalarken ipini ben tutuyormuşum. Yetişememişim. Bir yıl ağlamışım, sonra dalamaz olunca hatırayı taşa bırakmışım. Şimdi hatırlıyorum. Adını söyleyebiliyorum.",
+      "choices": [
+        {
+          "text": "Üçüncü iskeleye indin mi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "indim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sevral. Güzel bir ad.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "tas-kapali",
+      "dialogue": "Taşı üçüncü iskelenin basamağına koydum, istersem bulurum. Artık oraya neden inmediğimi merak etmiyorum. İnmek istemediğimi biliyorum, bu yetiyor. Vaeris de rahatladı.",
+      "choices": [
+        {
+          "text": "Fikrin değişirse açabilirsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ac-yol",
+            "remember": "tasi-ac",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bugün kaç kez daldın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dugum",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "indim",
+      "dialogue": "İndim. Dipte midyeler var, güneş vuruyor. Bir de eski, düğümlü bir ip duruyordu. Çözmedim. Yanına kendi ipimden bir düğüm bıraktım ve çıktım.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "vaeris-yok",
+      "dialogue": "Vaeris’in ipi hâlâ iskelede duruyor. Oriel’inkinin yanında. Dalış ipimi artık kimse saymıyor. O gece ne yaptığını biliyorum. Seninle konuşmak istemiyorum.",
+      "choices": [
+        {
+          "text": "Özür dilerim, Neyra.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

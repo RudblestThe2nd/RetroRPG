@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "birch-yerli",
+  "name": "Merrin Çıkın",
+  "race": "halfling",
+  "settlement": "birch",
+  "job": "Kaşık oymacısı",
+  "goal": "Hilda Ana’nın bu bahar da kapıdan içi yıkılmadan dönmesini sağlamak.",
+  "secret": "Tobbel adlı yolcu yedi yıl önce gitti ve hiç dönmedi. Merrin her bahar onun adına yeni bir kaşık asıyor, annesi oğlunun uğradığını sanıyor.",
+  "voice": "Tahtayla konuşur gibi anlatır, sözünü bir yonga düşünce keser. Yalan söylerken kaşığı hızlı zımparalar.",
+  "knowledge": "Handan geçen yolcuları ve kapıdaki kaşıkları bilir. Köprüdeki kazı ve Mabel’i tanır, geçiş davalarının nasıl bittiğini varsaymaz. Tobbel’in başına ne geldiğini bilmez.",
+  "sources": [
+    "SettlementCustom.cs birch",
+    "SettlementDrawings.cs Kaşıkçı hanı",
+    "Halklar belgesi, Buçukluklar",
+    "Adı, halkı, Tobbel ve Hilda Ana öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "ciftci",
+      "name": "Tilda Karaharman",
+      "note": "Yeşilgeçit’teki amca kızı. Her yaz dokuzuncu elin sahibi diye onu çağırır."
+    },
+    {
+      "npcId": "reeds-yerli",
+      "name": "Erlin Sazdamar",
+      "note": "Balık kepçelerini ona satar. Fiyatı söylemeye fırsat bulamadan mezat biter."
+    },
+    {
+      "npcId": null,
+      "name": "Hilda Ana",
+      "note": "Tobbel’in annesi. Her bahar kaşıkları tek tek yoklar."
+    }
+  ]
+}

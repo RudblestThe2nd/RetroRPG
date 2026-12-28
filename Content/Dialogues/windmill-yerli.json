@@ -1,0 +1,575 @@
+{
+  "version": 1,
+  "npcId": "windmill-yerli",
+  "entries": [
+    {
+      "node": "at-dondu",
+      "when": [
+        "end:twelve-days-horse:nail-on-door"
+      ]
+    },
+    {
+      "node": "at-dondu",
+      "when": [
+        "end:twelve-days-horse:master-spoke"
+      ]
+    },
+    {
+      "node": "at-yalan",
+      "when": [
+        "end:twelve-days-horse:blamed-stone"
+      ]
+    },
+    {
+      "node": "soyledi",
+      "when": [
+        "memory:kerime-soyle"
+      ]
+    },
+    {
+      "node": "aradi",
+      "when": [
+        "memory:izini-sur"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin, başına dikkat et, kapı alçak. Ben Toran, buranın nalbantıyım. Atını getirdiysen avluya bağla.",
+      "choices": [
+        {
+          "text": "Kapıyı neden yükseltmiyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Duvardaki çivilerden biri boş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bosluk",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başımı eğdim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Kapıda gölge görünce at döndü sandım. Neyse, gel içeri.",
+      "choices": [
+        {
+          "text": "Kaybolan attan haber var mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bosluk",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapı neden bu kadar alçak?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi",
+      "dialogue": "Ejderdoğan evinde kapıyı çocuklara göre yaparız. Çocuk girerken üstteki tahtaya üç kez vurur, biz de geldiğini anlarız. Büyüyünce de vururuz. Annem, elli yaşındaki dayımı hâlâ vuruşundan tanır.",
+      "choices": [
+        {
+          "text": "Ben savunma için yapıldığını sanmıştım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi-asker",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bir daha girerken vururum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi-asker",
+      "dialogue": "Herkes öyle sanıyor. Pullarımızı görünce evimiz de kaledir diye düşünüyorlar. Büyük dayım köprüde üç yüz kişiyle savaşıp öldü. Kahraman derler. Biz onu evde kötü bağlama çalmasıyla anarız.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "bosluk",
+      "dialogue": "Çırağım Drazek’in ilk nalı oraya asılacak. Bizde âdettir, nallanan at sağ salim dönünce ilk nal duvara asılır. At üç günlüğüne çıktı, on iki gündür yok. Çocuk pencerenin önünden ayrılmıyor.",
+      "choices": [
+        {
+          "text": "Sen yola değil, çivi kutusuna bakıyorsun.",
+          "when": [
+            "!memory:civi-sirri",
+            "!memory:civi-soruldu"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 12
+          },
+          "success": {
+            "next": "civi",
+            "remember": "civi-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "civi-kacti",
+            "remember": "civi-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "O kutuya neden bakıp duruyorsun?",
+          "when": [
+            "!memory:civi-sirri",
+            "!memory:civi-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "civi-kacti",
+            "remember": "civi-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Nalları sonradan sen kontrol ettin mi?",
+          "when": [
+            "memory:civi-soruldu",
+            "!memory:civi-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "civi",
+            "remember": "civi-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "O çivi için ne yapacağına karar verdin mi?",
+          "when": [
+            "memory:civi-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "civi-karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Umarım döner.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "civi-kacti",
+      "dialogue": "Nalbantım ben, elbette çiviye bakarım. İşim bu. Başka bir şey soracak mıydın?",
+      "choices": [
+        {
+          "text": "Hayır, sormayacaktım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "civi",
+      "dialogue": "Nalları sonradan kontrol ettim. Dördüncü çivi eğri girmişti. Drazek o kadar mutluydu ki söyleyemedim. “Tamam,” dedim. At o çivi yüzünden topallıyorsa suç onun değil, benim. Ve çocuk bunu bilmiyor.",
+      "choices": [
+        {
+          "text": "Drazek’e söyle. Kendini suçluyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "kerime-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce yola çık, atın izini ara.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ara-yol",
+            "remember": "izini-sur",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ağır bir yük bu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "civi-karar",
+      "dialogue": "Her sabah söyleyeceğim diyorum, yüzünü görünce vazgeçiyorum. Bir çivi yüzünden bu kadar korktuğuma inanamıyorum.",
+      "choices": [
+        {
+          "text": "Drazek’e söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "kerime-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yola çık, atın izini ara.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ara-yol",
+            "remember": "izini-sur",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "soyle-yol",
+      "dialogue": "Söyleyeceğim. Sonra çekici eline vereceğim, benim çaktığım çivileri o kontrol etsin. Ustanın da hata yaptığını görsün.",
+      "choices": [
+        {
+          "text": "İyi usta böyle yapar.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ara-yol",
+      "dialogue": "Çamurda nal izini ararım. Dördüncü çivi eğriyse iz de eğri çıkar. Kendi hatamı bulmak için kendi hatamı takip edeceğim.",
+      "choices": [
+        {
+          "text": "Kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "soyledi",
+      "dialogue": "Drazek’e anlattım. Bir gün benimle konuşmadı. Ertesi sabah bütün çivilerimi kontrol etti, ikisini eğri buldu ve bana gösterdi. Haklıydı. Şimdi yolu birlikte gözlüyoruz.",
+      "choices": [
+        {
+          "text": "At hiç dönmezse?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "donmezse",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapı neden bu kadar alçak?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "aradi",
+      "dialogue": "Sekiz saat yürüdüm. Nalı dere kenarında buldum ama at yoktu. Çevresinde taze yenmiş ot vardı. Yani yaşıyor, nalsız dolaşıyor. Drazek’e nalı daha göstermedim.",
+      "choices": [
+        {
+          "text": "Göster ve çiviyi anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "kerime-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "At hiç dönmezse?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "donmezse",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "donmezse",
+      "dialogue": "O çivi boş kalır. Altına ikimizin adını yazarız, unutmayalım diye. O duvarda yalnız iyi günler asılı değil. Kaybettiklerimizin yeri de orada.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "at-dondu",
+      "dialogue": "Bak, duvardaki boş çivi doldu. Drazek’in ilk nalı orada asılı. At iyileşti, çocuk da geceleri uyuyor. İkisini de sen getirdin, bunu unutmam.",
+      "choices": [
+        {
+          "text": "Drazek nasıl çalışıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "at-cirak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapı neden bu kadar alçak?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "at-cirak",
+      "dialogue": "Her çiviyi iki kez kontrol ediyor. Benimkileri de. Geçen gün birini eğri buldu ve bana gösterdi. Eskiden bana söylemeye çekinirdi. Şimdi gülerek söylüyor.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "at-yalan",
+      "dialogue": "İkinci at da topalladı, sahibi düşüp kolunu kırdı. Aynı çivi, aynı hata. Ona taşa bastı demeseydik şimdi doğrusunu biliyor olacaktı. Bunda benim de payım var.",
+      "choices": [
+        {
+          "text": "Drazek’e artık doğrusunu anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "at-anlat",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "at-anlat",
+      "dialogue": "Bu akşam anlatacağım. Önce kendi sustuğumu söylerim, sonra çiviyi gösteririm. Geç kaldım ama üçüncü bir at sakatlanmasın.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

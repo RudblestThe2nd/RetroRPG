@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "coral-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Yol işareti olarak yazarsam kimse sökemez, kural böyle. Akıllıca. Derinliğini de bir daha ölçtüreyim, kayıt eksiksiz olsun.",
+      "choices": [
+        {
+          "text": "Eline sağlık.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Işığı yol işareti olarak yazdık. Gece dönen kayıklar o pencereye bakıp yönünü buluyor. Ne olduğunu hâlâ bilmiyoruz ama işe yarıyor.",
+      "choices": [
+        {
+          "text": "Neyra ne görmüştü?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sen dalsan görür müydün?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Doğrusu bu. Bölümü boş bırakıyorum, Neyra akşam bir tanıkla yeniden dalacak. Emin olmadığım şeyi yazmam.",
+      "choices": [
+        {
+          "text": "Haklısın.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Neyra tanıkla birlikte daldı. Kandil değil, parlayan kocaman bir denizanasıymış. Biz kaydı bitirene kadar başka bir batığa gitmiş. İyi ki, “kandil” yazmamışım.",
+      "choices": [
+        {
+          "text": "Neyra ne görmüştü?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sen dalsan görür müydün?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Ben Nyssara, dalışların kaydını tutarım. Ağırlığı yazdım, süreyi yazdım. Bir tek “ne gördü” bölümü boş kaldı. Neyra’nın anlattığını yazsam mı, emin değilim.",
+      "choices": [
+        {
+          "text": "Ne görmüş?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sen dalsan görür müydün?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Deftere ne yazalım?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Batık bir geminin penceresinde yanan bir ışık görmüş. Su altında kandil yanmaz. Gündüz dalan iki kişi de bir şey görmemiş. Yalan söylemez ama ben gördüğümü değil, duyduğumu yazmış olacağım.",
+      "choices": [
+        {
+          "text": "Sen dalsan görür müydün?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Deftere ne yazalım?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Belki. Drow gözleri karanlıkta iyi görür. Güneşte ise kendi yazımı bile okuyamam. O yüzden deftere bastırarak yazarım, parmağımla okurum. Dokun istersen.",
+      "choices": [
+        {
+          "text": "Neyra ne görmüş?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Deftere ne yazalım?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Kaptan, “Orada değerli bir kandil varsa çıkaralım,” diyor. Neyra ise balıkların o ışığın çevresinde toplandığını, dokunulmamasını istiyor. Yazdığım söz ne olacağını belirleyecek.",
+      "choices": [
+        {
+          "text": "“Yol gösteren ışık” diye yaz. Yerinden oynatılamaz.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "İkinci bir tanık bekle, bölümü boş bırak.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

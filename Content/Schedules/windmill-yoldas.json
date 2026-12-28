@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "windmill-yoldas",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Dinleniyor."
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Tayları tımar ediyor."
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Nalbant için atları sıraya sokuyor."
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "İşini bitirdi. Günün yorgunluğunu atıyor."
+        }
+      ]
+    }
+  ]
+}

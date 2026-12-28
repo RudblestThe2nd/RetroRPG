@@ -1,0 +1,704 @@
+{
+  "version": 1,
+  "npcId": "tuccar",
+  "entries": [
+    {
+      "node": "haber-kapali",
+      "when": [
+        "seen",
+        "flour:closed",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "haber-acik",
+      "when": [
+        "seen",
+        "flour:bread",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "acikladi",
+      "when": [
+        "memory:ilan"
+      ]
+    },
+    {
+      "node": "odedi",
+      "when": [
+        "memory:gizli-odeme"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin! Ben Tovin Çeyrek. Tezgâhta ne ararsan bulunur, olmayan da salıya gelir. Alışveriş için tezgâha geç, sohbet edeceksen buradayım.",
+      "choices": [
+        {
+          "text": "Köyde herkes senin şu kapıdan söz ediyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ambarda biri mi yatıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "filiz",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Terazin doğru tartıyor mu?",
+          "when": [
+            "!memory:terazi-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "terazi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sonra bakarım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Yine geldin, demek ki aldığından memnun kaldın. Ne lazım?",
+      "choices": [
+        {
+          "text": "Terazin doğru tartıyor mu?",
+          "when": [
+            "!memory:terazi-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "terazi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Eksik tarttığın çuvalları ne yapacaksın?",
+          "when": [
+            "memory:terazi-sirri",
+            "!memory:ilan",
+            "!memory:gizli-odeme"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ambarda biri mi yatıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "filiz",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapıyı satabildin mi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yalnız bakıyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi",
+      "dialogue": "Vark’a meşe kapı satmaya çalışıyorum. Kışın hanı ısıtır, üç yılda parasını çıkarır. O da kenardaki çizgilerden söz edip beni kovuyor. Yeni kapıya yeni çizgi çizeriz dedim, daha çok kızdı.",
+      "choices": [
+        {
+          "text": "O çizgiler köydeki çocukların boyuymuş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi-boy",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi-boy",
+      "dialogue": "Biliyorum, benimki de orada. Yedi yaşından sonra hiç uzamadım, bütün çizgilerim aynı yerde. Belki de o yüzden o kapıyı değiştirmek bana bu kadar kolay geliyor.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "filiz",
+      "dialogue": "Tilda. Çuvallarının başında uyuyor. Benden mi şüpheleniyor, fareden mi, söylemiyor. Onu her gece orada görünce ben de uyuyamıyorum.",
+      "choices": [
+        {
+          "text": "Senden neden şüphelensin?",
+          "when": [
+            "!memory:terazi-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "terazi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "terazi",
+      "dialogue": "Terazi mi? Doğru tartıyor. Yani artık doğru. Yani hep doğruydu. Sana güzel bir fener göstereyim mi?",
+      "choices": [
+        {
+          "text": "Ayar vidası yeni çevrilmiş, başı parlıyor.",
+          "when": [
+            "!memory:terazi-soruldu"
+          ],
+          "check": {
+            "stat": "int",
+            "dc": 12
+          },
+          "success": {
+            "next": "sir",
+            "remember": "terazi-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-kacti",
+            "remember": "terazi-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Vidayı ben sökeyim, köylü de baksın.",
+          "when": [
+            "!memory:terazi-soruldu"
+          ],
+          "check": {
+            "stat": "str",
+            "dc": 14
+          },
+          "success": {
+            "next": "sir",
+            "remember": "terazi-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-guldu",
+            "remember": "terazi-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Bir çuvalı önce eski ağırlıkla tartalım mı?",
+          "when": [
+            "memory:terazi-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir",
+            "remember": "terazi-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Fener istemem.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-kacti",
+      "dialogue": "Temizledim, ondan parlıyor. İki fener alırsan birini yarı fiyata veririm. Üç alırsan vidadan hiç söz etmeyelim.",
+      "choices": [
+        {
+          "text": "Üçünü de istemiyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-guldu",
+      "dialogue": "Sökemezsin, o vida paslı. Bak, parmağını da sıkıştırdın. Merhem ister misin? Sana özel fiyat yaparım.",
+      "choices": [
+        {
+          "text": "Merhem istemem.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir",
+      "dialogue": "Dur, sesini alçalt. Terazi babamdan kaldı. İki hafta önce doğru ağırlıklarla sınadım. Otuz yıldır her çuvalda iki avuç eksik gösteriyormuş. Düzelttim. Şimdi çuvallar ağır gelince herkes hile var sanıyor.",
+      "choices": [
+        {
+          "text": "Yanlışı sen düzeltmişsin. Neden söylemiyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sir-neden",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu yüzden herkes Marta’yı suçluyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sir-emine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Zor bir durum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-neden",
+      "dialogue": "Çünkü otuz yılın farkını isterler, haklı da olurlar. Hesapladım, ambarı satsam ancak yeter. Bir de babamın adı var. Hile mi yaptı, yoksa o da mı bilmiyordu, artık öğrenemem.",
+      "choices": [
+        {
+          "text": "Meydanda söyle. Çuvalları herkesin önünde tart.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ilan-yol",
+            "remember": "ilan",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce en çok kaybedenden başla, sessizce öde.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "odeme-yol",
+            "remember": "gizli-odeme",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Biraz düşün.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-emine",
+      "dialogue": "Biliyorum. Una su katıyormuş diyorlar, ben de doğrusunu bildiğim hâlde sustum. Bu, eksik tartıdan daha kötü. En azından terazi benim suçum değildi.",
+      "choices": [
+        {
+          "text": "Meydanda söyle. Çuvalları herkesin önünde tart.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ilan-yol",
+            "remember": "ilan",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce Tilda’dan başla, sessizce öde.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "odeme-yol",
+            "remember": "gizli-odeme",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Üç gecedir aynı hesabı yapıyorum, hep aynı sayı çıkıyor. Ödeyebilirim ama yıllar sürer. Söylersem köy bana kızar, söylemezsem ben kendime kızıyorum.",
+      "choices": [
+        {
+          "text": "Meydanda söyle, herkes görsün.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ilan-yol",
+            "remember": "ilan",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sessizce ödemeye başla.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "odeme-yol",
+            "remember": "gizli-odeme",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ilan-yol",
+      "dialogue": "Herkesin önünde… Tamam. Önce Marta’yı çağırırım, adı temizlensin. Sonra teraziyi meydana çıkarırım. Yanımda durursan sevinirim.",
+      "choices": [
+        {
+          "text": "Doğru olanı yapıyorsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "odeme-yol",
+      "dialogue": "Her çuvala iki avuç fazla koyarım. Kimse fark etmeden, yavaş yavaş borcumu kapatırım. Uzun sürer ama başlamış olurum.",
+      "choices": [
+        {
+          "text": "Marta’nın adını da temizle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "acikladi",
+      "dialogue": "Teraziyi meydanda herkese gösterdim. Biri bağırdı, biri güldü, çoğu borcunu yazdırdı. Marta’dan özür diledim. Tilda da artık evinde uyuyor. Param azaldı ama ilk kez rahat uyudum.",
+      "choices": [
+        {
+          "text": "Borcu nasıl ödüyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "borc",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "borc",
+      "dialogue": "Kışa kadar kimseden ambar parası almıyorum, her çuvala da iki avuç ekliyorum. Vark kiramı erteledi. “Önce köyün hesabını kapat,” dedi. Ona bir daha kapıdan söz etmedim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "odedi",
+      "dialogue": "Her çuvala iki avuç fazla koyuyorum. Tilda bu kez de çuvalı neden ağır diye şüphelendi, ambarda sopayla yatıyor. İyilik yaparken de hırsız sanıldım.",
+      "choices": [
+        {
+          "text": "Bence artık söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ilan-yol",
+            "remember": "ilan",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sopaya dikkat et.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-kapali",
+      "dialogue": "Fırın kapandı. Marta’ya uğradım, çuvallarını dikmesi için ip verdim ve para almadım. Biraz da yanında oturdum. Söyleyecek bir şey bulamadım.",
+      "choices": [
+        {
+          "text": "Vicdanın mı sızladı?",
+          "when": [
+            "!memory:terazi-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "terazi",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Teraziyi ona anlattın mı?",
+          "when": [
+            "memory:terazi-sirri",
+            "!memory:ilan",
+            "!memory:gizli-odeme"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İyi etmişsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-acik",
+      "dialogue": "Fırın açıldığından beri tezgâhıma kimse bakmıyor, herkes ekmek kuyruğunda. İlk kez müşteri kaybettiğime sevindim. Ben de iki somun aldım.",
+      "choices": [
+        {
+          "text": "Köy için iyi oldu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Terazi konusunda bir şey mi saklıyorsun?",
+          "when": [
+            "!memory:terazi-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "terazi",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

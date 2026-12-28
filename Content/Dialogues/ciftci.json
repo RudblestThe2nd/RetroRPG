@@ -1,0 +1,903 @@
+{
+  "version": 1,
+  "npcId": "ciftci",
+  "entries": [
+    {
+      "node": "kapali-itiraf",
+      "when": [
+        "flour:closed",
+        "memory:itiraf"
+      ]
+    },
+    {
+      "node": "kapali-sessiz",
+      "when": [
+        "flour:closed",
+        "memory:sessiz"
+      ]
+    },
+    {
+      "node": "acik-itiraf",
+      "when": [
+        "flour:bread",
+        "memory:itiraf",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "acik-sessiz",
+      "when": [
+        "flour:bread",
+        "memory:sessiz",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "itiraf-sonuc",
+      "when": [
+        "memory:itiraf"
+      ]
+    },
+    {
+      "node": "sessiz-sonuc",
+      "when": [
+        "memory:sessiz"
+      ]
+    },
+    {
+      "node": "haber-kapali",
+      "when": [
+        "seen",
+        "flour:closed",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "haber-acik",
+      "when": [
+        "seen",
+        "flour:bread",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. Ben Tilda, şu tarlaları ekiyorum. Hasat için dokuz kişi arıyorum, sekizini buldum. Elin iş tutuyorsa sen de gel.",
+      "choices": [
+        {
+          "text": "Neden tam dokuz kişi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dokuz",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tarlada neden kimse yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "tarla",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şimdilik işim var.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Hâlâ sekiz kişiyiz. Yağmur gelmeden hasadı kaldırmam gerek. Düşündün mü?",
+      "choices": [
+        {
+          "text": "Neden tam dokuz kişi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dokuz",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Marta’yla aranız mı bozuk?",
+          "when": [
+            "!memory:sira-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "emine-soru",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sıra tahtasını düşündün mü?",
+          "when": [
+            "memory:sira-sirri",
+            "!memory:itiraf",
+            "!memory:sessiz"
+          ],
+          "check": null,
+          "success": {
+            "next": "sira-karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Geceleri ambarda mı yatıyorsun?",
+          "when": [
+            "!memory:itiraf"
+          ],
+          "check": null,
+          "success": {
+            "next": "ambar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hasada kadar bir uğrarım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "dokuz",
+      "dialogue": "Benim geldiğim yerde dokuz çiftlik aynı ambarı kullanırdı. Hasada dokuz evden birer kişi gelir, ürün de dokuza bölünürdü. Kimse “Ben çalıştım, o çalışmadı,” diyemezdi. O alışkanlığı sürdürüyorum.",
+      "choices": [
+        {
+          "text": "Ürünü kim bölüyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "pay",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel bir âdet.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "dialogue": "En küçüğümüz böler ve payını en son alır. O yüzden parçaları eşit keser, yoksa en küçüğü kendine kalır. Bunu çocukken öğrendim, hâlâ daha iyi bir yol görmedim.",
+      "choices": [
+        {
+          "text": "Sen küçükken hile yapmaz mıydın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "pay-hile",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "pay-hile",
+      "dialogue": "Yapmazdım, pazarlık yapardım. Ağabeyime en büyük parçayı verir, karşılığında eriklerini alırdım. İkimiz de memnun kalırdık. Hile, öteki bilmeden yapılandır.",
+      "choices": [
+        {
+          "text": "Bunu aklımda tutarım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "tarla",
+      "dialogue": "Herkesin aklı başka yerde. Kimi köprüye bakıyor, kimi un bekliyor. Başaklar olgunlaştı, bir hafta içinde biçilmezse taneleri yere dökülür.",
+      "choices": [
+        {
+          "text": "Marta’yla aranız mı bozuk?",
+          "when": [
+            "!memory:sira-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "emine-soru",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ambar",
+      "dialogue": "Evet. İki haftadır çuvallarım Tovin’in terazisinde iki avuç ağır geliyor. Çuval kendi kendine ağırlaşmaz. Ya terazide bir şey var ya da biri çuvallarımla oynuyor. Görmeden rahat edemem.",
+      "choices": [
+        {
+          "text": "Kimden şüpheleniyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ucuncu-ev",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tovin’e sordun mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "fikret-sor",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İyi geceler, o zaman.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ucuncu-ev",
+      "dialogue": "Köyde Marta’nın una su kattığı konuşuluyor, belki benim çuvallara da karışmıştır. Doğru olduğunu bilmiyorum. Yine de lafı ben de üç kişiye söyledim. Söylememem gerekirdi.",
+      "choices": [
+        {
+          "text": "Marta’yla aranız mı bozuk?",
+          "when": [
+            "!memory:sira-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "emine-soru",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "fikret-sor",
+      "dialogue": "Sordum. Önce teraziye baktı, sonra yere baktı ve bana indirim yaptı. Tovin durup dururken indirim yapmaz. O gece yatağımı ambara taşıdım.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "emine-soru",
+      "dialogue": "Hayır, aramızda bir şey yok. Neden olsun? O gece sıra tahtasının yanından bile geçmedim.",
+      "choices": [
+        {
+          "text": "Ben sıra tahtasını sormadım. Hangi gece?",
+          "when": [
+            "!memory:sira-soruldu"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 11
+          },
+          "success": {
+            "next": "sira",
+            "remember": "sira-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sira-kacti",
+            "remember": "sira-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Tahtadaki silgi izi tam senin boyunda.",
+          "when": [
+            "memory:sira-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sira",
+            "remember": "sira-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Peki, bir şey sormadım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sira-kacti",
+      "dialogue": "Lafın gelişi söyledim. Bak, şu tarlaya inip başaklara bakmam gerek. Sonra konuşuruz.",
+      "choices": [
+        {
+          "text": "Sonra konuşuruz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sira",
+      "dialogue": "Yavaş konuş. Öğütme sırasında Marta benden öndeydi. Yağmur geliyor diye korktum, gece tahtadaki adlarımızı değiştirdim. Unu bir gün geç çıktı. Zamanında çıksaydı araba, askerler köprüye inmeden geçmiş olacaktı.",
+      "choices": [
+        {
+          "text": "Bunu Marta’ya sen söylemelisin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "itiraf-yol",
+            "remember": "itiraf",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Söyleme, ama zararını öde.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sessiz-yol",
+            "remember": "sessiz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bunu biraz düşün.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sira-karar",
+      "dialogue": "Düşünüyorum. Gündüz çalışırken unutuyorum, gece yatınca aklıma geliyor. Marta’nın unu benim yüzümden geç kaldı ve o bunu bilmiyor.",
+      "choices": [
+        {
+          "text": "Bunu Marta’ya sen söylemelisin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "itiraf-yol",
+            "remember": "itiraf",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Söyleme, ama zararını öde.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sessiz-yol",
+            "remember": "sessiz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "itiraf-yol",
+      "dialogue": "Yüzüne söylemek zor olacak ama haklısın. Yarın sabah fırına giderim. Yanıma bir sepet erik alayım, en azından elim boş gitmesin.",
+      "choices": [
+        {
+          "text": "İyi düşünmüşsün.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sessiz-yol",
+      "dialogue": "İlk hasattan bir çuval ayırıp gece kapısına bırakırım. Kimin bıraktığını sorarsa bilmediğimi söylerim. Yüzüne bakabilirsem tabii.",
+      "choices": [
+        {
+          "text": "Hiç yoktan iyidir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "itiraf-sonuc",
+      "dialogue": "Marta’ya söyledim. Önce uzun süre sustu, sonra eriklerden yedi. “Bir gün kaybettirdin, dokuz gün un taşıyacaksın,” dedi. Pazarlık ettim, yine dokuz günde kaldık. İçim hafifledi.",
+      "choices": [
+        {
+          "text": "Unundan bir haber var mı?",
+          "when": [
+            "flour:active"
+          ],
+          "check": null,
+          "success": {
+            "next": "itiraf-bekle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yani barıştınız.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "baris",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hasat ne durumda?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "itiraf-bekle",
+      "dialogue": "Henüz yok. Marta kapıya bakıyor, ben de ona bakıyorum. Araba gelince un taşımaya başlayacağım.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "baris",
+      "dialogue": "Barıştık sayılır. Sabahları selam veriyor, ben de hakkında konuşan olursa susturuyorum. Yaptığımı unutmaz ama bana bir daha güvenmeye başladı.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sessiz-sonuc",
+      "dialogue": "Çuvalı ayırdım, bu gece kapısına bırakacağım. Ne diyeceğimi aynanın karşısında çalıştım. Yalan söylemeyi beceremiyorum, komşu bile yüzüme bakıp hasta mısın diye sordu.",
+      "choices": [
+        {
+          "text": "Hâlâ doğrusunu söyleyebilirsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "itiraf-yol",
+            "remember": "itiraf",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hasat ne durumda?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "acik-itiraf",
+      "dialogue": "Marta’ya her şeyi anlattım. Ceza olarak dokuz gün un taşıyacağım. Bugün ilk gündü, çuvalı yolda düşürdüm. “Bu sayılmaz,” dedi. Yani önümde hâlâ dokuz gün var.",
+      "choices": [
+        {
+          "text": "Yarın dikkat edersin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yani barıştınız.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "baris",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "acik-sessiz",
+      "dialogue": "Fırın yandı, ben de çuvalı kapısına bıraktım. Tam o sırada kapıyı açtı. Yüzüme baktı, çuvalı aldı ve teşekkür etti. Bir şey anladı mı, bilmiyorum.",
+      "choices": [
+        {
+          "text": "Sorarsa doğrusunu söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "itiraf-yol",
+            "remember": "itiraf",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Teşekkür etmesi iyi olmuş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapali-itiraf",
+      "dialogue": "Fırın kapandı. Marta’ya sırasını değiştirdiğimi söyledim. Bağırmadı. Elime bir iğne verdi, “Otur, çuval dik,” dedi. Bağırsaydı daha kolay olurdu.",
+      "choices": [
+        {
+          "text": "Yine de söylemen doğruydu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapali-agir",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hasat ne durumda?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapali-agir",
+      "dialogue": "Evet. İlk hasattan ona tohumluk ayırdım. Gelecek yıl kendi buğdayını eker, unu için kimsenin yolunu beklemez.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapali-sessiz",
+      "dialogue": "Ona bir çuval ayırmıştım. Fırın kapanınca götüremedim. Üç gece kapısına kadar gittim, üçünde de geri döndüm. Kapalı fırına buğday bırakmak alay etmek gibi geldi.",
+      "choices": [
+        {
+          "text": "Gece bırakma. Gündüz git, konuş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "itiraf-yol",
+            "remember": "itiraf",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kolay değil.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-kapali",
+      "dialogue": "Duydun mu? Marta’nın fırını kapanmış. Bana neden öyle bakıyorsun?",
+      "choices": [
+        {
+          "text": "Öyle bakmıyordum. Bakmalı mıyım?",
+          "when": [
+            "!memory:sira-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "emine-soru",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sıra tahtasını biliyorum, Tilda.",
+          "when": [
+            "memory:sira-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "sira-karar",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sana bakmıyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-acik",
+      "dialogue": "Un gelmiş, fırın yanıyor! Çok şükür. Yani… köy için sevindim. Çuvalların hepsi tam mıymış?",
+      "choices": [
+        {
+          "text": "Neden bu kadar rahatladın?",
+          "when": [
+            "!memory:sira-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "emine-soru",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Artık Marta’ya söyleyebilirsin.",
+          "when": [
+            "memory:sira-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "sira-karar",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Git, sıcak bir somun al.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

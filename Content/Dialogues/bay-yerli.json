@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "npcId": "bay-yerli",
+  "entries": [
+    {
+      "node": "ana-biliyor",
+      "when": [
+        "memory:nazliya-soyle"
+      ]
+    },
+    {
+      "node": "harf-duzeldi",
+      "when": [
+        "memory:harfi-duzelt"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. O taşa yaslanma, boyası yaş. Ben Rhogar. Denizde kaybolanların adını taşa kazırım.",
+      "choices": [
+        {
+          "text": "Bazı taşlar neden boş?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bos",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kıyıdaki çorba kâsesi kimin?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kase",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Boyayı görmemişim, sağ ol.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Hoş geldin. Bugün kazılacak ad yok. En sevdiğim günler bunlar.",
+      "choices": [
+        {
+          "text": "Fener bu gece kısılacak mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "fener",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şu köşedeki taşa hiç bakmıyorsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "levha",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "bos",
+      "dialogue": "Denizde bulunup da kim olduğu bilinmeyenlerin. Bir gün biri gelip, “Bu benim yakınım,” derse adını yazarım. O güne kadar taşlarını ben silerim.",
+      "choices": [
+        {
+          "text": "Şu köşedeki taşa hiç bakmıyorsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "levha",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kase",
+      "dialogue": "Denizcilerin âdeti. Her gemide bir kişilik fazla çorba konur, belki denizden biri çıkar diye. Bir kez gerçekten çıktı. İki gün suda kalmış, çorbayı görünce ağlamış. O günden beri hiç atlamazlar.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "fener",
+      "dialogue": "Taşa bir ad kazıdığımda fener üç kez kısılır. Bütün koy, birini kaybettiğimizi böyle öğrenir. Burada ölüm saklanmaz. Yanlış da saklanmaz… saklanmamalı.",
+      "choices": [
+        {
+          "text": "Sakladığın bir yanlış mı var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "levha",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "levha",
+      "dialogue": "O taş Seril’in. Thessa Ana’nın oğluydu. Her cuma gelir, elini adın üstüne koyar, bana da ördüğü bir şeyi getirir. Hepsi biraz dar oluyor.",
+      "choices": [
+        {
+          "text": "Adını söylerken durdun. Gerçekten Seril mi?",
+          "when": [
+            "!memory:harf-sirri",
+            "!memory:harf-soruldu"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 12
+          },
+          "success": {
+            "next": "harf",
+            "remember": "harf-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "harf-kacti",
+            "remember": "harf-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Adını bir daha söyler misin?",
+          "when": [
+            "!memory:harf-sirri",
+            "!memory:harf-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "harf-kacti",
+            "remember": "harf-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kayıp listesinde Serim yazıyor.",
+          "when": [
+            "memory:harf-soruldu",
+            "!memory:harf-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "harf",
+            "remember": "harf-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "O harfi düzelttin mi?",
+          "when": [
+            "memory:harf-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İnce düşünceliymiş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "harf-kacti",
+      "dialogue": "Seril. Evet, Seril. Doğru yazdım. Keskim nerede? Elimdeymiş. Kusura bakma, işime dönmem gerek.",
+      "choices": [
+        {
+          "text": "Kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "harf",
+      "dialogue": "Adı Serim. Son harfi yanlış kazıdım. Fark ettiğimde fener kısılmış, herkes duymuştu. Thessa Ana taşı öptü. Okuma bilmiyor, bu yüzden anlamadı. Her cuma yanlış adın üstüne elini koyuyor ve ben susuyorum.",
+      "choices": [
+        {
+          "text": "Ona söyle. Harfi birlikte düzeltin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "nazliya-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Harfi düzelt. Soran olursa hatanı anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "duzelt-yol",
+            "remember": "harfi-duzelt",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ağır bir yük bu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Hâlâ duruyor. Dün Thessa Ana gelince elimle harfi kapattım. “Üşüdün mü?” diye sordu. Şimdi bana eldiven örüyor. Bunu daha fazla sürdüremem.",
+      "choices": [
+        {
+          "text": "Ona söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "nazliya-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Harfi düzelt.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "duzelt-yol",
+            "remember": "harfi-duzelt",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "soyle-yol",
+      "dialogue": "Cuma günü, daha oturmadan söyleyeceğim. Getirdiği eldiveni alırsam söyleyemem. Bana kızarsa hakkıdır.",
+      "choices": [
+        {
+          "text": "Bekletme.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "duzelt-yol",
+      "dialogue": "Son harfi yeniden kazırım. Fener yine kısılacak ve herkes biri öldü sanacak. Kapıda durup, “Kimse ölmedi, bir yanlışımı düzelttim,” diyeceğim.",
+      "choices": [
+        {
+          "text": "Bu da cesaret ister.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ana-biliyor",
+      "dialogue": "Söyledim. Elimi alıp harfin üstünde gezdirdi. “Biliyordum,” dedi. “Oğlumun adını parmağım tanır. Sen üzülme diye sustum.” Harfi birlikte düzelttik.",
+      "choices": [
+        {
+          "text": "Sana hâlâ örgü getiriyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "orgu",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İyi ki söyledin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "harf-duzeldi",
+      "dialogue": "Adı artık doğru, Serim. Fener kısılınca on kişi koşup geldi, hatamı hepsine anlattım. Thessa Ana taşa dokundu ve bana baktı. Bir şey sormadı. Ona açıkça söylemedim, sanırım anladı.",
+      "choices": [
+        {
+          "text": "Ona da açıkça anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "nazliya-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sana hâlâ örgü getiriyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "orgu",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "orgu",
+      "dialogue": "Getiriyor. Hâlâ dar ama bu kez ucuna adımın ilk harfini işlemiş. Bana okuttu, ters olmuş. Söyledim. İkimiz de çok güldük, sonra ikimiz de biraz ağladık.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

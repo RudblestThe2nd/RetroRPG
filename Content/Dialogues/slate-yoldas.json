@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "slate-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Aynısını yapmak zor değil, yeter ki ölçü şaşmasın. Sen beyazları say, ben mavileri. Yanlış saymayalım, birinin bir yaşı eksik çıkar.",
+      "choices": [
+        {
+          "text": "Sayıyorum.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "İki aile de geldi ama kimse kopyayı seçmek istemedi. Sonunda iki tahtayı yan yana koyup çiziklerin hikâyesini anlattılar. Giderken hangisinin asıl olduğunu unuttular.",
+      "choices": [
+        {
+          "text": "Kapı kenarını kim yollamıştı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çizikler neden iki renkti?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Durakta her gün karşılaşıyorlar zaten. Çocuklar da orada buluşur. Zorka’dan izin alayım, durak onun.",
+      "choices": [
+        {
+          "text": "Zorka itiraz etmez.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Tahtayı durağa taktık. İlk gün yedi çocuk daha boyunu çizdirdi. Biri kaskını çıkarmadan ölçülmüş, ötekiler itiraz ediyor. Durak hiç bu kadar kalabalık olmamıştı.",
+      "choices": [
+        {
+          "text": "Kapı kenarını kim yollamıştı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çizikler neden iki renkti?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Çantama dokunma, ağırdır. Ben Brakka, madenler arasında posta taşırım. Bugün üç mektup ve bir kapı kenarı taşıyorum. Evet, tahtadan bir kapı kenarı.",
+      "choices": [
+        {
+          "text": "Kapı kenarını kim yolladı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Üstündeki çizikler neden iki renk?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bunu kime vereceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Aşağı galeriden bir aile yukarı taşındı. Çocuklarının boyu bu tahtaya çiziliydi, bırakmaya kıyamamışlar. Komşuları da aynı tahtayı istiyor, çünkü onların çocuğunun boyu da burada.",
+      "choices": [
+        {
+          "text": "Çizikler neden iki renk?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bunu kime vereceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Beyaz olanlar yarı ork oğlanın, mavi olanlar elf arkadaşının. Oğlan altı ayda bir karış uzuyor, öteki on yılda bir parmak. Ama son çizikleri aynı yerde. O gün boyları eşitmiş.",
+      "choices": [
+        {
+          "text": "Kapı kenarını kim yolladı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bunu kime vereceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Biri yukarıda, biri aşağıda oturuyor. İkisi de haklı, tahta ise bir tane. Kesersem iki yarım tahta olur, kimsenin işine yaramaz. Ne yapayım?",
+      "choices": [
+        {
+          "text": "Bir tahtaya aynı çizikleri çıkar, birer tane ver.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "İkisinin de geçtiği vagon durağına tak.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

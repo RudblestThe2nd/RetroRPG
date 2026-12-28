@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "amber-yerli",
+  "name": "Sabine Marr",
+  "race": "human",
+  "settlement": "amber",
+  "job": "Bakırcı",
+  "goal": "Babadan kalan ince çekici ablası Odette’le konuşmaya başlayacak kadar uzun süre elinde tutmak.",
+  "secret": "Çekicin ablasına kaldığını söyleyen kâğıt onda. On bir yıldır körüğün altında saklıyor.",
+  "voice": "Sözünün arasına çekiç vuruşu koyar, “Tak” der. Öfkelenince fiyat söyler.",
+  "knowledge": "Su saatlerini, çarşıyı ve kâselerin kimden kime geçtiğini bilir. Divanın mühürlü deposunda ne olduğunu bilmez, kokusunu bilir. Vahanın görevlerinde kimin haklı çıktığını söylemez.",
+  "sources": [
+    "SettlementCustom.cs amber",
+    "SettlementDrawings.cs Bakırcı ve Havuz pazarı",
+    "Halklar belgesi, İnsanlar",
+    "Adı, ablası Odette ve çekiç öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "salt-yerli",
+      "name": "Vashar Sekizyol",
+      "note": "Tuz kâselerini kalaylatır, ödemeyi hep hikâyeyle başlatır."
+    },
+    {
+      "npcId": "aqueduct-yerli",
+      "name": "Dorna Suyolu",
+      "note": "Suyun saatini ondan öğrenir. İkisi de ötekinin borcunu daha büyük bilir."
+    },
+    {
+      "npcId": null,
+      "name": "Odette",
+      "note": "Ablası. İki kapı ötede oturur, on bir yıldır su başında aynı saatte buluşup susarlar."
+    }
+  ]
+}

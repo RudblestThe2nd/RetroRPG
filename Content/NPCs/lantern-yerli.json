@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "lantern-yerli",
+  "name": "Brindle Zemberek",
+  "race": "gnome",
+  "settlement": "lantern",
+  "job": "Oyuncakçı",
+  "goal": "Tilly adlı çocuğa kırık oyuncağın ardına saklanmadan “yarın yine gel” diyebilmek.",
+  "secret": "Tilly’nin tahta kuşuna her onarımda bilerek zayıf bir diş takıyor. Kuş bozulmazsa çocuğun gelmeyeceğinden korkuyor.",
+  "voice": "Kurmalı oyuncak gibi başlar hızlı, sonda yavaşlar. Lafını bitiremeyince kendi ensesini kurar gibi yapar.",
+  "knowledge": "Çarkları, atölyeyi ve çocukların kırma gerekçelerini bilir. Madenin ışık kesintisini yaşadı, kimin sorumlu çıkacağını söylemez. Mekharis sınavını bir kere verdi, iki kere kaldı.",
+  "sources": [
+    "SettlementCustom.cs lantern",
+    "RegionalDetails.cs 08-07",
+    "Halklar belgesi, Gnomlar · Köprünün öbür ucundaki adam",
+    "Adı, halkı ve Tilly öneridir. Nixie ve Fennik’in yerine geçmez."
+  ],
+  "relationships": [
+    {
+      "npcId": "tuccar",
+      "name": "Tovin Çeyrek",
+      "note": "Yeğeni. Çizim yollar, Brindle hepsinin altına ikinci adı yazmadan önce kırmayı dener."
+    },
+    {
+      "npcId": "slate-yerli",
+      "name": "Zorka Taşomuz",
+      "note": "Fren yayı müşterisi. Yolladığı kuşlardan şikâyet eder, geri göndermez."
+    },
+    {
+      "npcId": null,
+      "name": "Tilly",
+      "note": "Madenci kızı. Aynı tahta kuşu her hafta kırık getirir."
+    }
+  ]
+}

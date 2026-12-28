@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "tuccar",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Kiralık odasında defteriyle uyur"
+        },
+        {
+          "from": 6,
+          "to": 11,
+          "place": "07-02",
+          "activity": "Ambarı açar, terazinin vidasını siler"
+        },
+        {
+          "from": 11,
+          "to": 18,
+          "place": "market",
+          "activity": "Tezgâhta satış yapar, her malı iki kere tartar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Vark’a kapı kataloğu gösterir"
+        }
+      ]
+    }
+  ]
+}

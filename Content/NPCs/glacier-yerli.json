@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "glacier-yerli",
+  "name": "Kethri Ruhan",
+  "race": "githyanki",
+  "settlement": "glacier",
+  "job": "Yol süpürücüsü",
+  "goal": "Sesini geri kazanıp kafilesine verdiği emanet adı kendi ağzıyla teslim etmek.",
+  "secret": "Siste yerine “burada” diyen sesi duydu. Bağırmaya çalıştı, sesi çıkmadı. Bunu manastırda kimseye anlatmadı.",
+  "voice": "Sesi kısık çıkar, bu yüzden az ve seçerek konuşur. Kalanını süpürge sapıyla tıklar.",
+  "knowledge": "Geçidi, manastırın avlusunu ve kafile sayım âdetini bilir. Zarek’in yaşadığını, nerede olduğunu ya da kendisini aradığını bilmez. Kael’in mektuplarını ve kuledeki işin sonucunu varsaymaz.",
+  "sources": [
+    "SettlementCustom.cs glacier",
+    "RegionalDetails.cs 08-03",
+    "Halklar belgesi, Githyankiler · Dönüşte verilen adlar",
+    "Adı, halkı ve kafile kazası öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "yolcu",
+      "name": "Zarek Zerha",
+      "note": "Sayımda onun yerine cevap veren kılavuz. Kethri onun adını emanet taşıyor."
+    },
+    {
+      "npcId": "frost-yerli",
+      "name": "Borga Taşyolu",
+      "note": "Geçidin taş işaretlerini diken usta. Kethri’nin sağ olduğunu bilmiyor."
+    },
+    {
+      "npcId": null,
+      "name": "Bram",
+      "note": "Fırıncı. Sabah ekmeğini kapıya bırakır, iki kere tıklar."
+    }
+  ]
+}

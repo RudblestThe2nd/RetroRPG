@@ -8,8 +8,8 @@ public sealed record CinematicSequence(string Id, IReadOnlyList<string> Frames, 
 // İki hikâye manifestini okur. Ana hikâye manifesti "directory", final boss manifesti "folder" alanını kullanır.
 public sealed class CinematicLibrary
 {
-    public const string MainStoryManifest = "assets/final-production-v6/story/cinematics/main-story/manifest.json";
-    public const string FinalBossManifest = "assets/final-production-v6/story/cinematics/final-boss/manifest.json";
+    public const string MainStoryManifest = "assets/final-production-v6/story/cinematics/main-story/pixel/manifest.json";
+    public const string FinalBossManifest = "assets/final-production-v6/story/cinematics/final-boss/pixel/manifest.json";
     private const int DefaultFps = 1;
 
     private readonly Dictionary<string, CinematicSequence> _sequences;

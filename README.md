@@ -4,7 +4,7 @@ C# / .NET 9 WinForms ile geliştirilen, sade sınıf kalıtımı ve d20 tabanlı
 Oyun tam ekranda açılır. Harita ekran genişliğini kullanır. Diğer ekranlar 800×800 mantıksal pikselden
 piksel kenarları korunarak ölçeklenir. `Ctrl + / -` pencere boyutunu, `F11` tam ekranı değiştirir.
 
-Batı, merkez ve doğu tek parşömen üzerinde 45×12 tıklanabilir hex oluşturur. Sağ fare tuşuyla haritayı sürükleyebilir, hedef seçip rotayı onaylayabilirsin.
+Batı, merkez, doğu ve güney kıyısındaki yollar tek parşömen üzerinde birleşir. Sağ tuşla haritayı sürükle. Bir patikaya tıklarsan piyon hemen en kısa yoldan yürür. Önce rotayı görmek için yer adına tıkla veya Shift tuşunu basılı tutarak patikayı seç. Enter ile onayla, Esc ile vazgeç. H yer adlarını açıp kapatır.
 
 Karakterler savaşlardan XP kazanır, 10. seviyeye kadar gelişir ve seçilen 24 alt sınıfın her biri
 kendine özgü saldırı, iyileştirme veya koruma gücü kullanır. Sınıf gücü uzun dinlenmede yenilenir.
@@ -44,11 +44,15 @@ Kodun nereden okunacağı için [README-CODE.md](README-CODE.md), geliştirme ku
 .NET 9 SDK (Windows). Oyun açılırken asset klasörlerini depo kökünde arar; exe başka bir yerden
 çalıştırılacaksa `RETRO_RPG_ASSET_ROOT` ortam değişkeni depo kökünü göstermelidir.
 
-Tek dosyalık exe üretmek için:
+## Masaüstü sürümü
+
+Codex ve Claude aynı çalışma kopyasından güncelleme yapar. Kullanıcı masaüstündeki oyunu güncellemek istediğinde proje kökünde PowerShell ile çalıştırın.
 
 ```powershell
-dotnet publish src/RetroRpg.Game/RetroRpg.Game.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugType=none -o dist
+.\tools\Update-Desktop.ps1
 ```
+
+Tek hedef `dist\RetroRpg.Game.exe`, ana kısayol **Kader Yolları**. Betik güncel kaynağı derler, Son Vardiya ve yaralanma ekranlarını sınar, önceki sürümü ve kısayolları yedekler. EXE, iki DLL ve eşlik eden dosyaları birlikte günceller. Eski test kısayolları varsa aynı hedefe bağlar. Yeni test kısayolu oluşturmayın. QA çıktısını ve OpeningTest klasörünü masaüstü sürümü olarak kullanmayın. Kayıtlar `qa\oyuncu-testi` altında kalır. Denetimler için ayrı klasör kullanın. Diğer ajanın henüz commit etmediği değişiklikleri koruyun.
 
 ## Önemli kural
 

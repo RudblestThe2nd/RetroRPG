@@ -1,0 +1,3029 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "living-salt-caravan-late",
+      "kind": "supplyShortage",
+      "title": "Tuz kervanı gecikti",
+      "settlementKeys": [
+        "reeds",
+        "port"
+      ],
+      "stackGroup": "food-supply",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 4
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 20
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 720,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:reeds-smokehouse",
+            "oneOf": [
+              "built"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "rumor",
+          "afterHours": 0,
+          "text": "Tuz Yolu’ndan beklenen kervan görünmedi.",
+          "effects": [
+            {
+              "id": "rumor-start-news",
+              "type": "startNews",
+              "newsId": "living-news-salt-late",
+              "onlyRun": 1
+            },
+            {
+              "id": "rumor-start-news-2",
+              "type": "startNews",
+              "newsId": "living-news-salt-late-again",
+              "onlyRun": 2
+            }
+          ]
+        },
+        {
+          "id": "shortage",
+          "afterHours": 72,
+          "text": "Tuz bitti. Yiyecek pahalandı.",
+          "effects": [
+            {
+              "id": "shortage-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "reeds",
+                "port"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "shortage-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "reeds"
+              ],
+              "priceCategory": "food",
+              "level": "scarce",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "delivered",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Kervan yetişti.",
+          "effects": [
+            {
+              "id": "delivered-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "food",
+              "percent": -25,
+              "durationHours": 120
+            }
+          ]
+        },
+        {
+          "id": "substituted",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Sazlık tuzsuz idare etmeyi öğrendi.",
+          "effects": []
+        },
+        {
+          "id": "recovered",
+          "cause": "time",
+          "afterHours": 336,
+          "text": "Geciken kervan kendi geldi.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-unsalted-fish"
+      ]
+    },
+    {
+      "id": "living-garrison-iron-order",
+      "kind": "demandSurge",
+      "title": "Kışla bütün demiri istiyor",
+      "settlementKeys": [
+        "citadel",
+        "windmill"
+      ],
+      "stackGroup": "iron",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 5
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 12
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 960,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:iron-split",
+            "oneOf": [
+              "shared"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "order",
+          "afterHours": 0,
+          "text": "Kışla iki aylık demiri bir günde yazdırdı.",
+          "effects": [
+            {
+              "id": "order-start-news",
+              "type": "startNews",
+              "newsId": "living-news-iron-order",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "scarce",
+          "afterHours": 48,
+          "text": "Demir ocaklarında sivil siparişler sıraya girdi.",
+          "effects": [
+            {
+              "id": "scarce-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "citadel",
+                "windmill"
+              ],
+              "priceCategory": "weapons",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "scarce-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "citadel",
+                "windmill"
+              ],
+              "priceCategory": "armor",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "scarce-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "weapons",
+              "level": "scarce",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "shared",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Demir ikiye ayrıldı. Ocaklar aynı gün çalışıyor.",
+          "effects": []
+        },
+        {
+          "id": "filled",
+          "cause": "time",
+          "afterHours": 432,
+          "text": "Kışlanın siparişi doldu.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-whose-iron"
+      ]
+    },
+    {
+      "id": "living-thin-bowl-flood",
+      "kind": "surplus",
+      "title": "İnce tabanlı kâseler",
+      "settlementKeys": [
+        "amber",
+        "salt"
+      ],
+      "stackGroup": "metal-goods",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 12
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 840,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:bowl-mark",
+            "oneOf": [
+              "used"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "arrival",
+          "afterHours": 0,
+          "text": "Kervanlar yarı fiyatına kâse ve kap indirdi.",
+          "effects": [
+            {
+              "id": "arrival-start-news",
+              "type": "startNews",
+              "newsId": "living-news-thin-bowls",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "glut",
+          "afterHours": 36,
+          "text": "Ucuz mal çarşıyı doldurdu.",
+          "effects": [
+            {
+              "id": "glut-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "amber",
+                "salt"
+              ],
+              "priceCategory": "tools",
+              "percent": -25,
+              "durationHours": null
+            },
+            {
+              "id": "glut-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "amber"
+              ],
+              "priceCategory": "tools",
+              "level": "plenty",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "marked",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Sağlam kap artık tabanından tanınıyor.",
+          "effects": []
+        },
+        {
+          "id": "sold-out",
+          "cause": "time",
+          "afterHours": 300,
+          "text": "Ucuz kâseler bitti. Bir kısmı ilk çorbada.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-thin-bowls"
+      ]
+    },
+    {
+      "id": "living-bitter-root-blight",
+      "kind": "supplyShortage",
+      "title": "Acı kök azaldı",
+      "settlementKeys": [
+        "roots"
+      ],
+      "stackGroup": "healing-goods",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 5
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 12
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 900,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:bitter-root",
+            "oneOf": [
+              "garden"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "wilt",
+          "afterHours": 0,
+          "text": "Köprü ayağındaki acı kökler sarardı.",
+          "effects": [
+            {
+              "id": "wilt-start-news",
+              "type": "startNews",
+              "newsId": "living-news-bitter-root",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "dear",
+          "afterHours": 48,
+          "text": "Panzehir pahalandı.",
+          "effects": [
+            {
+              "id": "dear-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "roots"
+              ],
+              "priceCategory": "medicine",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "dear-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "roots"
+              ],
+              "priceCategory": "medicine",
+              "level": "scarce",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "replanted",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Yeni kökler köprüden uzakta tuttu.",
+          "effects": []
+        },
+        {
+          "id": "regrown",
+          "cause": "time",
+          "afterHours": 360,
+          "text": "Yağmur geldi, kökler kendini topladı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-bitter-root"
+      ]
+    },
+    {
+      "id": "living-lamp-oil-short",
+      "kind": "supplyShortage",
+      "title": "Fener yağı yetmiyor",
+      "settlementKeys": [
+        "bay",
+        "port"
+      ],
+      "stackGroup": "lamp-goods",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 5
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 12
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 840,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:bay-oil",
+            "oneOf": [
+              "rota"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "low",
+          "afterHours": 0,
+          "text": "Fener Koyu’nda yağ fıçısının dibi göründü.",
+          "effects": [
+            {
+              "id": "low-start-news",
+              "type": "startNews",
+              "newsId": "living-news-lamp-oil",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "dim",
+          "afterHours": 48,
+          "text": "Limanda meşale ve kandil pahalandı.",
+          "effects": [
+            {
+              "id": "dim-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "tools",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "dim-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "tools",
+              "level": "scarce",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "shared",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Evler ve fener yağı sırayla yakıyor.",
+          "effects": []
+        },
+        {
+          "id": "shipped",
+          "cause": "time",
+          "afterHours": 336,
+          "text": "Yağ gemisi iki limanı dolaşıp geldi.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-lantern-oil"
+      ]
+    },
+    {
+      "id": "living-early-frost",
+      "kind": "hazard",
+      "title": "Erken don",
+      "settlementKeys": [
+        "windmill",
+        "frost"
+      ],
+      "stackGroup": "harvest",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 8
+          }
+        ],
+        "chancePercentPerDay": 6
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1200,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "frost",
+          "afterHours": 0,
+          "text": "Ovada su kovaları gece dondu.",
+          "effects": [
+            {
+              "id": "frost-start-news",
+              "type": "startNews",
+              "newsId": "living-news-early-frost",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "loss",
+          "afterHours": 72,
+          "text": "Geç kalan başak yandı. Azık pahalandı.",
+          "effects": [
+            {
+              "id": "loss-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "thaw",
+          "cause": "time",
+          "afterHours": 264,
+          "text": "Hava yumuşadı, ambarlar yeniden açıldı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-pilgrim-week",
+      "kind": "demandSurge",
+      "title": "Hacı haftası",
+      "settlementKeys": [
+        "greenford",
+        "citadel"
+      ],
+      "stackGroup": "travellers",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 7
+          }
+        ],
+        "chancePercentPerDay": 8
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1000,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "arrive",
+          "afterHours": 0,
+          "text": "Yollar hacı kafileleriyle doldu.",
+          "effects": [
+            {
+              "id": "arrive-start-news",
+              "type": "startNews",
+              "newsId": "living-news-pilgrims",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "full",
+          "afterHours": 24,
+          "text": "Hanlarda döşek kalmadı.",
+          "effects": [
+            {
+              "id": "full-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "greenford",
+                "citadel"
+              ],
+              "priceCategory": "lodging",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "leave",
+          "cause": "time",
+          "afterHours": 168,
+          "text": "Son kafile sabah erkenden ayrıldı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-eel-run",
+      "kind": "surplus",
+      "title": "Yılan balığı akını",
+      "settlementKeys": [
+        "reeds",
+        "roots"
+      ],
+      "stackGroup": "catch",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          }
+        ],
+        "chancePercentPerDay": 9
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 900,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "run",
+          "afterHours": 0,
+          "text": "Bentlerde sepetler kendiliğinden doluyor.",
+          "effects": [
+            {
+              "id": "run-start-news",
+              "type": "startNews",
+              "newsId": "living-news-eel-run",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "cheap",
+          "afterHours": 24,
+          "text": "Balık ucuzladı, azık da onunla indi.",
+          "effects": [
+            {
+              "id": "cheap-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "reeds",
+                "roots"
+              ],
+              "priceCategory": "food",
+              "percent": -25,
+              "durationHours": null
+            },
+            {
+              "id": "cheap-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "reeds"
+              ],
+              "priceCategory": "food",
+              "level": "plenty",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "over",
+          "cause": "time",
+          "afterHours": 192,
+          "text": "Akın bitti. Sepetler yine beklemeye başladı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-birch-weddings",
+      "kind": "demandSurge",
+      "title": "Akhuş düğünleri",
+      "settlementKeys": [
+        "birch"
+      ],
+      "stackGroup": "festivity",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 9
+          }
+        ],
+        "chancePercentPerDay": 8
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1100,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "guests",
+          "afterHours": 0,
+          "text": "Akhuş’ta aynı haftaya üç düğün düştü.",
+          "effects": [
+            {
+              "id": "guests-start-news",
+              "type": "startNews",
+              "newsId": "living-news-weddings",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "tables",
+          "afterHours": 24,
+          "text": "Sofralar yolu geçti. Oda ve azık pahalandı.",
+          "effects": [
+            {
+              "id": "tables-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "birch"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "tables-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "birch"
+              ],
+              "priceCategory": "lodging",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "done",
+          "cause": "time",
+          "afterHours": 144,
+          "text": "Masalar toplandı. Bir damat hâlâ aranıyor.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-silent-mill-queue",
+      "kind": "supplyShortage",
+      "title": "Çark sessizken",
+      "settlementKeys": [
+        "roots",
+        "reeds",
+        "weir"
+      ],
+      "stackGroup": "flour",
+      "start": {
+        "when": [
+          {
+            "kind": "storyFlag",
+            "key": "bell:closed"
+          }
+        ],
+        "chancePercentPerDay": 40
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:weir-wheel",
+            "oneOf": [
+              "turning",
+              "shared"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "carts",
+          "afterHours": 0,
+          "text": "Alden’in çarkı durunca un arabaları uzağa gidiyor.",
+          "effects": [
+            {
+              "id": "carts-start-news",
+              "type": "startNews",
+              "newsId": "living-news-mill-queue",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "dear",
+          "afterHours": 72,
+          "text": "Uzaktan gelen un azığı pahalandırdı.",
+          "effects": [
+            {
+              "id": "dear-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "roots",
+                "reeds"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "turning",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Bentte bir çark yeniden dönüyor.",
+          "effects": []
+        },
+        {
+          "id": "detour",
+          "cause": "time",
+          "afterHours": 600,
+          "text": "Arabacılar yeni yola alıştı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-idle-wheel"
+      ]
+    },
+    {
+      "id": "living-port-tariff",
+      "kind": "tradeBlock",
+      "title": "Liman harcı arttı",
+      "settlementKeys": [
+        "port",
+        "salt"
+      ],
+      "stackGroup": "port-trade",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 10
+          },
+          {
+            "kind": "chapter",
+            "min": 2
+          }
+        ],
+        "chancePercentPerDay": 10
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1000,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:road-map",
+            "oneOf": [
+              "agreed"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "notice",
+          "afterHours": 0,
+          "text": "Liman, Tuz Yolu’ndan gelen yüke ikinci bir harç yazdı.",
+          "effects": [
+            {
+              "id": "notice-start-news",
+              "type": "startNews",
+              "newsId": "living-news-tariff",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "slow",
+          "afterHours": 60,
+          "text": "Kervanlar limanın dışında bekliyor.",
+          "effects": [
+            {
+              "id": "slow-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port",
+                "salt"
+              ],
+              "priceCategory": "tools",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "slow-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "armor",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "agreed",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "İki şehir aynı haritaya baktı.",
+          "effects": []
+        },
+        {
+          "id": "dropped",
+          "cause": "time",
+          "afterHours": 480,
+          "text": "Depolar boşalınca harç sessizce kalktı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-two-maps"
+      ]
+    },
+    {
+      "id": "living-double-toll",
+      "kind": "tradeBlock",
+      "title": "Aynı köprüye iki gişe",
+      "settlementKeys": [
+        "roots"
+      ],
+      "stackGroup": "bridge-trade",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 10
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 900,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:root-toll",
+            "oneOf": [
+              "single"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "booths",
+          "afterHours": 0,
+          "text": "Köprünün iki ucunda iki ayrı ücret alınıyor.",
+          "effects": [
+            {
+              "id": "booths-start-news",
+              "type": "startNews",
+              "newsId": "living-news-double-toll",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "dear",
+          "afterHours": 48,
+          "text": "Arabacılar iki ücreti de mala yazdı.",
+          "effects": [
+            {
+              "id": "dear-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "roots"
+              ],
+              "priceCategory": "tools",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "dear-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "roots"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "single",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Köprüde tek gişe kaldı.",
+          "effects": []
+        },
+        {
+          "id": "tired",
+          "cause": "time",
+          "afterHours": 420,
+          "text": "Gişeciler yorulunca biri akşamları kapatmaya başladı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-two-tollbooths"
+      ]
+    },
+    {
+      "id": "living-fever-week",
+      "kind": "demandSurge",
+      "title": "Kıyı ateşi",
+      "settlementKeys": [
+        "port",
+        "reeds"
+      ],
+      "stackGroup": "healing-goods",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 9
+          },
+          {
+            "kind": "chapter",
+            "min": 2
+          }
+        ],
+        "chancePercentPerDay": 9
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 960,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:orchid",
+            "oneOf": [
+              "harvest"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "first",
+          "afterHours": 0,
+          "text": "Limanda üç gemici aynı gün ateşlendi.",
+          "effects": [
+            {
+              "id": "first-start-news",
+              "type": "startNews",
+              "newsId": "living-news-fever",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "spread",
+          "afterHours": 48,
+          "text": "İlaç rafları boşalıyor.",
+          "effects": [
+            {
+              "id": "spread-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port",
+                "reeds"
+              ],
+              "priceCategory": "medicine",
+              "percent": 50,
+              "durationHours": null
+            },
+            {
+              "id": "spread-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "medicine",
+              "level": "scarce",
+              "durationHours": null
+            }
+          ]
+        },
+        {
+          "id": "ebb",
+          "afterHours": 192,
+          "text": "Yeni hasta gelmiyor ama raflar hâlâ zayıf.",
+          "effects": []
+        }
+      ],
+      "endings": [
+        {
+          "id": "treated",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "İlaç yetişti, sokak yine gürültülü.",
+          "effects": []
+        },
+        {
+          "id": "passed",
+          "cause": "time",
+          "afterHours": 480,
+          "text": "Ateş mevsimiyle birlikte geçti.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-once-a-year-bloom"
+      ]
+    },
+    {
+      "id": "living-sandstorm-week",
+      "kind": "hazard",
+      "title": "Yedi günlük kum",
+      "settlementKeys": [
+        "amber",
+        "salt",
+        "aqueduct"
+      ],
+      "stackGroup": "desert-road",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 7
+          }
+        ],
+        "chancePercentPerDay": 8
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 900,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "wall",
+          "afterHours": 0,
+          "text": "Ufukta kum duvarı göründü.",
+          "effects": [
+            {
+              "id": "wall-start-news",
+              "type": "startNews",
+              "newsId": "living-news-sandstorm",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "shut",
+          "afterHours": 24,
+          "text": "Kervanlar avludan çıkamıyor.",
+          "effects": [
+            {
+              "id": "shut-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "amber",
+                "salt"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "shut-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "salt"
+              ],
+              "priceCategory": "lodging",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "clear",
+          "cause": "time",
+          "afterHours": 168,
+          "text": "Hava açıldı. Herkes kapısını kürekle buldu.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-bottle-shortage",
+      "kind": "supplyShortage",
+      "title": "Şişe yok, ilaç var",
+      "settlementKeys": [
+        "ash",
+        "greenford"
+      ],
+      "stackGroup": "healing-goods",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 8
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 8
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1000,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "kiln",
+          "afterHours": 0,
+          "text": "Kül Yaylası’nda bir cam fırını soğudu.",
+          "effects": [
+            {
+              "id": "kiln-start-news",
+              "type": "startNews",
+              "newsId": "living-news-bottles",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "short",
+          "afterHours": 96,
+          "text": "Şişe bulunamayınca iksir pahalandı.",
+          "effects": [
+            {
+              "id": "short-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "greenford"
+              ],
+              "priceCategory": "medicine",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "short-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "greenford"
+              ],
+              "priceCategory": "medicine",
+              "level": "scarce",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "relit",
+          "cause": "time",
+          "afterHours": 384,
+          "text": "Fırın yeniden yandı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-miners-payday",
+      "kind": "demandSurge",
+      "title": "Üç aylık birden",
+      "settlementKeys": [
+        "slate",
+        "greenford"
+      ],
+      "stackGroup": "travellers",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 9
+          }
+        ],
+        "chancePercentPerDay": 8
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1100,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:drakmor-contract",
+            "oneOf": [
+              "signed"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "wages",
+          "afterHours": 0,
+          "text": "Arduvaz’da üç aylık ücret aynı gün ödendi.",
+          "effects": [
+            {
+              "id": "wages-start-news",
+              "type": "startNews",
+              "newsId": "living-news-payday",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "spend",
+          "afterHours": 60,
+          "text": "Madenciler hanlara ve pazara indi.",
+          "effects": [
+            {
+              "id": "spend-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "greenford"
+              ],
+              "priceCategory": "lodging",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "spend-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "greenford"
+              ],
+              "priceCategory": "tools",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "broke",
+          "cause": "time",
+          "afterHours": 192,
+          "text": "Keseler boşaldı, vagonlar doldu.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-horse-fair",
+      "kind": "demandSurge",
+      "title": "Yelhisar at pazarı",
+      "settlementKeys": [
+        "windmill"
+      ],
+      "stackGroup": "festivity",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 10
+          }
+        ],
+        "chancePercentPerDay": 8
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1200,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "gather",
+          "afterHours": 0,
+          "text": "Ovaya at sürüleri iniyor.",
+          "effects": [
+            {
+              "id": "gather-start-news",
+              "type": "startNews",
+              "newsId": "living-news-horse-fair",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "fair",
+          "afterHours": 24,
+          "text": "Pazar kuruldu. Oda pahalı, eski takım ucuz.",
+          "effects": [
+            {
+              "id": "fair-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "lodging",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "fair-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "tools",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "packed",
+          "cause": "time",
+          "afterHours": 144,
+          "text": "Son at, alıcısını beğenmeyip geri götürüldü.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-ferry-stoppage",
+      "kind": "socialTension",
+      "title": "Kayıkçılar bekliyor",
+      "settlementKeys": [
+        "port",
+        "reeds",
+        "coral"
+      ],
+      "stackGroup": "crossings",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 11
+          },
+          {
+            "kind": "chapter",
+            "min": 2
+          }
+        ],
+        "chancePercentPerDay": 8
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1000,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:tide-ledger",
+            "oneOf": [
+              "families",
+              "public"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "idle",
+          "afterHours": 0,
+          "text": "Kayıkçılar izin kuyruğuna karşı kürek bıraktı.",
+          "effects": [
+            {
+              "id": "idle-start-news",
+              "type": "startNews",
+              "newsId": "living-news-ferry-stop",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "stuck",
+          "afterHours": 36,
+          "text": "İskelelerde yük ve yolcu birikti.",
+          "effects": [
+            {
+              "id": "stuck-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port",
+                "reeds"
+              ],
+              "priceCategory": "lodging",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "stuck-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "resume",
+          "cause": "time",
+          "afterHours": 168,
+          "text": "Kuyruk kısalmadı ama kayıkçılar acıktı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-lamp-slip-copies",
+      "kind": "socialTension",
+      "title": "Aynı ışığın iki fişi",
+      "settlementKeys": [
+        "lantern",
+        "birch"
+      ],
+      "stackGroup": "lamp-goods",
+      "start": {
+        "when": [
+          {
+            "kind": "questStatus",
+            "key": "lamp-main",
+            "oneOf": [
+              "Completed"
+            ]
+          }
+        ],
+        "chancePercentPerDay": 25
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:lamp-slips",
+            "oneOf": [
+              "clean"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "copies",
+          "afterHours": 0,
+          "text": "Maden kapısında aynı numaralı iki fiş çıktı.",
+          "effects": [
+            {
+              "id": "copies-start-news",
+              "type": "startNews",
+              "newsId": "living-news-lamp-slips",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "doubt",
+          "afterHours": 72,
+          "text": "Akhuş’ta maden kandiline kimse güvenmiyor.",
+          "effects": [
+            {
+              "id": "doubt-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "birch"
+              ],
+              "priceCategory": "tools",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "clean",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Fişlerin yerine isim listesi asıldı.",
+          "effects": []
+        },
+        {
+          "id": "faded",
+          "cause": "time",
+          "afterHours": 600,
+          "text": "Sahte fişlerin mürekkebi soldu.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-false-lamp-slips"
+      ]
+    },
+    {
+      "id": "living-pass-watch",
+      "kind": "tradeBlock",
+      "title": "Geçitte kış nöbeti",
+      "settlementKeys": [
+        "frost",
+        "windmill"
+      ],
+      "stackGroup": "mountain-road",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 8
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 10
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1100,
+        "stopWhen": [
+          {
+            "kind": "anyOf",
+            "conditions": [
+              {
+                "kind": "livingFlag",
+                "key": "living:winter-pass",
+                "oneOf": [
+                  "open",
+                  "shelter"
+                ]
+              },
+              {
+                "kind": "livingFlag",
+                "key": "living:winter-shelter",
+                "oneOf": [
+                  "keeper"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "watch",
+          "afterHours": 0,
+          "text": "Ayazçam yolunda gözcüler geçiş saatini kısalttı.",
+          "effects": [
+            {
+              "id": "watch-start-news",
+              "type": "startNews",
+              "newsId": "living-news-pass-watch",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "afterHours": 60,
+          "text": "Dağdan gelen mal Yelhisar’a geç varıyor.",
+          "effects": [
+            {
+              "id": "late-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "tools",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "late-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "medicine",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "settled",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Geçidin kışlık düzeni belli oldu.",
+          "effects": []
+        },
+        {
+          "id": "melt",
+          "cause": "time",
+          "afterHours": 456,
+          "text": "Yol açıldı. Gözcüler soba başına döndü.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-unclosed-pass"
+      ]
+    },
+    {
+      "id": "living-lost-caravan-back",
+      "kind": "surplus",
+      "title": "Kayıp kervan döndü",
+      "settlementKeys": [
+        "salt",
+        "amber"
+      ],
+      "stackGroup": "desert-road",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 12
+          },
+          {
+            "kind": "worldEventEnded",
+            "eventId": "living-sandstorm-week",
+            "oneOf": [
+              "clear"
+            ]
+          }
+        ],
+        "chancePercentPerDay": 20
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "back",
+          "afterHours": 0,
+          "text": "Kumda kaybolan kervan yirmi gün sonra kapıdan girdi.",
+          "effects": [
+            {
+              "id": "back-start-news",
+              "type": "startNews",
+              "newsId": "living-news-caravan-back",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "unload",
+          "afterHours": 12,
+          "text": "Geciken yük ucuza gidiyor.",
+          "effects": [
+            {
+              "id": "unload-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "salt",
+                "amber"
+              ],
+              "priceCategory": "food",
+              "percent": -25,
+              "durationHours": null
+            },
+            {
+              "id": "unload-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "salt"
+              ],
+              "priceCategory": "tools",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "sold",
+          "cause": "time",
+          "afterHours": 168,
+          "text": "Son çuval da satıldı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-wolf-winter",
+      "kind": "hazard",
+      "title": "Kurtlar köye indi",
+      "settlementKeys": [
+        "birch",
+        "greenford"
+      ],
+      "stackGroup": "harvest",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 10
+          }
+        ],
+        "chancePercentPerDay": 7
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1100,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "tracks",
+          "afterHours": 0,
+          "text": "Ağılların çevresinde kurt izi bulundu.",
+          "effects": [
+            {
+              "id": "tracks-start-news",
+              "type": "startNews",
+              "newsId": "living-news-wolves",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "losses",
+          "afterHours": 48,
+          "text": "Sürüler içeri alındı. Et ve azık pahalandı.",
+          "effects": [
+            {
+              "id": "losses-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "birch",
+                "greenford"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "gone",
+          "cause": "time",
+          "afterHours": 240,
+          "text": "Kurtlar ormana döndü. Bir köpek onlarla gitti.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-net-cutting",
+      "kind": "socialTension",
+      "title": "Gece kesilen ağlar",
+      "settlementKeys": [
+        "reeds"
+      ],
+      "stackGroup": "catch",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 5
+          }
+        ],
+        "chancePercentPerDay": 12
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 900,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:net-truce",
+            "oneOf": [
+              "marked",
+              "season"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "first",
+          "afterHours": 0,
+          "text": "Sazlık’ta sabaha üç kesik ağ çıktı.",
+          "effects": [
+            {
+              "id": "first-start-news",
+              "type": "startNews",
+              "newsId": "living-news-cut-nets",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "watch",
+          "afterHours": 36,
+          "text": "Balıkçılar geceleri ağ yerine birbirini bekliyor.",
+          "effects": [
+            {
+              "id": "watch-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "reeds"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "truce",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Ağ yerleri işaretlendi.",
+          "effects": []
+        },
+        {
+          "id": "quiet",
+          "cause": "time",
+          "afterHours": 288,
+          "text": "Kesikler durdu. Kimse nedenini söylemedi.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-cut-nets"
+      ]
+    },
+    {
+      "id": "living-upper-road-arrivals",
+      "kind": "socialTension",
+      "title": "Yukarı yoldan gelenler",
+      "settlementKeys": [
+        "greenford",
+        "ash"
+      ],
+      "stackGroup": "travellers",
+      "start": {
+        "when": [
+          {
+            "kind": "storyFlag",
+            "key": "ash:ending",
+            "oneOf": [
+              "spill"
+            ]
+          }
+        ],
+        "chancePercentPerDay": 50
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:upper-families",
+            "oneOf": [
+              "settled",
+              "moved"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "carts",
+          "afterHours": 0,
+          "text": "Kül Yaylası’ndan on bir araba Yeşilgeçit’e indi.",
+          "effects": [
+            {
+              "id": "carts-start-news",
+              "type": "startNews",
+              "newsId": "living-news-upper-road",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "crowded",
+          "afterHours": 48,
+          "text": "Hanın avlusunda yer kalmadı.",
+          "effects": [
+            {
+              "id": "crowded-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "greenford"
+              ],
+              "priceCategory": "lodging",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "crowded-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "greenford"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "settled",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Arabaların tekerlekleri söküldü ya da yağlandı.",
+          "effects": []
+        },
+        {
+          "id": "scattered",
+          "cause": "time",
+          "afterHours": 720,
+          "text": "Aileler köylere dağıldı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-upper-road-families"
+      ]
+    },
+    {
+      "id": "living-dark-branch-road",
+      "kind": "tradeBlock",
+      "title": "Karanlıkta kalan kol",
+      "settlementKeys": [
+        "amber",
+        "salt"
+      ],
+      "stackGroup": "desert-road",
+      "start": {
+        "when": [
+          {
+            "kind": "storyFlag",
+            "key": "waystone:sun:mode",
+            "oneOf": [
+              "faction-a",
+              "faction-b",
+              "steal"
+            ]
+          }
+        ],
+        "chancePercentPerDay": 40
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:dark-branch",
+            "oneOf": [
+              "lit",
+              "walked"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "lost",
+          "afterHours": 0,
+          "text": "Güneş Taşı’nın ışığı eski kervan koluna düşmüyor.",
+          "effects": [
+            {
+              "id": "lost-start-news",
+              "type": "startNews",
+              "newsId": "living-news-dark-branch",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "detour",
+          "afterHours": 72,
+          "text": "Kervanlar uzun yolu seçti.",
+          "effects": [
+            {
+              "id": "detour-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "amber",
+                "salt"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "detour-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "amber",
+                "salt"
+              ],
+              "priceCategory": "tools",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "lit",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Eski kolda yeniden yürünüyor.",
+          "effects": []
+        },
+        {
+          "id": "learned",
+          "cause": "time",
+          "afterHours": 720,
+          "text": "Kılavuzlar uzun yolun kısa yerlerini öğrendi.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-dark-branch"
+      ]
+    },
+    {
+      "id": "living-caravan-raids",
+      "kind": "hazard",
+      "title": "Kervan baskınları",
+      "settlementKeys": [
+        "windmill",
+        "citadel"
+      ],
+      "stackGroup": "war-road",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 12
+          },
+          {
+            "kind": "chapter",
+            "min": 2
+          }
+        ],
+        "chancePercentPerDay": 15
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1200,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:unpaid-guards",
+            "oneOf": [
+              "hired",
+              "gone"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "first",
+          "afterHours": 0,
+          "text": "Ovada bir kervan yükünü bırakıp döndü.",
+          "effects": [
+            {
+              "id": "first-start-news",
+              "type": "startNews",
+              "newsId": "living-news-raids",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "again",
+          "afterHours": 72,
+          "text": "Muhafızsız mal yola çıkmıyor.",
+          "effects": [
+            {
+              "id": "again-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill",
+                "citadel"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "again-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "medicine",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "ended",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Yol yeniden bekleniyor, bu kez doğru tarafta.",
+          "effects": []
+        },
+        {
+          "id": "moved-on",
+          "cause": "time",
+          "afterHours": 720,
+          "text": "Baskıncılar kış ordugâhına çekildi.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-unpaid-guards"
+      ]
+    },
+    {
+      "id": "living-drifting-buoy",
+      "kind": "hazard",
+      "title": "Yer değiştiren şamandıra",
+      "settlementKeys": [
+        "bay",
+        "port"
+      ],
+      "stackGroup": "crossings",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 8
+          }
+        ],
+        "chancePercentPerDay": 10
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1000,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:bay-buoy",
+            "oneOf": [
+              "fixed",
+              "bell"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "near",
+          "afterHours": 0,
+          "text": "Bir gemi Fener Koyu’nda kayaya sürtündü.",
+          "effects": [
+            {
+              "id": "near-start-news",
+              "type": "startNews",
+              "newsId": "living-news-buoy",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "avoid",
+          "afterHours": 48,
+          "text": "Kaptanlar koydan uzak duruyor.",
+          "effects": [
+            {
+              "id": "avoid-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "fixed",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Şamandıra yerinde duruyor.",
+          "effects": []
+        },
+        {
+          "id": "storm",
+          "cause": "time",
+          "afterHours": 336,
+          "text": "Fırtına şamandırayı kıyıya attı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-wandering-buoy"
+      ]
+    },
+    {
+      "id": "living-cracked-ford-bridge",
+      "kind": "hazard",
+      "title": "Akhuş köprüsü çatlıyor",
+      "settlementKeys": [
+        "birch"
+      ],
+      "stackGroup": "bridge-trade",
+      "start": {
+        "when": [
+          {
+            "kind": "storyFlag",
+            "key": "ford:end",
+            "oneOf": [
+              "patch",
+              "bribe"
+            ]
+          }
+        ],
+        "chancePercentPerDay": 30
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": [
+          {
+            "kind": "livingFlag",
+            "key": "living:ford-bridge",
+            "oneOf": [
+              "rebuilt",
+              "ferry"
+            ]
+          }
+        ]
+      },
+      "stages": [
+        {
+          "id": "creak",
+          "afterHours": 0,
+          "text": "Köprünün yamasından gece ses geliyor.",
+          "effects": [
+            {
+              "id": "creak-start-news",
+              "type": "startNews",
+              "newsId": "living-news-ford-crack",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "afterHours": 72,
+          "text": "Yüklü araba geçişi durdu.",
+          "effects": [
+            {
+              "id": "weight-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "birch"
+              ],
+              "priceCategory": "food",
+              "percent": 25,
+              "durationHours": null
+            },
+            {
+              "id": "weight-price-2",
+              "type": "changePrice",
+              "settlementKeys": [
+                "birch"
+              ],
+              "priceCategory": "tools",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "safe",
+          "cause": "quest",
+          "afterHours": null,
+          "text": "Yüklü arabalar yeniden geçiyor.",
+          "effects": []
+        },
+        {
+          "id": "propped",
+          "cause": "time",
+          "afterHours": 720,
+          "text": "Köylüler altına üç direk daha dayadı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": [
+        "living-under-the-patch"
+      ]
+    },
+    {
+      "id": "living-scholars-visit",
+      "kind": "demandSurge",
+      "title": "Kitap sayan konuklar",
+      "settlementKeys": [
+        "citadel",
+        "glacier"
+      ],
+      "stackGroup": "travellers",
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 9
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ],
+        "chancePercentPerDay": 8
+      },
+      "repeat": {
+        "maxRuns": 2,
+        "cooldownHours": 1000,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "arrive",
+          "afterHours": 0,
+          "text": "Kızılburç’a on dört araştırmacı ve tek yatak isteği geldi.",
+          "effects": [
+            {
+              "id": "arrive-start-news",
+              "type": "startNews",
+              "newsId": "living-news-scholars",
+              "onlyRun": 1
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "afterHours": 24,
+          "text": "Han odaları kitapla doldu.",
+          "effects": [
+            {
+              "id": "stay-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "citadel"
+              ],
+              "priceCategory": "lodging",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "leave",
+          "cause": "time",
+          "afterHours": 168,
+          "text": "Araştırmacılar gitti, iki kitap kaldı.",
+          "effects": []
+        }
+      ],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-lantern-new-gallery",
+      "kind": "lastingState",
+      "title": "Aynalı dersliğin yolu",
+      "settlementKeys": [
+        "lantern",
+        "birch"
+      ],
+      "stackGroup": "lamp-goods",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Kapalı kat derslik oldu. Fenerli kandili ucuzladı.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "birch"
+              ],
+              "priceCategory": "tools",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-citadel-siege-works",
+      "kind": "lastingState",
+      "title": "Kaledeki sökülmüş makine",
+      "settlementKeys": [
+        "citadel"
+      ],
+      "stackGroup": "iron",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Kışla kuşatma makinesini inceliyor. Demirin büyük bölümü oraya gidiyor.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "citadel"
+              ],
+              "priceCategory": "weapons",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-reunited-crossings",
+      "kind": "lastingState",
+      "title": "Sahibini bulan adlar",
+      "settlementKeys": [
+        "port"
+      ],
+      "stackGroup": "crossings",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Kayıp yolcuların aileleri limanda yılda bir buluşuyor.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "lodging",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-manned-winter-shelter",
+      "kind": "lastingState",
+      "title": "Sığınakta biri var",
+      "settlementKeys": [
+        "frost",
+        "windmill"
+      ],
+      "stackGroup": "mountain-road",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Sığınağın sobası her gece yanıyor. Kışın da mal geçiyor.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "tools",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-finished-swamp-dike",
+      "kind": "lastingState",
+      "title": "Kökiskele’nin alçak seti",
+      "settlementKeys": [
+        "roots"
+      ],
+      "stackGroup": "harvest",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Set tamamlandı. Taşkın tarlalara ulaşmıyor.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "roots"
+              ],
+              "priceCategory": "food",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-merrin-iron-ruin",
+      "kind": "lastingState",
+      "title": "Demir tüccarının boş deposu",
+      "settlementKeys": [
+        "citadel",
+        "windmill"
+      ],
+      "stackGroup": "iron",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Merrin’in depoladığı demir açık satışa çıktı.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "citadel",
+                "windmill"
+              ],
+              "priceCategory": "weapons",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-merrin-iron-hold",
+      "kind": "lastingState",
+      "title": "Demirin tek kapısı",
+      "settlementKeys": [
+        "citadel"
+      ],
+      "stackGroup": "iron",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Merrin satışı elinde tuttu. Fiyatı da.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "citadel"
+              ],
+              "priceCategory": "armor",
+              "percent": 25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-reserved-winter-grass",
+      "kind": "lastingState",
+      "title": "Kışlık otlak ipi",
+      "settlementKeys": [
+        "windmill",
+        "frost"
+      ],
+      "stackGroup": "harvest",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Kharzug çobanları kışı ayrılmış otlakta geçiriyor. Ovaya et ve peynir geliyor.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill"
+              ],
+              "priceCategory": "food",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-escorted-steppe-road",
+      "kind": "lastingState",
+      "title": "Muhafızlı ova yolu",
+      "settlementKeys": [
+        "windmill",
+        "citadel"
+      ],
+      "stackGroup": "war-road",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Eski baskıncılar kervanlara eşlik ediyor.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "windmill",
+                "citadel"
+              ],
+              "priceCategory": "food",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-yearly-orchid-harvest",
+      "kind": "lastingState",
+      "title": "Yılda bir hasat",
+      "settlementKeys": [
+        "port",
+        "bay"
+      ],
+      "stackGroup": "healing-goods",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Orkide özü her yıl limana iniyor.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "medicine",
+              "percent": -25,
+              "durationHours": null
+            },
+            {
+              "id": "set-stock",
+              "type": "changeStock",
+              "settlementKeys": [
+                "port"
+              ],
+              "priceCategory": "medicine",
+              "level": "plenty",
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    },
+    {
+      "id": "living-barnaby-house",
+      "kind": "lastingState",
+      "title": "Eşeğin evi",
+      "settlementKeys": [
+        "greenford"
+      ],
+      "stackGroup": "travellers",
+      "start": {
+        "when": [],
+        "chancePercentPerDay": 100
+      },
+      "repeat": {
+        "maxRuns": 1,
+        "cooldownHours": 0,
+        "stopWhen": []
+      },
+      "stages": [
+        {
+          "id": "set",
+          "afterHours": 0,
+          "text": "Wendel’in evi yolda kalanlara açık.",
+          "effects": [
+            {
+              "id": "set-price",
+              "type": "changePrice",
+              "settlementKeys": [
+                "greenford"
+              ],
+              "priceCategory": "lodging",
+              "percent": -25,
+              "durationHours": null
+            }
+          ]
+        }
+      ],
+      "endings": [],
+      "linkedQuestIds": []
+    }
+  ]
+}

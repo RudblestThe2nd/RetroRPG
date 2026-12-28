@@ -10,6 +10,16 @@ internal sealed class UiImages : IDisposable
     private readonly string _root;
     private readonly string _logPath;
     private readonly Dictionary<string, Image?> _cache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, Task<Image?>> _loading = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<(Bitmap, int, int, bool, int), (Bitmap Frame, InjuredPose Pose)> _injured = [];
+
+    public (Bitmap Frame, InjuredPose Pose) InjuredAction(Bitmap source, int stage, int facing, bool guarding, int stagger = 0)
+    {
+        var key = (source,stage,facing,guarding,stagger);
+        if (_injured.TryGetValue(key,out var existing)) return existing;
+        var pose = new InjuredPose(source,stage,facing,guarding,stagger);
+        return _injured[key] = (pose.Render(),pose);
+    }
     private readonly List<string> _missing = [];
 
     public UiImages(string root, string logPath)
@@ -22,17 +32,31 @@ internal sealed class UiImages : IDisposable
 
     // trim: bazı UI görsellerinin şeffaf kenarlarında komşu parçalardan kalan kırıntılar var.
     // Kırpma, en büyük opak parçanın sınırlarını alır.
-    public Image? Get(string relativePath, bool trim = false, bool mirror = false)
+    public Image? Get(string relativePath, bool trim = false, bool mirror = false, string? overlay = null)
     {
         string key = (mirror ? "mirror|" : "") + (trim ? "trim|" : "") + relativePath;
+        if (overlay != null) key += "|" + overlay;
         if (_cache.TryGetValue(key, out Image? cached)) return cached;
+        if (_loading.Remove(key, out var loading) && loading.Result is { } ready) return _cache[key] = ready;
 
         string fullPath = Path.Combine(_root, relativePath.Replace('/', Path.DirectorySeparatorChar));
         Image? image = null;
         if (File.Exists(fullPath))
         {
             using Image loaded = Image.FromFile(fullPath);
-            var bitmap = new Bitmap(loaded);
+            // Dipdiş'in boşta duruş karesinin son 24 satırı, atlasın bir sonraki pozuna ait.
+            var bitmap = relativePath.EndsWith("/underground-deepstone-leviathan-idle-v1.png", StringComparison.Ordinal)
+                && loaded is Bitmap { Width: 256, Height: 256 } leviathan
+                ? leviathan.Clone(new Rectangle(0, 0, 256, 232), PixelFormat.Format32bppArgb)
+                : new Bitmap(loaded);
+            if (overlay != null)
+            {
+                string path = Path.Combine(_root, overlay);
+                if (File.Exists(path)) Merge(bitmap, path);
+                else ReportMissing(path);
+            }
+            if (ArtRepair.Affects(relativePath)) ArtRepair.Clean(bitmap);
+            if (ArtRepair.Shaded(relativePath)) ArtRepair.Lighten(bitmap);
             image = trim ? TrimToLargestPart(bitmap) : bitmap;
             if (mirror) image.RotateFlip(RotateFlipType.RotateNoneFlipX);
         }
@@ -42,11 +66,50 @@ internal sealed class UiImages : IDisposable
         return image;
     }
 
+    // Geçitleri bir kez bellekte birleştir. Kamera kayarken ikinci bir büyük görsel çizilmez.
+    private static void Merge(Bitmap bitmap, string path)
+    {
+        using var layer = Image.FromFile(path);
+        using var g = Graphics.FromImage(bitmap);
+        // İki dosyanın DPI değeri farklı olabilir. Kaynak ve hedef piksel cinsinden.
+        var bounds = new Rectangle(0, 0, bitmap.Width, bitmap.Height);
+        g.DrawImage(layer, bounds, 0, 0, layer.Width, layer.Height, GraphicsUnit.Pixel);
+    }
+
+    // Büyük haritayı menü ekrandayken arka planda hazırlar. Dosya eksikse Get onu her zamanki gibi bildirir.
+    public void Preload(string relativePath, string overlay, Action<Bitmap> prepare)
+    {
+        string path = Path.Combine(_root, relativePath), layer = Path.Combine(_root, overlay), key = relativePath + "|" + overlay;
+        if (_cache.ContainsKey(key) || !File.Exists(path) || !File.Exists(layer)) return;
+        _loading[key] = Task.Run(Image? () =>
+        {
+            try
+            {
+                using Image loaded = Image.FromFile(path);
+                var bitmap = new Bitmap(loaded);
+                Merge(bitmap, layer);
+                prepare(bitmap);
+                return bitmap;
+            }
+            catch (Exception e) when (e is OutOfMemoryException or IOException or ExternalException) { return null; }
+        });
+    }
+
     public Cursor CreateCursor(string relativePath)
     {
         if (Get(relativePath) is not Bitmap bitmap) return Cursors.Default;
         Rectangle bounds = OpaqueBounds(bitmap);
         return CursorFromBitmap(bitmap, bounds.Left, bounds.Top);
+    }
+
+    public Image? ArmoredBody(string frame, bool front)
+    {
+        string plate = front ? CombatOutfit.Front : CombatOutfit.Side;
+        string key = plate + "|" + frame;
+        if (_cache.TryGetValue(key, out var cached)) return cached;
+        var body = Get(frame) as Bitmap;
+        if (body is null || Get(plate) is not Image layer) return body;
+        return _cache[key] = CombatOutfit.Wear(body, layer);
     }
 
     private void ReportMissing(string fullPath)
@@ -154,6 +217,10 @@ internal sealed class UiImages : IDisposable
 
     public void Dispose()
     {
+        foreach (var item in _injured.Values) item.Frame.Dispose();
+        _injured.Clear();
+        foreach (var loading in _loading.Values) loading.ContinueWith(x => x.Result?.Dispose());
+        _loading.Clear();
         foreach (Image? image in _cache.Values) image?.Dispose();
         _cache.Clear();
     }

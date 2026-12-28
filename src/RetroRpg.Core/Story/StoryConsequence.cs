@@ -119,6 +119,8 @@ public enum QuestChange { Start, CompleteObjective, Complete, Fail }
 public sealed class QuestConsequence(string questId, QuestChange change, string? objectiveId = null, string? note = null)
     : StoryConsequence
 {
+    public bool Starts => change == QuestChange.Start;
+
     public override void Apply(GameSession session)
     {
         Quest quest = session.Story.Quest(questId);
@@ -149,7 +151,12 @@ public sealed class CostConsequence(int health = 0, int gold = 0, int supplies =
     public override void Apply(GameSession session)
     {
         PlayerCharacter player = session.Player;
-        if (fullHeal) player.Heal(player.MaxHealth);
+        if (fullHeal)
+        {
+            player.Heal(player.MaxHealth);
+            player.Injuries.Clear();
+            session.Companions.Restore();
+        }
         else if (health > 0) player.Heal(health);
         else if (health < 0) player.ReceiveDamage(Math.Min(-health, Math.Max(0, player.Health - 1)));
         player.Gold = Math.Max(0, player.Gold + gold);

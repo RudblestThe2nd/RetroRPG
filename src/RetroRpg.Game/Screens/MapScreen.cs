@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Numerics;
 using RetroRpg.Core.Characters;
 using RetroRpg.Core.Combat;
 using RetroRpg.Core.Common;
@@ -10,166 +12,183 @@ using System.Drawing.Drawing2D;
 
 namespace RetroRpg.Game.Screens;
 
-// Üstten bakışlı parşömen dünya resmi, görünmez tıklanabilir hex ızgarasının altında korunur.
-// Seçim, rota ve görevler ayrı katmanlardır; tehlike ile düşman haritada gösterilmez.
-internal sealed class MapScreen : GameScreen
+// Hareket yol ağına, biyomlar ve görevler kayıtlı dünya hücrelerine bağlıdır.
+internal sealed partial class MapScreen : GameScreen
 {
-    // Batı, merkez ve doğu aynı sürekli hex ızgarasındadır.
-    private const float StepX = 48f;
-    private const float StepY = 39f;
-    private const float HexRadiusX = 24f;
-    private const float HexRadiusY = 26f;
-    private const int MovementFrames = 7;
-    private const int EncounterDc = 10;
-    private static readonly PointF MapCenter = new(400, 372);
+    private static readonly RoadNetwork Roads = RoadNetwork.World;
+    private const int MapWidth = RoadNetwork.Width, MapHeight = RoadNetwork.Height;
+    private const int MapTop = 84;
+    private readonly Stopwatch _clock = new();
+    private readonly List<(Rectangle Box, int Id)> _labels = [];
+    private RoadWalk? _walk;
+    private bool _showNames = true;
+    private Vector2 PlayerPosition => _walk?.Position ?? Roads[_session.RoadNode];
     protected override bool WideCanvas => true;
     private Rectangle WorldMapBounds => new(VisibleCanvas.Left, 84, VisibleCanvas.Width, 533);
     private float _cameraX;
-    private int? _dragX;
+    private float _cameraY;
+    private Point? _dragFrom;
+    private float ScrollY => Math.Clamp(_cameraY, 0, MapHeight - WorldMapBounds.Height);
     private float ScrollX
     {
         get
         {
-            float limit = Math.Max(0, (2240 - WorldMapBounds.Width) / 2f);
+            float limit = Math.Max(0, (MapWidth - WorldMapBounds.Width) / 2f);
             return Math.Clamp(_cameraX, -limit, limit);
         }
     }
-    private void Pan(float dx)
-    {
-        if (_isTraveling || ModalOpen || _encounterRoll is not null) return;
-        _cameraX = ScrollX + dx;
-        _cameraX = ScrollX;
-        _hovered = null;
-        Invalidate();
-    }
-
     private readonly GameSession _session;
     private readonly Dictionary<string, string> _biomeNames;
-    private readonly System.Windows.Forms.Timer _messageTimer = new() { Interval = 2500 };
-    private readonly System.Windows.Forms.Timer _travelTimer = new() { Interval = 45 };
-    private readonly DiceRoller _dice = new();
+    private readonly Stopwatch _messageClock = new();
+    private readonly System.Windows.Forms.Timer _travelTimer = new() { Interval = 15 };
     private readonly PixelButton _saveButton;
     private readonly PixelButton _menuButton;
     private readonly PixelButton _confirmButton;
     private readonly PixelButton _cancelButton;
-    private readonly PixelButton _gridButton;
+    private readonly PixelButton _namesButton;
     private readonly PixelButton _inventoryButton;
     private readonly PixelButton _characterButton;
     private readonly PixelButton _journalButton;
     private readonly PixelButton _campButton;
+    private readonly PixelButton _roomButton;
     private readonly PixelButton _exploreButton;
     private readonly PixelButton _enterLocationButton;
     private readonly PixelButton _closeLocationButton;
+    private readonly PixelButton _waitButton;
+    private readonly PixelButton _ambushAttack;
+    private readonly PixelButton _ambushPass;
+    private readonly PixelButton _rollButton;
+    private readonly PixelButton _findButton;
+    private readonly PixelButton _friendsButton;
 
-    private List<HexCoordinate> _route = [];
-    private HexCoordinate? _selectedTarget;
-    private HexCoordinate? _hovered;
-    private HexCoordinate? _movementFrom;
-    private HexCoordinate? _movementTo;
-    private int _movementFrame;
-    private int _routeIndex;
+    private List<int> _route = [];
+    private TravelPlan? _plan;
+    private int _target;
+    private int? _hovered;
     private bool _isTraveling;
-    private bool _showHexGrid;
+    private bool _stopping;   // DUR dendi, sıradaki yol noktasında durulacak.
     private string _message = "";
-
-    private D20Roll? _encounterRoll;
-    private HexTile? _pendingEncounter;
-    private int _encounterAnimationTicks;
     private WorldLocation? _pendingLocation;
 
     public MapScreen(MainGameForm host, GameSession session) : base(host)
     {
         _session = session;
-        _cameraX = StepX * (session.CurrentHex.Q + session.CurrentHex.R / 2f);
-        AddButton(new PixelButton(new Rectangle(6,620,102,38), "‹ BATI", () => Pan(-288)) { Skin = PixelButton.Medium });
-        AddButton(new PixelButton(new Rectangle(692,620,102,38), "DOĞU ›", () => Pan(288)) { Skin = PixelButton.Medium });
+        _cameraX = PawnView.X;
+        _cameraY = PawnView.Y;
+        _findButton = AddButton(new PixelButton(new Rectangle(6, 620, 150, 38), "BENİ BUL · F", FindMe) { Skin = PixelButton.Medium });
         _session.Map.RevealAll();
         ContentDefinitionDocument content = new ContentDefinitionLoader().Load(AssetPath("content.game-data"));
         _biomeNames = content.Biomes.ToDictionary(x => x.Id, x => x.Name, StringComparer.OrdinalIgnoreCase);
-        _messageTimer.Tick += (_, _) => { _message = ""; _messageTimer.Stop(); Invalidate(); };
         _travelTimer.Tick += (_, _) => TravelTick();
+        _viewTimer.Tick += (_, _) => ViewTick();
 
-        _inventoryButton = AddButton(new PixelButton(new Rectangle(12, 666, 150, 52), "ENVANTER", () => Host.ShowInventory()) { Skin = PixelButton.Medium });
-        _characterButton = AddButton(new PixelButton(new Rectangle(168, 666, 150, 52), "KARAKTER", () => Host.ShowCharacterRecord()) { Skin = PixelButton.Medium });
-        _journalButton = AddButton(new PixelButton(new Rectangle(324, 666, 150, 52), "GÜNLÜK", () => Host.ShowJournal()) { Skin = PixelButton.Medium });
-        _campButton = AddButton(new PixelButton(new Rectangle(480, 666, 150, 52), "KAMP", () => Host.ShowCamp()) { Skin = PixelButton.Medium });
+        _inventoryButton = AddButton(new PixelButton(new Rectangle(9, 666, 121, 52), "ENVANTER", () => Host.ShowInventory()) { Skin = PixelButton.Medium });
+        _characterButton = AddButton(new PixelButton(new Rectangle(134, 666, 121, 52), "KARAKTER", () => Host.ShowCharacterRecord()) { Skin = PixelButton.Medium });
+        _journalButton = AddButton(new PixelButton(new Rectangle(259, 666, 121, 52), "GÜNLÜK", () => Host.ShowJournal()) { Skin = PixelButton.Medium });
+        _campButton = AddButton(new PixelButton(new Rectangle(384, 666, 121, 52), "KAMP", OpenCamp) { Skin = PixelButton.Medium });
+        _roomButton = AddButton(new PixelButton(new Rectangle(509,666,123,52), "MEKÂNLAR", () => Host.ShowRooms()) { Skin = PixelButton.Medium });
+        _waitButton = AddButton(new PixelButton(new Rectangle(524, 558, 150, 46), "BEKLE", WaitOut) { Skin = PixelButton.Medium, Visible = false });
         _exploreButton = AddButton(new PixelButton(new Rectangle(636, 666, 152, 52), "ÇEVREYİ ARA", Explore) { Skin = PixelButton.Medium });
 
+        _friendsButton = AddButton(new PixelButton(new Rectangle(6, 88, 158, 34), session.Companions.Party.Any(x => x.AtRisk) ? "YOLDAŞ YARALI · Y" : "YOLDAŞLAR · Y", () => Host.ShowCompanions()) { Skin = PixelButton.Medium, Visible = session.Companions.Any });
         _saveButton = AddButton(new PixelButton(new Rectangle(12, 736, 126, 52), "KAYDET", Save) { Skin = PixelButton.Medium });
         _menuButton = AddButton(new PixelButton(new Rectangle(142, 736, 146, 52), "ANA MENÜ", () => Host.ShowMainMenu()) { Skin = PixelButton.Medium });
         _confirmButton = AddButton(new PixelButton(new Rectangle(292, 736, 216, 52), "ROTAYI ONAYLA", ConfirmRoute)
         { Skin = PixelButton.Medium, Enabled = false });
-        _cancelButton = AddButton(new PixelButton(new Rectangle(512, 736, 132, 52), "İPTAL", CancelRoute)
+        _cancelButton = AddButton(new PixelButton(new Rectangle(512, 736, 132, 52), "İPTAL", CancelOrStop)
         { Skin = PixelButton.Medium, Enabled = false });
-        _gridButton = AddButton(new PixelButton(new Rectangle(648, 736, 140, 52), "HEX: KAPALI", ToggleGrid)
+        _namesButton = AddButton(new PixelButton(new Rectangle(648, 736, 140, 52), "ADLAR: AÇIK", ToggleNames)
         { Skin = PixelButton.Medium });
         _enterLocationButton = AddModalButton(new PixelButton(new Rectangle(102, 586, 274, 62), "İÇERİ GİR", EnterLocation)
+        { Skin = PixelButton.MedievalLarge, Visible = false });
+        _ambushAttack = AddModalButton(new PixelButton(new Rectangle(102, 570, 288, 62), "KARŞI SALDIR", AttackAmbush)
+        { Skin = PixelButton.MedievalLarge, Visible = false });
+        _ambushPass = AddModalButton(new PixelButton(new Rectangle(410, 570, 288, 62), "SESSİZCE GEÇ", PassAmbush)
+        { Skin = PixelButton.MedievalLarge, Visible = false });
+        _rollButton = AddModalButton(new PixelButton(new Rectangle(250, 544, 300, 56), "DEVAM ET  ·  ENTER", () => PressOn())
         { Skin = PixelButton.MedievalLarge, Visible = false });
         _closeLocationButton = AddModalButton(new PixelButton(new Rectangle(424, 586, 274, 62), "VAZGEÇ", CloseLocation)
         { Skin = PixelButton.MedievalLarge, Visible = false });
     }
 
+    // Zar penceresi açıkken çıkan oyuncu sonuçtan kaçamaz, son kayıttan sürer.
+    internal override bool SavesOnLeave => _meeting is null && _ambush is null;
+
+    public override void OnShown()
+    {
+        base.OnShown();
+        RestMouse();
+        if (!Host.IsCheck)
+        {
+            _viewClock.Start();
+            _viewTimer.Start();
+        }
+        ResumeTravel();
+        ShowFaithNews();
+    }
+    // Biten ya da bozulan söz haritada bir kez söylenir. Yolculuk sırasında oyuncu durunca görünür.
+    private void ShowFaithNews()
+    {
+        if (!_isTraveling && Faith.TakeNews(_session) is { Length: > 0 } news) ShowMessage(news);
+    }
+
     // Gizli encounter aynı hexte her zaman aynı düşmanı üretir.
     public static EnemyDefinition EncounterFor(MainGameForm host, HexTile tile) =>
         host.Enemies.PickEncounter(tile.Biome, tile.Coordinate.DistanceTo(new HexCoordinate(0, 0)),
-            tile.Coordinate.Q * 31 + tile.Coordinate.R * 17);
+            tile.Coordinate.Q * 31 + tile.Coordinate.R * 17, host.Session?.Player.Level ?? 1);
 
     private void Save()
     {
-        Host.Saves.Save(_session.ToSaveData());
-        ShowMessage("Oyun kaydedildi.");
+        if (Host.SaveGame()) ShowMessage($"Oyun kaydedildi  ·  {SaveSlotsScreen.NameOf(Host.Saves.Current)}");
     }
 
+    // Yazı kendiliğinden kaybolmaz. Okunacak kadar süre geçince oyuncunun ilk hareketi onu kapatır.
     private void ShowMessage(string message)
     {
         _message = message;
-        _messageTimer.Stop();
-        _messageTimer.Start();
+        _messageClock.Restart();
+        Invalidate();
+    }
+    private void CloseReadMessage()
+    {
+        if (_message.Length == 0 || _messageClock.ElapsedMilliseconds < 1500 + 60 * _message.Length) return;
+        _message = "";
         Invalidate();
     }
 
-    private PointF CenterOf(HexCoordinate hex) =>
-        new(MapCenter.X - ScrollX + StepX * (hex.Q + hex.R / 2f), MapCenter.Y + StepY * hex.R);
+    private PointF ToScreen(Vector2 point) =>
+        new(point.X + 400 - MapWidth / 2 - MathF.Round(ScrollX), point.Y + MapTop - MathF.Round(ScrollY));
 
-    private PointF[] HexPolygon(HexCoordinate hex)
-    {
-        PointF center = CenterOf(hex);
-        return
-        [
-            new(center.X, center.Y - HexRadiusY),
-            new(center.X + HexRadiusX, center.Y - HexRadiusY / 2f),
-            new(center.X + HexRadiusX, center.Y + HexRadiusY / 2f),
-            new(center.X, center.Y + HexRadiusY),
-            new(center.X - HexRadiusX, center.Y + HexRadiusY / 2f),
-            new(center.X - HexRadiusX, center.Y - HexRadiusY / 2f)
-        ];
-    }
-
-    private HexCoordinate? HexAt(Point point)
+    private int? RoadAt(Point point)
     {
         if (!WorldMapBounds.Contains(point)) return null;
-        // Altıgenin eğik kenarı da tıklama alanına dahildir.
-        foreach (HexTile tile in _session.Map.Tiles.Values)
-        {
-            PointF center = CenterOf(tile.Coordinate);
-            float dx = Math.Abs(center.X - point.X), dy = Math.Abs(center.Y - point.Y);
-            if (dx <= HexRadiusX && dy <= HexRadiusY - dx * .5f * HexRadiusY / HexRadiusX)
-                return tile.Coordinate;
-        }
-        return null;
+        foreach (var label in _labels)
+            if (label.Box.Contains(point)) return label.Id;
+        PointF origin = ToScreen(Vector2.Zero);
+        Vector2 world = new(point.X - origin.X, point.Y - origin.Y);
+        int node = Roads.Nearest(world, 18, _session.Map);
+        // Patika üzerindeki tıklama, yakın durakların simgelerine yapışmaz.
+        if (node >= 0 && Vector2.DistanceSquared(Roads[node], world) <= 4) return node;
+        // Kulede levha yok. Kapı ve gövdeye tıklamak, yolun tam sonunu seçer.
+        int tower = Roads.Stop(HexMap.EyeTower);
+        Vector2 offset = world - Roads[tower];
+        if (MathF.Abs(offset.X) <= 32 && offset.Y is >= -212 and <= 9) return tower;
+        if (node < 0) return null;
+        return node;
     }
 
     protected override void OnMouseMove(MouseEventArgs e)
     {
         base.OnMouseMove(e);
-        if (_dragX is int previous && e.Button == MouseButtons.Right)
+        CloseReadMessage();
+        if (_dragFrom is Point previous && e.Button == MouseButtons.Right)
         {
-            int x = ToLogical(e.Location).X;
-            Pan(previous - x);
-            _dragX = x;
+            Point current = ToLogical(e.Location);
+            Pan(previous.X - current.X, previous.Y - current.Y);
+            _dragFrom = current;
             return;
         }
-        HexCoordinate? hovered = !_isTraveling && ButtonAt(e.Location) is null ? HexAt(ToLogical(e.Location)) : null;
+        int? hovered = !ModalOpen && !_isTraveling && ButtonAt(e.Location) is null ? RoadAt(ToLogical(e.Location)) : null;
         if (hovered == _hovered) return;
         _hovered = hovered;
         Invalidate();
@@ -180,7 +199,7 @@ internal sealed class MapScreen : GameScreen
         base.OnMouseDown(e);
         if (e.Button == MouseButtons.Right && WorldMapBounds.Contains(ToLogical(e.Location)))
         {
-            _dragX = ToLogical(e.Location).X;
+            _dragFrom = ToLogical(e.Location);
             Capture = true;
         }
     }
@@ -188,61 +207,234 @@ internal sealed class MapScreen : GameScreen
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
-        if (e.Button == MouseButtons.Right) { _dragX = null; Capture = false; }
+        if (e.Button == MouseButtons.Right) { _dragFrom = null; Capture = false; }
     }
 
     protected override void OnMouseClick(MouseEventArgs e)
     {
+        // Zar penceresini kapatan tıklama haritada ayrıca yer seçmesin.
+        bool busy = ModalOpen || _isTraveling;
         base.OnMouseClick(e);
-        if (ModalOpen || _encounterRoll is not null || _isTraveling || e.Button != MouseButtons.Left || ButtonAt(e.Location) is not null ||
-            HexAt(ToLogical(e.Location)) is not HexCoordinate target) return;
-        SelectRoute(target);
+        if (busy || e.Button != MouseButtons.Left || ButtonAt(e.Location) != null) return;
+        if (_finder.Contains(ToLogical(e.Location))) { FindMe(); return; }
+        PickDestination(ToLogical(e.Location), ModifierKeys.HasFlag(Keys.Shift));
     }
 
-    private void SelectRoute(HexCoordinate target)
+    private void PickDestination(Point point, bool preview)
     {
-        if (target == _session.CurrentHex)
+        if (!WorldMapBounds.Contains(point)) return;
+        if (RoadAt(point) is int target)
+        {
+            preview |= _labels.Any(label => label.Box.Contains(point));
+            SelectRoute(target);
+            // Yol değiştiyse ya da ağır hava varsa önce rotayı gör, sonra yola çık.
+            if (!preview && _plan is { Rough: false }) ConfirmRoute();
+        }
+        else
         {
             CancelRoute();
-            return;
+            ShowMessage("Bir patikaya veya yer adına tıkla.");
         }
+    }
 
-        IReadOnlyList<HexCoordinate> path = _session.Map.FindPath(_session.CurrentHex, target);
-        if (path.Count == 0)
+    private void SelectRoute(int target)
+    {
+        if (_isTraveling) return;
+        if (target == _session.RoadNode)
         {
-            System.Media.SystemSounds.Beep.Play();
-            HexTile? blocked = _session.Map.Get(target);
-            // Göz Kulesi görünür ama mor kapı açılmadan ulaşılamaz; oyuncu nedenini görür.
-            ShowMessage(blocked?.IsLocked == true
-                ? blocked.LockReason ?? "Bu geçit hikâye veya keşif ilerlemesi gerektiriyor."
-                : blocked?.Biome == Biome.Corrupted && _session.Map.Get(HexMap.PurpleGate) is { IsLocked: true, LockReason: string gateReason }
-                    ? gateReason
-                    : "Bu hedefe yürüyüş rotası yok.");
+            CancelRoute();
+            ShowMessage("Buradasın. ÇEVREYİ ARA ile incele.");
             return;
         }
-
-        _route = path.Skip(1).ToList();
-        _routeIndex = 0;
-        _selectedTarget = target;
+        _target = target;
+        _plan = RoutePlanner.Plan(_session, target);
+        _route = _plan.Route;
+        _card.Y = ToScreen(Roads[target]).Y > 465 ? MapTop + 42 : 488;
+        _waitButton.Bounds = new(524, _card.Bottom - 56, 150, 46);
         UpdateButtons();
-        ShowMessage($"Rota seçildi: {_route.Count} hex. Yürümek için onayla.");
+        if (_route.Count == 0)
+        {
+            if (_plan.Closure is { } closure) { ShowMessage(closure.Reason); return; }
+            var tile = _session.Map.Get(Roads.Area(target, _session.Map));
+            ShowMessage(tile?.IsLocked == true && !tile.IsSealed ? "Bu geçit henüz açılmadı."
+                : "Güney Kapısı için üç Yol Taşı gerekiyor.");
+            return;
+        }
+        _message = "";
+        Invalidate();
     }
 
-    // Yalnız otomatik 800 x 800 ekran görüntüsü QA akışı tarafından kullanılır.
-    internal void PreviewRouteForQa(HexCoordinate target) => SelectRoute(target);
-    internal void CheckProvinceForQa(int direction)
+    internal void PreviewObjective(HexCoordinate hex)
     {
-        Pan(direction * 2000);
-        var hex = new HexCoordinate(direction * 19, 0);
-        var center = Point.Round(CenterOf(hex));
-        if (HexAt(center) != hex) throw new InvalidOperationException("Dış bölgede hex seçilemedi.");
-        SelectRoute(hex);
-        if (_selectedTarget != hex) throw new InvalidOperationException("Dış bölgeye rota bulunamadı.");
+        FocusHex(hex);
+        SelectRoute(Roads.Stop(hex, _session.Map));
     }
-    internal void ShowGridForQa()
+
+    internal void PreviewRouteForQa(HexCoordinate target) => SelectRoute(Roads.Stop(target, _session.Map));
+    internal void FocusHex(HexCoordinate hex)
     {
-        if (!_showHexGrid) ToggleGrid();
+        PointF target = ToScreen(Roads[Roads.Stop(hex, _session.Map)]);
+        Pan(target.X - 400, target.Y - (MapTop + WorldMapBounds.Height / 2f));
     }
+
+    internal void CheckProvinceForQa(HexCoordinate hex)
+    {
+        FocusHex(hex);
+        _labels.Clear();
+        int id = Roads.Stop(hex, _session.Map);
+        var center = Point.Round(ToScreen(Roads[id]));
+        if (RoadAt(center) != id) throw new InvalidOperationException($"Yol seçilemedi: {hex}");
+        SelectRoute(id);
+        if (_route.Count == 0 || _route[^1] != id) throw new InvalidOperationException($"Rota bulunamadı: {hex}");
+    }
+
+    internal void CheckTravelForQa(Action<string> capture)
+    {
+        // Her yol noktasını gerçek ekran dönüşümünden ve tam piksele yuvarlamadan geçir.
+        // Etiketler ayrı tıklama hedefleri olduğu için önce patikaları tek başına dene.
+        Vector2 initial = new(ScrollX, ScrollY);
+        _labels.Clear();
+        for (int id = 0; id < Roads.Count; id++)
+        {
+            _cameraX = Roads[id].X - MapWidth / 2f;
+            _cameraY = Roads[id].Y - WorldMapBounds.Height / 2f;
+            Point click = Point.Round(ToScreen(Roads[id]));
+            if (RoadAt(click) is not int found || Vector2.Distance(Roads[found], Roads[id]) > 1.5f)
+                throw new InvalidOperationException($"Yol tıklaması kaydı: {id}");
+        }
+        _cameraX = initial.X;
+        _cameraY = initial.Y;
+        capture("start");
+        foreach (var (id, name) in Roads.Names)
+        {
+            FocusHex(Roads.Area(id, _session.Map));
+            capture($"stop-{id}");
+            var box = _labels.Single(x => x.Id == id).Box;
+            Point click = new(box.X + box.Width / 2, box.Y + box.Height / 2);
+            if (RoadAt(click) != id || _labels.Any(x => x.Id != id && x.Box.IntersectsWith(box)))
+                throw new InvalidOperationException("Etiket seçilemedi.");
+            if (name == "Saz Bentleri")
+            {
+                PickDestination(click, false);
+                if (_isTraveling || _route.LastOrDefault() != id) throw new InvalidOperationException("Önizleme hatası.");
+                capture("reeds");
+                CancelRoute();
+            }
+        }
+        PreviewObjective(HexMap.EyeTower);
+        Point door = Point.Round(ToScreen(Roads[Roads.Stop(HexMap.EyeTower)]));
+        door.Y -= 65;
+        if (RoadAt(door) != Roads.Stop(HexMap.EyeTower) || _route.Count != 0)
+            throw new InvalidOperationException("Etiketsiz kule seçimi veya kapı kilidi hatalı.");
+        capture("tower");
+        CancelRoute();
+        _message = "";
+        foreach (var tile in _session.Map.Tiles.Values) tile.IsDangerous = false;
+        var target = FrontierRegion.All.Single(r => r.Id == "coral-crossing").Center;
+        _session.PlaceAt(target);
+        int west = Roads.Nearest(PlayerPosition + new Vector2(-249,-20));
+        int eastId = Roads.Nearest(PlayerPosition + new Vector2(253,5));
+        foreach (int id in Roads.FindPath(_session.RoadNode, west, _session.Map).Skip(1))
+            if (!_session.StepOnRoad(id)) throw new InvalidOperationException("Batı kıyısı kapalı.");
+        FocusHex(target);
+        _labels.Clear();
+        var east = Point.Round(ToScreen(Roads[eastId]));
+        PickDestination(east, true);
+        capture("bridge");
+        PickDestination(east, false);
+        if (!_isTraveling) throw new InvalidOperationException("Tek tıkla yürüyüş başlamadı.");
+        _travelTimer.Stop();
+        for (int i = 0; i < 360 && _isTraveling; i++)
+        {
+            AdvanceTravel(1f / 60);
+            capture($"walk-{i:000}");
+        }
+        if (_isTraveling || _session.RoadNode != eastId) throw new InvalidOperationException("Köprü geçilemedi.");
+        _session.PlaceAt(StoryCatalog.Greenford);
+        FocusHex(StoryCatalog.Greenford);
+        int fort = Roads.Stop(StoryCatalog.Redburg);
+        SelectRoute(fort);
+        ConfirmRoute();
+        _travelTimer.Stop();
+        for (int i = 0; i < 240 && _isTraveling; i++)
+        {
+            AdvanceTravel(1f / 60);
+            capture($"curve-{i:000}");
+        }
+        if (_isTraveling || _session.RoadNode != fort) throw new InvalidOperationException("Kale yolunda varış hatası.");
+    }
+
+    // Rotayı gerçek yürüyüş adımlarıyla bitirir ya da yolda açılan ekranda durur.
+    internal void WalkForQa(HexCoordinate target)
+    {
+        SelectRoute(Roads.Stop(target, _session.Map));
+        ConfirmRoute();
+        FinishWalkForQa();
+    }
+    // Zar penceresi açılırsa orada durur, sonucu denetim seçer.
+    internal void FinishWalkForQa()
+    {
+        _travelTimer.Stop();
+        for (int i = 0; i < 20000 && _isTraveling && !ModalOpen && Host.CurrentScreen == this; i++) AdvanceTravel(1f / 30);
+    }
+    internal TravelPlan? PlanForQa => _plan;
+    internal bool Traveling => _isTraveling;
+    internal void WaitForQa() { Check(_waitButton.Visible, "Bekleme düğmesi yok"); _waitButton.OnClick(); }
+    internal void PreviewNodeForQa(int node) => SelectRoute(node);
+    internal void FocusNodeForQa(int node) { PointF p = ToScreen(Roads[node]); Pan(p.X - 400, p.Y - (MapTop + WorldMapBounds.Height / 2f)); }
+    // Haritadaki noktaya oyuncu gibi tıklar. Pürüzlü rotada yola çıkmaz, önce kartı gösterir.
+    internal void PickForQa(int node)
+    {
+        _labels.Clear();
+        PickDestination(Point.Round(ToScreen(Roads[node])), false);
+        if (_isTraveling) _travelTimer.Stop();
+    }
+    internal void GoForQa()
+    {
+        ConfirmRoute();
+        FinishWalkForQa();
+    }
+    // --perf: rota planı, yürüyüş adımı ve kare ayrı ayrı ölçülür.
+    internal void MeasureWalkForQa(HexCoordinate target, Action<string, Action> time, Action paint)
+    {
+        for (int i = 0; i < 5; i++) time("rota planı", () => SelectRoute(Roads.Stop(target, _session.Map)));
+        ConfirmRoute();
+        _travelTimer.Stop();
+        for (int i = 0; i < 900 && _isTraveling && Host.CurrentScreen == this; i++)
+        {
+            int hour = _session.TotalHours;
+            var clock = Stopwatch.StartNew();
+            AdvanceTravel(1f / 60);
+            double spent = clock.Elapsed.TotalMilliseconds;
+            time(hour == _session.TotalHours ? "yürüyüş adımı" : "yürüyüş, saat ilerlerken", () => { while (clock.Elapsed.TotalMilliseconds < 2 * spent) { } });
+            if (i % 3 == 0) paint();
+        }
+    }
+    internal void StartWalkForQa(HexCoordinate target, int steps)
+    {
+        SelectRoute(Roads.Stop(target, _session.Map));
+        ConfirmRoute();
+        _travelTimer.Stop();
+        for (int i = 0; i < steps && _isTraveling; i++) AdvanceTravel(1f / 30);
+    }
+    internal void CheckLabelsForQa()
+    {
+        using var canvas = new Bitmap(800, 800);
+        using var g = Graphics.FromImage(canvas);
+        foreach (int id in Roads.Places(_session.Map))
+        {
+            FocusHex(Roads.Area(id, _session.Map));
+            DrawPlaces(g);
+            var box = _labels.Single(x => x.Id == id).Box;
+            Check(!_labels.Any(x => x.Id != id && x.Box.IntersectsWith(box)), "Levhalar çakıştı: " + Roads.Name(id, _session.Map));
+        }
+    }
+    private static void Check(bool ok, string reason) { if (!ok) throw new InvalidOperationException(reason); }
+    internal void HoverForQa(HexCoordinate hex) { FocusHex(hex); _hovered = Roads.Stop(hex, _session.Map); Invalidate(); }
+    internal void PreviewForQa(HexCoordinate target) => SelectRoute(Roads.Stop(target, _session.Map));
+    internal void ExploreForQa() => Explore();
+    internal void ShowNamesForQa() { if (!_showNames) ToggleNames(); }
+
     internal void OpenLocationForQa(WorldLocation location)
     {
         _pendingLocation = location;
@@ -253,15 +445,24 @@ internal sealed class MapScreen : GameScreen
 
     private void ConfirmRoute()
     {
-        if (_route.Count == 0 || _isTraveling) return;
+        if (_route.Count < 2 || _isTraveling) return;
+        if (_plan is not null) _session.SetOut(_plan);
+        PointF pawn = ToScreen(PlayerPosition);
+        StartWalk(Rectangle.Inflate(WorldMapBounds, -75, -80).Contains(Point.Round(pawn)) ? 0 : .42f);
+    }
+
+    // Kamera önce verilen sürede piyona döner, sonra yürüyüş başlar.
+    private void StartWalk(float pause)
+    {
         _isTraveling = true;
-        _routeIndex = 0;
-        _movementFrom = null;
-        _movementTo = null;
+        _stopping = false;
+        _hovered = null;
+        _walk = new RoadWalk(_route);
+        StartGlide(pause);
         UpdateButtons();
-        _message = "Rota üzerinde ilerleniyor...";
-        _messageTimer.Stop();
-        _travelTimer.Interval = 45;
+        _message = "";
+        _travelTimer.Interval = 15;
+        _clock.Restart();
         _travelTimer.Start();
         Invalidate();
     }
@@ -270,10 +471,33 @@ internal sealed class MapScreen : GameScreen
     {
         if (_isTraveling) return;
         _route = [];
-        _selectedTarget = null;
-        _routeIndex = 0;
+        _plan = null;
         UpdateButtons();
         ShowMessage("Rota iptal edildi.");
+    }
+
+    private void CancelOrStop()
+    {
+        if (_isTraveling) AskToStop();
+        else CancelRoute();
+    }
+
+    // Yürüyüş başlamadıysa hemen, başladıysa sıradaki yol noktasında durulur.
+    private void AskToStop()
+    {
+        if (_walk is null || _stopping || ModalOpen) return;
+        _stopping = true;
+        UpdateButtons();
+        if (_walk.Distance == 0) StopHere();
+    }
+
+    private void StopHere()
+    {
+        int goal = _target;
+        StopTravel();
+        _session.Road.Stop(goal);
+        Host.Autosave();
+        ShowMessage($"Durdun. Saat {_session.Hour:00}.00. Yola çıkmak için yeniden bir yer seç.");
     }
 
     private void UpdateButtons()
@@ -281,13 +505,34 @@ internal sealed class MapScreen : GameScreen
         _saveButton.Enabled = !_isTraveling;
         _menuButton.Enabled = !_isTraveling;
         _confirmButton.Enabled = !_isTraveling && _route.Count > 0;
-        _cancelButton.Enabled = !_isTraveling && _route.Count > 0;
-        _gridButton.Enabled = !_isTraveling;
+        _cancelButton.Text = _isTraveling ? "DUR · ESC" : "İPTAL";
+        _cancelButton.Enabled = _isTraveling ? !_stopping : _route.Count > 0 || _plan is { Wait: > 0 };
+        _findButton.Enabled = !_isTraveling;
+        _namesButton.Enabled = !_isTraveling;
+        _friendsButton.Enabled = !_isTraveling;
         _inventoryButton.Enabled = !_isTraveling;
         _characterButton.Enabled = !_isTraveling;
         _journalButton.Enabled = !_isTraveling;
         _campButton.Enabled = !_isTraveling;
-        _exploreButton.Enabled = !_isTraveling;
+        _exploreButton.Enabled = _roomButton.Enabled = !_isTraveling;
+        _waitButton.Visible = !_isTraveling && _plan is { Wait: > 0 };
+        if (_plan is { Wait: > 0 } plan) _waitButton.Text = $"{plan.Wait} SAAT BEKLE";
+    }
+
+    private void OpenCamp()
+    {
+        if (_session.Camp.OnIce) ShowMessage("Buzun üstünde kamp kurulmaz.");
+        else Host.ShowCamp();
+    }
+
+    // Olduğun yerde havanın dinmesini bekler, sonra aynı hedefe yeniden rota çizer.
+    private void WaitOut()
+    {
+        if (_isTraveling || _plan is not { Wait: > 0 } plan) return;
+        _session.WaitForRoad(plan);
+        Host.Autosave();
+        SelectRoute(_target);
+        ShowMessage($"{plan.Wait} saat bekledin. Saat {_session.Hour:00}.00.");
     }
 
     private void Explore()
@@ -299,6 +544,9 @@ internal sealed class MapScreen : GameScreen
             Host.ShowStory(story);
             return;
         }
+        // Mezarlıkta ve saklı mağarada rastgele karşılaşma değil, yerin kendisi incelenir.
+        if (_session.CurrentHex == Echoes.GraveHex || _session.CurrentHex == Echoes.CaveHex && Echoes.PathOpen(_session.Story)) { Host.ShowRooms(); return; }
+        if (_session.Factions.StepHere is { } step) { Host.ShowGuildStep(step); return; }
         HexTile tile = _session.Map.Get(_session.CurrentHex)!;
         _pendingLocation = WorldLocationCatalog.FindAt(tile);
         if (_pendingLocation is not null)
@@ -328,287 +576,302 @@ internal sealed class MapScreen : GameScreen
         Invalidate();
     }
 
-    private void ToggleGrid()
+    private void ToggleNames()
     {
         if (_isTraveling) return;
-        _showHexGrid = !_showHexGrid;
-        _gridButton.Text = _showHexGrid ? "HEX: AÇIK" : "HEX: KAPALI";
-        _gridButton.Selected = _showHexGrid;
+        _showNames = !_showNames;
+        _labels.Clear();
+        _namesButton.Text = _showNames ? "ADLAR: AÇIK" : "ADLAR: KAPALI";
         Invalidate();
     }
 
     private void TravelTick()
     {
-        if (_encounterRoll is not null)
-        {
-            AnimateEncounterRoll();
-            return;
-        }
+        if (_meeting is not null) { RollTick(); return; }
+        float dt = Math.Min(.05f, (float)_clock.Elapsed.TotalSeconds);
+        _clock.Restart();
+        AdvanceTravel(dt);
+    }
 
-        if (_movementTo is null)
+    private void AdvanceTravel(float dt)
+    {
+        if (_walk is null) return;
+        if (!Glide(dt))
         {
-            if (_routeIndex >= _route.Count)
-            {
-                FinishRoute();
-                return;
-            }
-            _movementFrom = _session.CurrentHex;
-            _movementTo = _route[_routeIndex];
-            _movementFrame = 0;
+            _walk.Advance(dt, EnterPoint);
+            if (_walk is null) return;
+            PointF point = ToScreen(_walk.Position);
+            float ease = 1 - MathF.Exp(-10 * dt);
+            _cameraX = ScrollX + ease * (point.X - Math.Clamp(point.X, WorldMapBounds.Left + 155, WorldMapBounds.Right - 155));
+            _cameraY = ScrollY + ease * (point.Y - Math.Clamp(point.Y, MapTop + 165, WorldMapBounds.Bottom - 125));
+            if (_walk.Finished && _meeting is null) FinishRoute();
         }
-
-        _movementFrame++;
-        float screenX = AnimatedPlayerCenter().X;
-        _cameraX = ScrollX + screenX - Math.Clamp(screenX, WorldMapBounds.Left + 100, WorldMapBounds.Right - 100);
         Invalidate();
-        if (_movementFrame < MovementFrames) return;
+    }
 
-        HexCoordinate destination = _movementTo.Value;
-        _movementFrom = null;
-        _movementTo = null;
-        if (!_session.TryMove(destination))
+    private bool EnterPoint(int id, bool end)
+    {
+        HexCoordinate previous = _session.CurrentHex;
+        if (!_session.StepOnRoad(id))
         {
+            // Son güvenli noktada dur, nedenini söyle ve aynı hedefe yeni rota çıkar.
+            string reason = _session.World.Closure(Roads.Section(id))?.Reason ?? "Bu geçit kapandı.";
+            int goal = _target;
             StopTravel();
-            ShowMessage("Rota beklenmedik biçimde kapandı.");
-            return;
+            Host.Autosave();
+            SelectRoute(goal);
+            ShowMessage(reason);
+            return false;
         }
-
-        _routeIndex++;
-        HexTile tile = _session.Map.Get(destination)!;
-        // Sabit hikâye olayları rastgele encounter'dan önce gelir; Pass olayları geçerken, Arrive olayları rota bitince oynar.
-        if (StoryDirector.EventOnStep(_session, destination, _routeIndex >= _route.Count) is StoryEvent story)
+        // DUR denmişse yolculuk bu noktada biter.
+        bool last = end || _stopping;
+        HexCoordinate destination = _session.CurrentHex;
+        if (!last && previous == destination) return true;
+        if (StoryDirector.EventOnStep(_session, destination, last) is StoryEvent story)
         {
             StopTravel();
             Host.Autosave();
             Host.ShowStory(story);
-            return;
+            return false;
         }
+        HexTile tile = _session.Map.Get(destination)!;
         if (tile.IsForcedCombat && tile.IsDangerous)
         {
             StopTravel();
             Host.Autosave();
             Host.ShowCombat(tile);
-            return;
+            return false;
         }
-        if (tile.IsDangerous)
-        {
-            BeginEncounterCheck(tile);
-            return;
-        }
-        if (_routeIndex >= _route.Count) FinishRoute();
+        if (previous != destination && MeetOnRoad(id, last)) return false;
+        if (end || !_stopping) return true;
+        StopHere();
+        return false;
     }
-
-    private void BeginEncounterCheck(HexTile tile)
-    {
-        int wisdomBonus = CharacterStats.Modifier(_session.Player.Stats.Wisdom);
-        _pendingEncounter = tile;
-        _encounterRoll = _dice.RollD20(wisdomBonus);
-        _encounterAnimationTicks = 20;
-        _travelTimer.Interval = 80;
-        _message = "Encounter kontrolü: d20 + Bilgelik";
-        Invalidate();
-    }
-
-    private void AnimateEncounterRoll()
-    {
-        _encounterAnimationTicks--;
-        Invalidate();
-        if (_encounterAnimationTicks > 0) return;
-
-        D20Roll roll = _encounterRoll!;
-        HexTile tile = _pendingEncounter!;
-        bool avoided = roll.IsNaturalTwenty || (!roll.IsNaturalOne && roll.Total >= EncounterDc);
-        _encounterRoll = null;
-        _pendingEncounter = null;
-        _travelTimer.Interval = 45;
-
-        if (!avoided)
-        {
-            StopTravel();
-            Host.ShowCombat(tile);
-            return;
-        }
-
-        _message = $"Encounter atlatıldı: {roll.RawValue} {FormatBonus(roll.Bonus)} = {roll.Total}.";
-        _messageTimer.Stop();
-        _messageTimer.Start();
-        if (_routeIndex >= _route.Count) FinishRoute();
-    }
-
-    private static string FormatBonus(int bonus) => bonus >= 0 ? $"+ {bonus}" : $"- {Math.Abs(bonus)}";
 
     private void FinishRoute()
     {
-        _travelTimer.Stop();
-        _isTraveling = false;
-        _route = [];
-        _selectedTarget = null;
-        _routeIndex = 0;
-        _movementFrom = null;
-        _movementTo = null;
-        UpdateButtons();
+        StopTravel();
+        _session.Road.Arrive();
         Host.Autosave();
         ShowMessage("Hedefe ulaşıldı.");
+        ShowFaithNews();
     }
 
     private void StopTravel()
     {
         _travelTimer.Stop();
-        _isTraveling = false;
+        _isTraveling = _stopping = false;
         _route = [];
-        _selectedTarget = null;
-        _routeIndex = 0;
-        _movementFrom = null;
-        _movementTo = null;
-        _encounterRoll = null;
-        _pendingEncounter = null;
+        _plan = null;
+        _walk = null;
+        _clock.Stop();
+        RestMouse();
         UpdateButtons();
     }
 
     public override void HandleKey(Keys key)
     {
-        if (ModalOpen || _encounterRoll is not null) return;
+        if (_ambush is not null)
+        {
+            if (key is Keys.Enter or Keys.Space) AttackAmbush();
+            else if (key == Keys.Escape) PassAmbush();
+            return;
+        }
+        if (IsPressKey(key) && PressOn()) return;
+        if (ModalOpen) return;
+        if (_isTraveling)
+        {
+            if (key == Keys.Escape) AskToStop();
+            return;
+        }
+        CloseReadMessage();
         if (key == Keys.Left) Pan(-144);
         else if (key == Keys.Right) Pan(144);
+        else if (key == Keys.Up) Pan(0, -120);
+        else if (key == Keys.Down) Pan(0, 120);
         else if (key is Keys.Enter or Keys.Space) ConfirmRoute();
         else if (key == Keys.Escape) CancelRoute();
-        else if (key == Keys.H) ToggleGrid();
+        else if (key == Keys.H) ToggleNames();
+        else if (key is Keys.F or Keys.Home) FindMe();
         else if (key == Keys.I) Host.ShowInventory();
         else if (key == Keys.C) Host.ShowCharacterRecord();
         else if (key == Keys.J) Host.ShowJournal();
-        else if (key == Keys.K) Host.ShowCamp();
+        else if (key == Keys.K) OpenCamp();
+        else if (key == Keys.B && _waitButton.Visible) WaitOut();
+        else if (key == Keys.M) Host.ShowRooms();
+        else if (key == Keys.Y && _friendsButton.Visible) Host.ShowCompanions();
         else if (key == Keys.E) Explore();
+    }
+
+    protected override Color CanvasColor => Color.Transparent;
+
+    // Yalnızca kameradaki araziyi ekran çözünürlüğünde çiz. Yol, piyon ve tıklama
+    // aynı dünya koordinatlarını kullanmaya devam eder.
+    protected override void DrawBackdrop(Graphics output, Rectangle destination)
+    {
+        Rectangle view = WorldMapBounds;
+        PointF origin = ToScreen(Vector2.Zero);
+        RectangleF source = WorldMapArt.ToDraft(new(view.Left - origin.X, view.Top - origin.Y, view.Width, view.Height));
+        int ScreenY(int y) => destination.Top + (int)Math.Round(y * destination.Height / 800.0);
+        Rectangle target = Rectangle.FromLTRB(destination.Left, ScreenY(view.Top), destination.Right, ScreenY(view.Bottom));
+        WorldMapArt.Draw(output, Images, _session, source, target);
     }
 
     protected override void Draw(Graphics g)
     {
-        g.Clear(Color.FromArgb(10, 9, 14));
         var state = g.Save();
         g.SetClip(WorldMapBounds);
-        int scroll = (int)Math.Round(ScrollX);
-        UiTheme.DrawImage(g, Images.Get(AssetPath("map.world.continuous")), new Rectangle(-720 - scroll, 84, 2240, 533));
-        DrawTerrainObstacles(g);
-
-        if (_showHexGrid) DrawHexGrid(g);
-        DrawQuestLayer(g);
         DrawRoute(g);
-
-        if (_hovered is HexCoordinate hovered) DrawHexOutline(g, hovered, Color.FromArgb(210, 245, 210, 92), 1.5f);
-
-        PointF playerCenter = AnimatedPlayerCenter();
-        using (var playerGlow = new SolidBrush(Color.FromArgb(105, 42, 224, 232)))
-            g.FillEllipse(playerGlow, playerCenter.X - 20, playerCenter.Y - 14, 40, 28);
-        using (var playerRing = new Pen(Color.FromArgb(235, 101, 245, 255), 2f))
-            g.DrawEllipse(playerRing, playerCenter.X - 20, playerCenter.Y - 14, 40, 28);
-        var player = _session.Player;
-        UiTheme.DrawImageFit(g, Images.Get(CharacterArt.TokenPath(player.Race.Id, player.Gender)),
-            new Rectangle((int)playerCenter.X - 18, (int)playerCenter.Y - 18, 36, 36));
-
+        DrawPlaces(g);
+        DrawPawn(g);
+        DrawFinder(g);
         g.Restore(state);
         DrawHud(g);
+        DrawSky(g);
+        DrawRouteCard(g);
     }
 
-    private void DrawHexGrid(Graphics g)
+    // Takvim, saat ve bulunulan yerin havası.
+    private string SkyText => $"{_session.Weather.DateText} · {_session.Hour:00}.00" + (_session.Weather.Here is var sky && sky == Sky.Clear ? "" : " · " + sky.Name)
+        + (AshHighlands.Ticking(_session) ? $" · Bent {AshHighlands.LeftText(_session)}" : "") + (GlacierMonastery.Ticking(_session) ? $" · Çan {GlacierMonastery.HoursLeft(_session)} saat" : "") + Deadline.Chip(_session);
+    private Rectangle SkyChip(Graphics g)
     {
-        using var shadow = new Pen(Color.FromArgb(105, 9, 8, 12), 2f);
-        using var line = new Pen(Color.FromArgb(170, 221, 177, 72), 1f);
-        using var gateLine = new Pen(Color.FromArgb(245, 227, 184, 95), 2f);
-        using var gateFill = new SolidBrush(Color.FromArgb(82, 104, 72, 13));
-        foreach (HexTile tile in _session.Map.Tiles.Values)
+        int width = (int)Math.Ceiling(g.MeasureString(SkyText, UiTheme.Small).Width) + 46;
+        return new(VisibleCanvas.Right - width - 8, MapTop + 5, width, 30);
+    }
+    private void DrawSky(Graphics g)
+    {
+        var chip = SkyChip(g);
+        using var back = new SolidBrush(Color.FromArgb(230, 34, 21, 17));
+        using var edge = new Pen(Color.FromArgb(232, 181, 108), 1.5f);
+        g.FillRectangle(back, chip);
+        g.DrawRectangle(edge, chip);
+        WeatherArt.Icon(g, new(chip.X + 7, chip.Y + 5, 20, 20), _session.Weather.Here);
+        UiTheme.DrawTextCentered(g, SkyText, UiTheme.Small, UiTheme.Text, new(chip.X + 30, chip.Y, chip.Width - 34, chip.Height));
+    }
+
+    // Rotanın neden değiştiği, yol boyunca beklenen hava ve gecikme. Söylenecek bir şey yoksa çıkmaz.
+    // Hedef alttaysa kart yukarıda açılır, seçilen yeri örtmez.
+    private Rectangle _card = new(112, 488, 576, 126);
+    private bool CardOpen => !_isTraveling && _plan is { } plan &&
+        (plan.Closure is not null || plan.AirHours > 0 || plan.Legs.Any(x => x.Sky != Sky.Clear) || plan.Route.Any(Roads.OnIce));
+    private void DrawRouteCard(Graphics g)
+    {
+        if (_isTraveling || _plan is not { } plan) return;
+        var rough = plan.Legs.Where(x => x.Sky != Sky.Clear).DistinctBy(x => (x.Climate, x.Sky)).OrderByDescending(x => x.Sky.Severe).ThenBy(x => x.After).Take(4).OrderBy(x => x.After).ToArray();
+        bool ice = plan.Route.Any(Roads.OnIce);
+        if (!CardOpen) return;
+        UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, _card);
+        int x = _card.X + 18, y = _card.Y + 10, wide = _card.Width - 36;
+        string title = plan.Closure?.Reason ?? (ice ? $"Yol donmuş şaleleden geçiyor. Buz {_session.Weather.IceText} daha tutar." : "Yolda beklenen hava");
+        UiTheme.DrawWrappedFit(g, title, UiTheme.Body, UiTheme.Small, plan.Closure is null ? UiTheme.Gold : UiTheme.Danger, new(x, y, wide, 44));
+        int right = plan.Wait > 0 ? 400 : wide;
+        for (int i = 0; i < rough.Length; i++)
         {
-            PointF[] points = HexPolygon(tile.Coordinate);
-            // Mühürlü mor sınır açılabilir geçit değildir; yalnız gerçek geçitler işaret alır.
-            bool gate = tile.IsLocked && !tile.IsPermanentObstacle && !tile.IsSealed;
-            if (gate) g.FillPolygon(gateFill, points);
-            g.DrawPolygon(shadow, points);
-            g.DrawPolygon(gate ? gateLine : line, points);
-            if (gate)
+            var leg = rough[i];
+            int column = i % 2 * (right / 2), row = y + 46 + i / 2 * 22;
+            WeatherArt.Icon(g, new(x + column, row + 1, 18, 18), leg.Sky);
+            UiTheme.DrawWrapped(g, $"{leg.Sky.Name} · {(leg.After == 0 ? "şimdi" : $"{leg.After} saat sonra")}", UiTheme.Small, leg.Sky.Severe ? UiTheme.Danger : UiTheme.Text, new(x + column + 24, row, right / 2 - 26, 22));
+        }
+        var delays = new List<string>();
+        if (plan.AirHours > 0) delays.Add($"hava +{plan.AirHours} saat");
+        if (plan.LimpHours > 0) delays.Add($"bacak yarası +{plan.LimpHours} saat");
+        string line = plan.Wait > 0 && plan.WaitTotal > 0 ? $"Dolanmak {plan.Hours}, bekleyip gitmek {plan.WaitTotal} saat"
+            : plan.Route.Count == 0 ? "Oraya giden başka yol yok." : delays.Count == 0 ? "Gecikme yok" : "Gecikme: " + string.Join(", ", delays);
+        UiTheme.DrawWrapped(g, line, UiTheme.Small, UiTheme.Gold, new(x, y + 90, right, 22));
+    }
+
+    private void DrawPlaces(Graphics g)
+    {
+        _labels.Clear();
+        var sky = SkyChip(g);
+        var pawn = PawnBox;
+        var markers = StoryDirector.Markers(_session).Select(x => Roads.Stop(x.Hex, _session.Map)).ToHashSet();
+        using var back = new SolidBrush(Color.FromArgb(230, 34, 21, 17));
+        using var ink = new Pen(Color.FromArgb(235, 27, 15, 11), 4);
+        using var gold = new Pen(Color.FromArgb(232, 181, 108), 1.5f);
+        using var active = new Pen(Color.FromArgb(255, 224, 110), 2.5f);
+        foreach (int id in Roads.Places(_session.Map))
+        {
+            string name = Roads.Name(id, _session.Map)!;
+            bool quest = markers.Contains(id);
+            if (!_showNames) continue;
+            Point p = Point.Round(ToScreen(Roads[id]));
+            if (!Rectangle.Inflate(WorldMapBounds, 160, 155).Contains(p)) continue;
+            Pen edge = quest ? active : gold;
+            string place = PlaceName(name);
+            string label = quest ? "!  " + place : place;
+            Sky air = _session.Weather.At(Roads.Area(id, _session.Map), _session.TotalHours);
+            int icon = air == Sky.Clear ? 0 : 22;
+            int width = (int)Math.Ceiling(g.MeasureString(label, UiTheme.Small).Width) + 22 + icon;
+            // Yakın yerlerin levhaları ayrı taraflarda durur, kamera kayarken yer değiştirmez.
+            (int dx, int dy) = name switch
             {
-                PointF center = CenterOf(tile.Coordinate);
-                UiTheme.DrawTextCentered(g, "◆", UiTheme.Heading, UiTheme.Gold,
-                    new Rectangle((int)center.X - 13, (int)center.Y - 15, 26, 30));
-            }
+                "Yeşilgeçit" => (-62, -93),
+                "Kızılburç Kalesi" => (18, -96),
+                "Kervan Enkazı" => (34, 48),
+                "Taş Köprü" => (72, -67),
+                "Un Değirmeni" => (-59, 39),
+                "Ray Makası" => (44, -30),
+                "Çan Salonu" => (-18, -48),
+                "Sarnıç" => (-30, -74),
+                "Güney Kapısı" => (-88, 42),
+                "Saz Bentleri" => (76, -103),
+                "Küçük İskele" => (0, 49),
+                "Saklı Mağara" => (-34, -62),
+                "Aldren Mezarlığı" => (-56, -96),
+                "Yüksek Koru" => (30, 48),
+                _ => (0, -96)
+            };
+            var box = new Rectangle(p.X + dx - width / 2, p.Y + dy - 14, width, 28);
+            box.Y = Math.Max(box.Y, MapTop + 4 - (int)ScrollY);
+            if (!_isTraveling && box.IntersectsWith(pawn)) box = BesidePawn(box, pawn, p.X >= PawnMiddle(pawn));
+            if (box.IntersectsWith(sky)) box.Y = sky.Bottom + 3;
+            if (!WorldMapBounds.Contains(box) || !WorldMapBounds.Contains(p)) continue;
+            Point tip = new(Math.Clamp(p.X, box.Left + 8, box.Right - 8), dy < 0 ? box.Bottom : box.Top);
+            g.DrawLine(ink, p, tip);
+            g.DrawLine(edge, p, tip);
+            g.FillEllipse(back, p.X - 5, p.Y - 5, 10, 10);
+            g.DrawEllipse(edge, p.X - 5, p.Y - 5, 10, 10);
+            g.FillRectangle(back, box);
+            g.DrawRectangle(edge, box);
+            UiTheme.DrawTextCentered(g, label, UiTheme.Small, quest ? UiTheme.Gold : Color.FromArgb(255,235,194), new(box.X + icon, box.Y, box.Width - icon, box.Height));
+            if (icon > 0) WeatherArt.Icon(g, new(box.X + 7, box.Y + 5, 18, 18), air);
+            _labels.Add((box, id));
         }
-    }
-
-    private void DrawTerrainObstacles(Graphics g)
-    {
-        Image? mountain = Images.Get(AssetPath("map.obstacle.corrupted-mountain"), trim: true);
-        if (mountain is null) return;
-
-        // X/şerit yerine, geçilmez hexin üstünde haritanın parçası gibi duran gerçek bir dağ kümesi çizilir.
-        foreach (HexTile tile in _session.Map.Tiles.Values
-                     .Where(x => x.IsPermanentObstacle && NeedsMountainOverlay(x))
-                     .OrderBy(x => CenterOf(x.Coordinate).Y))
+        foreach (int id in markers.Where(i => !_showNames || Roads.Name(i, _session.Map) is null))
         {
-            PointF center = CenterOf(tile.Coordinate);
-            UiTheme.DrawImageFit(g, mountain,
-                new Rectangle((int)center.X - 29, (int)center.Y - 29, 58, 51));
-        }
-    }
-
-    private static bool NeedsMountainOverlay(HexTile tile) =>
-        tile.Biome is not (Biome.Volcanic or Biome.Mountain or Biome.Snow);
-
-    // Kızılburç ve Göz Kulesi her zaman görünür; aktif hikâye hedefleri aynı görev işaretini alır.
-    private void DrawQuestLayer(Graphics g)
-    {
-        IEnumerable<HexCoordinate> targets = _session.Map.Tiles.Values.Where(x => x.HasQuest).Select(x => x.Coordinate)
-            .Concat(StoryDirector.Markers(_session).Select(x => x.Hex)).Distinct();
-        foreach (HexCoordinate target in targets)
-        {
-            PointF center = CenterOf(target);
-            using var glow = new SolidBrush(Color.FromArgb(125, 255, 194, 41));
-            using var ring = new Pen(Color.FromArgb(245, 255, 221, 93), 2f);
-            g.FillEllipse(glow, center.X - 13, center.Y - 13, 26, 26);
-            g.DrawEllipse(ring, center.X - 13, center.Y - 13, 26, 26);
-            UiTheme.DrawTextCentered(g, "!", UiTheme.Heading, Color.White,
-                new Rectangle((int)center.X - 12, (int)center.Y - 16, 24, 30));
+            var p = ToScreen(Roads[id]);
+            g.DrawEllipse(active, p.X - 10, p.Y - 10, 20, 20);
         }
     }
 
     private void DrawRoute(Graphics g)
     {
-        if (_route.Count == 0) return;
-
-        var points = new List<PointF> { CenterOf(_session.CurrentHex) };
-        points.AddRange(_route.Skip(_routeIndex).Select(CenterOf));
-        if (points.Count > 1)
+        if (_route.Count > 1)
         {
-            using var shadow = new Pen(Color.FromArgb(210, 5, 8, 15), 6f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
-            using var route = new Pen(Color.FromArgb(245, 77, 226, 241), 3f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
-            g.DrawLines(shadow, points.ToArray());
-            g.DrawLines(route, points.ToArray());
+            var points = new List<PointF> { ToScreen(PlayerPosition) };
+            for (int i = _walk?.Next ?? 1; i < _route.Count; i++) points.Add(ToScreen(Roads[_route[i]]));
+            if (points.Count > 1)
+            {
+                using var shadow = new Pen(Color.FromArgb(205, 48, 23, 12), 6f) { LineJoin = LineJoin.Round };
+                using var line = new Pen(Color.FromArgb(255, 222, 105), 3f) { LineJoin = LineJoin.Round };
+                PointF[] trail = points.ToArray();
+                g.DrawLines(shadow, trail);
+                g.DrawLines(line, trail);
+            }
+            DrawRing(g, _route[^1], 12, UiTheme.Gold);
         }
-
-        foreach (PointF point in points.Skip(1))
-        {
-            using var dot = new SolidBrush(Color.FromArgb(235, 255, 221, 93));
-            g.FillEllipse(dot, point.X - 3, point.Y - 3, 6, 6);
-        }
-
-        if (_selectedTarget is HexCoordinate target)
-        {
-            using var fill = new SolidBrush(Color.FromArgb(80, 77, 226, 241));
-            g.FillPolygon(fill, HexPolygon(target));
-            DrawHexOutline(g, target, Color.FromArgb(245, 255, 221, 93), 2f);
-        }
+        if (_hovered is int hovered) DrawRing(g, hovered, 8, Color.White);
     }
 
-    private void DrawHexOutline(Graphics g, HexCoordinate hex, Color color, float width)
+    private void DrawRing(Graphics g, int id, int radius, Color color)
     {
-        using var pen = new Pen(color, width);
-        g.DrawPolygon(pen, HexPolygon(hex));
-    }
-
-    private PointF AnimatedPlayerCenter()
-    {
-        if (_movementFrom is not HexCoordinate from || _movementTo is not HexCoordinate to) return CenterOf(_session.CurrentHex);
-        PointF a = CenterOf(from), b = CenterOf(to);
-        float t = Math.Clamp((float)_movementFrame / MovementFrames, 0f, 1f);
-        // Smoothstep; sprite başlangıç ve bitişte yavaşlar, hexler arasında ışınlanmaz.
-        t = t * t * (3f - 2f * t);
-        return new PointF(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t);
+        PointF p = ToScreen(Roads[id]);
+        using var shadow = new Pen(Color.FromArgb(220, 39, 20, 10), 5f);
+        using var ring = new Pen(color, 2f);
+        g.DrawEllipse(shadow, p.X - radius, p.Y - radius, radius * 2, radius * 2);
+        g.DrawEllipse(ring, p.X - radius, p.Y - radius, radius * 2, radius * 2);
     }
 
     private void DrawHud(Graphics g)
@@ -624,14 +887,16 @@ internal sealed class MapScreen : GameScreen
         UiTheme.DrawBar(g, new Rectangle(396, 18, 150, 14), player.Health, player.MaxHealth, UiTheme.Danger);
         UiTheme.DrawText(g, $"{player.Health}/{player.MaxHealth}", UiTheme.Small, UiTheme.Text, 554, 18);
         int potions = player.Inventory.Items.OfType<Consumable>().Count();
-        UiTheme.DrawText(g, $"ALTIN {player.Gold}   İKSİR {potions}   AC {player.ArmorClass}", UiTheme.Small, UiTheme.Gold, 360, 46);
+        UiTheme.DrawText(g, $"ALTIN {player.Gold}   İKSİR {potions}   AC {player.ArmorClass}{(player.Injuries.Any ? $"   YARA {player.Injuries.All.Count}" : "")}", UiTheme.Small,
+            player.Injuries.Open is null ? UiTheme.Gold : UiTheme.Danger, 360, 46);
 
         HexTile current = _session.Map.Get(_session.CurrentHex)!;
-        UiTheme.DrawText(g, BiomeName(current.Biome), UiTheme.Body, UiTheme.Text, 650, 18);
+        UiTheme.DrawWrappedCentered(g, current.Region?.Name ?? BiomeName(current.Biome), UiTheme.Body,
+            UiTheme.Text, new Rectangle(610, 8, 172, 40));
         UiTheme.DrawText(g, $"{_session.CurrentHex.Q},{_session.CurrentHex.R}", UiTheme.Small, UiTheme.Muted, 650, 46);
 
         string text = _message.Length > 0 ? _message : HoverText();
-        var info = new Rectangle(112, 620, 576, 38);
+        var info = new Rectangle(160, 620, 634, 38);
         UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, info);
         UiTheme.DrawTextCentered(g, text, UiTheme.Small, _message.Length > 0 ? UiTheme.Success : UiTheme.Text, info);
 
@@ -640,40 +905,53 @@ internal sealed class MapScreen : GameScreen
 
     private string HoverText()
     {
-        if (_isTraveling) return $"Yürüyor: {_routeIndex}/{_route.Count}";
-        if (_route.Count > 0) return $"Rota: {_route.Count} hex · onay bekliyor";
-        if (_hovered is not HexCoordinate hex || _session.Map.Get(hex) is not HexTile tile) return ActiveGoalText();
-        StoryMarker? marker = StoryDirector.Markers(_session).FirstOrDefault(x => x.Hex == hex);
-        string state = tile.IsLocked ? tile.LockReason ?? "geçit kilitli" : marker is not null ? $"görev: {marker.Label}" : tile.HasQuest ? "görev" : "hedef";
-        return $"{BiomeName(tile.Biome)} · {state}";
+        if (_route.Count > 0)
+        {
+            string target = PlaceName(Roads.Name(_route[^1], _session.Map) ?? "Patika");
+            if (_isTraveling) return _stopping ? "Duruyorsun..." : $"Yolda  ·  {target}  ·  Esc ile dur";
+            int slower = _plan?.LimpHours ?? 0;
+            string length = $"{_plan?.Hours} saat" + (slower > 0 ? $" (bacak yarası +{slower})" : "");
+            return $"{target}  ·  {length}  ·  Enter ile yola çık";
+        }
+        if (_hovered is not int id) return ActiveGoalText();
+        if (_session.World.Closure(Roads.Section(id)) is { } closure) return closure.Reason;
+        if (Roads.Blocked(id, _session.Map)) return "Bu geçit kilitli.";
+        if (Roads.OnWater(id)) return "Erzak kayığı  ·  Rota seç";
+        if (Roads.OnIce(id)) return $"Donmuş şalele geçidi  ·  Buz {_session.Weather.IceText} daha tutar";
+        Sky sky = _session.Weather.At(Roads.Area(id, _session.Map), _session.TotalHours);
+        string air = sky == Sky.Clear ? "" : "  ·  " + sky.Name;
+        if (Roads.Name(id, _session.Map) is string name)
+            return _session.Justice.Wanted(_session.Living.TownAt(Roads.Area(id, _session.Map))) is { Length: > 0 } wanted
+                ? $"{PlaceName(name)}  ·  Aranıyorsun, ceza {wanted.Sum(c => c.Fine)} altın" : _session.World.PlaceNote(name) is { Length: > 0 } note ? $"{PlaceName(name)}  ·  {note}" : PlaceName(name) + air;
+        HexTile tile = _session.Map.Get(Roads.Area(id, _session.Map))!;
+        return $"{tile.Region?.Name ?? BiomeName(tile.Biome)}{air}  ·  Rota seç";
     }
+
+    private string PlaceName(string name) => name == "Küçük İskele" ? BellQuest.PierName(_session) : name;
 
     // Boşta iken bilgi çubuğu aktif ana görev hedefini gösterir.
     private string ActiveGoalText()
     {
         Quest? main = _session.Story.Quests.Values.FirstOrDefault(x => x is MainQuest && x.Status == QuestStatus.Active && x.ActiveObjective is not null);
         return main is null || !StoryDirector.UsesMainStory(_session)
-            ? "Hedef seç → rotayı onayla"
+            ? "Patika seç · Fareyi kenara götür, harita kayar"
             : $"Görev: {main.Title} · {StoryText.Format(_session, main.ActiveObjective!.Label)}";
-    }
-
-    protected override void DrawTop(Graphics g)
-    {
-        if (_encounterRoll is null) return;
-        UiTheme.Shade(g, VisibleCanvas, 155);
-        var panel = new Rectangle(238, 208, 324, 330);
-        UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, panel);
-        UiTheme.DrawTextCentered(g, "ENCOUNTER ZARI", UiTheme.Title, UiTheme.Gold, new Rectangle(250, 226, 300, 40));
-
-        bool showResult = RollingD20.Landed(_encounterAnimationTicks);
-        RollingD20.Draw(g, new(320, 270, 160, 160), _encounterRoll.RawValue, _encounterAnimationTicks, 20);
-        UiTheme.DrawTextCentered(g, $"d20 {FormatBonus(_encounterRoll.Bonus)}  ·  ZORLUK {EncounterDc}", UiTheme.Body, UiTheme.Text, new Rectangle(260, 442, 280, 32));
-        string result = showResult ? $"SONUÇ: {_encounterRoll.Total}" : "ZAR ATILIYOR...";
-        UiTheme.DrawTextCentered(g, result, UiTheme.Heading, showResult ? UiTheme.Success : UiTheme.Gold, new Rectangle(260, 480, 280, 34));
     }
 
     protected override void DrawModal(Graphics g)
     {
+        if (_meeting is not null)
+        {
+            UiTheme.Shade(g, VisibleCanvas, 155);
+            DrawRoll(g);
+            return;
+        }
+        if (_ambush is not null)
+        {
+            UiTheme.Shade(g, VisibleCanvas, 165);
+            DrawAmbush(g);
+            return;
+        }
         if (_pendingLocation is null) return;
         UiTheme.Shade(g, VisibleCanvas, 165);
         UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, new(80, 118, 640, 546));
@@ -681,14 +959,10 @@ internal sealed class MapScreen : GameScreen
         UiTheme.DrawPanel(g, Images, PanelStyle.StoneWood, new(418, 232, 282, 310));
         UiTheme.DrawTextCentered(g, _pendingLocation.KindName, UiTheme.Title, UiTheme.Gold, new Rectangle(100, 126, 600, 82));
         UiTheme.DrawImageFit(g, Images.Get(_pendingLocation.SceneAsset), new Rectangle(108, 246, 294, 286));
-        UiTheme.DrawWrappedCentered(g, _pendingLocation.Name.ToUpperInvariant(), UiTheme.Heading, UiTheme.Text, new Rectangle(435, 248, 258, 92));
-        for (int i = 0; i < Math.Min(4, _pendingLocation.Services.Count); i++)
-            UiTheme.DrawWrappedCentered(g, ServiceName(_pendingLocation.Services[i]), UiTheme.Small, UiTheme.Gold,
-                new Rectangle(423 + i * 72, 380, 64, 62));
-        string extra = _pendingLocation.Services.Count > 4
-            ? $"\nDiğer: {string.Join(" · ", _pendingLocation.Services.Skip(4).Select(ServiceName))}"
-            : "";
-        UiTheme.DrawWrappedCentered(g, _pendingLocation.Description + extra, UiTheme.Small, UiTheme.Text, new Rectangle(432, 468, 264, 72));
+        UiTheme.DrawWrappedCentered(g, _pendingLocation.Name.ToUpper(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")), UiTheme.Heading, UiTheme.Text, new Rectangle(435, 248, 258, 92));
+        string services = string.Join("  ·  ", _pendingLocation.Services.Select(ServiceName));
+        UiTheme.DrawWrappedCentered(g, services, UiTheme.Small, UiTheme.Gold, new(434, 337, 250, 90));
+        UiTheme.DrawWrappedCentered(g, _pendingLocation.Description, UiTheme.Body, UiTheme.Text, new(434, 431, 250, 100));
     }
 
     private static string ServiceName(LocationService service) => service switch
@@ -709,8 +983,9 @@ internal sealed class MapScreen : GameScreen
     {
         if (disposing)
         {
-            _messageTimer.Dispose();
             _travelTimer.Dispose();
+            _viewTimer.Dispose();
+            _pawnArt?.Dispose();
         }
         base.Dispose(disposing);
     }

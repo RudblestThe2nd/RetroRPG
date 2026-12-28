@@ -8,9 +8,14 @@ internal sealed class PixelButton(Rectangle bounds, string text, Action onClick)
 {
     public const string Large = "ui/assets/controls/buttons/large/button-large";
     public const string Medium = "ui/assets/controls/buttons/medium/button-medium";
+    public const string Confirm = "confirm";
     public const string MedievalLarge = "assets/final-production-v4/ui/controls/buttons/large/button-large";
 
     public Rectangle Bounds { get; set; } = bounds;
+    // Haritadaki binalarda boş köşeler ve komşu çatılar tıklama alanına girmez.
+    internal Func<Point, bool>? HitTest { get; set; }
+    internal bool Contains(Point p) => Bounds.Contains(p) && (HitTest == null || HitTest(p));
+
     public string Text { get; set; } = text;
     public Action OnClick { get; } = onClick;
     public string? Skin { get; init; }

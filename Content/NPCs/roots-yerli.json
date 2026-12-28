@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "npcId": "roots-yerli",
+  "name": "Liora Köksaran",
+  "race": "elf",
+  "settlement": "roots",
+  "job": "Kök köprü ustası",
+  "goal": "Rowan’ın köprüye attığı düğümün onun adıyla anılmasını sağlamak.",
+  "secret": "Rowan’a geceleri gizlice ders veriyor. Usta Elrin’in “yüz yılın en iyi düğümü” dediği düğümü Rowan attı.",
+  "voice": "Bitkilerin yavaşlığından söz ederken hızlı konuşur. Birine kızınca ona ağaç adı takar.",
+  "knowledge": "Köklerin bakımını, kapı düğümlerini ve ustalık meclisinin âdetlerini bilir. İlk Kök’teki eski yazıların anlamını bilmez, yazı olduklarını söyler. Kalan görevlerin sonucunu varsaymaz.",
+  "sources": [
+    "SettlementCustom.cs roots",
+    "RegionalDetails.cs 06-02 ve 06-03",
+    "Halklar belgesi, Elfler · Söğüdün çırağı",
+    "Adı, Usta Elrin ve çırak Rowan öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "reeds-yerli",
+      "name": "Erlin Sazdamar",
+      "note": "Küçük kardeşi. Ailede herkes ondan yavaş konuşur."
+    },
+    {
+      "npcId": "weir-yerli",
+      "name": "Nell Reed",
+      "note": "Saz ipini ondan alır, karşılığında ıslak düğüm öğretir."
+    },
+    {
+      "npcId": null,
+      "name": "Rowan",
+      "note": "On iki yıldır “hazır değil” denilen insan çırak."
+    },
+    {
+      "npcId": null,
+      "name": "Elrin",
+      "note": "Köprünün kıdemli ustası. Liora’yı da kırk yıl bekletmişti."
+    }
+  ]
+}

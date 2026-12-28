@@ -13,6 +13,8 @@ internal abstract class GameScreen : Control
     private readonly List<PixelButton> _modalButtons = [];
     private Bitmap _logicalCanvas = new(MainGameForm.ScreenSize, MainGameForm.ScreenSize, PixelFormat.Format32bppPArgb);
     private PixelButton? _pressed;
+    private MouseButtons _pressSource;
+    private long _turnedAt;
 
     protected GameScreen(MainGameForm host)
     {
@@ -32,7 +34,16 @@ internal abstract class GameScreen : Control
     protected bool ModalOpen { get; set; }
 
     public virtual void OnShown() => Focus();
+    // Üstünü örten ekran kapandı.
+    public virtual void OnResumed() => Focus();
+    // Oyun bu ekrandayken kapanırsa ya da ana menüye dönülürse son hâli kaydedilir.
+    internal virtual bool SavesOnLeave => false;
     public virtual void HandleKey(Keys key) { }
+
+    // Oyuncuyu bekleyen yazı, zar ya da savaş sonucu. Boş yere tıklamak ve Enter aynı işi yapar:
+    // dönen zar durur, duran sayfa geçer. Bekleyen bir şey yoksa false döner.
+    protected virtual bool PressOn() => false;
+    protected static bool IsPressKey(Keys key) => key is Keys.Enter or Keys.Space;
     public virtual void HandleChar(char character) { }
 
     protected PixelButton AddButton(PixelButton button)
@@ -51,24 +62,34 @@ internal abstract class GameScreen : Control
 
     protected string AssetPath(string id) => Host.Assets.Entries.TryGetValue(id, out string? path) ? path : id;
 
-    protected Point ToLogical(Point physical)
+    // Çizim ve işaretçi aynı hedef dikdörtgeni kullanır.
+    private Rectangle Destination
     {
-        float scale = CanvasScale();
-        float offsetX = (ClientSize.Width - MainGameForm.ScreenSize * scale) / 2f;
-        float offsetY = (ClientSize.Height - MainGameForm.ScreenSize * scale) / 2f;
-        return new Point((int)((physical.X - offsetX) / scale), (int)((physical.Y - offsetY) / scale));
+        get
+        {
+            if (this is not StoryReelScreen) return new(0,0,Math.Max(1,Width),Math.Max(1,Height));
+            int side = Math.Max(1,Math.Min(Width,Height));
+            return new((Width-side)/2,(Height-side)/2,side,side);
+        }
     }
 
-    private float CanvasScale() => Math.Max(0.01f,
-        Math.Min((float)Math.Max(1, ClientSize.Width) / MainGameForm.ScreenSize,
-                 (float)Math.Max(1, ClientSize.Height) / MainGameForm.ScreenSize));
+    protected Point ToLogical(Point physical)
+    {
+        var dest = Destination;
+        var view = VisibleCanvas;
+        return new(view.Left + (int)Math.Floor((physical.X-dest.X+.5)* (double)view.Width / dest.Width),
+                   view.Top + (int)Math.Floor((physical.Y-dest.Y+.5)* (double)view.Height / dest.Height));
+    }
 
+    private int RenderWidth => Math.Clamp((int)Math.Round(Destination.Width * 800.0 / Destination.Height), 800, 6400);
     protected virtual bool WideCanvas => false;
+    protected virtual Color CanvasColor => UiTheme.Background;
+    protected virtual void DrawBackdrop(Graphics output, Rectangle destination) { }
     protected Rectangle VisibleCanvas
     {
         get
         {
-            int width = WideCanvas ? Math.Max(800, (int)Math.Round(ClientSize.Width / CanvasScale())) : 800;
+            int width = WideCanvas ? RenderWidth : 800;
             return new((800 - width) / 2, 0, width, 800);
         }
     }
@@ -76,25 +97,34 @@ internal abstract class GameScreen : Control
     protected abstract void Draw(Graphics g);
     protected virtual void DrawModal(Graphics g) { }
     protected virtual void DrawTop(Graphics g) { }
+    protected virtual void DrawButton(Graphics g, PixelButton button) => UiTheme.DrawButton(g, Images, button);
+    protected virtual void ClickButton(PixelButton button) => button.OnClick();
 
     protected override void OnPaint(PaintEventArgs e)
     {
-        // Önce her şeyi tam 800x800 piksel tuvale çizeriz. Metinleri doğrudan kesirli ölçekli
+        DrawCanvas();
+        Present(e.Graphics);
+    }
+
+    private void DrawCanvas()
+    {
+        // Arayüzü 800 piksel yüksekliğinde bir tuvale çizeriz. Metinleri doğrudan kesirli ölçekli
         // Graphics üzerine çizmek piksel fontunun siyah kenarlarını kaydırıyordu.
         Rectangle view = VisibleCanvas;
-        if (_logicalCanvas.Width != view.Width)
+        if (_logicalCanvas.Width != RenderWidth)
         {
             _logicalCanvas.Dispose();
-            _logicalCanvas = new Bitmap(view.Width, view.Height, PixelFormat.Format32bppPArgb);
+            _logicalCanvas = new Bitmap(RenderWidth, view.Height, PixelFormat.Format32bppPArgb);
         }
         using (Graphics logical = Graphics.FromImage(_logicalCanvas))
         {
-            logical.Clear(UiTheme.Background);
+            logical.Clear(CanvasColor);
+            if (!WideCanvas) logical.ScaleTransform(RenderWidth / 800f, 1);
             logical.TranslateTransform(-view.Left, 0);
             logical.SetClip(view);
             UiTheme.Prepare(logical);
             Draw(logical);
-            foreach (PixelButton button in _buttons.Where(x => x.Visible)) UiTheme.DrawButton(logical, Images, button);
+            foreach (PixelButton button in _buttons.Where(x => x.Visible)) DrawButton(logical, button);
             DrawTop(logical);
             if (ModalOpen)
             {
@@ -103,39 +133,44 @@ internal abstract class GameScreen : Control
             }
             UiTheme.DrawMissingAssets(logical, Images.Missing, CanvasSize);
         }
+    }
 
-        Graphics output = e.Graphics;
-        output.Clear(UiTheme.Background);
-        float scale = CanvasScale();
-        int width = Math.Max(1, (int)MathF.Round(view.Width * scale));
-        int height = Math.Max(1, (int)MathF.Round(MainGameForm.ScreenSize * scale));
-        int x = (ClientSize.Width - width) / 2;
-        int y = (ClientSize.Height - height) / 2;
+    private void Present(Graphics output)
+    {
+        Rectangle view = new(Point.Empty,_logicalCanvas.Size);
+        Rectangle destination = Destination;
+        bool solid = CanvasColor.A == 255;
+        if (!solid || destination != ClientRectangle) output.Clear(UiTheme.Background);
         output.CompositingMode = CompositingMode.SourceCopy;
         output.CompositingQuality = CompositingQuality.HighSpeed;
-        output.InterpolationMode = InterpolationMode.NearestNeighbor;
+        output.InterpolationMode = destination.Width < view.Width || destination.Height < view.Height ||
+            (UiTheme.ReadingMode && destination.Size != view.Size)
+            ? InterpolationMode.HighQualityBilinear : InterpolationMode.NearestNeighbor;
         output.PixelOffsetMode = PixelOffsetMode.Half;
         output.SmoothingMode = SmoothingMode.None;
-        if (x > 0 || y > 0)
+        if (solid && output.InterpolationMode == InterpolationMode.NearestNeighbor)
         {
-            var backdrop = Images.Get(AssetPath("ui.main-menu.background.wood-red-v1"));
-            if (backdrop is not null)
-            {
-                int side = Math.Max(ClientSize.Width, ClientSize.Height);
-                output.DrawImage(backdrop, new Rectangle((ClientSize.Width-side)/2, (ClientSize.Height-side)/2, side, side));
-                output.CompositingMode = CompositingMode.SourceOver;
-                UiTheme.Shade(output, ClientRectangle, 150);
-            }
+            PaintCache.Enlarge(output, _logicalCanvas, destination);
+            return;
         }
-        output.DrawImage(_logicalCanvas, new Rectangle(x, y, width, height), new Rectangle(0,0,view.Width,view.Height), GraphicsUnit.Pixel);
+        if (!solid)
+        {
+            DrawBackdrop(output, destination);
+            output.CompositingMode = CompositingMode.SourceOver;
+        }
+        output.DrawImage(_logicalCanvas, destination, new Rectangle(0,0,view.Width,view.Height), GraphicsUnit.Pixel);
     }
 
     private IEnumerable<PixelButton> ActiveButtons => ModalOpen ? _modalButtons : _buttons;
 
+    // Üstte duran yazı kutusu altındaki düğmeyi kapatır. Kutuya basmak alttakini açmaz.
+    protected virtual bool Covers(Point logical) => false;
+
     protected PixelButton? ButtonAt(Point point)
     {
         Point logical = ToLogical(point);
-        return ActiveButtons.LastOrDefault(x => x.Visible && x.Bounds.Contains(logical));
+        if (!ModalOpen && Covers(logical)) return null;
+        return ActiveButtons.LastOrDefault(x => x.Visible && x.Contains(logical));
     }
 
     protected override void OnMouseMove(MouseEventArgs e)
@@ -160,10 +195,55 @@ internal abstract class GameScreen : Control
         Invalidate();
     }
 
+    protected virtual bool IsButtonInput(MouseEventArgs e) => e.Button == MouseButtons.Left;
+
+    protected override void OnMouseClick(MouseEventArgs e)
+    {
+        base.OnMouseClick(e);
+        if (e.Button == MouseButtons.Left && ButtonAt(e.Location) is not { Enabled: true } && PressOn()) PageTurned();
+    }
+
+    // Hız ölçümü tuvalin çizimini ve ekrana büyütülmesini ayrı ölçer.
+    internal void DrawCanvasForQa() => DrawCanvas();
+    internal void PresentForQa(Graphics output) => Present(output);
+    internal PixelButton[] ButtonsForQa => ActiveButtons.Where(x => x.Visible && x.Enabled).ToArray();
+    // Tuvaldeki noktanın pencere üzerindeki yeri.
+    internal Point OnWindowForQa(Point logical)
+    {
+        var dest = Destination;
+        var view = VisibleCanvas;
+        return new(dest.X + (int)((logical.X-view.Left+.5)*dest.Width/view.Width),
+                   dest.Y + (int)((logical.Y-view.Top+.5)*dest.Height/view.Height));
+    }
+    internal void CheckViewportForQa()
+    {
+        if (Destination != ClientRectangle) throw new InvalidOperationException("Tuval ekranı doldurmadı.");
+        foreach (var b in ButtonsForQa)
+        {
+            var r = b.Bounds;
+            var center = new Point(r.X + r.Width/2, r.Y + r.Height/2);
+            if (ToLogical(OnWindowForQa(center)) != center)
+                throw new InvalidOperationException("Fare dönüşümü kaydı: " + b.Text);
+        }
+    }
+
+    internal void ClickForQa(int x, int y)
+    {
+        var press = new MouseEventArgs(MouseButtons.Left, 1, x, y, 0);
+        OnMouseMove(press);
+        OnMouseDown(press);
+        OnMouseClick(press);
+        OnMouseUp(press);
+    }
+
+    // Çift tıklamanın ikinci basışı, yeni sayfada aynı yerde beliren düğmeyi seçmesin.
+    protected void PageTurned() => _turnedAt = Environment.TickCount64;
+
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e);
-        if (e.Button != MouseButtons.Left) return;
+        if (!IsButtonInput(e) || _pressed != null) return;
+        _pressSource = e.Button;
         _pressed = ButtonAt(e.Location);
         if (_pressed is { Enabled: true }) _pressed.IsPressed = true;
         Invalidate();
@@ -172,13 +252,14 @@ internal abstract class GameScreen : Control
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
+        if (e.Button != _pressSource) return;
         PixelButton? pressed = _pressed;
         _pressed = null;
         if (pressed is null) return;
         pressed.IsPressed = false;
         Invalidate();
         // OnClick ekranı değiştirebilir; bu satırdan sonra bu ekrana dokunulmaz.
-        if (pressed.Enabled && ButtonAt(e.Location) == pressed) pressed.OnClick();
+        if (pressed.Enabled && Environment.TickCount64 - _turnedAt > 250 && ButtonAt(e.Location) == pressed) ClickButton(pressed);
     }
 
     protected override void Dispose(bool disposing)

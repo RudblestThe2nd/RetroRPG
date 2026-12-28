@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "aqueduct-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Çıkış defterinin durduğu evde uyur"
+        },
+        {
+          "from": 6,
+          "to": 13,
+          "place": "square",
+          "activity": "Kemer boyunca yürür, taşa kulağını dayar"
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "place": "06-13",
+          "activity": "Dağıtım odasında pirinç başlıkları yoklar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "valve",
+          "activity": "Giriş defterini komşu evle karşılaştırır"
+        }
+      ]
+    }
+  ]
+}

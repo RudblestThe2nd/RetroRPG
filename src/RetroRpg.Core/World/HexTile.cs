@@ -4,6 +4,7 @@ namespace RetroRpg.Core.World;
 
 public sealed class HexTile(HexCoordinate coordinate, Biome biome, int movementCost = 1)
 {
+    public FrontierRegion? Region { get; init; }
     public HexCoordinate Coordinate { get; } = coordinate;
     public Biome Biome { get; } = biome;
     public int MovementCost { get; } = Math.Max(1, movementCost);

@@ -8,11 +8,13 @@ namespace RetroRpg.Game.Screens;
 
 internal sealed partial class CombatScreen
 {
-    private sealed class Member(EnemyNpc npc, EnemyDefinition? definition, bool rear)
+    private sealed class Member(EnemyNpc npc, EnemyDefinition? definition, bool rear, bool extra = false)
     {
         public EnemyNpc Npc { get; } = npc;
         public EnemyDefinition? Definition { get; } = definition;
         public bool Rear { get; } = rear;
+        public bool Extra { get; } = extra;          // Kalabalığa sonradan katılan. Ödülü yoktur.
+        public int Grudge { get; set; } = -1;        // Ona son vuran kişi.
         public bool Fled { get; set; }
         public bool Present => Npc.IsAlive && !Fled;
         public EnemyAction Intent { get; set; } = new("SALDIRI");
@@ -22,7 +24,7 @@ internal sealed partial class CombatScreen
     private readonly int[] _order; // -1 oyuncu, diğer değerler sabit sahne yuvaları.
     private int _cursor, _selected, _acting = -1, _victoryGold;
     private bool _rangedPower;
-    private bool Group => _members.Length > 1;
+    private bool Group => _members.Length > 1 || Party;
     private int FocusSlot => _acting >= 0 ? _acting : _selected;
     private bool WeaponRanged => Player.EquippedWeapon?.Technique is RangedTechnique;
     private Member? Blocker => _members[_selected].Rear ? _members.FirstOrDefault(x => !x.Rear && x.Present) : null;
@@ -32,49 +34,76 @@ internal sealed partial class CombatScreen
     private Member[] MakeFormation(MainGameForm host, HexTile tile, CombatStoryEvent? battle)
     {
         if (battle != null) return [new(battle.CreateEnemy(_session), null, false)];
+        if(_localFight!=null)
+        {
+            return _localFight.Enemies.Select((id,i)=>
+            {
+                var definition=_session.Living.ResolveEnemy(host.Enemies,id)!;
+                var npc=_session.Living.CreateEnemy(_localFight,id,definition);
+                return new Member(npc,definition,i>0 && (definition.ClassId=="ranger" || EnemyBehaviorCatalog.For(definition) is CasterBehavior));
+            }).ToArray();
+        }
+        int own = RoadGroup(host, tile, Hero.Level).Length;
+        return OnRoad(host, tile, Hero.Level).Select((x, i) =>
+        {
+            var npc = EnemyCatalog.Create(x.Enemy);
+            if (x.Rear && npc.Behavior is not CasterBehavior) npc.Weapon = new Weapon("light-crossbow", "Arbalet", 0, 0, npc.DamageDie);
+            return new Member(npc, x.Enemy, x.Rear, i >= own);
+        }).ToArray();
+    }
+
+    // Bu bölgede yolda çıkan düşmanlar. Aynı bölge ve seviye hep aynı grubu verir, pusu penceresi de bu listeyi gösterir.
+    internal static (EnemyDefinition Enemy, bool Rear)[] OnRoad(MainGameForm host, HexTile tile, int level) =>
+        RoadGroup(host, tile, level) is var own ? [.. own, .. Latecomer(host, tile, level, own)] : [];
+
+    private static (EnemyDefinition Enemy, bool Rear)[] RoadGroup(MainGameForm host, HexTile tile, int level)
+    {
         var lead = MapScreen.EncounterFor(host, tile);
         int distance = tile.Coordinate.DistanceTo(default);
         int seed = Math.Abs(tile.Coordinate.Q * 31 + tile.Coordinate.R * 17);
-        if (distance < 3 || seed % 3 == 0 || tile.Coordinate == HexMap.EyeTower)
-            return [new(EnemyCatalog.Create(lead), lead, false)];
+        int count = EnemyCatalog.GroupSize(tile.Biome, distance, seed, level);
+        if (count == 1 || tile.Coordinate == HexMap.EyeTower)
+            return [(lead, false)];
 
         var local = host.Enemies.Enemies.Where(e => e.Biome == tile.Biome).ToList();
         static bool Ranged(EnemyDefinition e) => e.ClassId == "ranger" || e.Id is "bandit-scout" or "highway-bandit" ||
             EnemyBehaviorCatalog.For(e) is CasterBehavior;
         var front = Ranged(lead) ? local.First(e => !Ranged(e) && e.Tier == "common") : lead;
         var rear = Ranged(lead) ? lead : local.Where(Ranged).OrderBy(e => e.Tier == "rare" ? 2 : e.Tier == "elite" ? 1 : 0).First();
-        var formation = new List<Member> { new(EnemyCatalog.Create(front), front, false) };
-        if (distance >= 5 && seed % 2 == 0)
-        {
-            var middle = local.First(e => e.Id != front.Id && e.Tier == "common" && !Ranged(e));
-            formation.Add(new(EnemyCatalog.Create(middle), middle, false));
-        }
-        var shooter = EnemyCatalog.Create(rear);
-        if (shooter.Behavior is not CasterBehavior)
-            shooter.Weapon = new Weapon("light-crossbow", "Arbalet", 0, 0, shooter.DamageDie);
-        formation.Add(new(shooter, rear, true));
-        return formation.ToArray();
+        if (count == 2) return [(front, false), (rear, true)];
+        return [(front, false), (local.First(e => e.Id != front.Id && e.Tier == "common" && !Ranged(e)), false), (rear, true)];
     }
 
     private void NextGroupActor(Action playerReady)
     {
         do { _cursor = (_cursor + 1) % _order.Length; }
-        while (_order[_cursor] >= 0 && !_members[_order[_cursor]].Present);
-        _acting = _order[_cursor];
+        while (_order[_cursor] is var id && (id >= 0 ? !_members[id].Present : !_party[-id - 1].Standing));
+        _acting = Math.Max(-1, _order[_cursor]);
         if (_acting >= 0)
         {
             RunEnemyAction(() => NextGroupActor(playerReady));
             return;
         }
+        _side = -_order[_cursor] - 1;
+        _aid = _side;
         if (!_members[_selected].Present) _selected = Array.FindIndex(_members, x => x.Present);
-        bool skip = AdvanceStatuses(Player);
-        if (!Player.IsAlive) { Host.ShowDeath("Savaş yaraları"); return; }
-        if (skip)
+        IReadOnlyList<StatusTurnResult> statuses = AdvancePlayerStatuses();
+        ReportPlayerStatuses(statuses, () =>
         {
-            _turn++;
-            PlayBeat(CombatBeat.PlayerStun, () => NextGroupActor(playerReady));
-        }
-        else playerReady();
+            if (!Player.IsAlive)
+            {
+                if (Party) AllyFalls(() => NextGroupActor(playerReady));
+                else Host.ShowDeath("Savaş yaraları");
+                return;
+            }
+            if (statuses.Any(x => x.SkipsTurn))
+            {
+                _arts.EndRound();
+                NewTurn();
+                PlayBeat(CombatBeat.PlayerStun, () => NextGroupActor(playerReady));
+            }
+            else playerReady();
+        });
     }
 
     private void ResolveDeparture(bool fled, Action resume)
@@ -93,12 +122,14 @@ internal sealed partial class CombatScreen
 
     private Rectangle SlotBounds(int slot)
     {
+        if (Party) return FoeBounds(slot);
         if (!Group) return new(340, 384, 256, 256);
         if (_members[slot].Rear) return new(447, 285, 154, 154);
         return slot == 0 ? new(250, 435, 200, 200) : new(354, 366, 172, 172);
     }
 
-    private Rectangle TurnCard(int index) => new(49 + index * 70, 140, 51, 42);
+    // Yoldaşlarla kartların altına can çizgisi sığsın diye kart biraz kısalır.
+    private Rectangle TurnCard(int index) => Party ? new(49 + index * 70, 136, 51, 36) : new(49 + index * 70, 140, 51, 42);
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e);
@@ -137,7 +168,7 @@ internal sealed partial class CombatScreen
         }
         var seen = Inspected;
         ICombatant actor = seen < 0 ? Player : _members[seen].Npc;
-        UiTheme.DrawTextCentered(g, $"{actor.Name} · CAN {actor.Health}/{actor.MaxHealth}",
+        UiTheme.DrawTextCentered(g, $"{actor.Name} · CAN {VisibleHealth(actor)}/{actor.MaxHealth}",
             UiTheme.Small, UiTheme.Text, new(45,182,315,17));
         UiTheme.DrawTextCentered(g, $"HEDEF · {_members[_selected].Npc.Name}", UiTheme.Small, UiTheme.Gold, new(352,148,224,36));
     }
@@ -150,7 +181,7 @@ internal sealed partial class CombatScreen
         }
         void Settle()
         {
-            for (int i = 0; _timer.Enabled && i < 300; i++) Tick();
+            for (int i = 0; i < 600 && StepForQa(); i++) { }
             Require(!_timer.Enabled && Player.IsAlive, "Savaş sırası oyuncuya dönemedi.");
         }
         Settle();

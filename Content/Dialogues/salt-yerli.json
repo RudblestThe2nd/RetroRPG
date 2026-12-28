@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "npcId": "salt-yerli",
+  "entries": [
+    {
+      "node": "itiraf-etti",
+      "when": [
+        "memory:kervana-soyle"
+      ]
+    },
+    {
+      "node": "yenisini-aldi",
+      "when": [
+        "memory:yeni-sise"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin! Gölgeye geç, burada gölge parasızdır. Ben Vashar, kervansarayın kileri bende. Tuz mu lazım, dinlenecek yer mi?",
+      "choices": [
+        {
+          "text": "Gölgenin parası olur mu hiç?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "golge",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kilerdeki şu şişe neden ayrı duruyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sise",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Biraz gölge yeter.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Gel, gölge yerinde duruyor. Kızım Nyra gelenleri sayıyor, bugün dokuzuncusun. Üçü deveydi.",
+      "choices": [
+        {
+          "text": "Geciken kervandan haber var mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sise",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şu gölge hikâyesini anlatsana.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "golge",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "golge",
+      "dialogue": "Büyükannem anlatırdı. Bir adam gölgesinde oturan askerden para istemiş. Asker de, “O zaman sen de gölgenin düştüğü yerin kirasını öde,” demiş. Yer askerinmiş. O günden beri burada kimse gölge satmaz.",
+      "choices": [
+        {
+          "text": "Güzel hikâyeymiş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sise",
+      "dialogue": "Her yıl on iki şişe üzüm suyu kurarız. On birini gelen kervanlara açarız. On ikincisi, yolda gecikenin payıdır, o gelmeden açılmaz. Bu dokuz yıldır bekliyor. Çok yaklaşma, eskidir.",
+      "choices": [
+        {
+          "text": "Dokuz yıllık şişenin dibinde tortu olur. Bunda yok.",
+          "when": [
+            "!memory:sise-sirri",
+            "!memory:sise-soruldu"
+          ],
+          "check": {
+            "stat": "int",
+            "dc": 12
+          },
+          "success": {
+            "next": "ictim",
+            "remember": "sise-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sise-kacti",
+            "remember": "sise-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Rengi neden bu kadar berrak?",
+          "when": [
+            "!memory:sise-sirri",
+            "!memory:sise-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sise-kacti",
+            "remember": "sise-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu akşam geciken bir kervan gelse açar mısın?",
+          "when": [
+            "memory:sise-soruldu",
+            "!memory:sise-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "ictim",
+            "remember": "sise-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şişe için ne yapacaksın?",
+          "when": [
+            "memory:sise-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Uzaktan bakıyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sise-kacti",
+      "dialogue": "İyi üzüm de ondan. Tortu bırakmaz. Sana biraz tuz vereyim mi, yarı fiyatına? Burası da ne sıcak oldu.",
+      "choices": [
+        {
+          "text": "Evet, sıcak.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ictim",
+      "dialogue": "Bilmen gereken bir şey var. Nyra dokuz yıl önce fırtınalı bir gecede doğdu. Ebe yetişemedi, yalnızdım, çok korktum. O şişeyi açıp içtim. Sabah yerine nar kabuğuyla boyanmış su koydum. Dokuz yıldır kimseye söylemedim.",
+      "choices": [
+        {
+          "text": "Kervan gelince önce bunu anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "kervana-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Nyra’yla yeni bir şişe kur.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yeni-yol",
+            "remember": "yeni-sise",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Zor bir geceymiş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Uzakta toz görünce kalbim sıkışıyor. Eskiden kervan gelsin diye bakardım, şimdi gelmesin diye bakıyorum. Bir kilerci böyle yaşayamaz.",
+      "choices": [
+        {
+          "text": "Kervan gelince önce bunu anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "kervana-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Nyra’yla yeni bir şişe kur.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yeni-yol",
+            "remember": "yeni-sise",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "soyle-yol",
+      "dialogue": "Şişeyi önlerine koyar, olanı anlatırım. Kızarlarsa haklıdırlar. En azından bir daha tozdan korkmam.",
+      "choices": [
+        {
+          "text": "Nyra da yanında olsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yeni-yol",
+      "dialogue": "Üzümü Nyra ezsin. Üstüne bugünün tarihini yazarız. Eskisi gibi dokuz yıllık demeyeceğim. Kaç günlükse o.",
+      "choices": [
+        {
+          "text": "Doğrusu bu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "itiraf-etti",
+      "dialogue": "Bir kervan geldi, dört gün gecikmiş. Şişeyi koydum ve her şeyi anlattım. En yaşlıları güldü. “Benim oğlum doğduğunda ben devemi satmıştım,” dedi. Sabaha kadar çocuklarından söz ettik.",
+      "choices": [
+        {
+          "text": "Şimdi rafta ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "raf",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İyi insanlarmış.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yenisini-aldi",
+      "dialogue": "Nyra’yla yeni bir şişe kurduk. Üstünde bugünün tarihi yazıyor. Her sabah gidip bakıyor, eskidi mi diye. Eski şişeye ne olduğunu da sordu. Daha anlatamadım.",
+      "choices": [
+        {
+          "text": "Geciken kervan gelirse gerçeği söyle.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "soyle-yol",
+            "remember": "kervana-soyle",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şimdi rafta ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "raf",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "raf",
+      "dialogue": "Kervancılar geçerken bir şey bırakmaya başladı. Bir düğme, bir deve çanı, bir de tek çorap. “Geç kalana,” diyorlar. Çorabın öteki teki yok ama olsun, ince düşünce.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

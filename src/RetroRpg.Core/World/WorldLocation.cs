@@ -50,18 +50,36 @@ public sealed class CastleLocation(string id, string name)
 
 public sealed class EyeTowerLocation()
     : WorldLocation("eye-tower", "Göz Kulesi", "Zorunlu savaştan sonra girilebilen yozlaşmış kule.",
-        "scenes/biomes/08-eye-tower-abyss.png", LocationService.WarRoom, LocationService.Dungeon)
+        GateScene, LocationService.WarRoom, LocationService.Dungeon)
 {
+    public const string GateScene = "scenes/biomes/eye-tower-gate.png";
     public override string KindName => "GÖZ KULESİ";
+}
+
+public sealed class CaravanseraiLocation()
+    : WorldLocation("salt-road-caravanserai", "Tuz Yolu Kervansarayı", "Kanyondaki kervanlar bu avluda konaklar.",
+        "assets/final-production-v5/scenes/settlements/05-market-merchant-v1.png",
+        LocationService.Inn, LocationService.Market)
+{
+    public override string KindName => "KERVANSARAY";
 }
 
 public static class WorldLocationCatalog
 {
+    public static readonly HexCoordinate DeltaVillage = new(-17, 8);
+    public static readonly HexCoordinate GoldPort = new(-2, 8);
+    public static readonly HexCoordinate SaltRoad = new(9, 8);
+
     public static WorldLocation? FindAt(HexTile tile)
     {
+        if (tile.Region is FrontierRegion region) return tile.Coordinate == region.Center ? region.Settlement : null;
         if (tile.IsForcedCombat) return new EyeTowerLocation();
         if (tile.Coordinate == new HexCoordinate(0, 0)) return new VillageLocation("greenford", "Yeşilgeçit");
         if (tile.HasQuest) return new CastleLocation("quest-castle", "Kızılburç Kalesi");
+        if (tile.Coordinate == DeltaVillage) return new VillageLocation("reed-delta", "Sazlık Köyü");
+        if (tile.Coordinate == GoldPort) return new TownLocation("gold-port", "Altın Liman");
+        if (tile.Coordinate == SaltRoad) return new CaravanseraiLocation();
+        if (tile.Coordinate.R >= HexMap.FirstSouthRow) return null;
         int hash = Math.Abs(tile.Coordinate.Q * 31 + tile.Coordinate.R * 17);
         return (hash % 11) switch
         {

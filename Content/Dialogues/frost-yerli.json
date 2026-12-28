@@ -1,0 +1,628 @@
+{
+  "version": 1,
+  "npcId": "frost-yerli",
+  "entries": [
+    {
+      "node": "bekci-var",
+      "when": [
+        "end:man-in-the-ledger:joss-stays"
+      ]
+    },
+    {
+      "node": "bekci-var",
+      "when": [
+        "end:man-in-the-ledger:ledger-confessed"
+      ]
+    },
+    {
+      "node": "aldric-gitti",
+      "when": [
+        "end:man-in-the-ledger:aldric-returns"
+      ]
+    },
+    {
+      "node": "siginak-bos",
+      "when": [
+        "end:man-in-the-ledger:handed-over"
+      ]
+    },
+    {
+      "node": "defter-dogru",
+      "when": [
+        "memory:deftere-dogru"
+      ]
+    },
+    {
+      "node": "lamba-asili",
+      "when": [
+        "memory:lamba-as"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin, kapıyı kapat, soğuk girmesin. Ben Borga, yol taşlarını ben dikerim. Bu sığınağa da ben bakıyorum.",
+      "choices": [
+        {
+          "text": "Burada mı yaşıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "siginak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tek başınasın ama iki tabak koymuşsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "tabak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapı iyi kapanıyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Geldin, iyi oldu. İkinci tabak hazır. Her gün hazır koyuyorum, bugün işe yaradı.",
+      "choices": [
+        {
+          "text": "Bu hafta senden başka gelen oldu mu?",
+          "when": [
+            "!done:man-in-the-ledger"
+          ],
+          "check": null,
+          "success": {
+            "next": "defter",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sobadaki odunu kim bırakıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "odun",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "siginak",
+      "dialogue": "Duvarını onarmaya gelmiştim, iki haftalık işti. Sonra biri burada beklemezse yolcunun ateş bulamayacağını düşündüm. Üç yıl oldu. Çok yolcu gelir buraya.",
+      "choices": [
+        {
+          "text": "Ne kadar çok?",
+          "when": [
+            "!done:man-in-the-ledger"
+          ],
+          "check": null,
+          "success": {
+            "next": "defter",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sıcacık olmuş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "odun",
+      "dialogue": "Buranın kuralı bu. Giderken sobaya bir odun koyarsın, senden sonra gelen ateş bulsun. Bu aralar sabah ben koyuyorum, akşam da yine ben buluyorum. Yine de kuralı bozmuyorum.",
+      "choices": [
+        {
+          "text": "Bu hafta gelen oldu mu?",
+          "when": [
+            "!done:man-in-the-ledger"
+          ],
+          "check": null,
+          "success": {
+            "next": "defter",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel bir kural.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "tabak",
+      "dialogue": "Biri gelirse beklemeden otursun diye. Kapıdan üşümüş giren adama, “Dur, tabak getireyim,” dememek gerek. Hazır görünce beklendiğini anlar.",
+      "choices": [
+        {
+          "text": "Bu hafta gelen oldu mu?",
+          "when": [
+            "!done:man-in-the-ledger"
+          ],
+          "check": null,
+          "success": {
+            "next": "defter",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "defter",
+      "dialogue": "On bir kişi. Defterde hepsi yazılı. Bir tüccar, iki hacı, bir de ozan. Ozan üç gece kaldı, sesi pek iyi değildi.",
+      "choices": [
+        {
+          "text": "On bir yolcunun çizme numarası da aynı yazılmış.",
+          "when": [
+            "!memory:defter-sirri",
+            "!memory:defter-soruldu"
+          ],
+          "check": {
+            "stat": "int",
+            "dc": 12
+          },
+          "success": {
+            "next": "yalan",
+            "remember": "defter-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "yalan-kacti",
+            "remember": "defter-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Yolcuların çizme numarasını neden yazıyorsun?",
+          "when": [
+            "!memory:defter-sirri",
+            "!memory:defter-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "yalan-kacti",
+            "remember": "defter-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ozan hangi türküyü söyledi?",
+          "when": [
+            "memory:defter-soruldu",
+            "!memory:defter-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "yalan",
+            "remember": "defter-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu defter için ne yapacaksın?",
+          "when": [
+            "memory:defter-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kalabalık bir hafta olmuş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yalan-kacti",
+      "dialogue": "Soğukta herkesin ayağı şişer, aynı numarayı giyer. Bak, sobanın odunu azalmış, ben bir çıkayım.",
+      "choices": [
+        {
+          "text": "Peki.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yalan",
+      "dialogue": "Ozan yok, tüccar da yok. Güzden beri kimse gelmedi. Yolcu yazmazsam odun payını kesiyorlar. Odun kesilirse soba söner ve bir gün gerçekten biri gelirse donar. O yüzden uydurdum.",
+      "choices": [
+        {
+          "text": "Doğrusunu yaz ve bekçi Haldor’u çağır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dogru-yol",
+            "remember": "deftere-dogru",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapıya lamba as. Belki yolcular burayı göremiyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "lamba-yol",
+            "remember": "lamba-as",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ozanı anlatırken gülümsüyordun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Dün gece ozanı deftere bir daha yazdım, “geri geldi” diye. Sonra oturup ne konuşacağımızı düşündüm. O zaman anladım ki yalnızca odun için uydurmuyorum.",
+      "choices": [
+        {
+          "text": "Doğrusunu yaz ve Haldor’u çağır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dogru-yol",
+            "remember": "deftere-dogru",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapıya lamba as.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "lamba-yol",
+            "remember": "lamba-as",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "dogru-yol",
+      "dialogue": "“Gelen yok, bekleyen bir kişi.” Böyle yazacağım. Haldor okurken yanında duracağım. Yalan söyledim, özrümü de yüzüne söyleyeyim.",
+      "choices": [
+        {
+          "text": "İkinci tabağı da göster ona.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "lamba-yol",
+      "dialogue": "Kapının üstünde boş bir halka var. Üç yıldır ne işe yaradığını merak ederdim. Meğer lamba içinmiş. Bu akşam asarım.",
+      "choices": [
+        {
+          "text": "Yoldan görünsün.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "defter-dogru",
+      "dialogue": "Haldor tek satırı okudu, sonra dışarı çıkıp bir kucak odun getirdi. “Bunu bana baştan söyleseydin,” dedi. O gece burada kaldı. Horluyor ama şikâyetim yok.",
+      "choices": [
+        {
+          "text": "Artık gelen giden oluyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "artik",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sobaya odunu hâlâ sen mi koyuyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "odun-simdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "lamba-asili",
+      "dialogue": "Lambayı astım. Üçüncü gece kapı çalındı. Yolunu kaybetmiş bir çocuktu, elleri donmuştu. Lambayı görüp gelmiş. Sabah giderken sobaya kendi başına bir odun koydu. Ona kuralı söylememiştim bile.",
+      "choices": [
+        {
+          "text": "Artık uydurma yolcuları defterden çıkar.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dogru-yol",
+            "remember": "deftere-dogru",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Artık gelen giden oluyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "artik",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "artik",
+      "dialogue": "Haftada bir, bazen iki kişi. Bazen hiç kimse. Gelmezse deftere “gelen yok” yazıyorum. İkinci tabağı yine de koyuyorum. O hiçbir zaman yalan değildi.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "odun-simdi",
+      "dialogue": "Dün akşam baktım, sobada iki odun vardı. Ben bir tane koymuştum. Kim koydu, bilmiyorum. Aramadım da. Birinin gelip geçtiğini bilmek yetti.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "bekci-var",
+      "dialogue": "Sığınakta artık benden başka biri daha var. Sobaya bakıyor, yolcuyu karşılıyor, bana da tabak bırakıyor. Defterdeki uydurma adları sildim. Şimdi yazdığım herkes gerçek.",
+      "choices": [
+        {
+          "text": "Artık gelen giden oluyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "artik",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sobaya odunu hâlâ sen mi koyuyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "odun-simdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "aldric-gitti",
+      "dialogue": "Aldric ölenlerin ailelerine gitti. Bana kısa bir mektup yolladı. “Üç kapı da açıldı,” yazmış. Sığınakta yine tek başımayım ama ikinci tabağı bu kez kime koyduğumu biliyorum.",
+      "choices": [
+        {
+          "text": "Bir gün yine uğrar.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sobaya odunu kim bırakıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "odun",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "siginak-bos",
+      "dialogue": "O adamı götürdüler, sonra ilk fırtına geldi. Ben geçidin öbür yanındaydım. Kapıda bulduklarımızı deftere kendim yazdım. Bir anne, bir çocuk. Bu kez uydurmayı çok isterdim.",
+      "choices": [
+        {
+          "text": "Üzgünüm, Borga.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "npcId": "ash-yerli",
+  "entries": [
+    {
+      "node": "sirayla",
+      "when": [
+        "end:forty-year-sister:take-turns"
+      ]
+    },
+    {
+      "node": "iki-ad",
+      "when": [
+        "end:forty-year-sister:two-names"
+      ]
+    },
+    {
+      "node": "ikiz-ayrildi",
+      "when": [
+        "end:forty-year-sister:picked-one"
+      ]
+    },
+    {
+      "node": "soyledi",
+      "when": [
+        "end:forty-year-sister:nobody-elder"
+      ]
+    },
+    {
+      "node": "soyledi",
+      "when": [
+        "memory:bilmiyorum-de"
+      ]
+    },
+    {
+      "node": "sirayla",
+      "when": [
+        "memory:sirayla-buyuk"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. Ben Ivara, bu yaylanın ebesiyim. Şu gördüğün herkesi ben doğurttum. Kaşlarını çatarak geçen adam var ya, hapşırarak doğmuştu.",
+      "choices": [
+        {
+          "text": "Boynundaki mavi boncuklar ne?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "boncuk",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şu iki kadın neden tartışıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ikiz",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ben buralı değilim, neyse ki.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Gel, otur. Bugün doğum yok, dağ da sessiz. Biraz sohbet edelim.",
+      "choices": [
+        {
+          "text": "İkizler hâlâ tartışıyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ikiz",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bir doğum hikâyesi anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "hikaye",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "boncuk",
+      "dialogue": "Bebek ilk nefesini alınca bileğine bir boncuk takarız. İlk çocuğunki mavi olur. Bebek ağlar, cam buğulanır, annesi bunu görüp güler. Babası da genelde o sırada bayılır.",
+      "choices": [
+        {
+          "text": "Her seferinde mi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "hikaye",
+      "dialogue": "Şu vincin başındaki koca adam üç gün gelmek bilmedi. Annesi sonunda, “Çık artık!” diye bağırdı, o anda doğdu. Hâlâ öyledir. Ustası çağırınca gelmez, annesi seslenince koşar.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ikiz",
+      "dialogue": "Vessara ile Rhava. Kırk yıldır hangisinin önce doğduğunu tartışıyorlar. Büyük olan evin sahibi oluyor, küçük olan bulaşığı yıkıyor. Doğruyu bilen tek kişi benim. Öyle sanıyorlar.",
+      "choices": [
+        {
+          "text": "“Öyle sanıyorlar” mı dedin?",
+          "when": [
+            "!memory:ikiz-sirri",
+            "!memory:ikiz-soruldu"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 11
+          },
+          "success": {
+            "next": "sir",
+            "remember": "ikiz-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-kacti",
+            "remember": "ikiz-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Vessara’nın büyük olduğuna emin misin?",
+          "when": [
+            "!memory:ikiz-sirri",
+            "!memory:ikiz-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir-kacti",
+            "remember": "ikiz-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "O geceyi baştan anlatır mısın?",
+          "when": [
+            "memory:ikiz-soruldu",
+            "!memory:ikiz-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir",
+            "remember": "ikiz-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İkizlere ne söyleyeceksin?",
+          "when": [
+            "memory:ikiz-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kırk yıl uzun bir süre.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-kacti",
+      "dialogue": "Dilim sürçtü. Elbette biliyorum. Boğazım kurudu, bir su içeyim. Sen de hep böyle soru mu sorarsın?",
+      "choices": [
+        {
+          "text": "Bazen.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir",
+      "dialogue": "O gece dağ sarsıldı, lamba söndü. Kucağımda iki bebek vardı, boncuklar yere döküldü. Karanlıkta mavi boncuğu buldum ve birine taktım. Hangisi önce doğmuştu, bilmiyorum. Kırk yıldır söyleyemiyorum.",
+      "choices": [
+        {
+          "text": "Onlara “Bilmiyorum” de.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bilmem-yol",
+            "remember": "bilmiyorum-de",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Büyüklüğü her yıl birinden ötekine geçirsinler.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sira-yol",
+            "remember": "sirayla-buyuk",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kırk yıl nasıl sakladın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Dün Rhava bulaşık yıkarken bana baktı, “Bir nefes geç doğdum diye,” dedi. Doğuma gidiyorum deyip kaçtım. Doğum filan yoktu.",
+      "choices": [
+        {
+          "text": "Onlara “Bilmiyorum” de.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bilmem-yol",
+            "remember": "bilmiyorum-de",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Büyüklüğü her yıl birinden ötekine geçirsinler.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sira-yol",
+            "remember": "sirayla-buyuk",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "bilmem-yol",
+      "dialogue": "Söyleyeceğim. İkisini yan yana oturturum, önce sofradaki tabakları kaldırırım. Kırk yıllık öfkeyle ne atacakları belli olmaz.",
+      "choices": [
+        {
+          "text": "Bıçakları da kaldır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sira-yol",
+      "dialogue": "Bir yıl biri, bir yıl öteki. “Eski bir ebe âdeti,” derim, inanırlar. Tam doğru değil ama ikisini de rahatlatır.",
+      "choices": [
+        {
+          "text": "Bir gün doğrusunu da söylersin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "soyledi",
+      "dialogue": "Söyledim. İkisi de önce inanmadı, sonra bana bağırdı. Ertesi sabah Vessara bulaşığın başına kendisi geçti. Rhava da ona nasıl yıkanacağını anlatmaya başladı. Yine tartışıyorlar ama artık gülerek.",
+      "choices": [
+        {
+          "text": "Sana kızdılar mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kizdilar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bir doğum hikâyesi anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "hikaye",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kizdilar",
+      "dialogue": "Bir hafta selam vermediler. Ama bunu ikisi birlikte yaptılar, yan yana durup başlarını çevirdiler. Kırk yıldır ilk kez aynı fikirdeydiler. Ona da sevindim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sirayla",
+      "dialogue": "Bu yıl büyük olan Rhava. Evin anahtarını aldı, iki gün sonra Vessara’ya geri verdi. “Meğer ağır işmiş,” dedi. Bulaşık konusunda hâlâ anlaşamadılar, geçen akşam bana yıkattılar.",
+      "choices": [
+        {
+          "text": "Artık gerçeği de söylesen.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bilmem-yol",
+            "remember": "bilmiyorum-de",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bir doğum hikâyesi anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "hikaye",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "iki-ad",
+      "dialogue": "Fırının bacasında artık iki ad yan yana yazıyor. İkizler her sabah önünden geçerken durup bakıyor. Hangisinin önce yazıldığını bacacıya sormuşlar, o da söylememiş. Akıllı adam.",
+      "choices": [
+        {
+          "text": "Sen de gerçeği söylesen artık.",
+          "when": [
+            "!memory:bilmiyorum-de"
+          ],
+          "check": null,
+          "success": {
+            "next": "bilmem-yol",
+            "remember": "bilmiyorum-de",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bir doğum hikâyesi anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "hikaye",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ikiz-ayrildi",
+      "dialogue": "Rhava gitti. Bacadaki ad kazındı, evde bulaşık birikti. Kırk yıl sustum, sonunda konuştuğumda da geç kalmıştım. Sen de bilmeden birini seçmeseydin keşke.",
+      "choices": [
+        {
+          "text": "Haklısın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Rhava’ya bir mektup yaz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ikiz-mektup",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ikiz-mektup",
+      "dialogue": "Yazıyorum. “İlk doğan sen misin, bilmiyorum. Ama ilk affetmesi gereken benim,” diye başladım. Vessara da altına bir satır eklemek istedi. İkisi için de bir umut var.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

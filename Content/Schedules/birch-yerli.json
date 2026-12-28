@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "birch-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Kaşıkçı hanının çatı odasında uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "08-04",
+          "activity": "Oyuk ağacın çevresinde düşmüş dal arar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "market",
+          "activity": "Tahta kaşık satar, almayanın da eline tutuşturur"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Kapının yanında yontar, dönenlere bıçak verir"
+        }
+      ]
+    }
+  ]
+}

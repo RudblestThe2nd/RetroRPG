@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "bay-yoldas",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Dinleniyor."
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Fener camlarını siliyor."
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Koydaki tekneleri sayıyor."
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "local",
+          "activity": "İşini bitirdi. Günün yorgunluğunu atıyor."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "salt-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Kervan odalarının kapıya en yakınında, kızının yanında uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "market",
+          "activity": "Tuz tartar, ilk kâseyi yola döker"
+        },
+        {
+          "from": 12,
+          "to": 17,
+          "place": "square",
+          "activity": "Avluda deve gölgesinde yük sayar"
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "place": "inn",
+          "activity": "Kilerin kapısında geç kalan kervanı bekler"
+        }
+      ]
+    }
+  ]
+}

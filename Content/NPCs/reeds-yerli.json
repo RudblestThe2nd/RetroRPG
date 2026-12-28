@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "reeds-yerli",
+  "name": "Erlin Sazdamar",
+  "race": "elf",
+  "settlement": "reeds",
+  "job": "Balık mezatçısı",
+  "goal": "Sislerde boş yeri olan kayığa bir kere olsun kendi ayağıyla binmek.",
+  "secret": "İki yüz yıldır sazlıkta yaşıyor ve kayığa hiç binmedi. Yüzme bilmediğini köyde yalnız Seliane biliyor.",
+  "voice": "Her cümleyi mezat gibi hızlandırır, sayarak biter. “Bir, iki, sattım.” Korktuğunda yavaşlar.",
+  "knowledge": "Balık fiyatlarını, kürek sesinden kimin geldiğini ve sis saatlerini bilir. Yolların uzağını yolculardan duyar, gidip görmediğini söylemekten utanır.",
+  "sources": [
+    "SettlementCustom.cs reeds",
+    "SettlementDrawings.cs Balık mezadı",
+    "Halklar belgesi, Elfler",
+    "Adı, kayıkçı Seliane ve su korkusu öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "roots-yerli",
+      "name": "Liora Köksaran",
+      "note": "Ablası. Kökiskele’ye davet eder, Erlin her seferinde “iş çok” der."
+    },
+    {
+      "npcId": "birch-yerli",
+      "name": "Merrin Çıkın",
+      "note": "Kepçelerini ondan alır, daha adam selam verirken satar."
+    },
+    {
+      "npcId": null,
+      "name": "Seliane",
+      "note": "Kayıkçı. Her sisli sabah üç kısa bir uzun vurup iskelede bekler."
+    }
+  ]
+}

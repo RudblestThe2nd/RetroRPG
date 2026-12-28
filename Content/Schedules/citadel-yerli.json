@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "citadel-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "08-01",
+          "activity": "Konukevinin ortak odasında uyur, makası yastığının altındadır"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "market",
+          "activity": "Kumaş pazarında ilk arşını vergiye ayırır"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "07-12",
+          "activity": "Mahalle mutfağının ışıklı köşesinde kaput diker"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "08-01",
+          "activity": "Avluya bakan yatağında astar sürfiler"
+        }
+      ]
+    }
+  ]
+}

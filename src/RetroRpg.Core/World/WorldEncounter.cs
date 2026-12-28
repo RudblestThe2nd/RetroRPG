@@ -34,7 +34,19 @@ public abstract class WorldEncounter : GameEntity
 
     public int CheckBonus(PlayerCharacter player) => CheckBonus(player, CheckStat);
 
-    public static int CheckBonus(PlayerCharacter player, BackgroundStat stat) => CharacterStats.Modifier(stat switch
+    public static int CheckBonus(PlayerCharacter player, BackgroundStat stat) =>
+        BaseBonus(player, stat) - (stat == BackgroundStat.Constitution ? player.Injuries.Endurance : 0)
+        + (player.Favor is { } favor && favor.Stat == stat ? favor.Amount : 0);
+    public static string CheckName(string stat) => BackgroundCatalog.StatName(ReadStat(stat));
+    public static int CheckBonus(PlayerCharacter player, string stat) => CheckBonus(player, ReadStat(stat));
+    private static BackgroundStat ReadStat(string stat) => stat switch
+    {
+        "str" => BackgroundStat.Strength, "dex" => BackgroundStat.Dexterity, "con" => BackgroundStat.Constitution,
+        "int" => BackgroundStat.Intelligence, "wis" => BackgroundStat.Wisdom, "cha" => BackgroundStat.Charisma,
+        _ => throw new InvalidDataException(stat)
+    };
+
+    private static int BaseBonus(PlayerCharacter player, BackgroundStat stat) => CharacterStats.Modifier(stat switch
     {
         BackgroundStat.Strength => player.Stats.Strength,
         BackgroundStat.Dexterity => player.Stats.Dexterity,

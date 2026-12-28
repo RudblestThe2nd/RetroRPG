@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "npcId": "reeds-yerli",
+  "entries": [
+    {
+      "node": "bindi",
+      "when": [
+        "memory:kayiga-bin"
+      ]
+    },
+    {
+      "node": "sig-su",
+      "when": [
+        "memory:sigda-calis"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin! Sazan var, sudak var, hepsi bu sabahın balığı! Ben Erlin, buranın mezatçısıyım. Elini kaldırma sakın, dün selam veren bir adama iki kasa balık sattım.",
+      "choices": [
+        {
+          "text": "Elflerin yavaş konuştuğunu sanırdım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "hizli",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sisin içinden gelen o vuruşlar ne?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sis",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Elimi indiriyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Yine sen! Bugün satış bitti, rahat konuşabiliriz. Ne var ne yok?",
+      "choices": [
+        {
+          "text": "Seliane yine küreğiyle işaret veriyor.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sis",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "En çok nereye gitmek isterdin?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "uzak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "hizli",
+      "dialogue": "Balık beklemez, ben de bekleyemem. Ablam Liora bir köprüyü yüz yılda büyütür, ben yüz balığı bir saatte satarım. Annem, “İkinizi karıştırsam bir akıllı çocuk çıkardı,” derdi.",
+      "choices": [
+        {
+          "text": "Haklıymış.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sis",
+      "dialogue": "Üç kısa, bir uzun vuruş. “Kayıkta boş yer var,” demek. Vuran, kayıkçı Seliane. Her sisli sabah iskeleye yanaşır, bekler. Kim isterse biner. Yani… herkes için.",
+      "choices": [
+        {
+          "text": "Sesin değişti. Sen kayığa hiç binmiyorsun, değil mi?",
+          "when": [
+            "!memory:su-sirri",
+            "!memory:su-soruldu"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 11
+          },
+          "success": {
+            "next": "sir",
+            "remember": "su-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-kacti",
+            "remember": "su-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Sen neden binmiyorsun?",
+          "when": [
+            "!memory:su-sirri",
+            "!memory:su-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir-kacti",
+            "remember": "su-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İskelede hep sudan en uzak yerde duruyorsun.",
+          "when": [
+            "memory:su-soruldu",
+            "!memory:su-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir",
+            "remember": "su-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Seliane’nin teklifini düşündün mü?",
+          "when": [
+            "memory:su-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel bir işaretmiş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-kacti",
+      "dialogue": "Vaktim yok ki! Balık gelir, müşteri gelir, tezgâh boş kalmaz. Yıllardır çok işim var. Bak, biri sesleniyor.",
+      "choices": [
+        {
+          "text": "Kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir",
+      "dialogue": "Kimse duymasın. Hiç binmedim, yüzme de bilmiyorum. Bu köyde doğdum, herkes bildiğimi sandı. Çocukken söylemeye utandım, sonra aradan yıllar geçti. Şimdi iki yüz yaşındayım ve hâlâ utanıyorum.",
+      "choices": [
+        {
+          "text": "Yarın o boş yere birlikte binelim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bin-yol",
+            "remember": "kayiga-bin",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce sığ suda alış.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sig-yol",
+            "remember": "sigda-calis",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bende kalır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Bu sabah yine geldi. Üç kısa, bir uzun vurdu, sonra bir kez daha vurdu. O son vuruş işarette yok. Galiba bana sesleniyor. Galiba biliyor.",
+      "choices": [
+        {
+          "text": "Yarın birlikte binelim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bin-yol",
+            "remember": "kayiga-bin",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce sığ suda alış.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sig-yol",
+            "remember": "sigda-calis",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "bin-yol",
+      "dialogue": "Yarın mı? Yarın. Peki. Fikrimi değiştirmeden evine git, sabah erken gel. Kaçmaya kalkarsam kolumdan tut.",
+      "choices": [
+        {
+          "text": "Tutarım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sig-yol",
+      "dialogue": "Dizime kadar girerim. Belki önce bileğime kadar. Akşam, kimse yokken denerim.",
+      "choices": [
+        {
+          "text": "Acele etme.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "bindi",
+      "dialogue": "Bindim! İki yüz yıl sonra bindim. Çok kısa bir yol gittik, bütün yol boyunca kenara yapıştım, Seliane gülmedi bile. Yarın yine bineceğim. Kimseye söyleme diyecektim ama bütün köy iskeledeydi.",
+      "choices": [
+        {
+          "text": "Kayıktan ne gördün?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "gordum",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şimdi nereye gitmek istersin?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "uzak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "gordum",
+      "dialogue": "Köyü, ilk kez dışarıdan. Meğer evimin damı delikmiş, karşıdan görünüyor. Bir de herkesin bana el salladığını gördüm. İki yüz yıldır bu köyde yaşıyorum, hiç böyle görmemiştim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sig-su",
+      "dialogue": "Belime kadar girdim! Ördekler bana alıştı. Dün bir çocuk, “Bakın, yüzüyor!” diye bağırdı. Yüzmüyordum, yürüyordum ama düzeltmedim.",
+      "choices": [
+        {
+          "text": "Artık kayığa da binebilirsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "bin-yol",
+            "remember": "kayiga-bin",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "En çok nereye gitmek isterdin?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "uzak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "uzak",
+      "dialogue": "Kökiskele’ye. Ablam orada bir köprü büyütüyor, yüz yıldır görmedim. Beni her çağırdığında işim var diyorum. Kayıkla yarım gün sürüyor. Asıl neden bu.",
+      "choices": [
+        {
+          "text": "Bir gün gidersin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,10 @@ public sealed class HexMap
     private readonly Dictionary<HexCoordinate, HexTile> _tiles = [];
     public IReadOnlyDictionary<HexCoordinate, HexTile> Tiles => _tiles;
 
+    // Oturumun yol durumu. Oturumsuz bir harita dünyanın ilk hâlini gösterir.
+    internal WorldChanges? Changes { get; set; }
+    public RoadState Roads => Changes?.Roads ?? RoadState.Original;
+
     public void Add(HexTile tile) => _tiles[tile.Coordinate] = tile;
     public HexTile? Get(HexCoordinate coordinate) => _tiles.GetValueOrDefault(coordinate);
 
@@ -72,13 +76,43 @@ public sealed class HexMap
         (new(-7, 0), Biome.Underground)
     ];
 
-    public static HexMap CreateDemoMap(int columns = 45, int rows = 12)
+    public const int SouthRows = 4;
+    public const int FirstSouthRow = 6;
+    public const int ExtraColumnsPerSide = 18;
+    public const int ExtraRowsPerSide = 8;
+    public static HexMap CreateDemoMap()
+    {
+        HexMap map = CreateDemoMap(45, 12, SouthRows);
+        for (int r = -6 - ExtraRowsPerSide; r <= 5 + SouthRows + ExtraRowsPerSide; r++)
+        {
+            for (int col = -22 - ExtraColumnsPerSide; col <= 22 + ExtraColumnsPerSide; col++)
+            {
+                var hex = new HexCoordinate(col - (int)Math.Floor(r / 2d), r);
+                if (map.Get(hex) is not null) continue;
+                FrontierRegion region = FrontierRegion.All.MinBy(area => area.Center.DistanceTo(hex))!;
+                bool water = FrontierRegion.IsOpenWater(hex);
+                var tile = new HexTile(hex, region.Biome, 1 + Math.Abs(hex.Q + r) % 3)
+                {
+                    Region = region,
+                    IsLocked = water,
+                    LockReason = water ? "Açık su. Kıyı yolunu veya bir köprüyü kullan." : null,
+                    IsDangerous = !water && hex != region.Center && Math.Abs(hex.Q * 7 + r * 11) % 4 == 0,
+                    SceneId = $"route-{region.Biome.ToString().ToLowerInvariant()}"
+                };
+                tile.Discover();
+                map.Add(tile);
+            }
+        }
+        return map;
+    }
+
+    public static HexMap CreateDemoMap(int columns = 45, int rows = 12, int southernRows = 0)
     {
         var map = new HexMap();
         var start = new HexCoordinate(0, 0);
         int halfColumns = columns / 2;
         int halfRows = rows / 2;
-        for (int row = 0; row < rows; row++)
+        for (int row = 0; row < rows + southernRows; row++)
             for (int column = 0; column < columns; column++)
             {
                 int r = row - halfRows;
@@ -91,6 +125,14 @@ public sealed class HexMap
                     > 7 => r <= -3 ? Biome.Snow : r <= 1 ? Biome.Plains : Biome.Desert,
                     _ => BiomeCenters.MinBy(x => x.Center.DistanceTo(coordinate)).Biome
                 };
+                if (r >= FirstSouthRow)
+                    biome = offsetColumn switch
+                    {
+                        < -17 => Biome.Forest,
+                        < -7 => Biome.Swamp,
+                        < 9 => Biome.Tropical,
+                        _ => Biome.Desert
+                    };
                 // Batıdan eklenen topraklar kule koridoruna ikinci bir giriş açmasın.
                 if (offsetColumn == -8 && r <= -2) biome = Biome.Corrupted;
                 int distance = coordinate.DistanceTo(start);

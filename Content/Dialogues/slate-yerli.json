@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "npcId": "slate-yerli",
+  "entries": [
+    {
+      "node": "duzeltti",
+      "when": [
+        "memory:dogruyu-yaz"
+      ]
+    },
+    {
+      "node": "okuyor",
+      "when": [
+        "memory:sesli-oku"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Dur, rayın üstündesin. Çekil. Tamam. Şimdi selam. Ben Zorka, vagonun frenine bakarım. Madencilerin mektuplarını da ben yazarım.",
+      "choices": [
+        {
+          "text": "Elindeki kâğıtlar ne?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "mektup",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapının iki yanı neden çizik dolu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Raydan çıktım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Yine rayın üstündesin. Çekil de konuşalım.",
+      "choices": [
+        {
+          "text": "Mektuplar nasıl gidiyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "mektup",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapıya yeni bir çizik eklenmiş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Alışkanlık, kusura bakma.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi",
+      "dialogue": "Çocukların boyu. Bir yanda bizimkiler, öbür yanda komşumuz elflerin çocukları. Bizimkiler çabuk uzar. Geçen gün bizim oğlan elf arkadaşını geçti, sevinmedi. Oturup ağladı, artık birlikte oynayamayız diye.",
+      "choices": [
+        {
+          "text": "Şimdi araları nasıl?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi-ara",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi-ara",
+      "dialogue": "İyi. Bizimki onu omzuna alıp geziyor. En üstteki çiziği öyle attılar, ikisinin toplam boyu. Gözüme toz kaçtı. Maden burası.",
+      "choices": [
+        {
+          "text": "Öyledir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "mektup",
+      "dialogue": "Çoğu madenci yazma bilmez. Onlar söyler, ben yazarım. Cevap gelince de ben okurum. Bugün yaşlı Borun üç sayfalık söyledi. Bir sayfa yazdım. Kısa olsun dedim.",
+      "choices": [
+        {
+          "text": "İki sayfa kısaltma olmaz. Neyi yazmadın?",
+          "when": [
+            "!memory:mektup-sirri",
+            "!memory:mektup-soruldu"
+          ],
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "success": {
+            "next": "sir",
+            "remember": "mektup-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-kacti",
+            "remember": "mektup-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Öteki iki sayfada ne vardı?",
+          "when": [
+            "!memory:mektup-sirri",
+            "!memory:mektup-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir-kacti",
+            "remember": "mektup-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Benim için de bir mektup yazar mısın? Ama her sözümü.",
+          "when": [
+            "memory:mektup-soruldu",
+            "!memory:mektup-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir",
+            "remember": "mektup-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Borun’un mektubu ne oldu?",
+          "when": [
+            "memory:mektup-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kısa mektup iyidir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-kacti",
+      "dialogue": "Selamları çıkardım. Herkes herkese selam söylüyor, kâğıda sığmıyor. Başka soru yok. Vagon bekliyor.",
+      "choices": [
+        {
+          "text": "Peki.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir",
+      "dialogue": "Söylenen her şeyi yazmıyorum. Borun kan öksürüyor. Karısına, “İyiyim,” yazdım. Üzülmesin istedim. Dün cevap geldi. “Madem iyisin, bu kış da gelme, çalış,” demiş. Bunu ben yaptım.",
+      "choices": [
+        {
+          "text": "Borun bunu biliyor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sir-bilmiyor",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Doğrusunu yaz, bu gece gönder.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yaz-yol",
+            "remember": "dogruyu-yaz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Zor bir durum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-bilmiyor",
+      "dialogue": "Bilmiyor. Ona, “Karın selam söylüyor,” dedim. Dört yıldır ikisine de iyi haber uyduruyorum. İyilik sanıyordum. Şimdi adam karısını görmeden ölebilir.",
+      "choices": [
+        {
+          "text": "Doğrusunu yaz, bu gece gönder.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yaz-yol",
+            "remember": "dogruyu-yaz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce Borun’a yazdıklarını kelime kelime oku.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "oku-yol",
+            "remember": "sesli-oku",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "İki mektup yazdım. Birinde gerçek var, öteki güzel. İkisi de cebimde. Posta yarın çıkıyor.",
+      "choices": [
+        {
+          "text": "Gerçek olanı gönder.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yaz-yol",
+            "remember": "dogruyu-yaz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Önce Borun’a yazdıklarını kelime kelime oku.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "oku-yol",
+            "remember": "sesli-oku",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yaz-yol",
+      "dialogue": "Gerçek olan gidecek. Altına da kendi notumu ekledim. “Eskileri ben değiştirdim, Borun bilmiyordu. Zorka.” Karısı kızacaksa bana kızsın.",
+      "choices": [
+        {
+          "text": "Doğru olan bu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "oku-yol",
+      "dialogue": "Dört yılın bütün mektuplarını okuyacağım ona. Uydurduklarımı da söyleyeceğim. Kızarsa hakkı var. Kaçacak yerim de yok zaten, frenin başında duruyorum.",
+      "choices": [
+        {
+          "text": "Yavaş oku.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "duzeltti",
+      "dialogue": "Mektubu alınca Borun’un karısı Dagna kalkıp geldi. Önce ona sarıldı, sonra bana döndü. Elime kalemi verdi, “Yaz,” dedi. “Bu adam eve dönüyor.” Yazdım. Tek kelimesini değiştirmedim.",
+      "choices": [
+        {
+          "text": "Sana kızdı mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kizdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapıdaki çocuklar nasıl?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi-ara",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "okuyor",
+      "dialogue": "Hepsini okudum. Borun önce güldü, sonra sustu. “Karım da bana hep iyiyim yazıyordu,” dedi. Meğer onun mektuplarını da köyün kâtibi değiştiriyormuş. İki yalan dört yıl birbirine cevap yazmış.",
+      "choices": [
+        {
+          "text": "Artık doğrusunu gönder.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yaz-yol",
+            "remember": "dogruyu-yaz",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapıdaki çocuklar nasıl?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi-ara",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kizdi",
+      "dialogue": "Kızdı, sonra bana yemek yaptı. İkisi birden olabiliyormuş. Şimdi her mektubu yazdıktan sonra yüksek sesle okuyorum. Söyleyen, “Tamam,” demeden zarfı kapatmıyorum.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

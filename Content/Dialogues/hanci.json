@@ -1,0 +1,1155 @@
+{
+  "version": 1,
+  "npcId": "hanci",
+  "entries": [
+    {
+      "node": "haber-iki",
+      "when": [
+        "seen",
+        "flour:bread",
+        "flour:sponsor",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "haber-acik",
+      "when": [
+        "seen",
+        "flour:bread",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "haber-kapali",
+      "when": [
+        "seen",
+        "flour:closed",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "kup-bitti",
+      "when": [
+        "end:rent-in-the-jar:pell-gone"
+      ]
+    },
+    {
+      "node": "kup-bitti",
+      "when": [
+        "end:rent-in-the-jar:sealed-jar"
+      ]
+    },
+    {
+      "node": "kup-ay",
+      "when": [
+        "end:rent-in-the-jar:one-month"
+      ]
+    },
+    {
+      "node": "kup-gitti",
+      "when": [
+        "end:rent-in-the-jar:jar-paid"
+      ]
+    },
+    {
+      "node": "kup-odun",
+      "when": [
+        "memory:kup-odun"
+      ]
+    },
+    {
+      "node": "kup-mektup",
+      "when": [
+        "memory:kup-mektup"
+      ]
+    },
+    {
+      "node": "kapi-durur",
+      "when": [
+        "memory:kapi-kalsin"
+      ]
+    },
+    {
+      "node": "sove-durur",
+      "when": [
+        "memory:sove-sakla"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. Ben Vark, bu hanı işletiyorum. Çorba sıcak, oda da var. Kapıyı omuzla, eğri olduğu için kendi kendine kapanmıyor.",
+      "choices": [
+        {
+          "text": "Kapı neden eğri?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yolda dağılan kervanı gördün mü?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kervan",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Marta’nın un arabasından haber var mı?",
+          "when": [
+            "flour:active"
+          ],
+          "check": null,
+          "success": {
+            "next": "araba",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ben biraz bakınayım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Hoş geldin, otur. Bugün han sakin. Ne konuşmak istersin?",
+      "choices": [
+        {
+          "text": "Kapıyı hâlâ yaptırmamışsın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bir iskemlen eksik sanki.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yolda dağılan kervanı gördün mü?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kervan",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Marta’nın un arabasından haber var mı?",
+          "when": [
+            "flour:active"
+          ],
+          "check": null,
+          "success": {
+            "next": "araba",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Elspeth Hanım’dan haber var mı?",
+          "when": [
+            "memory:kup-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "rukiye-ses",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kervan",
+      "dialogue": "Gördüm. Gece altı arabanın geçtiğini duydum, birkaçına da kapıda ben hizmet ettim. Hangi yoldan geldiklerini sorduğumu hatırlıyorum. Cevabı hatırlamıyorum. Köyde kime sorsan aynısını söyler.",
+      "choices": [
+        {
+          "text": "Hepiniz aynı şeyi nasıl unutursunuz?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kervan-neden",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu çok garip.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kervan-neden",
+      "dialogue": "Bilmiyorum ve bu beni korkutuyor. Kızılburç arşivinde bütün yolların kaydı tutuluyormuş. Cevabı bulacaksan orada bulursun. Benim defterimde yalnız çorba borcu yazıyor.",
+      "choices": [
+        {
+          "text": "Sağ ol, oraya bakarım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "araba",
+      "dialogue": "Henüz yok. Marta köprüden gelen her nöbetçiyi durdurup unu soruyor. Fırın birkaç gün daha dayanır, sonra köyde ekmek biter.",
+      "choices": [
+        {
+          "text": "Haber alırsam söylerim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi",
+      "dialogue": "Kenarındaki çizgileri görüyor musun? Köyün çocuklarının boyu. Her yıl burada ölçülürler. Tovin yeni bir meşe kapı satmak istiyor ama bunu sökerse çizgiler de gider.",
+      "choices": [
+        {
+          "text": "Boyu uzun olandan fazla para alıyormuşsun, öyle duydum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dedikodu",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Senden önce burayı kim işletiyordu?",
+          "when": [
+            "!memory:kup-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "once-kim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tovin haklı, kapı kapanmıyor.",
+          "when": [
+            "!memory:kapi-kalsin",
+            "!memory:sove-sakla"
+          ],
+          "check": null,
+          "success": {
+            "next": "kapi-karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel bir âdetmiş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "dedikodu",
+      "dialogue": "Tovin’in lafı. Bir çocuğu ölçüp, “Epey büyümüşsün,” dedim. Babası yanlış anlayıp kesesini çıkardı. O günden beri boy parası aldığım konuşuluyor. Geçen hafta bir adam içeri eğilerek girdi.",
+      "choices": [
+        {
+          "text": "Tovin’e kapı için ne diyeceksin?",
+          "when": [
+            "!memory:kapi-kalsin",
+            "!memory:sove-sakla"
+          ],
+          "check": null,
+          "success": {
+            "next": "kapi-karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bana inandırıcı gelmemişti zaten.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi-karar",
+      "dialogue": "Kışın içerisi buz gibi oluyor, orada haklı. Ama şu çizgi Marta’nın yedi yaşındaki boyu. Bunu söküp atamam. Sen olsan ne yapardın?",
+      "choices": [
+        {
+          "text": "Kapıyı değiştirme. Altına bir parça tahta çak, rüzgâr girmesin.",
+          "when": [
+            "!memory:kapi-kalsin",
+            "!memory:sove-sakla"
+          ],
+          "check": null,
+          "success": {
+            "next": "kapi-kaldi",
+            "remember": "kapi-kalsin",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapı değişsin ama çizgili kenar tahtası yerinde kalsın.",
+          "when": [
+            "!memory:kapi-kalsin",
+            "!memory:sove-sakla"
+          ],
+          "check": null,
+          "success": {
+            "next": "sove-kaldi",
+            "remember": "sove-sakla",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu senin kararın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi-kaldi",
+      "dialogue": "Altına tahta çakmak… Bunu nasıl düşünemedim? Bir akşamlık iş. Tovin’e de meşesini başkasına satmasını söylerim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sove-kaldi",
+      "dialogue": "Yani yalnız kapıyı alır, kenarına dokunmaz. Bu olur. Tovin’e bunu yazdırıp imzalatırım, sonra “Unuttum,” diyemesin.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi-durur",
+      "dialogue": "Kapının altına tahtayı çaktım, artık rüzgâr girmiyor. Tovin geldi, baktı, bir şey söylemeden çorba istedi. Sanırım bu iş kapandı.",
+      "choices": [
+        {
+          "text": "Bir iskemlen eksik sanki.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Senden önce burayı kim işletiyordu?",
+          "when": [
+            "!memory:kup-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "once-kim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var ne yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sove-durur",
+      "dialogue": "Tovin kâğıdı imzaladı, kenar tahtasına dokunmayacak. Yeni kapıyı bekliyorum. Üç kez ölçü aldı, üçü de farklı çıktı, o yüzden gecikti.",
+      "choices": [
+        {
+          "text": "Bir iskemlen eksik sanki.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Senden önce burayı kim işletiyordu?",
+          "when": [
+            "!memory:kup-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "once-kim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var ne yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "iskemle",
+      "dialogue": "Yedi iskemlem vardı. Birini geçen baharda şifacı Ilvane ödünç aldı, hâlâ geri getirmedi. Hastalarının yanında dursun istiyormuş.",
+      "choices": [
+        {
+          "text": "Geri istesene.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "iskemle-iste",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Handaki gürültüden de şikâyetçiymiş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "gurultu",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "iskemle-iste",
+      "dialogue": "Gittim, istedim. Bana iskemlede kimin oturduğunu sordu. Boştu ama o kadar ciddi sordu ki özür dileyip çıktım. Bir gün nedenini öğreneceğim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "gurultu",
+      "dialogue": "Haklı. Şifahane karşıda, burada bağıran orada duyuluyor. Zarek de her akşam meydanda birinin adını çağırıyor. Ona sus diyemiyorum. Kaybettiği birini arıyor.",
+      "choices": [
+        {
+          "text": "Anlıyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "once-kim",
+      "dialogue": "Eskiden burayı bir hanım işletirdi. Uzun hikâye. Çorba ister misin? Dünden kaldı ama tadı yerinde.",
+      "choices": [
+        {
+          "text": "Konuyu değiştirdin. Ne saklıyorsun?",
+          "when": [
+            "!memory:kup-soruldu",
+            "!memory:kup-sirri"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 12
+          },
+          "success": {
+            "next": "kup",
+            "remember": "kup-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "kup-kacti",
+            "remember": "kup-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Tezgâhın altındaki küpte ne var?",
+          "when": [
+            "memory:kup-soruldu",
+            "!memory:kup-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "kup",
+            "remember": "kup-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Peki, çorba olsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup-kacti",
+      "dialogue": "Bir şey sakladığım yok. O hanımın işi çıktı, gitti. Bardakları kurulamam lazım. Şu küpe de çarpma, içinde sirke var.",
+      "choices": [
+        {
+          "text": "Çarpmam.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup",
+      "dialogue": "Otur, bunu ayakta anlatamam. Bu han benim değil. Sahibi Elspeth Hanım. İki haftalığına odun almaya gitti, dokuz yıl oldu. Kirasını her ay bu küpe koyuyorum. Bunu şimdiye kadar kimseye söylemedim.",
+      "choices": [
+        {
+          "text": "Bir kısmıyla köye kışlık odun al. Zaten odun için gitmişti.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kup-yarim",
+            "remember": "kup-odun",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Akrabalarına mektup yaz. Beklemekle olmaz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kup-yaz",
+            "remember": "kup-mektup",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bana anlattığın iyi oldu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup-yarim",
+      "dialogue": "Onun parasıyla köyün odunu. Dönerse kızar mı, sevinir mi, bilmem. Harcadığım her akçeyi deftere yazarım, gelince görsün.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup-yaz",
+      "dialogue": "Kharad’da bir yeğeni vardı, belki ondan haber alırım. Kuzenim Zorka mektup yazmayı iyi bilir. Ona sorayım, nasıl başlanır böyle bir mektuba?",
+      "choices": [
+        {
+          "text": "Doğrudan sor. “Elspeth Hanım sağ mı?”",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup-odun",
+      "dialogue": "Küpteki paranın bir kısmıyla köye odun aldım, deftere de yazdım. Dün gece handa ilk kez kimse üşümedi. Elspeth Hanım dönerse hesabını tek tek vereceğim.",
+      "choices": [
+        {
+          "text": "Kapı ne oldu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var ne yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup-mektup",
+      "dialogue": "Mektubu Kharad’a yolladım. Zorka iki kez geri çevirdi. Birinde selam vermeyi unutmuşum, birinde heyecandan çorba tarifi yazmışım. Şimdi cevap bekliyorum.",
+      "choices": [
+        {
+          "text": "Kapı ne oldu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var ne yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "rukiye-ses",
+      "dialogue": "Yok. Kapı rüzgârla açıldığında hâlâ başımı kaldırıp bakıyorum. Dokuz yıl oldu, bu alışkanlığı bırakamadım.",
+      "choices": [
+        {
+          "text": "Küpteki parayla köye odun al. Zaten odun için gitmişti.",
+          "when": [
+            "!memory:kup-odun",
+            "!memory:kup-mektup",
+            "!end:rent-in-the-jar:jar-paid"
+          ],
+          "check": null,
+          "success": {
+            "next": "kup-yarim",
+            "remember": "kup-odun",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Akrabalarına mektup yaz.",
+          "when": [
+            "!memory:kup-odun",
+            "!memory:kup-mektup"
+          ],
+          "check": null,
+          "success": {
+            "next": "kup-yaz",
+            "remember": "kup-mektup",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-acik",
+      "dialogue": "Kokuyu aldın mı? Marta fırını yeniden yaktı. Sabahtan beri handa herkes ekmek istiyor, çorbayı soran yok.",
+      "choices": [
+        {
+          "text": "Köy nasıl karşıladı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "haber-koy",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel haber.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-koy",
+      "dialogue": "Çocuklar sıcak somunu üflemeyi beklemeden yedi, ağızları yandı, yine de bırakmadılar. Yaşlılar da kapının önünde oturup kokusunu dinledi. Uzun zamandır meydanı bu kadar neşeli görmedim.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-iki",
+      "dialogue": "Hem bizim fırın yanıyor hem de kışladaki yaralılar doydu. Köprünün nöbetçileri dün geldi ve eski borçlarını kapattı. İki tarafı birden nasıl doyurdun, bilmiyorum ama eline sağlık.",
+      "choices": [
+        {
+          "text": "Köy nasıl karşıladı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "haber-koy",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İyi olmuş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-kapali",
+      "dialogue": "Marta fırının kepengini indirdi. Bu sabah üç kişi alışkanlıkla kapıya geldi, bir süre bekledi ve gitti. Ben çorbayı bol tutuyorum ama ekmeğin yerini tutmuyor.",
+      "choices": [
+        {
+          "text": "Unu kaleye ben götürdüm.",
+          "when": [
+            "flour:sponsor",
+            "!flour:bad"
+          ],
+          "check": null,
+          "success": {
+            "next": "haber-agir",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Marta nerede?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "haber-emine",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Üzüldüm.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-agir",
+      "dialogue": "Biliyorum, nöbetçiler anlattı. Altı yaralının sargısını da gördüm. Kolay bir karar değildi. Bu handa kimse seni kapıdan çevirmez ama Marta’yla konuşmadan köyden ayrılma.",
+      "choices": [
+        {
+          "text": "Konuşurum. Sağ ol, Vark.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-emine",
+      "dialogue": "Meydanda, boş çuvallarını dikiyor. İçeri gel dedim, istemedi. “Fırının önünden ayrılırsam bir daha açılmaz sanırlar,” diyor.",
+      "choices": [
+        {
+          "text": "Yanına uğrarım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup-bitti",
+      "dialogue": "Osric Pell gittiğinden beri rahat uyuyorum. Küp yerinde, içindeki para da tamam. Elspeth Hanım bir gün dönerse yüzüne bakabileceğim. Sana bir çorba borcum var.",
+      "choices": [
+        {
+          "text": "Kapı ne oldu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var ne yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çorbayı sonra içerim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup-ay",
+      "dialogue": "Osric’e bir aylık kirayı verdik ama içim rahat değil. Gelecek ay yine gelecek. Her gece kâğıttaki tarihi düşünüyorum, bir yanlışlık vardı sanki.",
+      "choices": [
+        {
+          "text": "Kapı ne oldu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var ne yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kup-gitti",
+      "dialogue": "Küp boş. Dokuz yıl biriktirdim, bir akşamda sahte bir kâğıda verdim. Elspeth Hanım kapıdan girse ona ne diyeceğimi bilmiyorum. Sana güvenmiştim.",
+      "choices": [
+        {
+          "text": "Haklısın. Yanılmışım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var ne yok?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

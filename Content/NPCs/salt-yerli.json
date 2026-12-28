@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "salt-yerli",
+  "name": "Vashar Sekizyol",
+  "race": "tiefling",
+  "settlement": "salt",
+  "job": "Tuzcu ve kervan kilercisi",
+  "goal": "On ikinci şişeyi yoldan geciken kervana dürüst bir ağızla verebilmek.",
+  "secret": "Emanet şişeyi kızının doğduğu gece kendisi içti. Dokuz yıldır içinde boyalı su duruyor.",
+  "voice": "Fiyat sorulunca hikâyeden başlar. Pazarlıkta karşısındakinin tarafını tutar.",
+  "knowledge": "Kervanların geliş zamanını, tuzu ve yol harcını bilir. Boynuzuna dair söylenen her şeyi önceden duymuştur. Çöldeki kuyuların uzağını kervancıdan öğrenir.",
+  "sources": [
+    "SettlementCustom.cs salt",
+    "SettlementDrawings.cs Tuz revakı",
+    "Halklar belgesi, Tieflingler · On ikinci şişe",
+    "Adı, kızı Nyra ve şişenin başına gelen öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "amber-yerli",
+      "name": "Sabine Marr",
+      "note": "Kâselerini kalaylatır. Fiyatı kızgınlığına göre değiştiği için hep sakin gününü kollar."
+    },
+    {
+      "npcId": "aqueduct-yerli",
+      "name": "Dorna Suyolu",
+      "note": "Su payı için tanık ister. Vashar da tanık diye devesini gösterir."
+    },
+    {
+      "npcId": null,
+      "name": "Nyra",
+      "note": "Dokuz yaşındaki kızı. Babaannesinin hikâyelerini babasından düzgün anlatır."
+    }
+  ]
+}

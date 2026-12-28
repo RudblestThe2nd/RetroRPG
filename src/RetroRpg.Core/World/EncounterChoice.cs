@@ -12,8 +12,34 @@ public sealed record EncounterOutcome(
     BackgroundStat? Stat = null,
     int StatDelta = 0,
     string? UnlockFlag = null,
-    string? ItemId = null)
+    string? ItemId = null,
+    BodyPart? Injury = null)
 {
+    // Önizleme zırh hakkını tüketmez. Sonuçta yalnız gerçekten değişen yarayı göster.
+    public string Preview(PlayerCharacter player) => ResolveHealth(player, null);
+    public string ApplyHealth(PlayerCharacter player, string source) => ResolveHealth(player, source);
+
+    private string ResolveHealth(PlayerCharacter player, string? source)
+    {
+        int before = player.Health;
+        bool lethal = HealthDelta < 0 && before + HealthDelta <= 0;
+        bool saved = lethal && before > 0 && player.Equipment.Get(EquipmentSlot.StoryLayer)
+            is Items.FatebreakerArmor { LastStandCharges: > 0 };
+        int after = saved ? 1 : Math.Clamp(before + HealthDelta, 0, player.MaxHealth);
+        if (source is not null)
+        {
+            if (HealthDelta < 0) player.ReceiveDamage(-HealthDelta);
+            if (HealthDelta > 0) player.Heal(HealthDelta);
+            after = player.Health;
+        }
+        if (Injury is not BodyPart part) return Summary;
+        string result = (this with { Injury = null, HealthDelta = after - before }).Summary;
+        if (saved) return result + " · Kaderbozan korur";
+        if (lethal || after >= before) return result;
+        var wound = source is null ? player.Injuries.PreviewHurt(part, false, "") : player.Injuries.Hurt(part, false, source);
+        return wound is null ? result : result + " · " + wound.Name.ToLowerInvariant();
+    }
+
     public string Summary
     {
         get
@@ -23,6 +49,7 @@ public sealed record EncounterOutcome(
             if (GoldDelta < 0) parts.Add($"{GoldDelta} altın");
             if (HealthDelta > 0) parts.Add($"+{HealthDelta} CAN");
             if (HealthDelta < 0) parts.Add($"{HealthDelta} CAN");
+            if (Injury is BodyPart part) parts.Add(new Injury(part, false, false, 1, "").Name.ToLowerInvariant());
             if (AddPotion) parts.Add("+1 iyileştirme iksiri");
             if (Stat is BackgroundStat stat && StatDelta != 0)
                 parts.Add($"{EncounterReport.StatName(stat)} {(StatDelta > 0 ? "+" : "")}{StatDelta}");
@@ -134,7 +161,7 @@ public static class EncounterChoiceCatalog
                 new("Mekanizma kilitlendi; geçit kapalı kaldı.")),
             new("mine-elevator:bold", bold, BackgroundStat.Strength, 14,
                 new("Freni denetleyip aşağıdaki geçide ulaştın.", UnlockFlag: "unlock:cave-route"),
-                new("Asansör sertçe durdu; geri çekilmek zorunda kaldın.", HealthDelta: -4))
+                new("Asansör sertçe durdu, geri çekildin.", HealthDelta: -4, Injury: BodyPart.Ribs))
         ],
         "traveling-merchant" =>
         [
@@ -170,7 +197,7 @@ public static class EncounterChoiceCatalog
                 new("Destek halatı koptu; geri çekildin.", HealthDelta: -2)),
             new("rope-bridge:bold", bold, BackgroundStat.Dexterity, 15,
                 new("Köprüyü koşarak aştın; karşı yaka açıldı.", UnlockFlag: "unlock:mountain-pass"),
-                new("Ayağın kaydı ve başlangıç tarafına düştün.", HealthDelta: -4))
+                new("Ayağın kaydı ve başlangıç tarafına düştün.", HealthDelta: -4, Injury: BodyPart.Leg))
         ],
         "giant-beehive" =>
         [

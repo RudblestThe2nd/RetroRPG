@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "npcId": "yolcu",
+  "name": "Zarek Zerha",
+  "race": "githyanki",
+  "settlement": "greenford",
+  "job": "Eski kafile kılavuzu",
+  "goal": "Kendisine emanet edilen adı sahibine geri vermek.",
+  "secret": "Geçen kış siste sayımı kapatırken Kethri cevap vermedi. Zarek zincir kopmasın diye onun yerine “burada” dedi ve kafileyi yürüttü.",
+  "voice": "Bulunduğu yerdekileri sayarak konuşur. “Sen, ben, kapıdaki köpek. Üç.” Eksik saydığında susar.",
+  "knowledge": "Dağ geçitlerini ve kendi kafilesini bilir. Kervan enkazını yalnız köyde duydu, görmediğini saklamaz. Kethri’nin yaşadığını bilmez. Oyuncunun kervandaki yakınını tanımaz.",
+  "sources": [
+    "Halklar belgesi, Githyankiler · Dönüşte verilen adlar",
+    "Inn.cs ve GreenfordArt.cs",
+    "Adı, mesleği ve Kethri’yle bağı öneridir. Prologda kurtarılan yolcu değildir."
+  ],
+  "relationships": [
+    {
+      "npcId": "glacier-yerli",
+      "name": "Kethri Ruhan",
+      "note": "Adını taşıdığı kılavuz. Onu dağda kaybettiğini sanıyor."
+    },
+    {
+      "npcId": "hanci",
+      "name": "Vark",
+      "note": "Bağırmasına izin veren hancı. Oda parasını odun kırarak öder."
+    },
+    {
+      "npcId": "sifaci",
+      "name": "Ilvane",
+      "note": "Akşamları camını açık bıraktığını fark etti, sebebini soramadı."
+    },
+    {
+      "npcId": "frost-yerli",
+      "name": "Borga Taşyolu",
+      "note": "Geçidi birlikte açtıkları taşçı. Kethri’nin kaybını ona da söylemedi."
+    }
+  ]
+}

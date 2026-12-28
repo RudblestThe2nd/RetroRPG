@@ -11,15 +11,15 @@ public sealed record RememberedPerson(string Type, string Name, string Relation)
         HashSet<string> ids = background.Choices.Select(x => x.Id).Append(background.Id).ToHashSet();
         bool Has(params string[] options) => options.Any(ids.Contains);
 
-        if (Has("turning-loss")) return new("lost-friend", "Arin", "çocukluk arkadaşın");
+        if (Has("turning-loss")) return new("lost-friend", "Aven", "çocukluk arkadaşın");
         if (Has("turning-oath", "goal-protect")) return new("sworn-ward", "Mira", "korumaya yemin ettiğin kişi");
         if (Has("family-soldiers", "profession-guard", "soldier-family"))
-            return new("forgotten-commander", "Komutan Doruk", "unutulan birliğinin komutanı");
-        if (Has("family-nobles", "noble-family")) return new("family-envoy", "Elçi Kaan", "ailenin elçisi olan kardeşin");
+            return new("forgotten-commander", "Komutan Cedric", "unutulan birliğinin komutanı");
+        if (Has("family-nobles", "noble-family")) return new("family-envoy", "Elçi Lucan", "ailenin elçisi olan kardeşin");
         if (Has("education-academy", "profession-scribe", "goal-knowledge", "temple-student"))
-            return new("lost-mentor", "Usta Neva", "sana okumayı öğreten hocan");
+            return new("lost-mentor", "Usta Elowen", "sana okumayı öğreten hocan");
         if (Has("family-merchants", "profession-trader", "childhood-caravan", "wandering-merchant"))
-            return new("caravan-leader", "Kervanbaşı Tamer", "kayıp kervanın lideri");
-        return new("lost-traveler", "Yolcu Ela", "doğduğun bölgeden kaybolan yolcu");
+            return new("caravan-leader", "Kervanbaşı Alaric", "kayıp kervanın lideri");
+        return new("lost-traveler", "Yolcu Lyra", "doğduğun bölgeden kaybolan yolcu");
     }
 }

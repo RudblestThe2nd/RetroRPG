@@ -4,6 +4,7 @@ namespace RetroRpg.Game.Screens;
 internal sealed class SettingsScreen : GameScreen
 {
     private readonly PixelButton _fullscreenButton;
+    private readonly PixelButton _readingButton;
     private readonly PixelButton _soundButton;
     private readonly PixelButton _musicButton;
     private readonly PixelButton _smallerButton;
@@ -36,7 +37,9 @@ internal sealed class SettingsScreen : GameScreen
             Skin = PixelButton.MedievalLarge,
             Font = UiTheme.Body
         });
-        AddButton(new PixelButton(new Rectangle(304, 588, 192, 60), "GERİ", () => Host.ShowMainMenu())
+        _readingButton=AddButton(new PixelButton(new Rectangle(239,578,322,54),"",Host.ToggleReading)
+            { Skin=PixelButton.Medium });
+        AddButton(new PixelButton(new Rectangle(304, 644, 192, 55), "GERİ", () => Host.ShowMainMenu())
         {
             Skin = PixelButton.MedievalLarge,
             Font = UiTheme.Heading
@@ -80,6 +83,7 @@ internal sealed class SettingsScreen : GameScreen
         _fullscreenButton.Text = Host.IsFullscreen ? "TAM EKRAN: AÇIK" : "TAM EKRAN: KAPALI";
         _musicButton.Text = $"MÜZİK: %{Host.MusicVolume}";
         _soundButton.Text = $"EFEKT: %{Host.EffectsVolume}";
+        _readingButton.Text=UiTheme.ReadingMode ? "F8 · YAZI TİPİ  SADE" : "F8 · YAZI TİPİ  PİKSEL";
     }
 
     public override void HandleKey(Keys key)
@@ -96,6 +100,6 @@ internal sealed class SettingsScreen : GameScreen
         UiTheme.DrawTextCentered(g, $"PENCERE BOYUTU: %{Host.WindowScalePercent}", UiTheme.Body, UiTheme.Text,
             new Rectangle(250, 258, 300, 34));
         UiTheme.DrawTextCentered(g, "CTRL + / -: BOYUT  ·  F11: TAM EKRAN", UiTheme.Small, UiTheme.Text,
-            new Rectangle(220, 678, 360, 30));
+            new Rectangle(180, 708, 440, 34));
     }
 }

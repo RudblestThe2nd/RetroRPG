@@ -3,4 +3,22 @@
     <TargetFramework>net9.0</TargetFramework>
     <RootNamespace>RetroRpg.Core</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Story/Opening.tr.json" WithCulture="false" LogicalName="Opening.tr.json" />
+    <EmbeddedResource Include="Persistence/LegacyNpcNames.json" LogicalName="LegacyNpcNames.json" />
+    <EmbeddedResource Include="../../Content/Regional/disputes.json" LogicalName="LocalDisputes.json" />
+    <EmbeddedResource Include="../../Content/Regional/partnerships.json" LogicalName="Partnerships.json" />
+    <EmbeddedResource Include="../../Content/FearRespect/fear-respect.json" LogicalName="FearRespect.json" />
+    <EmbeddedResource Include="../../Content/Justice/justice.json" LogicalName="Justice.json" />
+    <EmbeddedResource Include="../../Content/Camp/camp.json" LogicalName="Camp.json" />
+    <EmbeddedResource Include="../../Content/Factions/factions.json" LogicalName="Factions.json" />
+    <InternalsVisibleTo Include="RetroRpg.Tests" />
+    <EmbeddedResource Include="../../Content/SettlementState/settlement-rules.json" LogicalName="SettlementRules.json" />
+    <EmbeddedResource Include="World/Roads.txt" LogicalName="Roads.txt" />
+    <EmbeddedResource Include="../../Content/NPCs/*.json" LogicalName="NPCs.%(Filename).json" />
+    <EmbeddedResource Include="../../Content/Dialogues/*.json" LogicalName="Dialogues.%(Filename).json" />
+    <EmbeddedResource Include="../../Content/Schedules/*.json" LogicalName="Schedules.%(Filename).json" />
+    <EmbeddedResource Include="../../Content/Social/*.json" LogicalName="Social.%(Filename).json" />
+    <EmbeddedResource Include="../../Content/LivingWorld/*.json" LogicalName="LivingWorld.%(Filename).json" />
+  </ItemGroup>
 </Project>

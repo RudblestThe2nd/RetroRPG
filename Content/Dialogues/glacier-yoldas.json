@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "glacier-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Ters çevirince… Olur mu? Oldu! Dikişi biraz kaşındırıyor ama elim sıcak.",
+      "choices": [
+        {
+          "text": "Güle güle kullan.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Ters çevrilenlere renkli iplik geçirdik, karanlıkta da sol elimizi buluyoruz. Artık kimsenin eli donmuyor. Kaşınmaya da alıştık.",
+      "choices": [
+        {
+          "text": "Eldivenlerin sağ olduğunu nasıl fark etmiştin?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Tek sol eldiven kimindi?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Biri önden, biri arkadan, ikisi de sağ eliyle. Yavaş olanın hızında yürürüz. Ustam bunu çok sever, hep acele ediyoruz diye kızıyordu.",
+      "choices": [
+        {
+          "text": "Kolay gelsin.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "İlk gün duvara çarptık. Şimdi merdiveni bile düşürmeden çıkıyoruz. İki kişi taşıyınca hem ellerimiz sıcak kalıyor hem de yolda sohbet ediyoruz.",
+      "choices": [
+        {
+          "text": "Eldivenlerin sağ olduğunu nasıl fark etmiştin?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Tek sol eldiven kimindi?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Şu eldiveni sol eline giyer misin? Olmadı, değil mi? Ben Zhevi, manastırın çırağıyım. Bize otuz tek eldiven bağışladılar, yirmi dokuzu sağ el.",
+      "choices": [
+        {
+          "text": "Bunu nasıl fark ettin?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Tek sol eldiven kimin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sağ eldivenleri ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Karanlıkta giyerken. Biz çocukken gözümüz kapalı eldiven giymeyi öğreniriz, siste elimizi göremeyiz çünkü. Birini giydim, sağ. İkincisini giydim, yine sağ.",
+      "choices": [
+        {
+          "text": "Tek sol eldiven kimin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sağ eldivenleri ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Paketinde Kethri’nin adı yazıyordu. İçinden bir avuç çam iğnesi çıktı. Bu dağda çam yetişmez. Aşağıdan biri ona memleketinin kokusunu yollamış ama adını yazmamış.",
+      "choices": [
+        {
+          "text": "Eldivenlerin sağ olduğunu nasıl fark ettin?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sağ eldivenleri ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Karda odun taşırken sol elim donuyor, onu koynuma sokuyorum. Öteki çıraklar da öyle. Keşişler bunu yeni bir çalışma sanıp bizi övdü. Yirmi dokuz sağ eldivenle ne yapabiliriz?",
+      "choices": [
+        {
+          "text": "Yarısını ters çevirin. Dikişi dışarıda kalır ama sol ele olur.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Odunu iki kişi taşıyın. Her biri yalnız sağ elini kullansın.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

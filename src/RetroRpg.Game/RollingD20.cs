@@ -58,7 +58,14 @@ internal static class RollingD20
             if (n.Z < .34f) continue;
             Vector3 right=Vector3.Normalize(b-a)*.088f;
             Vector3 down=-Vector3.Normalize(Vector3.Cross(n,b-a))*.105f;
-            string number=(i+1).ToString();
+            DrawNumber(g, i+1, center, right, down, Project);
+        }
+        return visible;
+    }
+
+    internal static void DrawNumber(Graphics g, int value, Vector3 center, Vector3 right, Vector3 down, Func<Vector3, PointF> Project)
+    {
+            string number=value.ToString();
             Vector3 origin=center-right*((number.Length*4-1)*.5f)-down*2.5f;
             for (int digit=0; digit<number.Length; digit++)
             for (int dot=0; dot<15; dot++)
@@ -67,7 +74,5 @@ internal static class RollingD20
                 Vector3 p=origin+right*(digit*4+dot%3)+down*(dot/3);
                 g.FillPolygon(Brushes.Ivory,new PointF[]{Project(p),Project(p+right),Project(p+right+down),Project(p+down)});
             }
-        }
-        return visible;
     }
 }

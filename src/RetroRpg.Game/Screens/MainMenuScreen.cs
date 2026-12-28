@@ -11,9 +11,9 @@ internal sealed class MainMenuScreen : GameScreen
     public MainMenuScreen(MainGameForm host) : base(host)
     {
         bool hasSave = host.HasSave;
-        AddMenuButton("YENİ OYUN", true, () => Host.ShowCharacterCreation());
+        AddMenuButton("YENİ OYUN", true, NewGame);
         AddMenuButton("DEVAM ET", hasSave, LoadSave);
-        AddMenuButton("OYUN YÜKLE", false, LoadSave);
+        AddMenuButton("OYUN YÜKLE", hasSave, () => Host.ShowSaves(newGame: false));
         AddMenuButton("AYARLAR", true, () => Host.ShowSettings());
         AddMenuButton("ÇIKIŞ", true, () => Host.Close());
         Select(0);
@@ -31,10 +31,19 @@ internal sealed class MainMenuScreen : GameScreen
         _menu.Add(AddButton(button));
     }
 
+    // Bütün yerler doluysa oyuncu önce hangisinin yerine geçeceğini seçer.
+    private void NewGame()
+    {
+        Host.NewGameSlot = null;
+        if (Host.Saves.FirstEmpty() is null) Host.ShowSaves(newGame: true);
+        else Host.ShowCharacterCreation();
+    }
+
+    // En son oynanan oyun.
     private void LoadSave()
     {
-        try { Host.StartGame(GameSession.FromSaveData(Host.Saves.Load())); }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or KeyNotFoundException or InvalidOperationException)
+        try { Host.OpenGame(Host.Saves.Latest() ?? Host.Saves.Current); }
+        catch (Exception ex) when (MainGameForm.IsLoadProblem(ex))
         {
             MessageBox.Show(ex.Message, "Kayıt yüklenemedi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

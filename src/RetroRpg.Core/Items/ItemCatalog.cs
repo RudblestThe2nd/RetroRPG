@@ -17,9 +17,10 @@ public static class ItemCatalog
 
     public static Weapon StartingWeaponFor(string classId) => classId switch
     {
-        "rogue" => StartingWeapons.First(x => x.AssetId == "dagger"),
+        "rogue" or "wizard" or "warlock" or "sorcerer" => StartingWeapons.First(x => x.AssetId == "dagger"),
         "ranger" => StartingWeapons.First(x => x.AssetId == "light-crossbow"),
-        "fighter" or "paladin" or "barbarian" => StartingWeapons.First(x => x.AssetId == "greatsword"),
+        "fighter" or "barbarian" => StartingWeapons.First(x => x.AssetId == "greatsword"),
+        "paladin" => StartingWeapons.First(x => x.AssetId == "warhammer"),
         _ => StartingWeapons.First(x => x.AssetId == "mace")
     };
 
@@ -55,9 +56,7 @@ public abstract class StartingKitPackage
 
 public sealed class WarriorStartingKit(string classId) : StartingKitPackage
 {
-    protected override Weapon Weapon => classId == "paladin"
-        ? ItemCatalog.StartingWeapons.First(x => x.AssetId == "warhammer")
-        : ItemCatalog.StartingWeapons.First(x => x.AssetId == "greatsword");
+    protected override Weapon Weapon => ItemCatalog.StartingWeaponFor(classId);
 
     protected override IEnumerable<Item> ExtraItems => classId switch
     {
@@ -81,9 +80,7 @@ public sealed class ExpertStartingKit(string classId) : StartingKitPackage
 
 public sealed class CasterStartingKit(string classId) : StartingKitPackage
 {
-    protected override Weapon Weapon => classId is "wizard" or "sorcerer" or "warlock"
-        ? ItemCatalog.StartingWeapons.First(x => x.AssetId == "dagger")
-        : ItemCatalog.StartingWeapons.First(x => x.AssetId == "mace");
+    protected override Weapon Weapon => ItemCatalog.StartingWeaponFor(classId);
 
     protected override IEnumerable<Item> ExtraItems => classId switch
     {

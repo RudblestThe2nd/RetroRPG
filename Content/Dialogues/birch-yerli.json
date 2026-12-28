@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "npcId": "birch-yerli",
+  "entries": [
+    {
+      "node": "anlatti",
+      "when": [
+        "memory:hatuna-anlat"
+      ]
+    },
+    {
+      "node": "son-kasik",
+      "when": [
+        "memory:son-kasik"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. Ben Merrin, kaşık oyarım. Tezgâhtakiler satılık. Kapının yanında asılı olanlara dokunma, onlar yola çıkıp dönen yolcuların.",
+      "choices": [
+        {
+          "text": "Kapıda kaç kaşık var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kaşık oymak zor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "oymak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ben çatalla yerim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Gel, otur. Yerdeki yongalara basma, akşam sobayı onlarla yakıyorum.",
+      "choices": [
+        {
+          "text": "Kapıdaki kaşıklara bakacağım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kaşık oymak zor mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "oymak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yalnız selam vermeye geldim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "oymak",
+      "dialogue": "Kaşık zaten ağacın içinde, sen fazlasını alırsın. İlk denememde fazlasını aldım, elimde kürdan kaldı. İyi bir kürdandı, dört akçeye sattım.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi",
+      "dialogue": "Seksen dört. Yola çıkan bana adını söyler, dönünce kendi kaşığını oyup oraya asar. Böylece kimin döndüğünü biliriz. Şu yedi kaşık Tobbel’in. Her bahar uğrar ama acelesi olur, kimse göremez.",
+      "choices": [
+        {
+          "text": "Yedi kaşığın bıçak izi de aynı. Seninkiyle de aynı.",
+          "when": [
+            "!memory:yusuf-sirri",
+            "!memory:yusuf-soruldu"
+          ],
+          "check": {
+            "stat": "int",
+            "dc": 12
+          },
+          "success": {
+            "next": "yusuf",
+            "remember": "yusuf-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "yusuf-kacti",
+            "remember": "yusuf-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Tobbel nasıl biri?",
+          "when": [
+            "!memory:yusuf-sirri",
+            "!memory:yusuf-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "yusuf-kacti",
+            "remember": "yusuf-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Son kaşığın tahtası hâlâ yaş. Bunu Tobbel mi oydu?",
+          "when": [
+            "memory:yusuf-soruldu",
+            "!memory:yusuf-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "yusuf",
+            "remember": "yusuf-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tobbel’in annesi ne zaman gelecek?",
+          "when": [
+            "memory:yusuf-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "yusuf-karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Dönen çokmuş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yusuf-kacti",
+      "dialogue": "Uzun boylu, neşeli bir çocuk. Yani orta boylu. Bir dakika, zımparam nerede? Elimdeymiş.",
+      "choices": [
+        {
+          "text": "Evet, elinde.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yusuf",
+      "dialogue": "Onları ben oydum. Tobbel yedi yıl önce buradan geçti ve dönmedi. Ertesi bahar annesi Hilda geldi, “Oğlumun kaşığı hangisi?” diye sordu. Elimde yeni bitmiş bir kaşık vardı. Onu gösterdim.",
+      "choices": [
+        {
+          "text": "Sonra da her yıl bir tane daha oydun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yusuf-yil",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ona gerçeği anlatmalısın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "anlat-yol",
+            "remember": "hatuna-anlat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Zor bir an olmuş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yusuf-yil",
+      "dialogue": "Her yıl. Kaşığı alıyor, elinde tutuyor ve “İyileşiyor eli,” diyor. Sonra içi rahat, evine dönüyor. O gün akşama kadar hiçbir iş yapamıyorum.",
+      "choices": [
+        {
+          "text": "Gerçeği anlat. Boşuna beklemesin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "anlat-yol",
+            "remember": "hatuna-anlat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu bahar kaşık asma. Sorarsa yalan söyleme.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "son-yol",
+            "remember": "son-kasik",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yusuf-karar",
+      "dialogue": "Karlar eriyince gelir, yani yakında. Bu yılın kaşığı için dalı kestim. İki kez elime aldım, ikisinde de oymaya başlayamadım.",
+      "choices": [
+        {
+          "text": "Gerçeği anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "anlat-yol",
+            "remember": "hatuna-anlat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu bahar kaşık asma.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "son-yol",
+            "remember": "son-kasik",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "anlat-yol",
+      "dialogue": "Onu burada, kapının önünde üzemem. Evine ben giderim, sekiz günlük yol. Kaşıkları da götürürüm. Hepsini ona borçluyum.",
+      "choices": [
+        {
+          "text": "Söylemeyi geciktirme.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "son-yol",
+      "dialogue": "Yerini boş bırakırım. Gelince bakacak, bulamayacak, sonra bana bakacak. O zaman yalan söylemem. Söz veriyorum.",
+      "choices": [
+        {
+          "text": "Yanında otur, bu yeter.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "anlatti",
+      "dialogue": "Hilda Ana’ya gittim, anlattım. Önce tokat attı, sonra çorba koydu. “İkinci yıl anlamıştım,” dedi. “Kaşık solak eliyle oyulmuştu, Tobbel sağ elini kullanırdı.” Beş yıl boyunca ben üzülmeyeyim diye gelmiş.",
+      "choices": [
+        {
+          "text": "Yine gelecek mi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "hatun-gelir",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapıda kaç kaşık kaldı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi-son",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "hatun-gelir",
+      "dialogue": "Gelecek. Bu kez kaşığı kendisi oyacakmış. İlk denemesi kepçe kadar oldu, kapıya asamadık. Şimdi hanın mutfağında kullanıyorlar.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "son-kasik",
+      "dialogue": "Bu bahar Tobbel’in yerini boş bıraktım. Kestiğim dalı suya koydum, yaprak verdi. Hilda Ana gelince ona bu dalı vereceğim ve olanı anlatacağım.",
+      "choices": [
+        {
+          "text": "Bekleme. Sen git, anlat.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "anlat-yol",
+            "remember": "hatuna-anlat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapıda kaç kaşık kaldı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kapi-son",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapi-son",
+      "dialogue": "Yetmiş yedi. Hepsi gerçekten dönenlerin. Geçen gün biri yere düştü, sahibi yan masada yemek yiyormuş. Kendi kaşığını yerden kaldırdı, çok güldük.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

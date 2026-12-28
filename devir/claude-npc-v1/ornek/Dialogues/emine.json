@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "npcId": "emine",
+  "entries": [
+    {
+      "node": "offer",
+      "when": [
+        "flour:waiting"
+      ]
+    },
+    {
+      "node": "road",
+      "when": [
+        "flour:active"
+      ]
+    },
+    {
+      "node": "both",
+      "when": [
+        "flour:bread",
+        "flour:sponsor"
+      ]
+    },
+    {
+      "node": "open",
+      "when": [
+        "flour:bread"
+      ]
+    },
+    {
+      "node": "closed",
+      "when": [
+        "flour:closed"
+      ]
+    },
+    {
+      "node": "again",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "offer",
+      "dialogue": "Şu çanağı görüyor musun? Dibini sıyırdım.",
+      "choices": [
+        {
+          "text": "Unun başına ne geldi?",
+          "when": [
+            "flour:waiting"
+          ],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": "offer_flour"
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "dialogue": "Köprüden bir araba sesi geldi mi? Buradan derenin sesine karışıyor.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "dialogue": "Kışlanın payı da çıktı, bizim hamur da kabardı.",
+      "choices": [
+        {
+          "text": "Ne pişirdin?",
+          "when": [
+            "flour:bread"
+          ],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": "open_bakery"
+          },
+          "failure": null
+        },
+        {
+          "text": "Çıraklara ayırdın mı?",
+          "when": [
+            "!memory:asked"
+          ],
+          "check": null,
+          "success": {
+            "next": "kept",
+            "remember": "asked",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çıraklar ekmeği beğendi mi?",
+          "when": [
+            "memory:asked"
+          ],
+          "check": null,
+          "success": {
+            "next": "answer",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "dialogue": "İlk tepsiyi çıkardım. Şu kabuğun sesini duyuyor musun?",
+      "choices": [
+        {
+          "text": "Ne pişirdin?",
+          "when": [
+            "flour:bread"
+          ],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": "open_bakery"
+          },
+          "failure": null
+        },
+        {
+          "text": "Çıraklara ayırdın mı?",
+          "when": [
+            "!memory:asked"
+          ],
+          "check": null,
+          "success": {
+            "next": "kept",
+            "remember": "asked",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Çıraklar ekmeği beğendi mi?",
+          "when": [
+            "memory:asked"
+          ],
+          "check": null,
+          "success": {
+            "next": "answer",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kept",
+      "dialogue": "Şu küçük somunlar onların. Büyükleri versen yarısını ceplerinde unuturlar.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "dialogue": "Bir kırıntı bırakmadılar.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "dialogue": "Bugün kepenkleri açmadım. İçeride yakacak odun var, yoğuracak un yok.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "dialogue": "Yine mi sen? Gel, şöyle otur.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Marta ben. Ellerimi silene kadar bekler misin?",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

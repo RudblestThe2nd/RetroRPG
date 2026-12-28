@@ -1,6 +1,7 @@
 using System.Globalization;
 using RetroRpg.Core.Game;
 using RetroRpg.Core.Story;
+using RetroRpg.Core.World;
 
 namespace RetroRpg.Game.Screens;
 
@@ -9,7 +10,6 @@ namespace RetroRpg.Game.Screens;
 internal sealed class EndingScreen : GameScreen
 {
     private static readonly CultureInfo Turkish = new("tr-TR");
-    private static readonly Rectangle TitleBar = new(140, 14, 520, 48);
     private static readonly Rectangle TextBox = new(16, 470, 768, 322);
 
     private readonly GameSession _session;
@@ -20,6 +20,12 @@ internal sealed class EndingScreen : GameScreen
     private VaelorState? _fate;
     private EndingStoryEvent? _chosen;
     private string _epilogue = "";
+    // Epilogdan sonraki ikinci sayfa: yoldaşlar ve inanç. İkisi de yoksa açılmaz.
+    private string _faith = "";
+    private CompanionEpilogue.Line[] _friends = [];
+    private string _pair = "";
+    private bool _friendsPage;
+    private readonly PixelButton _nextButton;
 
     public EndingScreen(MainGameForm host, GameSession session) : base(host)
     {
@@ -52,13 +58,33 @@ internal sealed class EndingScreen : GameScreen
         { Skin = PixelButton.MedievalLarge, Visible = false });
         _mapButton = AddButton(new PixelButton(new Rectangle(420, 724, 260, 52), "HARİTADA KAL", () => Host.ShowMap())
         { Skin = PixelButton.MedievalLarge, Visible = false });
+        _nextButton = AddButton(new PixelButton(new Rectangle(270, 724, 260, 52), "YOLDAŞLARIN SONU", ShowFriends)
+        { Skin = PixelButton.MedievalLarge, Font = UiTheme.Small, Visible = false });
+        PageTurned();
     }
+
+    private void ShowFriends()
+    {
+        _friendsPage = true;
+        _nextButton.Visible = false;
+        _menuButton.Visible = _mapButton.Visible = true;
+        PageTurned();
+        Invalidate();
+    }
+    protected override bool PressOn()
+    {
+        if (!_nextButton.Visible) return false;
+        ShowFriends();
+        return true;
+    }
+    public override void HandleKey(Keys key) { if (IsPressKey(key)) PressOn(); }
 
     private void ChooseFate(VaelorState fate)
     {
         _fate = fate;
         foreach (PixelButton button in _fateButtons) button.Visible = false;
         foreach (PixelButton button in _endingButtons) button.Visible = true;
+        PageTurned(); // Aynı yerde beliren son, çift tıklamayla seçilmesin.
         Invalidate();
     }
 
@@ -69,7 +95,13 @@ internal sealed class EndingScreen : GameScreen
         _chosen = ending;
         Host.Autosave();
         foreach (PixelButton button in _endingButtons) button.Visible = false;
-        _menuButton.Visible = _mapButton.Visible = true;
+        _friends = CompanionEpilogue.For(_session, ending.EndingId);
+        _pair = CompanionEpilogue.Pair(_session);
+        _faith = Faith.Epilogue(_session);
+        _nextButton.Text = _friends.Length > 0 ? "YOLDAŞLARIN SONU" : "SENİN SONUN";
+        _nextButton.Visible = _friends.Length > 0 || _faith != "";
+        _menuButton.Visible = _mapButton.Visible = !_nextButton.Visible;
+        PageTurned();
         Invalidate();
     }
 
@@ -85,13 +117,14 @@ internal sealed class EndingScreen : GameScreen
         string background = _chosen is not null
             ? Host.Cinematics.FramesFor(_chosen.Scene)[0]
             : Host.Cinematics.Get("fate-lens-v1").Frames[^1];
-        UiTheme.DrawImage(g, Images.Get(background), CanvasRectangle);
-        UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, TitleBar);
-        string title = _chosen?.Title ?? (_fate is null ? "VAELOR DİZ ÇÖKTÜ" : "YOLLARIN KADERİ");
-        UiTheme.DrawTextCentered(g, title.ToUpper(Turkish), UiTheme.Heading, UiTheme.Gold, TitleBar);
-
+        if (_friendsPage) { DrawFriends(g, background); return; }
         Rectangle box = _chosen is null ? TextBox : new Rectangle(16, 540, 768, 252);
+        UiTheme.DrawStoryPicture(g,Images,background,box.Top);
         UiTheme.DrawPanel(g, Images, PanelStyle.StoneWood, box);
+        var titleBar = new Rectangle(140,box.Top-26,520,48);
+        UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, titleBar);
+        string title = _chosen?.Title ?? (_fate is null ? "VAELOR DİZ ÇÖKTÜ" : "YOLLARIN KADERİ");
+        UiTheme.DrawTextCentered(g, title.ToUpper(Turkish), UiTheme.Heading, UiTheme.Gold, titleBar);
         if (_chosen is not null)
             UiTheme.DrawWrappedFit(g, _epilogue, UiTheme.Body, UiTheme.Small, UiTheme.Text, new Rectangle(56, 572, 688, 142));
         else if (_fate is null)
@@ -102,6 +135,31 @@ internal sealed class EndingScreen : GameScreen
             UiTheme.DrawWrappedFit(g, $"Vaelor {FateName(_fate.Value)}. Şimdi Kader Merceği'nin ve yolların kaderini seç.\n" +
                 $"Yüksek güvenli bölge: {EndingRules.HighTrustRegions(_session.Story)} · Uzlaşmacı taş kararı: {EndingRules.CompromiseCount(_session.Story)}/3",
                 UiTheme.Body, UiTheme.Small, UiTheme.Text, new Rectangle(56, 500, 688, 80));
+    }
+
+    private void DrawFriends(Graphics g, string background)
+    {
+        int people = 176 * _friends.Length + (_pair == "" ? 0 : 40), height = people + (_faith == "" ? 0 : 92) + 118;
+        var box = new Rectangle(16, 792 - height, 768, height);
+        UiTheme.DrawStoryPicture(g, Images, background, box.Top);
+        UiTheme.DrawPanel(g, Images, PanelStyle.StoneWood, box);
+        var titleBar = new Rectangle(140, box.Top - 24, 520, 48);
+        UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, titleBar);
+        UiTheme.DrawTextCentered(g, _friends.Length > 0 ? "YOL ARKADAŞLARI" : "VERİLEN SÖZ", UiTheme.Heading, UiTheme.Gold, titleBar);
+        for (int i = 0; i < _friends.Length; i++)
+        {
+            int y = box.Top + 32 + i * 176;
+            UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, new(44, y, 148, 148));
+            var face = new Rectangle(54, y + 10, 128, 128);
+            UiTheme.DrawImageFit(g, Images.Get(CompanionArt.Portrait(_friends[i].Who)), face, trimEdges: true);
+            // Artık yanında olmayan kişinin portresi soluk durur.
+            if (!_session.Companions.Find(_friends[i].Who.Id).Around) UiTheme.Shade(g, face, 140);
+            UiTheme.DrawText(g, _friends[i].Who.FullName, UiTheme.Heading, UiTheme.Gold, 210, y + 2);
+            UiTheme.DrawLeft(g, _friends[i].Text, UiTheme.Body, UiTheme.Small, UiTheme.Text, new(210, y + 32, 544, 118));
+        }
+        if (_pair != "") UiTheme.DrawTextCentered(g, _pair, UiTheme.Small, UiTheme.Gold, new(44, box.Top + 32 + _friends.Length * 176, 712, 28));
+        // İnancın ya da inançsızlığın son paragrafı. Kimin ne düşündüğünü söyler, finali değiştirmez.
+        if (_faith != "") UiTheme.DrawWrappedFit(g, _faith, UiTheme.Body, UiTheme.Small, UiTheme.Text, new(52, box.Top + 34 + people, 696, 82));
     }
 
     // Yalnız --screenshots QA akışı kullanır.

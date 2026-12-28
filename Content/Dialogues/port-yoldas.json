@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "port-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Doğum yeri, Martı. Yalan da değil! Kayığın eski kaydı bende duruyor. Cora buna bir kural bulsun bakalım.",
+      "choices": [
+        {
+          "text": "Bulur, merak etme.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Memur beni yolcu değil, kayık olarak kaydetmiş. İki gün liman harcı benden kayık parası olarak alındı. Cora çok özür diledi, ben çok güldüm.",
+      "choices": [
+        {
+          "text": "Kâğıdın nesini dolduramıyordun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Gemileri nasıl geçiriyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Çizmeyi yazmaktan iyi bilirim. Şurası limandaki evimiz, şurası koru. Aradaki şu küçük koyda da yüzmeyi öğrendim.",
+      "choices": [
+        {
+          "text": "Güzel bir harita oldu.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Cora çizimi reddetmedi, duvara astı. Limana ilk kez gelen kaptanlar artık yolu ondan öğreniyor. İki kıyı da aynı kâğıtta.",
+      "choices": [
+        {
+          "text": "Kâğıdın nesini dolduramıyordun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Gemileri nasıl geçiriyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Ben Cael, gemileri kayalıkların arasından geçiririm. Fırtınadan korkmam ama Cora’nın verdiği şu kayıt kâğıdını iki gündür dolduramıyorum.",
+      "choices": [
+        {
+          "text": "Nesini dolduramıyorsun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Gemileri nasıl geçiriyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Kâğıda ne yazacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "“Hangi kıyıdansın?” diye soruyor. Babam limanda yelken dikerdi, annemin ailesi kuzeydeki elf korusunda. İki kıyı arasında büyüdüm. Birini yazsam ötekini silmiş gibi oluyorum.",
+      "choices": [
+        {
+          "text": "Gemileri nasıl geçiriyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Kâğıda ne yazacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Kıyıdaki yeşil çatılara bakarım. Üçü üst üste gelince dümeni kırarım, kayalık solda kalır. Biri evini boyatmaya kalkarsa bütün kaptanlar kapısına gider, vazgeçmesini rica ederiz.",
+      "choices": [
+        {
+          "text": "Kâğıdın nesini dolduramıyorsun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Kâğıda ne yazacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Annem beni iki kıyı arasında, denizde, Martı adlı bir kayıkta doğurmuş. Kayık iki limana da kayıtlıydı. Kâğıtta ise tek satır yer var. Ne yazayım?",
+      "choices": [
+        {
+          "text": "Martı yaz. Kayığın kaydını da ekle.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "İki kıyıyı da yaz, aradaki yolu çiz.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

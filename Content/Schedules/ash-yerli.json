@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "ash-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "05-08",
+          "activity": "Okulun boş odasında uyur, çantası başucundadır"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Kapı kapı dolaşıp gebelerin ayağına bakar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "05-06",
+          "activity": "Cam ocağının yanında boncuk seçer"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "05-08",
+          "activity": "Kundak yıkar, ikizleri ayrı ayrı dinler"
+        }
+      ]
+    }
+  ]
+}

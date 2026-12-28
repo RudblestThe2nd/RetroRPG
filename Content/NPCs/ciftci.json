@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "npcId": "ciftci",
+  "name": "Tilda Karaharman",
+  "race": "halfling",
+  "settlement": "greenford",
+  "job": "Ortakçı çiftçi",
+  "goal": "Yağmur bastırmadan dokuz kişilik bir hasat ekibi toplamak.",
+  "secret": "Öğütme sırasını gösteren tahtada bir gece kendi adını Marta’nın üstüne yazdı. Marta’nın arabası bu yüzden bir gün geç yola çıktı.",
+  "voice": "Her şeyi avuçla ve payla sayar. Birine kızdığında adını söylemez, “Şu üçüncü ev” gibi yerini söyler.",
+  "knowledge": "Tarlayı, öğütme sırasını ve kendi yaptığı değişikliği bilir. Köprüde olanları görmedi. Terazinin neden birden ağır tarttığını bilmez, Marta’nın tarafından geldiğini sanır.",
+  "sources": [
+    "RegionalDetails.cs 07-01 ve 07-02",
+    "Halklar belgesi, Buçukluklar · Dokuzuncu avuç",
+    "GOREVLER_VE_ITIBAR.md AG-01",
+    "Adı, halkı ve sıra tahtası öneridir. Oyuncunun çiftçi ailesinden biri değildir."
+  ],
+  "relationships": [
+    {
+      "npcId": "emine",
+      "name": "Marta",
+      "note": "Sıra tahtası yüzünden vicdanı rahat değil, bu yüzden ona ters davranıyor."
+    },
+    {
+      "npcId": "tuccar",
+      "name": "Tovin Çeyrek",
+      "note": "Çuvallarını onun ambarında bekletir, geceleri de çuvalların yanında yatar."
+    },
+    {
+      "npcId": "hanci",
+      "name": "Vark",
+      "note": "Hasat ekibini onun masasında toplamaya çalışır."
+    },
+    {
+      "npcId": "birch-yerli",
+      "name": "Merrin Çıkın",
+      "note": "Akhuş’taki amcaoğlu. Her yaz tohum avucunu onun çocukları taşır."
+    }
+  ]
+}

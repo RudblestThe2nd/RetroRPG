@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "amber-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "06-11",
+          "activity": "Aşağı mahalledeki ortak damda uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "blacksmith",
+          "activity": "Kâse döver, vuruşlarını ablasınınkine uydurmamaya çalışır"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "market",
+          "activity": "Havuz başında kâse satar, sıradaki aileye yer açar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "İki Kapılı Han’ın yazlık kapısında kalay işi alır"
+        }
+      ]
+    }
+  ]
+}

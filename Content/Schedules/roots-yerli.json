@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "roots-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "06-02",
+          "activity": "Oyma evlerin en üstünde uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "06-03",
+          "activity": "İlk Kök’ün bakım rafında lifleri tarar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "market",
+          "activity": "Yüzer çarşıda köprü ipi ve makas bakar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "06-04",
+          "activity": "Fenerli iskelede ıslak halat üstünde düğüm gösterir"
+        }
+      ]
+    }
+  ]
+}

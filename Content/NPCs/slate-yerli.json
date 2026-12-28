@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "slate-yerli",
+  "name": "Zorka Taşomuz",
+  "race": "half-orc",
+  "settlement": "slate",
+  "job": "Vagon frencisi ve mektupçu",
+  "goal": "Yazma bilmeyen madencilerin evlerine sözlerini kendi ağızlarından ulaştırmak.",
+  "secret": "Madencilerin mektuplarındaki hastalık ve kaza haberlerini yıllardır kendi kendine çıkarıyor.",
+  "voice": "Kısa konuşur, her sözün sonunda fren çeker gibi durur. “Tamam. Dur.” Okurken sesi incelir.",
+  "knowledge": "Vagon hattını, çan sırasını ve evlere giden mektupları bilir. Dokuz Klan salonunun bugünkü âdetini bilir. Kayıp madencilerin akıbetini, alt galerinin derinini ve ilk ork krallarının sonunu bildiğini söylemez.",
+  "sources": [
+    "SettlementCustom.cs slate",
+    "RegionalDetails.cs 06-16",
+    "Halklar belgesi, Yarı orklar · Kapının iç yüzü",
+    "Adı, madenci Borun Dayı ve eşi Dagna öneridir. Grum, Runa ve Brynna’nın yerine geçmez."
+  ],
+  "relationships": [
+    {
+      "npcId": "hanci",
+      "name": "Vark Kırıkzincir",
+      "note": "Teyzesinin oğlu. Mektuplarını düzeltip geri yollar."
+    },
+    {
+      "npcId": "lantern-yerli",
+      "name": "Brindle Zemberek",
+      "note": "Fren yayını ondan alır. Yanında bir de öten kuş yollar, vagonda susmaz."
+    },
+    {
+      "npcId": null,
+      "name": "Borun Dayı",
+      "note": "Öksürüğünü mektuba yazdırıyor, yazılmadığını bilmiyor."
+    }
+  ]
+}

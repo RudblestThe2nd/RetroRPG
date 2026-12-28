@@ -14,13 +14,55 @@ using System.Text.Json.Nodes;
 
 namespace RetroRpg.Tests;
 
-internal static class Program
+internal static partial class Program
 {
     private static int _passed;
     private static int _total;
 
     private static int Main(string[] args)
     {
+        // Havadan önce yazılmış testler sakin ilkbaharda koşar. WeatherTests kendi testlerinde bunu kapatır.
+        WorldWeather.Still = true;
+        if(args.Length==2 && args[0]=="--fear-respect-sim")
+        {
+            File.WriteAllLines(args[1],FearRespectSimulation.Report(TravelReady));
+            return 0;
+        }
+        if(args.Length==2 && args[0]=="--injury-sim")
+        {
+            File.WriteAllLines(args[1],InjuryReport.Lines());
+            return 0;
+        }
+        if(args.Length==2 && args[0]=="--mastery-sim")
+        {
+            File.WriteAllLines(args[1],MasteryReport.Lines());
+            return 0;
+        }
+        if(args.Length==2 && args[0]=="--weather-sim")
+        {
+            File.WriteAllLines(args[1],WeatherReport.Lines(()=>GateOpenSession()));
+            return 0;
+        }
+        if(args.Length==2 && args[0]=="--party-sim")
+        {
+            File.WriteAllLines(args[1],PartyReport.Lines());
+            return 0;
+        }
+        if(args.Length==2 && args[0]=="--boss-sim")
+        {
+            File.WriteAllLines(args[1],PartyReport.BossLines());
+            return 0;
+        }
+        if(args.Length==2 && args[0]=="--road-sim")
+        {
+            File.WriteAllLines(args[1],RoadReport.Lines(PrologueDoneSession));
+            return 0;
+        }
+        if(args.Length==2 && args[0]=="--balance")
+        {
+            File.WriteAllLines(args[1],BalanceReport.Lines());
+            return 0;
+        }
         if (args.Length == 2 && args[0] == "--encounter-report")
         {
             string? directory = Path.GetDirectoryName(Path.GetFullPath(args[1]));
@@ -29,10 +71,288 @@ internal static class Program
             Console.WriteLine(Path.GetFullPath(args[1]));
             return 0;
         }
+        // --shard 1/4: takım parçalar hâlinde aynı anda koşabilir. --only metin: yalnız adı eşleşen testler.
+        if (args.Length == 2 && args[0] == "--shard") _shard = (int.Parse(args[1].Split('/')[0]) - 1, int.Parse(args[1].Split('/')[1]));
+        if (args.Length == 2 && args[0] == "--only") _only = args[1];
+        Run("Yerleşim sakinleri, saat ve 24 saatlik programlar", ResidentPrograms);
+        RootsTests();
+        JusticeTests();
+        CampTests();
+        GuildTests();
+        InjuryTests();
+        MasteryTests();
+        WeatherTests();
+        AmbushTests();
+        RoadTests();
+        PartnershipTests();
+        SaveTests();
+        EchoTests();
+        HiddenStoryTests();
+        FaithTests();
+        CompanionTests();
+        TogetherTests();
+        FearRespectTests();
+        FearRespectRoundTwoTests();
+        Run("NPC adları · eski günlüğü dönüştür, oyuncu adını koru",()=>
+        {
+            var s=new GameSession(Player("Filiz"));
+            const string journal="living:living-greenford-ledger:journal";
+            s.Flags[journal]="Filiz’in payını Fikret’ten aldın.";
+            s.Story.Remember(new RememberedPerson("family-envoy","Elçi Kaan","kardeşin"));
+            s.Story.AddTrust("Orhan",25);
+            var old=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+            Assert(old.Player.Name=="Filiz" && old.Story.TrustIn("Alden")==25 &&
+                old.Story.Remembered?.Name=="Elçi Lucan" &&
+                old.Flags[journal]=="Tilda’nın payını Tovin’den aldın.", "Eski kayıtta ad dönüşümü");
+        });
+        Run("On Sekiz Avuç · kanıtlar, eski kararlar, imza ve tek ödeme",()=>
+        {
+            var start=new GameSession(Player("Gezgin"));
+            Assert(!start.Living.AcceptLedger(),"Küslükten önce açıldı");
+            start.AdvanceHours(3);
+            Assert(start.Living.LedgerOffered && start.Living.AcceptLedger() && !start.Living.AcceptLedger(),"Teklif");
+            start.Living.InspectLedger(1);
+            start.Living.InspectLedger(1);
+            start.Living.InspectLedger(2);
+            Assert(start.Living.LedgerEvidence==6 && !start.Living.SettleLedger("public"),"Kanıt atlandı");
+            var save=JsonRoundTrip(start.ToSaveData());
+            var abandoned=GameSession.FromSaveData(save);
+            abandoned.Living.Abandon(LivingWorld.LedgerId);
+            Assert(abandoned.Living.LedgerStatus=="failed" && !abandoned.Living.AcceptLedger(),"Vazgeçme");
+            foreach(string method in new[]{"public","private"})
+            foreach(bool prior in new[]{true,false})
+            foreach(int face in new[]{0,1,20})
+            {
+                var s=GameSession.FromSaveData(JsonRoundTrip(save));
+                var w=s.Living;
+                if(prior)s.Story.SetFlag("npc:tuccar:memory:"+(method=="public"?"ilan":"gizli-odeme"));
+                w.InspectLedger(0);
+                Assert(w.LedgerStep=="merchant" && w.LedgerCheck.Dc==(prior?10:14),"İmza öncesi");
+                w.AskLedgerSignature(face!=0,new FixedDiceRoller(face));
+                Assert(w.AskLedgerSignature(true,new FixedDiceRoller())==null,"İkinci zar");
+                int gold=s.Player.Gold;
+                if(prior)Assert(!w.SettleLedger(method=="public"?"private":"public"),"Eski karar bozuldu");
+                Assert(w.SettleLedger(method) && w.LedgerMethod==method,"Sonuç");
+                var loaded=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                Assert(!loaded.Living.SettleLedger(method) && loaded.Player.Gold==gold+(face==20?8:5),"Ödeme");
+                Assert(loaded.Living.JournalQuests().Single(q=>q.Id==LivingWorld.LedgerId).Status==QuestStatus.Completed,"Günlük");
+                Assert(loaded.Living.Meetings().Single(m=>m.Job.To=="ciftci").Tie==(face==20?"Barıştı":"Mesafeli"),"İlişki");
+            }
+        });
+        Run("Yeşilgeçit · bağımsız yardım, dostluk, küslük ve ortaklık",()=>
+        {
+            var s=new GameSession(Player("Gezgin"));
+            s.Flags["world:hour"]="8";
+            s.AdvanceHours(7);
+            VillageMeeting Pair(string from,string to)=>s.Living.Meetings().Single(m=>m.Job.From==from && m.Job.To==to);
+            Assert(Pair("hanci","yolcu").Tie=="Dost" && Pair("tuccar","ciftci").Tie=="Küs","Köy ilişkileri");
+            Assert(Pair("tuccar","yolcu").State=="asked","İstek kaydı");
+            s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+            s.AdvanceHours(1);
+            var pair=Pair("tuccar","yolcu");
+            Assert(pair.State=="done","Otomatik yardım tamamlanmadı");
+            s.AdvanceHours(0);
+            Assert(Pair("tuccar","yolcu")==pair,"Aynı iş iki kez yapıldı");
+            s.AdvanceHours(48);
+            Assert(Pair("tuccar","yolcu").Tie=="Ortak","Ortaklık kurulmadı");
+            s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+            Assert(Pair("tuccar","yolcu").Tie=="Ortak","Kayıt sonrası ortaklık");
+        });
+        Run("Haber · inkâr zarı, doğal sonuçlar ve Karizma",()=>
+        {
+            var s=new GameSession(Player("Gezgin"));
+            s.News.ListenLocal("greenford");
+            s.News.DecideLocal("greenford","both");
+            s.AdvanceHours(225);
+            const string npc="port-yoldas";
+            foreach(int face in new[]{1,20,12})
+            foreach(int cha in new[]{6,20})
+            {
+                var copy=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                copy.Player.Stats.Charisma=cha;
+                var t=copy.News.Topics(npc).Single(x=>x.Item.Id=="dispute-greenford-both");
+                var check=copy.News.CheckFor(t,"deny")!;
+                Assert(copy.News.CheckFor(t,"confirm")==null && copy.News.CheckFor(t,"explain")==null &&
+                    check.Bonus==CharacterStats.Modifier(cha),"Hatalı haber bonusu");
+                int trust=copy.Living.Relation(npc,"trust");
+                copy.News.Respond(t,"deny",new FixedDiceRoller(face),out var result);
+                bool pass=face==20 || face!=1 && face+check.Bonus>=check.Dc;
+                Assert(result!=null && result.Die.RawValue==face && result.Passed==pass && result.Check==check,"Yanlış d20 sonucu");
+                Assert(pass || copy.Living.Relation(npc,"trust")==trust-2,"Yalan cezası");
+                Assert(!copy.News.Topics(npc).Any(x=>x.Item==t.Item),"Yeniden zar atılabildi.");
+            }
+        });
+        Run("Eski tartışma kayıtlarında bağlar bir kez güncellenir",()=>
+        {
+            var s=new GameSession(Player("Gezgin"));
+            s.Flags["social:windmill:third-blow"]="chain";
+            s.Flags["social:dispute:greenford"]="a";
+            int trust=s.Living.Bond("windmill-yerli","windmill-yoldas","trust");
+            int other=s.Living.Bond("yolcu","tuccar","trust");
+            int rep=s.Living.Reputation("windmill");
+            for(int i=0;i<2;i++)
+            {
+                s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                Assert(s.Living.Bond("windmill-yerli","windmill-yoldas","trust")==trust+5 &&
+                    s.Living.Bond("yolcu","tuccar","trust")==other-4 &&
+                    s.Living.Reputation("windmill")==rep,"Önceki karar yinelendi veya kayboldu.");
+                Assert(s.News.Known("dispute-windmill-both","citadel-yoldas")==null,"Haber erken ulaştı.");
+            }
+        });
+        Run("18 tartışma · 72 sonuç, karşılıklı bağ ve taşıyıcı saatleri",()=>
+        {
+            Assert(NewsCatalog.Disputes.Count==72,"Haber sayısı");
+            foreach(string path in new[]{"a","b","both","leave"})
+            {
+                var s=new GameSession(Player("Gezgin"));
+                int start=s.TotalHours;
+                var checks=new List<(string Id,string Npc,int Due)>();
+                var snapshots=new List<(string From,string To,int Trust,int Close)>();
+                foreach(var (id,d) in NewsCatalog.Disputes.Where(x=>x.Value.Path==path))
+                {
+                    int oldA=s.Living.Bond(d.A,d.B,"trust"), oldB=s.Living.Bond(d.B,d.A,"trust");
+                    int closeA=s.Living.Bond(d.A,d.B,"closeness");
+                    if(d.Town=="windmill")
+                    {
+                        if(path=="both")s.News.ListenAtForge();
+                        Assert(s.News.ResolveForge(path switch {"a"=>"toran","b"=>"varesh","both"=>"chain",_=>"leave"}),id);
+                    }
+                    else
+                    {
+                        if(path=="both")s.News.ListenLocal(d.Town);
+                        Assert(s.News.DecideLocal(d.Town,path),id);
+                    }
+                    Assert(s.News.DecisionFor(d.Town)==path && s.News.Known(id,d.A)!=null && s.News.Known(id,d.B)!=null,id);
+                    int a=s.Living.Bond(d.A,d.B,"trust"),b=s.Living.Bond(d.B,d.A,"trust");
+                    int close=s.Living.Bond(d.A,d.B,"closeness");
+                    Assert(path switch {
+                        "both"=>a==oldA+5 && b==oldB+5 && close==closeA+3,
+                        "a"=>a==oldA-1 && b==oldB-4 && close==closeA-1,
+                        "b"=>a==oldA-4 && b==oldB-1 && close==closeA-2,
+                        _=>a>=oldA && b>=oldB},id+" bağlar");
+                    snapshots.Add((d.A,d.B,a,close));
+                    foreach(var dest in NewsCatalog.Events[id].CanLearn)
+                    {
+                        var leg=NewsCatalog.Routes[dest.Path[0]];
+                        int depart=start;
+                        while(depart%(24*leg.EveryDays)!=leg.DepartHour)depart++;
+                        checks.Add((id,dest.NpcId,depart+leg.TravelHours));
+                        Assert(!s.News.Topics(dest.NpcId).Any(t=>t.Item.Id==id),id+" erken");
+                    }
+                }
+                s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                foreach(var group in checks.GroupBy(x=>x.Due).OrderBy(g=>g.Key))
+                {
+                    s.AdvanceHours(group.Key-s.TotalHours-1);
+                    foreach(var c in group)Assert(s.News.Known(c.Id,c.Npc)==null,c.Id+" erken varış");
+                    s.AdvanceHours(1);
+                    var beforeReplies=snapshots.Select(p=>(p.From,p.To,Trust:s.Living.Bond(p.From,p.To,"trust"),Close:s.Living.Bond(p.From,p.To,"closeness"))).ToArray();
+                    foreach(var c in group)
+                    {
+                        var topic=s.News.Topics(c.Npc).Single(t=>t.Item.Id==c.Id);
+                        Assert(s.News.Known(c.Id,c.Npc)?.Hour==c.Due && s.News.ReputationImpact(topic)==(path=="both"?1:0),c.Id);
+                        s.News.Respond(topic,"confirm",new FixedDiceRoller(18));
+                    }
+                    // Mesai sırasında tüm yerleşimlerde bağ değişebilir. Haberi yanıtlamak ise bağı etkilememeli.
+                    foreach(var p in beforeReplies)
+                        Assert(s.Living.Bond(p.From,p.To,"trust")==p.Trust && s.Living.Bond(p.From,p.To,"closeness")==p.Close,"İlgisiz bağ değişti");
+                }
+                snapshots=snapshots.Select(p=>(p.From,p.To,s.Living.Bond(p.From,p.To,"trust"),s.Living.Bond(p.From,p.To,"closeness"))).ToList();
+                int rep=s.Living.Reputation("citadel");
+                s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                Assert(s.Living.Reputation("citadel")==rep && checks.All(c=>!s.News.Topics(c.Npc).Any(t=>t.Item.Id==c.Id)),"Haber tekrarı");
+                foreach(var p in snapshots)Assert(s.Living.Bond(p.From,p.To,"trust")==p.Trust &&
+                    s.Living.Bond(p.From,p.To,"closeness")==p.Close,"Bağ kaybı");
+            }
+        });
+        Run("17 yerleşim · karar, ipucu, kayıt ve itibar",()=>
+        {
+            Assert(LocalDispute.All.Count==17,"Eksik yerleşim");
+            foreach(var d in LocalDispute.All.Values)
+            foreach(string path in new[]{"a","b","both","leave"})
+            {
+                var s=new GameSession(Player("Gezgin"));
+                string town=d.Town;
+                Assert(!s.News.DecideLocal(town,"both") && !s.News.DecideLocal(town,"?"),town);
+                if(path=="both")
+                {
+                    Assert(s.News.ListenLocal(town) && !s.News.ListenLocal(town),town);
+                    s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                    Assert(s.News.HeardLocalClue(town),town);
+                }
+                int trust(string id)=>s.Living.Relation(id,"trust");
+                int a=trust(d.A),b=trust(d.B),r=s.Living.Reputation(town);
+                Assert(s.News.DecideLocal(town,path),town);
+                s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                Assert(s.News.LocalOutcome(town)==path && !s.News.DecideLocal(town,"a") && !s.News.ListenLocal(town),town);
+                Assert(trust(d.A)-a==(path=="leave"?0:path=="b"?-1:2) &&
+                    trust(d.B)-b==(path=="leave"?0:path=="a"?-1:2) &&
+                    s.Living.Reputation(town)-r==(path=="both"?2:0),town+" "+path);
+            }
+        });
+        Run("Yelhisar · dinleme, taraf seçimi ve kalıcı sonuçlar",()=>
+        {
+            foreach(var path in new[]{"toran","varesh","leave","chain"})
+            {
+                var s=new GameSession(Player("Gezgin"));
+                Assert(!s.News.ResolveForge("chain") && !s.News.ResolveForge("invalid"),"İpucu olmadan ortak çözüm açıldı.");
+                if(path=="chain")
+                {
+                    Assert(s.News.ListenAtForge() && !s.News.ListenAtForge(),"İpucu bir kez edinilmeli.");
+                    s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                    Assert(s.News.HeardRattle,"İpucu kayıtta kayboldu.");
+                }
+                int trust(string id)=>s.Living.Relation("windmill-"+id,"trust");
+                int a=trust("yerli"),b=trust("yoldas"),r=s.Living.Reputation("windmill");
+                Assert(s.News.ResolveForge(path),"Karar verilemedi.");
+                s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                Assert(s.News.DisputeResult==path && !s.News.ResolveForge("toran") && !s.News.ListenAtForge(),"Karar tekrarlandı.");
+                Assert(trust("yerli")-a==(path=="leave"?0:path=="varesh"?-1:2) &&
+                    trust("yoldas")-b==(path=="leave"?0:path=="toran"?-1:2) &&
+                    s.Living.Reputation("windmill")-r==(path=="chain"?2:0),"Yanlış sosyal sonuç.");
+            }
+        });
+        Run("17 yardımcı, 34 karar ve ertesi gün hatırlama", NeighbourTalks);
+        Run("Yardımcı haberleri, varış saatleri, itibar ve kayıt", NeighbourNews);
+        Run("Marta, iki yük ve fırın erişimi", ResidentFlour);
+        Run("Halkın sohbeti görev sonlarını izler", ResidentEndings);
+        Run("Yeşilgeçit vardiyası ve yağmur",GreenfordHours);
+        Run("Sohbet zarının iki sonucu ve kalıcı anılar", ResidentMemory);
+        Run("Sosyal haberler ve kayıt", NewsDelivery);
+        Run("Söylenti ve düzeltme", NewsCorrection);
+        Run("Sır ve güven", NewsSecret);
+        Run("Mektup ve haydutlar", NewsEvidence);
+        Run("Un ve arşiv haberleri", NewsBranches);
+        Run("Han indirimi ve eski kayıt", NewsRoom);
+        Run("Söylentiye sonradan itiraz", NewsLie);
+        Run("LivingWorld görev ve teslim", TestLivingQuest);
+        Run("LivingWorld son tarih", TestLivingTime);
+        Run("LivingWorld ekonomi", TestLivingMarket);
+        Run("LivingWorld sır ve mektup", TestLivingSecret);
+        Run("LivingWorld özel düşmanlar", TestLivingBosses);
+        Run("LivingWorld duyulan haber ve araç kaydı", TestLivingKnowledge);
+        Run("Yerleşim göstergeleri, süre ve kayıt", TestSettlementState);
+        Run("LivingWorld sözleşmesi", TestLivingSchema);
+        Run("LivingWorld gerçek içerik", TestLivingProduction);
+        Run("LivingWorld çapraz denetim", AuditLiving);
+        Run("LivingWorld bütün görev yolları", LivingRoutes);
+        Run("LivingWorld tuz kervanı", RealCaravan);
+        Run("LivingWorld Dorna mektubu", RealLetter);
+        Run("LivingWorld Borga", RealBorga);
+        Run("LivingWorld görev savaşı ve ödül sınırı", LocalCombatTest);
+        Run("LivingWorld zamanlı iptal", LivingDelays);
         Run("Natural 20 kritik ve isabet", NaturalTwentyIsCritical);
         Run("Natural 1 kesin başarısızlık", NaturalOneAlwaysMisses);
         Run("Saldırı hasarı uygular", AttackDealsDamage);
         Run("Hex yalnızca komşuya hareket eder", HexMovementUsesNeighbors);
+        Run("Yol ağı, çift yönlü bağlantılar ve tek kapı", RoadConnections);
+        Run("Kesintisiz yürüyüş ve ara noktada kayıt", RoadMovement);
+        Run("Bütün patikalarda ara nokta seçimi ve çift yönlü yürüyüş", RoadPointSelection);
+        Run("Her patikayı iki yönde virajlarıyla birlikte yürü", WalkEveryTrail);
+        Run("Eski patika kaydında konum, bölge ve mühürler", RestoreTrailPosition);
+        Run("Mercan köprüsünün iki ucu ve oyuncu piyonları", CoralBridgeAndMapPawns);
+        Run("Dış bölgeler ve kıyı geçişleri", FrontierTravel);
+        Run("Güney kıyısına yürünür ve konum kaydedilir", SouthCoastTravel);
         Run("Merkez haritadaki 180 biyom yerini korur", OriginalBiomesStayInPlace);
         Run("Harita tamamen açık ve rota bulur", OpenMapFindsWalkingRoute);
         Run("Irk ve sınıf kalıtımı çalışır", InheritanceCatalogsWork);
@@ -64,6 +384,10 @@ internal static class Program
         Run("Saldırı türü zar ve isabet ayarını uygular", AttackVariantWorks);
         Run("Her encounter iki sonuçlu seçenek taşır", EncounterChoicesHaveConsequences);
         Run("Pazar ve demirci satın alma katalogları hazır", ShopCatalogsWork);
+        Run("24 alt sınıfta başlangıç silahı ve kayıt sonrası savaş değerleri", StartingStatsRoundTrip);
+        Run("İlk seviye ve mor bölge düşman grupları", EncounterLevels);
+        Run("Kalıcı araçlar tekrar alınmaz, indirimle satış kârı oluşmaz", MarketLimits);
+        Run("Sıradan ve seçkin düşmanların ganimet sıklığı", LootFrequency);
         Run("Kuşanılan eşya çıkarılabilir", EquipmentCanBeUnequipped);
         Run("Pazar ve demirci eşya satın alır", ShopCanBuyFromPlayer);
         Run("Sınıf geçmiş ve hikâye başlangıç paketini değiştirir", StartingKitsUseCharacterChoices);
@@ -94,12 +418,54 @@ internal static class Program
         Run("Gök Taşı savaş dalında uyanış yalnız zaferden sonra oynar", SkyAwakeningPlaysOnlyAfterGuardianVictory);
         Run("Mülteci güveni ve tek bölge paylaştırma finalini açmaz", RefugeeTrustDoesNotUnlockShareEnding);
         Run("Uçtan uca: prologdan finale bütün olaylar tek oturumda", FullStoryPlaysFromPrologueToEnding);
-        Console.WriteLine($"Tüm testler geçti: {_passed}/{_total}");
+        Run("Son Un Arabası üç rotayı ve yerel sonuçları korur", FlourCartRoutes);
+        Run("Arduvaz: kurtarma, yanlış nota, keçi ve gizli ödül", MineRescue);
+        Run("Arduvaz: savaştan kaçış, dönüş ve geç bulunan gizli bölme", MineCombat);
+        Run("Arduvaz: doğrudan ezgiyle savaşsız geçiş", MineSong);
+        Run("Kül Yaylası: yedi gün, sıralı işler, sayım ve ücret", AshReturn);
+        Run("Kül Yaylası: süre dolunca köy, geride kalan Rhea ve eski kayıt", AshSpill);
+        Run("Kül Yaylası: yanlış kapak, kaçış, zincir ve bağış", AshFight);
+        Run("Buzul: gece dağıtımı, gizli ad ve kuzgun", PostReturn);
+        Run("Buzul: yanlış kapı, Kael’in ölümü ve ücretsiz kapanış", PostFight);
+        Run("Buzul: uydurma ad, bağış ve boş zarf", PostSign);
+        Run("Buzul: geciken kırmızı mum, çığ, uzaktan haber ve eski kayıt", PostAvalanche);
+        Run("Ayazçam: ok ucu, ara kayıt, beş bayrak ve ücret", PinePerfect);
+        Run("Ayazçam: ikinci şafak, bağış ve vurulan yavru", PineStay);
+        Run("Ayazçam: ipi bırakan, anacı öldüren ve eski kayıtlar", PineBattle);
+        Run("Ayazçam: üç akşamda 243 yön dizisi", PineAllPaths);
+        Run("Mor bölge: mültecilerin adları, devriyenin parolası ve son emir", RefugeeNames);
+        Run("Fenerli Maden: 64 ayna düzeni ve yedi hedef kümesi", LampPaths);
+        Run("Fenerli Maden: sıralı duraklar, kayıt, gizli usta ve ücret", LampSecret);
+        Run("Fenerli Maden: sus payı, başarısız sürgü, kaçış ve savaş", LampBattle);
+        Run("Fenerli Maden: rüşvet, dolan süre ve eski kayıt", LampLift);
+        Run("Fenerli Maden: çantada saklanan fener takılı aksesuarı değiştirmez", LampPack);
+        Run("Han · ilanlar, tanıklar ve kayıt", InnBoardState);
+        Run("Han · her ilan işi ve ilk durağı söyler", NoticeTexts);
+        Run("Günlük · yan görev hedefleri ve bölge adımları", QuestStepTexts);
+        Run("Günlük · 40 yerel görevin her aşamasında hedef", LocalGoalTexts);
+        Run("Han · azık ve ücretli dinlenme", InnServices);
+        Run("Suyun Altındaki Çan · Veyra yolu", () => BellRoute("break","open",false));
+        Run("Suyun Altındaki Çan · yüksek su", () => BellRoute("break","shut",true));
+        Run("Suyun Altındaki Çan · tek halka", () => BellRoute("ring","continue",false));
+        Run("Suyun Altındaki Çan · yanlış halka", () => BellRoute("wrong","shore",false));
+        Run("Suyun Altındaki Çan · duran çark", BellLate);
+        Run("Suyun Altındaki Çan · çırak", () => BellRoute("repair","hire",true));
+        Run("Suyun Altındaki Çan · kapalı değirmen", () => BellRoute("repair","close",false));
+        Run("Akhuş: 81 karar dizisi, tanıklar ve kayıt", FordDecisions);
+        Run("Akhuş: gizli emeklilik, han ve tek ödül", FordAudit);
+        Run("Akhuş: itiraz, yama, sus payı, yangın ve el değiştiren köprü", FordOutcomes);
+        Run("Akhuş ve Fenerli Maden: ara sahne dosyaları", FordArt);
+        Console.WriteLine(_skipped == 0 ? $"Tüm testler geçti: {_passed}/{_total}"
+            : $"Seçilen testler geçti: {_passed}/{_total} · bu parçada atlanan {_skipped}");
         return 0;
     }
 
+    private static (int Index, int Count) _shard = (0, 1);
+    private static string _only = "";
+    private static int _skipped;
     private static void Run(string name, Action test)
     {
+        if ((_total + _skipped) % _shard.Count != _shard.Index || !name.Contains(_only, StringComparison.OrdinalIgnoreCase)) { _skipped++; return; }
         _total++;
         try { test(); _passed++; Console.WriteLine($"PASS {name}"); }
         catch (Exception ex) { Console.Error.WriteLine($"FAIL {name}: {ex.Message}"); Environment.ExitCode = 1; throw; }
@@ -134,6 +500,180 @@ internal static class Program
         Assert(!session.TryMove(new HexCoordinate(3, 0)), "Uzak hexe tek adımda yürünmemelidir.");
     }
 
+    private static void RoadConnections()
+    {
+        var roads = RoadNetwork.World;
+        var session = new GameSession(Player("Yolcu"));
+        var map = session.Map;
+        int start = session.RoadNode;
+        int tower = roads.Stop(HexMap.EyeTower);
+        Assert(!roads.Names.ContainsKey(tower), "Kulenin adı gizli olmalı.");
+        Assert(roads.Nearest(new(-50,-50), 18) == -1, "Yol dışı hedef seçildi.");
+        Assert(!session.StepOnRoad(tower) && roads.FindPath(start,tower,map).Count == 0, "Kuleye kaçak giriş.");
+        void CheckConnectivity()
+        {
+            var seen = new HashSet<int> { start };
+            var queue = new Queue<int>();
+            queue.Enqueue(start);
+            while (queue.TryDequeue(out int node))
+                foreach (int next in roads.Neighbors(node))
+                    if (!roads.Blocked(next, map) && seen.Add(next)) queue.Enqueue(next);
+            Assert(Enumerable.Range(0, roads.Count).All(i => seen.Contains(i) || roads.Blocked(i, map)),
+                "Açık bir patika ana ağdan kopmuş.");
+        }
+        CheckConnectivity();
+        // Un Değirmeni'ne ana yoldan sapılır, köprünün üstünde kavşak yoktur.
+        int bridge = roads.Stop(FlourCartQuest.Bridge);
+        Assert(roads.Neighbors(bridge).Count == 2 && !roads.FindPath(start, roads.Stop(FlourCartQuest.Mill), map).Contains(bridge),
+            "Değirmen yolu köprünün üstünden sapmamalı.");
+        for (int i = 0; i < roads.Count; i++)
+        foreach (int j in roads.Neighbors(i))
+        {
+            Assert(roads.Neighbors(j).Contains(i), "Tek yönlü kenar.");
+            Assert((roads[i] - roads[j]).Length() < 5f, "Yol üzerinde atlama.");
+        }
+        foreach (var (id, name) in roads.Names)
+        {
+            if (roads.Blocked(id,map)) continue;
+            var outward = roads.FindPath(start,id,map);
+            var back = roads.FindPath(id,start,map);
+            Assert(outward.Count > 0 && back.Count > 0, name + " erişilemiyor.");
+            double Length(List<int> route) => route.Zip(route.Skip(1), (a,b) => (double)(roads[a]-roads[b]).Length()).Sum();
+            Assert(Math.Abs(Length(outward) - Length(back)) < .1, name + " dönüş yolu eşit değil.");
+        }
+        map.OpenPurpleGate();
+        session.ApplyUnlock("unlock:mountain-pass");
+        session.ApplyUnlock("unlock:cave-route");
+        CheckConnectivity();
+        var route = roads.FindPath(start,tower,map);
+        int index = 0;
+        foreach (var site in new[] {HexMap.PurpleGate, StoryCatalog.PatrolSite, StoryCatalog.BridgeSite, HexMap.EyeTower})
+        {
+            int next = route.IndexOf(roads.Stop(site));
+            Assert(next > index, "Kapı ve kule sırası hatalı.");
+            index = next;
+        }
+    }
+
+    private static void RoadPointSelection()
+    {
+        var roads = RoadNetwork.World;
+        for (int a = 0; a < roads.Count; a++)
+        {
+            Assert(roads.Nearest(roads[a], 18) == a, $"Yol noktası seçilemiyor: {a}");
+            foreach (int b in roads.Neighbors(a))
+            {
+                var middle = (roads[a] + roads[b]) / 2;
+                int target = roads.Nearest(middle, 18);
+                Assert(target >= 0 && (roads[target] - middle).Length() <= 1.1f, $"Aralık geniş: {a}-{b}");
+                var walk = new RoadWalk([a, b]);
+                walk.Advance(.05f, (id, end) => id == b && end);
+                Assert(walk.Finished && walk.Position == roads[b], "Kenar geçilemedi.");
+            }
+        }
+    }
+
+    private static void WalkEveryTrail()
+    {
+        var roads = RoadNetwork.World;
+        var nodes = Enumerable.Range(0, roads.Count).ToDictionary(roads.Key);
+        using var file = typeof(RoadNetwork).Assembly.GetManifestResourceStream("Roads.txt")!;
+        using var reader = new StreamReader(file);
+        int trail = 0;
+        while (reader.ReadLine() is string line)
+        {
+            trail++;
+            var path = new List<int>();
+            foreach (string pair in line.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                string[] xy = pair.Split(',');
+                path.Add(nodes[int.Parse(xy[0]) * 10000 + int.Parse(xy[1])]);
+            }
+            Assert(path.Count >= 2, $"Patika {trail} eksik.");
+            Walk(path);
+            path.Reverse();
+            Walk(path);
+        }
+
+        void Walk(List<int> path)
+        {
+            var walk = new RoadWalk(path);
+            const float dt = 1f / 60;
+            int reached = 0;
+            while (!walk.Finished)
+            {
+                var previous = walk.Position;
+                float distance = walk.Distance;
+                walk.Advance(dt, (node, last) =>
+                {
+                    int from = path[reached++];
+                    Assert(node == path[reached] && roads.Neighbors(from).Contains(node)
+                        && last == (reached == path.Count - 1), $"Patika {trail} kopuk.");
+                    return true;
+                });
+                Assert(walk.Distance > distance && (previous - walk.Position).Length() <= RoadWalk.Speed * dt + .002f,
+                    $"Patika {trail} üzerinde durma veya sıçrama.");
+            }
+            Assert(reached == path.Count - 1 && walk.Position == roads[path[^1]], $"Patika {trail} yarım kaldı.");
+        }
+    }
+
+    private static void RestoreTrailPosition()
+    {
+        var roads = RoadNetwork.World;
+        var session = new GameSession(Player("Yolcu"));
+        var save = session.ToSaveData();
+        // HD haritadan önceki kıyı ve kuzey yolu üzerinde iki gerçek koordinat. Yollar resimdeki yola taşındı,
+        // eski nokta yanındaki yola alınır: en çok yarım harita hücresi (24 birim) öteye.
+        foreach (var (key, q, r) in new[] { (87937639, -3, 11), (151360083, 41, -14) })
+        {
+            var loaded = GameSession.FromSaveData(save with { RoadKey = key, CurrentQ = q, CurrentR = r });
+            float x = key / 10000 * RoadNetwork.Width / 16720f;
+            float y = key % 10000 * RoadNetwork.Height / 9410f;
+            Assert((roads[loaded.RoadNode] - new System.Numerics.Vector2(x, y)).Length() < 24,
+                "Piyon eski kayıt noktasından uzaklaştı.");
+            Assert(loaded.CurrentHex == roads.Area(loaded.RoadNode, loaded.Map), "Karşılaşma bölgesi hatalı.");
+            var again = GameSession.FromSaveData(JsonRoundTrip(loaded.ToSaveData()));
+            Assert(again.RoadNode == loaded.RoadNode && again.CurrentHex == loaded.CurrentHex,
+                "Kayıt tekrar açıldığında piyon kaydı.");
+        }
+        var tower = HexMap.EyeTower;
+        var locked = GameSession.FromSaveData(save with
+        {
+            RoadKey = roads.Key(roads.Stop(tower)), CurrentQ = tower.Q, CurrentR = tower.R
+        });
+        Assert(locked.CurrentHex == StoryCatalog.Greenford && locked.RoadNode == roads.Stop(StoryCatalog.Greenford),
+            "Kule mühürlüyken kayıt güvenli bir bölgeye taşınmadı.");
+        session.ApplyUnlock("unlock:purple-gate");
+        var corridor = GameSession.FromSaveData(session.ToSaveData() with
+        {
+            RoadKey = 72683187, CurrentQ = -5, CurrentR = -4
+        });
+        var position = new System.Numerics.Vector2(7268 * RoadNetwork.Width / 16720f, 3187 * RoadNetwork.Height / 9410f);
+        Assert(corridor.CurrentHex == StoryCatalog.PatrolSite && (roads[corridor.RoadNode] - position).Length() < 10,
+            "Kule koridorunda piyon devriyenin başına döndü.");
+    }
+
+    private static void RoadMovement()
+    {
+        var roads = RoadNetwork.World;
+        var session = new GameSession(Player("Yolcu"));
+        var route = roads.FindPath(session.RoadNode, roads.Stop(WorldLocationCatalog.GoldPort), session.Map);
+        var walk = new RoadWalk(route);
+        var slowFrames = new RoadWalk(route);
+        for (int i = 0; i < 60; i++) walk.Advance(1f / 60, (id, _) => session.StepOnRoad(id));
+        for (int i = 0; i < 25; i++) slowFrames.Advance(1f / 25, (_, _) => true);
+        Assert((walk.Position - slowFrames.Position).Length() < .01f && Math.Abs(walk.Distance - RoadWalk.Speed) < .02f,
+            "Kare hızına göre konum değişti.");
+        var loaded = GameSession.FromSaveData(JsonRoundTrip(session.ToSaveData()));
+        Assert(session.RoadNode == loaded.RoadNode && session.CurrentHex == loaded.CurrentHex, "Kayıt yolda kaydı.");
+        var old = session.ToSaveData() with { RoadKey = roads.Key(session.RoadNode) + 1 };
+        var migrated = GameSession.FromSaveData(JsonRoundTrip(old));
+        Assert((roads[migrated.RoadNode] - roads[session.RoadNode]).Length() < 1f, "Eski yol konumu bulunamadı.");
+        walk.Advance(90, (id, _) => session.StepOnRoad(id));
+        Assert(walk.Finished && session.CurrentHex == WorldLocationCatalog.GoldPort && walk.Position == roads[route[^1]], "Hedefe varılamadı.");
+    }
+
     private static void OriginalBiomesStayInPlace()
     {
         // One row per original map row, west to east, captured before the expansion.
@@ -165,10 +705,68 @@ internal static class Program
         }
     }
 
+    private static void CoralBridgeAndMapPawns()
+    {
+        HexMap map = HexMap.CreateDemoMap();
+        for (int q = -14; q < -8; q++)
+            Assert(map.CanMove(new(q, 15), new(q + 1, 15)), "Taş köprü baştan sona yürünebilmeli.");
+        foreach (var race in RaceCatalog.All)
+            foreach (var gender in Enum.GetValues<Gender>())
+                Assert(File.Exists($"characters/map-pawns/{race.Id}-{gender.ToString().ToLowerInvariant()}.png"),
+                    $"{race.Id} / {gender} piyon görseli bulunmalı.");
+        foreach (var cls in ClassCatalog.All)
+            Assert(File.Exists($"ui/assets/icons/classes/class-{cls.Id}_normal.png"), $"{cls.Id} sınıf arması bulunmalı.");
+    }
+
+    private static void FrontierTravel()
+    {
+        var session = new GameSession(Player("Gezgin"));
+        HexMap map = session.Map;
+        Assert(map.Tiles.Values.Count(x => x.Region is null) == 720, "Eski kıta korunmalı.");
+        Assert(FrontierRegion.All.Select(x => x.Id).Distinct().Count() == FrontierRegion.All.Count, "Bölge kimlikleri benzersiz olmalı.");
+        foreach (FrontierRegion region in FrontierRegion.All)
+        {
+            HexTile tile = map.Get(region.Center)!;
+            Assert(tile.Region == region && tile.Biome == region.Biome, "Keşif merkezi kendi bölgesinde olmalı.");
+            var route = map.FindPath(session.CurrentHex, region.Center);
+            Assert(route.Count > 1, "Her merkeze yürünebilmeli.");
+            foreach (var step in route.Skip(1)) Assert(session.TryMove(step), "Rota adımları geçerli olmalı.");
+            Assert(WorldLocationCatalog.FindAt(tile) == region.Settlement, "Yerleşim, bölge tanımıyla eşleşmeli.");
+        }
+        Assert(GameSession.FromSaveData(session.ToSaveData()).CurrentHex == session.CurrentHex, "Dış bölgede kaydedilen konum korunmalı.");
+        Assert(map.Get(new(5, 13)) is { IsLocked: true } && map.FindPath(new(0, 0), new(5, 13)).Count == 0,
+            "Koydaki açık su yürüyüş rotasına alınmamalı.");
+        Assert(map.FindPath(FrontierRegion.All[0].Center, HexMap.EyeTower).Count == 0, "Kuzeyden kuleye kestirme olmamalı.");
+    }
+
+    private static void SouthCoastTravel()
+    {
+        var session = new GameSession(Player("Gezgin"));
+        HexMap original = HexMap.CreateDemoMap(45, 12);
+        foreach (HexTile old in original.Tiles.Values)
+        {
+            HexTile? tile = session.Map.Get(old.Coordinate);
+            Assert(tile != null && tile.Biome == old.Biome && tile.IsLocked == old.IsLocked &&
+                tile.HasQuest == old.HasQuest && tile.SceneId == old.SceneId, "Eski hücre korunmalı.");
+        }
+        foreach (var (target, id) in new[] {
+            (WorldLocationCatalog.DeltaVillage, "reed-delta"), (WorldLocationCatalog.GoldPort, "gold-port"),
+            (WorldLocationCatalog.SaltRoad, "salt-road-caravanserai") })
+        {
+            var path = session.Map.FindPath(session.CurrentHex, target);
+            Assert(path.Count > 1, "Güney yerleşimleri karadan bağlı olmalı.");
+            foreach (var step in path.Skip(1)) Assert(session.TryMove(step), "Rota adımı yürünebilir olmalı.");
+            var location = WorldLocationCatalog.FindAt(session.Map.Get(session.CurrentHex)!);
+            Assert(location?.LocationId == id && location.Services.Contains(LocationService.Market), "Pazar erişilebilir olmalı.");
+            session = GameSession.FromSaveData(session.ToSaveData());
+            Assert(session.CurrentHex == target, "Güneydeki kayıt doğru konumu açmalı.");
+        }
+    }
+
     private static void OpenMapFindsWalkingRoute()
     {
         HexMap map = HexMap.CreateDemoMap();
-        Assert(map.Tiles.Count == 540, "Üç bölge 540 hex içermelidir.");
+        Assert(map.Tiles.Count == 2592, "Genişletilmiş harita 2592 hex içermelidir.");
         Assert(map.FindPath(new(-22,0), new(22,0)).Count >= 45, "Batı ve doğu uçları bağlı olmalıdır.");
         Assert(map.Tiles.Values.All(x => x.Discovery == DiscoveryState.Discovered), "Fog of war kaldırılmalı; bütün hexler açık olmalıdır.");
 
@@ -423,6 +1021,11 @@ internal static class Program
         foreach (var battle in StoryCatalog.All.OfType<CombatStoryEvent>())
             ids.Add(Path.GetFileNameWithoutExtension(battle.EnemySprite).Replace("-idle-v1", ""));
         foreach (string id in ids)
+        {
+            string dodge = Path.Combine("characters", "combat-poses-v1", $"{id}-dodge.png");
+            Assert(File.Exists(dodge) && PngSize(dodge) == (256, 256), $"Kaçınma karesi: {dodge}");
+        }
+        foreach (string id in ids)
         for (int stage = 1; stage <= 3; stage++)
         {
             string path = Path.Combine(folder, $"{id}-injured-{stage}.png");
@@ -538,6 +1141,12 @@ internal static class Program
         var combat = new CombatService(new FixedDiceRoller(10, 6));
         int before = defender.Health;
         AttackRoll roll = combat.Attack(attacker, defender, 5, 12, 2);
+        Assert(roll.Damage is { Sides: 12, DieValue: 6, IsCritical: false }, "Ekran için gerçek hasar zarı kaybedildi.");
+        var critical = new CombatService(new FixedDiceRoller(20, 3)).Attack(attacker, Player("Kritik hedef"), 0, 14);
+        Assert(critical.Damage is { Sides: 14, DieValue: 3, IsCritical: true } damage && damage.Total == 6 + damage.Bonus,
+            "Kritik çarpanı ham zar yüzünü değiştirdi.");
+        var miss = new CombatService(new FixedDiceRoller(1)).Attack(attacker, defender);
+        Assert(miss.Damage is null, "Iskada hasar zarı üretildi.");
         Assert(roll.Bonus == attacker.AttackBonus + 5 && defender.Health < before, "Özel saldırı isabet ve hasar ayarını uygulamalıdır.");
     }
 
@@ -549,6 +1158,72 @@ internal static class Program
             Assert(encounter.Choices.All(x => x.Difficulty > 0 && x.Success.Summary.Length > 0 && x.Failure.Summary.Length > 0),
                 $"{encounter.Name} seçenek sonuçları eksik.");
         }
+    }
+
+    private static void StartingStatsRoundTrip()
+    {
+        foreach (var type in ClassCatalog.Subclasses)
+        {
+            var hero = new PlayerCharacter("Gezgin", Gender.Female, RaceCatalog.Find("human"), type,
+                BackgroundCatalog.Create(BackgroundCatalog.DefaultPath()), new CharacterStats());
+            ItemCatalog.GiveStartingKit(hero);
+            Assert(hero.EquippedWeapon?.AssetId == ItemCatalog.StartingWeaponFor(type.Id).AssetId, type.SubclassName);
+            if (type.Id == "wizard")
+            {
+                int hit = hero.AttackBonus, damage = hero.DamageBonus;
+                hero.Stats.Intelligence += 2;
+                Assert(hero.AttackBonus == hit + 1 && hero.DamageBonus == damage + 1, "Zekâ savaş değerlerine yansımadı.");
+            }
+            var saved = new GameSession(hero).ToSaveData();
+            var loaded = GameSession.FromSaveData(saved).Player;
+            Assert((hero.DamageDie, hero.DamageBonus, hero.AttackBonus, hero.ArmorClass) ==
+                (loaded.DamageDie, loaded.DamageBonus, loaded.AttackBonus, loaded.ArmorClass), type.SubclassId);
+        }
+    }
+
+    private static void EncounterLevels()
+    {
+        var catalog = EnemyCatalog.Load(Path.Combine("Content", "definitions", "enemies-v1.json"));
+        foreach (Biome biome in Enum.GetValues<Biome>())
+        {
+            if (biome == Biome.Corrupted) continue;
+            for (int seed = -12; seed <= 12; seed++)
+            {
+                Assert(EnemyCatalog.GroupSize(biome, 10, seed, 2) == 1, "Erken grup savaşı");
+                Assert(catalog.PickEncounter(biome, 10, seed, 2).Tier is "common" or "uncommon", "Erken seçkin düşman");
+            }
+        }
+        Assert(EnemyCatalog.GroupSize(Biome.Forest, 7, 4, 3) == 2, "İkili grup çıkmalı.");
+        Assert(EnemyCatalog.GroupSize(Biome.Forest, 7, 4, 5) == 3, "Üçlü grup çıkmalı.");
+        Assert(EnemyCatalog.GroupSize(Biome.Corrupted, 7, 4, 1) == 3, "Mor bölge zor kalmalı.");
+    }
+
+    private static void MarketLimits()
+    {
+        var shop = new ShopService();
+        var hero = Player("Gezgin");
+        hero.Gold = 100;
+        var torch = ShopCatalog.Market.Single(x => x.Id == "torch");
+        Assert(shop.TryPurchase(hero, torch, out _), "Meşale alınamadı.");
+        int gold = hero.Gold;
+        Assert(!shop.TryPurchase(hero, torch, out _) && hero.Gold == gold, "İkinci meşaleye ücret kesildi.");
+        var bread = ShopCatalog.Market.Single(x => x.Id == "ration");
+        Assert(shop.TryPurchase(hero, bread, 2, out _) && hero.Gold == gold - 2, "Köy fiyatı korunmalı.");
+        Assert(shop.TrySell(hero, hero.Inventory.Items.Last(), out _) && hero.Gold == gold, "Azık satışında hatalı bakiye.");
+        foreach (var offer in ShopCatalog.Market.Concat(ShopCatalog.Blacksmith))
+            if (offer.CreateItem().CanBeSold)
+                Assert(shop.SellPrice(offer.CreateItem()) <= offer.Price * 80 / 100, offer.Name);
+    }
+
+    private static void LootFrequency()
+    {
+        int Count(string tier)
+        {
+            var enemy = EnemyCatalog.Create(new EnemyDefinition("qa", Biome.Plains, "Nöbetçi", tier));
+            return Enumerable.Range(0, 1000).Count(seed => LootGenerator.Roll(enemy, 3, seed) != null);
+        }
+        Assert(Count("common") is >= 370 and <= 430, "Sıradan ganimet sıklığı");
+        Assert(Count("elite") is >= 620 and <= 680, "Seçkin ganimet sıklığı");
     }
 
     private static void ShopCatalogsWork()
@@ -659,7 +1334,7 @@ internal static class Program
 
     private static void StorySelectionStartsPrologue()
     {
-        Assert(StorySlotCatalog.Slots[0].Title == "Kader Yolları: Göz Kulesi" && !StorySlotCatalog.Slots[0].IsLocked &&
+        Assert(StorySlotCatalog.Slots[0].Title == "Kader Yolları" && !StorySlotCatalog.Slots[0].IsLocked &&
                StorySlotCatalog.Slots.Skip(1).All(x => x.IsLocked), "Yalnız ilk yuva Kader Yolları olarak açık olmalıdır.");
         GameSession session = StorySession();
         StoryEvent? first = StoryDirector.ResumeEvent(session);
@@ -801,13 +1476,42 @@ internal static class Program
         Assert(session.Player.Health == 1, "Hikâye bedeli oyuncuyu öldürmemelidir.");
     }
 
+    // Üç mülteciye defterdeki adını verir. Harf sırası kadın, çancı ve çocuk için doğru (1) ya da yanlış (0) adı seçer.
+    private static void NameRefugees(GameSession s, string right = "111", string first = "remember")
+    {
+        Play(s, "corrupted-refugees", first);
+        foreach (var (id, name, i) in new[] { ("names-woman", "orsa", 0), ("names-man", "tavin", 1), ("names-child", "neva", 2) })
+            if (first != "share" || i != 2) Play(s, id, right[i] == '1' ? name : "halvar");
+        Play(s, "names-done", "close");
+    }
+
+    private static void RefugeeNames()
+    {
+        foreach (string right in new[] { "111", "110", "011", "100", "000" })
+        foreach (string first in new[] { "remember", "share" })
+        {
+            var s = GateOpenSession();
+            s.Player.Inventory.Add(new Consumable("Yol Azığı", 2, .2, 3));
+            int found = right[..2].Count(x => x == '1') + (first == "share" || right[2] == '1' ? 1 : 0), bags = s.Player.Inventory.Items.OfType<Consumable>().Count(x => x.Name == "İyileştirme İksiri");
+            NameRefugees(s, right, first);
+            Assert(ErasedPeople.Returned(s) == found && s.Story.Quest(StoryCatalog.RefugeesQuest).Status == (found == 0 ? QuestStatus.Failed : QuestStatus.Completed), $"{right}/{first}: adlar");
+            Assert(s.Story.TrustIn("refugees") == (found switch { 3 => 2, 0 => 0, _ => 1 }), $"{right}/{first}: güven");
+            var patrol = StoryCatalog.Find("erased-patrol")!;
+            Assert(patrol.Choices.Single(x => x.Id == "word").IsShown(s) == (right[1] == '1'), "Parolayı yalnız çancı verir.");
+            Play(s, "erased-patrol", "oath", right[1] == '1' ? 20 : 1);
+            if (right[1] == '1') Play(s, "patrol-order", first == "share" ? "rest" : "march");
+            Assert(s.Story.HasFlag("ally:erased-patrol") == (right[1] == '1' && first != "share") && s.Story.Quest(StoryCatalog.PatrolQuest).Status == (right[1] == '1' ? QuestStatus.Completed : QuestStatus.Failed), $"{right}/{first}: devriye");
+        }
+    }
+
     private static void EyeBishopRunsOnce()
     {
         GameSession session = GateOpenSession();
         Assert(StoryDirector.EventOnStep(session, HexMap.PurpleGate, routeEnd: false)?.Id == "corrupted-refugees",
             "Kapıdan geçerken mülteci olayı oynamalıdır.");
-        Play(session, "corrupted-refugees", "remember", 20);
-        Play(session, "erased-patrol", "oath", 20);
+        NameRefugees(session);
+        Play(session, "erased-patrol", "word");
+        Play(session, "patrol-order", "march");
         StoryEvent? bishop = Play(session, "memory-echo", "hold", 20);
         Assert(bishop?.Id == "eye-bishop-confrontation" && bishop.Scene.FrameMeaning == "eye-bishop",
             "Anı yankısından sonra Göz Piskoposu gelmeli ve frameMeanings karesini kullanmalıdır.");
@@ -1090,7 +1794,8 @@ internal static class Program
         {
             IReadOnlyList<string> frames = library.FramesFor(story.Scene);
             Assert(frames.Count > 0 && frames.All(x => File.Exists(Path.Combine(root, x))), $"{story.Id} sahnesi çözülemedi.");
-            Assert(story.Scene.ChoiceFrame < frames.Count && story.Pages.Count <= story.Scene.ChoiceFrame + 1 &&
+            // Yoldaş sahneleri sayfalarını kendi ekranında, tek resmin üstünde çevirir.
+            Assert(story is CompanionScene || story.Scene.ChoiceFrame < frames.Count && story.Pages.Count <= story.Scene.ChoiceFrame + 1 &&
                    story.AfterPages.Count <= frames.Count - 1 - story.Scene.ChoiceFrame,
                 $"{story.Id} sayfa ve kare sayısı uyuşmuyor; fazla sayfa ekranda hiç görünmez.");
             if (story is CombatStoryEvent battle)
@@ -1146,7 +1851,7 @@ internal static class Program
         WinBattle(session, (CombatStoryEvent)Play(session, "waystone-sky-activation", "seize")!);
         Play(session, "sky-waystone-seized", "continue");
         Play(session, "purple-gate-opening", "continue");
-        Play(session, "corrupted-refugees", "remember", 20);
+        NameRefugees(session);
         StoryProgress story = session.Story;
         Assert(story.TrustIn("refugees") >= EndingRules.HighTrust && story.TrustIn("swamp") >= EndingRules.HighTrust &&
                story.TrustIn("desert") < EndingRules.HighTrust && story.TrustIn("mountain") < EndingRules.HighTrust &&
@@ -1180,7 +1885,10 @@ internal static class Program
             ["waystone-root-activation"] = ("cleanse", 20),
             ["waystone-sun-activation"] = ("share", 20),
             ["waystone-sky-activation"] = ("seize", 0),
-            ["corrupted-refugees"] = ("remember", 20),
+            ["corrupted-refugees"] = ("remember", 0),
+            ["names-woman"] = ("orsa", 0),
+            ["names-man"] = ("tavin", 0),
+            ["names-child"] = ("neva", 0),
             ["erased-patrol"] = ("oath", 20),
             ["memory-echo"] = ("hold", 20),
             ["eye-bishop-confrontation"] = ("fight", 0),
@@ -1241,17 +1949,25 @@ internal static class Program
         [
             StoryCatalog.PrologueId, "greenford-witness", "caravan-wreck-search", "redburg-archive", "archive-alternative",
             "waystone-root-activation", "waystone-sun-activation", "broken-archive-message", "waystone-sky-activation",
-            "sky-guardian-fight", "sky-waystone-seized", "purple-gate-opening", "corrupted-refugees", "erased-patrol",
-            "memory-echo", "eye-bishop-confrontation", "eye-bishop-fight", "tower-gate-rest", "tower-archive", "tower-prison",
+            "sky-guardian-fight", "sky-waystone-seized", "purple-gate-opening", "corrupted-refugees", "names-woman", "names-man", "names-child", "names-done",
+            "erased-patrol", "patrol-order", "memory-echo", "eye-bishop-confrontation", "eye-bishop-fight", "tower-gate-rest", "tower-archive", "tower-prison",
             "fate-lens-chamber", "vaelor-first-fight", "tower-fall", "rider-revival", "fatebreaker-return",
             "vaelor-second-form", "vaelor-final-fight"
         ];
         Assert(played.SequenceEqual(expected), $"Olay sırası beklenenden farklı: {string.Join(" > ", played)}");
-        Assert(StoryCatalog.All.Where(x => x is not EndingStoryEvent).All(x => played.Contains(x.Id)),
+        Assert(StoryCatalog.CampaignEvents.Where(x => x is not EndingStoryEvent).All(x => played.Contains(x.Id)),
             "Finaller dışındaki bütün hikâye olayları oynanmalıdır.");
         Assert(chapters[0] == 0 && chapters[^1] == 5 && chapters.Zip(chapters.Skip(1)).All(x => x.First <= x.Second),
             "Bölümler 0'dan 5'e geri gitmeden ilerlemelidir.");
-        Assert(session.Story.Quests.Values.All(x => x.Status == QuestStatus.Completed), "Bütün görevler tamamlanmalıdır.");
+        Assert(session.Story.Quests.Values.Where(x => x is not FlourCartQuest and not MineQuest and not AshQuest and not PostQuest and not PassQuest and not LampQuest and not TollQuest and not BellQuest and not RootsQuest
+            && x.Id is not (ThirdVerse.Key or FathersHouse.Key or CompanionQuests.Roll or CompanionQuests.Bottle)).All(x => x.Status == QuestStatus.Completed), "Ana hikâye rotasındaki bütün görevler tamamlanmalıdır.");
+        Assert(session.Story.Quests.Values.OfType<TollQuest>().All(x => x.Status == QuestStatus.NotStarted), "Akhuş bağımsız kalmalı.");
+        Assert(session.Story.Quests.Values.OfType<LampQuest>().All(x => x.Status == QuestStatus.NotStarted), "Fenerli Maden bağımsız kalmalı.");
+        Assert(session.Story.Quests.Values.OfType<PassQuest>().All(x => x.Status == QuestStatus.NotStarted), "Geçit bağımsız kalmalı.");
+        Assert(session.Story.Quests.Values.OfType<PostQuest>().All(x => x.Status == QuestStatus.NotStarted), "Manastır bağımsız kalmalı.");
+        Assert(session.Story.Quests.Values.OfType<AshQuest>().All(x => x.Status == QuestStatus.NotStarted), "Kül Yaylası bağımsız kalmalı.");
+        Assert(session.Story.Quests.Values.OfType<MineQuest>().All(x => x.Status == QuestStatus.NotStarted), "Ocaklar bağımsız kalmalı.");
+        Assert(session.Story.Quest(FlourCartQuest.Key).Status == QuestStatus.NotStarted, "Fırıncıyla konuşmadan yan görev başlamamalı.");
         Assert(session.Story.IsFinished && session.Story.ChosenEnding == EndingRules.Share && session.Story.VaelorState == VaelorState.Persuaded &&
                finale.Text.Length > 40, "Paylaştırma finali seçilmeli ve epilog üretmelidir.");
         Assert(session.Player.IsAlive && session.Player.Equipment.Get(EquipmentSlot.StoryLayer) is FatebreakerArmor &&
@@ -1266,15 +1982,19 @@ internal static class Program
 
     // ------------------------------------------------------------------ Hikâye test yardımcıları
 
-    // Haritadaki gibi yürür: BFS rotası, adım adım TryMove ve her adımda hikâye tetik kontrolü.
+    // Oyunla aynı yol noktalarında geçiş ve varış olaylarını dene.
     private static StoryEvent? Travel(GameSession session, HexCoordinate target)
     {
-        IReadOnlyList<HexCoordinate> path = session.Map.FindPath(session.CurrentHex, target);
+        var roads = RoadNetwork.World;
+        var path = roads.FindPath(session.RoadNode, roads.Stop(target), session.Map);
         Assert(path.Count > 1, $"{session.CurrentHex} konumundan {target} hedefine yürüyüş rotası yok.");
         for (int i = 1; i < path.Count; i++)
         {
-            Assert(session.TryMove(path[i]), $"{path[i]} hexine yürünemedi.");
-            if (StoryDirector.EventOnStep(session, path[i], i == path.Count - 1) is StoryEvent story) return story;
+            HexCoordinate previous = session.CurrentHex;
+            Assert(session.StepOnRoad(path[i]), $"{path[i]} yol noktasına yürünemedi.");
+            if (i < path.Count - 1 && previous == session.CurrentHex) continue;
+            // İsteğe bağlı yoldaş karşılaşmaları CompanionTests içindedir, ana yol onlarsız da tamamlanır.
+            if (StoryDirector.EventOnStep(session, session.CurrentHex, i == path.Count - 1) is StoryEvent story and not CompanionScene) return story;
         }
         return null;
     }
@@ -1325,6 +2045,1399 @@ internal static class Program
         return StoryDirector.Finish(session, battle);
     }
 
+    private static void VisitMine(GameSession session, HexCoordinate target, string expected)
+    {
+        var path = session.Map.FindPath(session.CurrentHex, target);
+        Assert(path.Count > 0, $"Yol bulunamadı: {target}");
+        foreach (var step in path.Skip(1)) Assert(session.TryMove(step), "Rota kesildi.");
+        Assert(StoryDirector.EventOnStep(session, target, true)?.Id == expected, $"Olay tetiklenmedi: {expected}");
+    }
+
+    private static StoryEvent? RingBells(GameSession session, string tune)
+    {
+        var bells = (MineBells)StoryCatalog.Find("mine-bells")!;
+        StoryDirector.Begin(session, bells);
+        bells.Resolve(session, new StoryChoice(tune, "", "", []), null);
+        return StoryDirector.Finish(session, bells);
+    }
+
+    // Grum’la tanışır ve üç işi bitirir; çan salonu ancak bundan sonra açılır.
+    private static GameSession MineReady(string wagon, string winch)
+    {
+        var s = PrologueDoneSession();
+        Play(s, "mine-notice", "take");
+        Assert(StoryDirector.Markers(s).Any(x => x.Hex == SlateMines.Entrance), "İlan ocağı işaretlemeli.");
+        VisitMine(s, SlateMines.Entrance, "mine-arrival");
+        Play(s, "mine-arrival", "help");
+        var echo = s.Story.Quest(SlateMines.Echo);
+        VisitMine(s, SlateMines.Hall, "mine-hall-shut");
+        VisitMine(s, SlateMines.Cistern, "mine-song-wait");
+        VisitMine(s, SlateMines.Rails, "mine-switch");
+        Play(s, "mine-switch", wagon);
+        Assert(echo.Status == QuestStatus.NotStarted, "Sarnıç işi erken başladı.");
+        VisitMine(s, SlateMines.Cistern, "mine-song-wait");
+        VisitMine(s, SlateMines.Cage, "mine-winch");
+        Play(s, "mine-winch", winch, 1);
+        Assert(echo.Status == QuestStatus.Active, "Vinç ve vagon bitince sarnıç açılmalı.");
+        VisitMine(s, SlateMines.Hall, "mine-hall-shut");
+        VisitMine(s, SlateMines.Cistern, "mine-song");
+        Play(s, "mine-song", "listen");
+        Assert(s.Story.Quest(SlateMines.Vault).Status == QuestStatus.NotStarted, "Gizli görev önceden yazıldı.");
+        Assert(s.Story.Quest(SlateMines.Shift).ActiveObjective!.Id == "door", "Günlük çan salonunu göstermeli.");
+        VisitMine(s, SlateMines.Hall, "mine-hall");
+        return s;
+    }
+
+    private static void MineRescue()
+    {
+        var s = MineReady("hay", "catch");
+        Assert(s.Story.HasFlag("mine:guide"), "Vinçteki ipucu kayboldu.");
+        Assert(Play(s, "mine-hall", "ring") is MineBells, "Çanlar açılmalı.");
+        string song = MineBells.Tune(s);
+        s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        Assert(StoryDirector.ResumeEvent(s) is MineBells && MineBells.Tune(s) == song, "Çanlar kayıtta değişti.");
+        Assert(RingBells(s, new string(song.Reverse().ToArray()))?.Id == "mine-cache", "Ters ezgi gizli bölmeyi açmalı.");
+        Assert(Play(s, "mine-cache", "keep")?.Id == "mine-rescue", "Gizli ödül kurtarmayı engelledi.");
+        int gold = s.Player.Gold, trust = s.Living.Reputation("slate");
+        Play(s, "mine-rescue", "back");
+        Assert(s.Player.Gold == gold && s.Story.IsActive(SlateMines.Shift) && s.Living.Reputation("slate") == trust+2, "Kurtarma para verdi, görevi bitirdi ya da güveni artırmadı.");
+        s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        VisitMine(s, SlateMines.Entrance, "mine-report");
+        Play(s, "mine-report", "share");
+        s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        Assert(s.Player.Gold == gold && s.Story.Quests.Values.OfType<MineQuest>().Count(x => x.Status == QuestStatus.Completed) == 5, "Beş görev bitmeli, para gelmemeli.");
+        var hammer = s.Player.Inventory.Items.OfType<Weapon>().Single(x => x.Name == "Yankıçekici");
+        Assert(hammer.EnhancementBonus == 3 && hammer.DamageDie == 12, "Çekiç kayboldu.");
+        Assert(StoryDirector.EventOnSearch(s, SlateMines.Entrance)?.Id == "mine-camp", "Yatak açılmadı.");
+        Assert(StoryDirector.EventOnSearch(s, SlateMines.Hall) is null, "Ödül tekrarladı.");
+    }
+
+    private static void MineCombat()
+    {
+        var s = MineReady("wall", "slow");
+        Play(s, "mine-hall", "ring");
+        var battle = (CombatStoryEvent)RingBells(s, "1111")!;
+        Assert(battle.Id == "mine-fight" && battle.PlayerDamageBonus!(s) == 3 && battle.FleeAllowed, "Yanlış ezgi savaşa çekmeli, dişli işe yaramalı.");
+        battle.Flee(s);
+        var hall = StoryDirector.EventOnSearch(s, SlateMines.Hall)!;
+        Assert(hall.Id == "mine-hall" && !hall.Choices[0].IsAvailable(s) && hall.Choices[1].IsAvailable(s), "Kaçıştan sonra yalnız savaş kalmalı.");
+        battle = (CombatStoryEvent)Play(s, "mine-hall", "fight")!;
+        Fight(s, battle);
+        Assert(StoryDirector.Finish(s, battle)?.Id == "mine-rescue", "Dipdiş yenilince kapı açılmalı.");
+        Play(s, "mine-rescue", "back");
+        VisitMine(s, SlateMines.Entrance, "mine-report-cut");
+        int gold = s.Player.Gold;
+        Play(s, "mine-report-cut", "pay");
+        Assert(s.Player.Gold == gold+45 && s.Story.Quest(SlateMines.Shift).Status == QuestStatus.Completed, "Grum duvarın parasını kesmeli.");
+        Assert(StoryDirector.EventOnSearch(s, SlateMines.Entrance)?.Id is not ("mine-report" or "mine-report-cut"), "Ücret iki kez verildi.");
+
+        // Eski kayıt: sarnıç önce bitmiş, yanlış ezgi alarmı açık kalmış.
+        s = PrologueDoneSession();
+        Play(s, "mine-arrival", "help");
+        foreach (string id in new[] { SlateMines.Lift, SlateMines.Goat, SlateMines.Echo }) s.Story.Quest(id).Complete();
+        s.Story.SetFlag("mine:angry");
+        s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        Assert(StoryDirector.EventOnSearch(s, SlateMines.Hall)?.Id == "mine-fight", "Eski alarm savaşa dönmeli.");
+        Assert(s.Story.Quest(SlateMines.Shift).ActiveObjective!.Id == "door", "Eski kayıtta hedef takıldı.");
+    }
+
+    private static GameSession OpenFord()
+    {
+        var s=PrologueDoneSession();
+        Play(s,"ford-notice","take");
+        Assert(StoryDirector.Markers(s).Any(x=>x.Hex==BirchFord.Bridge),"Akhuş işareti yok.");
+        VisitMine(s,BirchFord.Bridge,"ford-arrival");
+        Assert(Play(s,"ford-arrival","accept")?.Id==BirchFord.Cheese,"Nöbet başlamadı.");
+        return s;
+    }
+
+    private static readonly string[] FordOrder=[BirchFord.Cheese,BirchFord.Boots,BirchFord.Coffin,BirchFord.Baron];
+
+    // Doğru kararlar: ücretsiz, ücret, el koy, el koy. Dört yolcu yalnız sırayla gelir.
+    private static GameSession HearCases(string next,params string[] choices)
+    {
+        var s=OpenFord();
+        for(int i=0;i<4;i++)
+        {
+            string id=FordOrder[i];
+            if(i%2==1) s=Reload(s);
+            Assert(StoryDirector.ResumeEvent(s)?.Id==id,"Dosya kayıtta değişti.");
+            StoryDirector.Postpone(s);
+            Assert(StoryDirector.EventOnSearch(s,BirchFord.Bridge)?.Id==id,"Köyden nöbete dönülmedi.");
+            Play(s,id,choices[i]);
+            Assert(!StoryCatalog.Find(id)!.CanTrigger(s),"Karar tekrarlanıyor.");
+        }
+        Assert(StoryDirector.ResumeEvent(s)?.Id==next,"Akşam yanlış bitti: "+StoryDirector.ResumeEvent(s)?.Id);
+        return s;
+    }
+
+    private static void FordDecisions()
+    {
+        string[] options=["free","tax","hold"];
+        var start=OpenFord().ToSaveData();
+        foreach (string a in options) foreach (string b in options) foreach (string c in options) foreach (string d in options)
+        {
+            var s=GameSession.FromSaveData(start);
+            foreach(var (id,choice) in FordOrder.Zip(new[]{a,b,c,d})) Play(s,id,choice);
+            int witnesses=(a=="free"?1:0)+(b=="tax"?1:0), wrong=4-witnesses-(c=="hold"?1:0)-(d=="hold"?1:0);
+            string expected=c!="hold" ? "ford-fire" : wrong>=3 ? "ford-seized" : "ford-verdict";
+            Assert(s.Story.ActiveNodeId==expected && BirchFord.Mistakes(s)==wrong && BirchFord.Pay(s)==30-5*wrong,$"{a}/{b}/{c}/{d}: {s.Story.ActiveNodeId}");
+            if(expected!="ford-verdict") continue;
+            var hearing=StoryCatalog.Find("ford-verdict")!;
+            Assert(hearing.Choices[0].IsShown(s)==(witnesses==2 && d=="hold"),"Gizli hesaplaşma koşulu hatalı.");
+            Assert(hearing.Choices[1].Check!.Bonus!(s)==2*witnesses+(d=="hold"?2:0)+1,"Kanıtlar zara yanlış yansıdı.");
+        }
+    }
+
+    private static void FordNews(GameSession s,string path)
+    {
+        string village=BirchFord.Region.Settlement!.LocationId;
+        s=Reload(s);
+        Assert(StoryDirector.EventOnSearch(s,BirchFord.Bridge)==null,"Köy girişi kapalı.");
+        Assert(StoryDirector.EventAtInn(s,village)?.Id=="ford-news-"+path,"Köprü haberi yanlış.");
+        int count=s.Player.Inventory.Items.Count;
+        s.Player.ReceiveDamage(1);
+        Play(s,"ford-news-"+path,"listen");
+        Assert(StoryDirector.EventAtInn(s,village)==null,"Haber tekrarlanıyor.");
+        Assert(s.Player.Inventory.Items.Count==count+(path=="audit"?1:0),"Aşevi ödülü yanlış.");
+        Assert((s.Player.Health==s.Player.MaxHealth)==(path=="repair"),"Ücretsiz konaklama hatası.");
+    }
+
+    private static void FordAudit()
+    {
+        var s=HearCases("ford-verdict","free","tax","hold","hold");
+        int gold=s.Player.Gold;
+        Assert(Play(s,"ford-verdict","audit")?.Id=="ford-pension","Paşa emekli olamadı.");
+        Play(s,"ford-pension","sign");
+        s=Reload(s);
+        Assert(StoryDirector.ResumeEvent(s)?.Id=="ford-close" && s.Player.Gold==gold,"Nöbet başlamış gibi görünüyor ya da para erken geldi.");
+        Play(s,"ford-close","paid");
+        Assert(s.Story.Quests.Values.OfType<TollQuest>().Count(q=>q.Status==QuestStatus.Completed)==6 && s.Player.Gold==gold+30,"Dosyalar ya da yevmiye eksik.");
+        Assert(s.Player.Inventory.Items.Count(x=>x.Name=="Paşa'nın Mührü")==1 && s.Living.Reputation("birch")==2,"Mühür kayboldu.");
+        FordNews(s,"audit");
+    }
+
+    private static void FordOutcomes()
+    {
+        foreach (var (choice,roll,path) in new[] {("argue",20,"repair"),("argue",1,"patch"),("take",0,"bribe")})
+        {
+            var s=HearCases("ford-verdict","hold","free","hold","hold");
+            int gold=s.Player.Gold;
+            var next=Play(s,"ford-verdict",choice,roll);
+            if(path!="bribe")
+            {
+                Assert(next?.Id=="ford-close","Yanlış kararlar görevi kilitledi.");
+                Play(s,"ford-close",path=="patch"?"share":"paid");
+            }
+            Assert(s.Player.Gold==gold+(path switch{"repair"=>20,"bribe"=>20,_=>0}),"Yevmiye yanlış.");
+            Assert(s.Story.Quest(BirchFord.Main).Status==(path=="bribe"?QuestStatus.Failed:QuestStatus.Completed) && s.Living.Reputation("birch")==(path switch{"repair"=>2,"patch"=>1,_=>-3}),"Nöbetin sonucu yanlış.");
+            Assert(!s.Player.Inventory.Items.Any(x=>x.Name=="Paşa'nın Mührü"),"Haksız mühür.");
+            Assert(s.Living.RoomPrice(BirchFord.Region.Settlement!.LocationId)==0==(path=="patch"),"Bağış oda parasını düşürmeli.");
+            FordNews(s,path);
+        }
+        // Zift taşıyan tabut köprüyü yakar, üç yanlış satır köprüyü barona verir.
+        foreach (var (choices,scene,option,path) in new[] {(new[]{"free","tax","free","hold"},"ford-fire","hat","burnt"),(new[]{"tax","hold","hold","free"},"ford-seized","key","seized")})
+        {
+            var s=HearCases(scene,choices);
+            int gold=s.Player.Gold;
+            Play(s,scene,option);
+            Assert(s.Story.Quest(BirchFord.Main).Status==QuestStatus.Failed && s.Player.Gold==gold && s.World.FordRepaired==false && BirchFord.PashaDead(s)==(path=="burnt"),path);
+            FordNews(s,path);
+        }
+    }
+
+    private static void FordArt()
+    {
+        foreach(var scene in BirchFord.Events().Concat(LanternSpur.Events()).Select(x=>x.Scene).Where(x=>x.AnimatedSheet))
+            Assert(PngSize(scene.ImagePath!)==(600,400),"Yanlış sahne boyutu: "+scene.ImagePath);
+        Assert(PngSize(LanternSpur.Folder+"/board.png")==(400,266),"Düzenek boyutu yanlış.");
+    }
+
+    private static GameSession OpenLamps()
+    {
+        var s=PrologueDoneSession();
+        Play(s,"lamp-notice","take");
+        Assert(StoryDirector.Markers(s).Any(x=>x.Hex==LanternSpur.Gate),"Fenerli Maden işareti yok.");
+        VisitMine(s,LanternSpur.Gate,"lamp-arrival");
+        Assert(Play(s,"lamp-arrival","help") is MirrorBoard,"Düzenek açılmadı.");
+        return s;
+    }
+
+    private static void LampPaths()
+    {
+        Assert(MirrorBoard.Trace("000000").Target==LanternSpur.Square,"Üst kapı.");
+        Assert(MirrorBoard.Trace("010100").Target==LanternSpur.Office,"Sağ kapı.");
+        Assert(MirrorBoard.Trace("001011").Target==LanternSpur.Nest,"Alt kapı.");
+        for(int subset=1;subset<8;subset++)
+        {
+            var s=OpenLamps();
+            for(int bit=0;bit<3;bit++)
+                if ((subset & (1<<bit))==0) s.Story.Quest(MirrorBoard.Targets[bit]).Complete();
+                else s.Story.Quest(MirrorBoard.Targets[bit]).Start();
+            for(int value=0;value<64;value++)
+            {
+                string setting=Convert.ToString(value,2).PadLeft(6,'0');
+                s.Story.SetFlag("lamp:mirrors",setting);
+                for(int step=0;step<6;step++)
+                {
+                    int hint=MirrorBoard.Hint(s);
+                    if(hint<0) break;
+                    s.Story.SetFlag("lamp:mirrors",MirrorBoard.Rotate(MirrorBoard.Setting(s),hint));
+                }
+                Assert(MirrorBoard.Trace(MirrorBoard.Setting(s)).Target is string id && s.Story.IsActive(id),
+                    $"İpucu geçerli hedefe ulaşmadı: {setting}/{subset}");
+            }
+        }
+    }
+
+    // order her durakta 0 doğru, 1 kolay seçeneği alır. Dönüşler gerçek hak ve bekleme kurallarıyla yapılır.
+    private static GameSession LampTour(string order)
+    {
+        var s=OpenLamps();
+        var board=(MirrorBoard)StoryCatalog.Find("lamp-board")!;
+        var shine=new StoryChoice("shine","","",[]);
+        Assert(s.Hour==MirrorBoard.Noon && Deadline.Find("lamp:due").Left(s)==LanternSpur.Hours,"İş öğleyin üç öğle süreyle başlamalı.");
+        Assert(!board.Resolve(s,shine,null).Success,"Kapalı duvar geçit açtı.");
+        for(int goal=0;goal<3;goal++)
+        {
+            string dest=MirrorBoard.Targets[goal], target=new[] {"000000","010100","001011"}[goal];
+            Assert(MirrorBoard.Targets.Skip(goal+1).All(id=>s.Story.Quest(id).Status==QuestStatus.NotStarted),"Sıradaki durak erken açıldı.");
+            for(int i=0;i<6;i++)
+            {
+                if(MirrorBoard.Setting(s)[i]==target[i]) continue;
+                if(MirrorBoard.MustWait(s)) board.Resolve(s,new StoryChoice("wait","","",[]),null);
+                Assert(board.Resolve(s,new StoryChoice(i.ToString(),"","",[]),null).Success,"Ayna dönmedi.");
+            }
+            s=Reload(s);
+            Assert(StoryDirector.ResumeEvent(s) is MirrorBoard && MirrorBoard.Setting(s)==target,"Ayna kaydı değişti.");
+            StoryDirector.Postpone(s);
+            Assert(StoryDirector.EventOnSearch(s,LanternSpur.Gate) is MirrorBoard,"Madene dönülemedi.");
+            StoryDirector.Begin(s,board);
+            Assert(board.Resolve(s,shine,null).Success && StoryDirector.Finish(s,board)?.Id==dest,"Yanlış hedef.");
+            Play(s,dest,StoryCatalog.Find(dest)!.Choices[order[goal]-'0'].Id);
+        }
+        Assert(StoryDirector.ResumeEvent(s)?.Id=="lamp-guard","Kapağa gelinmedi.");
+        return s;
+    }
+
+    private static void LampSecret()
+    {
+        var s=LampTour("000");
+        int gold=s.Player.Gold;
+        Assert(StoryCatalog.Find("lamp-guard")!.Choices[0].IsShown(s) && Play(s,"lamp-guard","silk")?.Id=="lamp-weave","İpek hattı açılmadı.");
+        int before=s.Player.ArmorClass;
+        Assert(Play(s,"lamp-weave","wear")?.Id=="lamp-dawn" && s.Player.Gold==gold,"Güneş doğmadı ya da para erken geldi.");
+        Play(s,"lamp-dawn","pay");
+        s=Reload(s);
+        Assert(s.Player.Equipment.Get(EquipmentSlot.Accessory)?.Name=="Şafak Feneri" && s.Player.ArmorClass==before+2,"Fener kuşanılmadı veya savunma kayboldu.");
+        Assert(s.Story.Quests.Values.OfType<LampQuest>().Count(q=>q.Status==QuestStatus.Completed)==5,"Görev eksik.");
+        Assert(s.Player.Gold==gold+LanternSpur.Reward && s.Living.Reputation("lantern")==2,"Ücret yanlış.");
+        Assert(StoryDirector.EventOnSearch(s,LanternSpur.Gate)?.Id=="lamp-refund","Ayna silicisi gelmedi.");
+        Play(s,"lamp-refund","nod");
+        Assert(s.Player.Gold==gold+LanternSpur.Reward,"Ücret ikinci kez verildi.");
+    }
+
+    private static void LampPack()
+    {
+        var s=LampTour("000");
+        var old=new Armor("Bakır toka",10,.3,1,EquipmentSlot.Accessory);
+        s.Player.Inventory.Add(old);
+        s.Player.Equipment.Equip(old,old.Slot);
+        int before=s.Player.ArmorClass;
+        Play(s,"lamp-guard","silk");
+        Play(s,"lamp-weave","pack");
+        Play(s,"lamp-dawn","share");
+        s=Reload(s);
+        Assert(s.Player.Equipment.Get(old.Slot)?.Name==old.Name && s.Player.ArmorClass==before,"Toka çıkarıldı.");
+        Assert(s.Player.Inventory.Items.Single(x=>x.Name=="Şafak Feneri") is Armor { ArmorBonus: 2 },"Fener çantada değil.");
+        Assert(StoryDirector.EventOnSearch(s,LanternSpur.Gate)!.Choices.Single(x=>x.Id=="rest").IsShown(s),"Bağış yatağı açmadı.");
+    }
+
+    private static void LampBattle()
+    {
+        var s=LampTour("101");
+        Assert(!StoryCatalog.Find("lamp-guard")!.Choices[0].IsShown(s),"Eksik ipuçlarıyla gizli yol göründü.");
+        var boss=(CombatStoryEvent)Play(s,"lamp-guard","lift",1)!;
+        Assert(boss.PlayerDamageBonus!(s)==3,"Kristal parçası işlemedi.");
+        boss.Flee(s);
+        Assert(StoryDirector.EventOnSearch(s,LanternSpur.Gate)?.Id=="lamp-guard","Kaçıştan sonra örümcek kayboldu.");
+        boss=(CombatStoryEvent)Play(s,"lamp-guard","fight")!;
+        Fight(s,boss);
+        Assert(StoryDirector.Finish(s,boss)?.Id=="lamp-fallen" && Play(s,"lamp-fallen","light")?.Id=="lamp-debt","Kapak düşmedi.");
+        int gold=s.Player.Gold;
+        Assert(!StoryCatalog.Find("lamp-dawn")!.CanTrigger(s),"Orin’in payı kesilmedi.");
+        Play(s,"lamp-debt","part");
+        Assert(s.Player.Gold==gold+15 && s.Living.Reputation("lantern")==-1 && !s.Player.Inventory.Items.Any(item=>item.Name=="Şafak Feneri"),"Savaşın bedeli yanlış.");
+    }
+
+    private static void LampLift()
+    {
+        // Sus payı alan Nixie’den ücret alamaz.
+        var s=LampTour("010");
+        Assert(Play(s,"lamp-guard","lift",20)?.Id=="lamp-debt","Sürgü açılmadı.");
+        int gold=s.Player.Gold;
+        Assert(StoryCatalog.Find("lamp-debt")!.Choices.Single(x=>x.IsShown(s)).Id=="leave","Sus payından sonra ücret önerildi.");
+        Play(s,"lamp-debt","leave");
+        Assert(s.Player.Gold==gold && s.Living.Reputation("lantern")==-2 && StoryDirector.EventOnSearch(s,LanternSpur.Gate)?.Id=="lamp-rent","Sus payı unutuldu.");
+
+        // Üç öğle boşa geçerse yuva yanar.
+        s=OpenLamps();
+        var board=(MirrorBoard)StoryCatalog.Find("lamp-board")!;
+        for(int i=0;i<MirrorBoard.Turns;i++) Assert(board.Resolve(s,new StoryChoice("0","","",[]),null).Success,"Hak eksik.");
+        Assert(MirrorBoard.MustWait(s) && !board.Resolve(s,new StoryChoice("0","","",[]),null).Success,"Güneş geçti ama ayna döndü.");
+        for(int i=0;i<3;i++) board.Resolve(s,new StoryChoice("wait","","",[]),null);
+        Assert(StoryDirector.Finish(s,board)?.Id=="lamp-burned" && s.Story.Quest(LanternSpur.Main).Status==QuestStatus.Failed,"Süre dolunca yuva yanmalı.");
+        s=Reload(s);
+        Assert(StoryDirector.Urgent(s)?.Id=="lamp-burned","Yanan yuva kayıtta kayboldu.");
+        Play(s,"lamp-burned","close");
+        Assert(StoryDirector.Urgent(s) is null && s.Living.Reputation("lantern")==-3 && StoryDirector.EventOnSearch(s,LanternSpur.Gate)?.Id=="lamp-dark","Karanlık maden gösterilmedi.");
+
+        // Eski kayıtta yarım kalan iş baştan anlatılır.
+        s=PrologueDoneSession();
+        foreach(string id in new[] {LanternSpur.Main,LanternSpur.Office,LanternSpur.Nest}) s.Story.Quest(id).Start();
+        s.Story.MarkCompleted("lamp-arrival");
+        s=Reload(s);
+        Assert(StoryDirector.EventOnSearch(s,LanternSpur.Gate)?.Id=="lamp-arrival" && s.Story.Quest(LanternSpur.Office).Status==QuestStatus.NotStarted,"Eski kayıt başa dönmedi.");
+    }
+
+    // Akşamı geçirir ve şafakta kızağa bindirir.
+    private static GameSession OpenRun(string freya, string camp, int roll = 20)
+    {
+        var s = PrologueDoneSession();
+        s.Player.Gold = 50;
+        Play(s,"pine-notice","take");
+        VisitMine(s,FrostpinePass.Ridge,"pine-arrival");
+        Assert(Play(s,"pine-arrival","help")?.Id=="pine-evening","Akşam başlamadı.");
+        var hunters = StoryCatalog.Find("pine-camp")!;
+        Assert(!hunters.Choices.Single(x=>x.Id=="arrow").IsShown(s),"Ok ucu bulunmadan göründü.");
+        Assert(Play(s,"pine-evening","freya")?.Id==FrostpinePass.Scarf,"Freya bulunamadı.");
+        Assert(Play(s,FrostpinePass.Scarf,freya)?.Id=="pine-evening","Avcılar atlandı.");
+        s = Reload(s);
+        Assert(!StoryCatalog.Find("pine-evening")!.Choices[0].IsAvailable(s),"Freya iki kez çalıştı.");
+        Assert(Play(s,"pine-evening","camp")?.Id=="pine-camp" && hunters.Choices.Single(x=>x.Id=="arrow").IsShown(s)==(freya=="stitch"),"Ok ucu yanlış göründü.");
+        Assert(Play(s,"pine-camp",camp,roll)?.Id=="pine-ramp" && s.Hour==6,"Şafak sökmedi.");
+        Assert(Play(s,"pine-ramp","ride") is SledRun,"Parkur açılmadı.");
+        return s;
+    }
+
+    private static GameSession Ride(GameSession s, string turns, string next)
+    {
+        var run = (SledRun)StoryCatalog.Find("pine-run")!;
+        foreach (char turn in turns)
+        {
+            string id = turn switch { 'L' => "left", 'R' => "right", _ => "straight" };
+            run.Resolve(s,new StoryChoice(id,"","",[]),null);
+            if (SledRun.Turn(s) != 2) continue;
+            string track = SledRun.Track(s);
+            s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+            Assert(StoryDirector.ResumeEvent(s) is SledRun && SledRun.Track(s)==track,"Kızak kayıttan sürmedi.");
+            StoryDirector.Postpone(s);
+            Assert(StoryDirector.EventOnSearch(s,FrostpinePass.Ridge) is SledRun,"Parkur kapandı.");
+            StoryDirector.Begin(s,run);
+        }
+        Assert(StoryDirector.Finish(s,run)?.Id==next,"Parkur sonucu yanlış.");
+        return s;
+    }
+
+    private static void PineAllPaths()
+    {
+        var run = (SledRun)StoryCatalog.Find("pine-run")!;
+        foreach (var (freya, camp, need) in new[] {("stitch","pay",3),("ribbon","pay",4),("stitch","leave",3)})
+        {
+            var s = OpenRun(freya,camp);
+            int[] counts = new int[6];
+            for (int path=0; path<243; path++)
+            {
+                s.Story.Flags.Remove("pine:track");
+                s.Player.Heal(s.Player.MaxHealth);
+                int code=path;
+                for (int turn=0; turn<5; turn++)
+                {
+                    string move = (code%3) switch { 0=>"left",1=>"straight",_=>"right" };
+                    code/=3;
+                    run.Resolve(s,new StoryChoice(move,"","",[]),null);
+                    Assert(SledRun.Lane(s) is >=0 and <=2 && SledRun.Turn(s)==turn+1,"Kızak pist dışına çıktı.");
+                }
+                int score=SledRun.Score(s);
+                counts[score]++;
+                Assert(s.Player.IsAlive && s.Player.Health==(camp=="leave" ? Math.Max(1,s.Player.MaxHealth-2*(5-score)) : s.Player.MaxHealth),"Ok hasarı yanlış.");
+                Assert(StoryDirector.Finish(s,run)?.Id==(score>=need ? "pine-guard" : camp=="leave" ? "pine-shot" : "pine-crash"),"Rampa eşiği bozuk.");
+            }
+            Assert(counts[5]>0 && counts[0]>0 && counts.Sum()==243,"Parkur olasılıkları eksik.");
+        }
+    }
+
+    private static void PinePerfect()
+    {
+        // Sökülen ok ucu avcıları zarsız gönderir, beş bayrak birlikte atlatır.
+        var s = OpenRun("stitch","arrow");
+        s = Ride(s,"SLSRL","pine-guard");
+        Assert(SledRun.Score(s)==5 && StoryCatalog.Find("pine-guard")!.Choices.Single(x=>x.Id=="leap").IsShown(s),"Rüzgâr hesabı hatalı.");
+        int gold = s.Player.Gold;
+        Assert(Play(s,"pine-guard","leap")?.Id=="pine-flight" && s.Player.Gold==gold,"Uçuş kilitli ya da para erken geldi.");
+        Play(s,"pine-flight","pay");
+        s = Reload(s);
+        Assert(s.Story.Quests.Values.OfType<PassQuest>().Count(q=>q.Status==QuestStatus.Completed)==6,"Altı görev bitmedi.");
+        Assert(s.Player.Gold==gold+35 && s.Player.Inventory.Items.Count(x=>x.Name=="Rüzgâr Çizmeleri")==1 && s.Living.Reputation("frost")==2,"Ödül yanlış.");
+        Assert(StoryDirector.EventOnSearch(s,FrostpinePass.Ridge)?.Id=="pine-return","Sabah sahnesi eksik.");
+    }
+
+    private static void PineStay()
+    {
+        // Avcılar gittiyse bir şafak daha var, üçüncüsü yok.
+        var s = Ride(OpenRun("ribbon","trail"),"SSSSL","pine-crash");
+        Assert(SledRun.Score(s)==3 && FrostpinePass.Needed(s)==4,"Sarılan kanat dört bayrak istemeli.");
+        int day = s.Day;
+        Assert(Play(s,"pine-crash","again")?.Id=="pine-ramp" && s.Day==day+1 && SledRun.Turn(s)==0,"İkinci şafak açılmadı.");
+        Assert(Play(s,"pine-ramp","ride") is SledRun,"İkinci iniş başlamadı.");
+        var second = Reload(s);
+        s = Ride(s,"RRRRR","pine-grounded");
+        Assert(Play(s,"pine-grounded","home")?.Id=="pine-nest","Kulübeye dönülmedi.");
+        Play(s,"pine-nest","stay");
+        Assert(s.Story.Quest(FrostpinePass.Main).Status==QuestStatus.Failed && s.Living.Reputation("frost")==0 && StoryDirector.EventOnSearch(s,FrostpinePass.Ridge)?.Id=="pine-visit","Çığ kulübede kalmalı.");
+        StoryDirector.Begin(second,StoryCatalog.Find("pine-run")!);
+        second = Ride(second,"SLSRS","pine-guard");
+        Assert(!StoryCatalog.Find("pine-guard")!.Choices.Single(x=>x.Id=="leap").IsShown(second),"Gizli atlayış eksik bayrakla göründü.");
+        Assert(Play(second,"pine-guard","launch")?.Id=="pine-flight","Yavru uçmadı.");
+        Play(second,"pine-flight","share");
+        Assert(StoryDirector.EventOnSearch(second,FrostpinePass.Ridge)!.Choices.Single(x=>x.Id=="rest").IsShown(second),"Bağış yatağı açmadı.");
+
+        // Avcılar sırttaysa yavaş kalmak yavruyu öldürür.
+        s = Ride(OpenRun("stitch","trail",1),"RRRRR","pine-shot");
+        Play(s,"pine-shot","give");
+        s = Reload(s);
+        Assert(s.Story.Quest(FrostpinePass.Main).Status==QuestStatus.Failed && s.Living.Reputation("frost")==-2 && StoryDirector.EventOnSearch(s,FrostpinePass.Ridge)?.Id=="pine-empty","Vurulan yavru eksik yazıldı.");
+    }
+
+    private static void PineBattle()
+    {
+        var s = Ride(OpenRun("stitch","pay"),"SLSRL","pine-guard");
+        var battle = (CombatStoryEvent)Play(s,"pine-guard","fight")!;
+        var fled = Reload(s);
+        battle.Flee(fled);
+        Assert(StoryDirector.Urgent(fled)?.Id=="pine-snatched","Anaç yavrusunu almadı.");
+        Assert(Play(fled,"pine-snatched","continue")?.Id=="pine-flight","İpi bırakan kaybetmemeli.");
+        Fight(s,battle);
+        Assert(StoryDirector.Finish(s,battle)?.Id=="pine-fallen","Anacın ölümü gösterilmedi.");
+        Assert(Play(s,"pine-fallen","continue")?.Id=="pine-nest","Çığ kayboldu.");
+        int gold = s.Player.Gold;
+        Play(s,"pine-nest","read");
+        Assert(s.Player.Gold==gold && s.Story.Quest(FrostpinePass.Mother).Status==QuestStatus.Failed && s.Living.Reputation("frost")==-2,"Anacı öldürmek cezasız kaldı.");
+
+        // Eski kayıtlar: parkurun ortasında kalan akşama döner, ücreti sabaha kalan parasını alır.
+        s = PrologueDoneSession();
+        foreach (string id in new[] {FrostpinePass.Main,FrostpinePass.Flags,FrostpinePass.Mother}) s.Story.Quest(id).Start();
+        s.Story.Quest(FrostpinePass.Scarf).Complete();
+        s.Story.MarkCompleted("pine-arrival");
+        s.Story.SetFlag("pine:track","21");
+        s = Reload(s);
+        Assert(StoryDirector.EventOnSearch(s,FrostpinePass.Ridge)?.Id=="pine-arrival" && SledRun.Turn(s)==0,"Eski kayıt akşama dönmedi.");
+        Assert(Play(s,"pine-arrival","help")?.Id=="pine-evening" && s.Story.IsActive(FrostpinePass.Scarf),"Eski kayıtta Freya kapalı kaldı.");
+        s = PrologueDoneSession();
+        s.Story.Quest(FrostpinePass.Main).Complete();
+        s.Story.SetFlag("pine:end","shelter");
+        gold = s.Player.Gold;
+        Play(s,"pine-return","wave");
+        Play(s,"pine-return","wave");
+        Assert(s.Player.Gold==gold+10,"Eski ücret bir kez ödenmeli.");
+    }
+
+    private static GameSession Reload(GameSession s) => GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+
+    private static GameSession OpenDesk()
+    {
+        var s = PrologueDoneSession();
+        Play(s,"post-notice","take");
+        Assert(StoryDirector.Markers(s).Any(x => x.Hex == GlacierMonastery.Gate), "Posta haritada yok.");
+        VisitMine(s,GlacierMonastery.Gate,"post-arrival");
+        Assert(Play(s,"post-arrival","start") is PostDesk && s.Hour == 23 && GlacierMonastery.HoursLeft(s) == 7, "Gece 23.00’te başlamalı.");
+        return s;
+    }
+
+    // Harf sırası zarfları gösterir: 0 sarı, 1 kırmızı, 2 mavi. slow uzun işi seçer.
+    private static GameSession SortPost(GameSession s, string order, bool slow)
+    {
+        foreach (char seal in order)
+        {
+            int i = seal - '0';
+            var desk = (PostDesk)StoryDirector.ResumeEvent(s)!;
+            string id = PostDesk.Letters[i].Recipient;
+            Assert(desk.Deliver(s,i,id).Success, "Yanlış alıcı.");
+            if (GlacierMonastery.Ended(s)) { StoryDirector.Finish(s,desk); return s; }
+            Assert(StoryDirector.Finish(s,desk)?.Id == id, "Kapı açılmadı.");
+            s = Reload(s);
+            Assert(StoryDirector.ResumeEvent(s)?.Id == id, "Teslimat unutuldu.");
+            Play(s,id,StoryCatalog.Find(id)!.Choices[slow ? 0 : 1].Id);
+            Assert(GlacierMonastery.Delivered(s,id), "Alıcı kayboldu.");
+        }
+        return s;
+    }
+
+    private static void PostReturn()
+    {
+        foreach (string order in new[] {"120","102","210","012"})
+        {
+            var s = SortPost(OpenDesk(),order,true);
+            Assert(StoryDirector.ResumeEvent(s)?.Id == "post-guard" && s.Hour is >= 6 and < 12, "Köprüye sabah çıkılmalı.");
+            Assert(s.Story.Quest(GlacierMonastery.Secret).Status == QuestStatus.NotStarted, "Gizli görev önceden yazıldı.");
+            Assert(Play(s,"post-guard","name")?.Id == "post-rest", "Nöbet bitmedi.");
+            Play(s,"post-rest","continue");
+            int gold = s.Player.Gold;
+            Assert(Play(s,"post-receipt","pay")?.Id == "post-letter", "Zarf açılmadı.");
+            Play(s,"post-letter","send");
+            s = Reload(s);
+            Assert(s.Player.Gold == gold+40 && s.Player.Inventory.Items.Count(x=>x.Name == "Kuryenin Pelerini")==1, "Ödül kayboldu.");
+            Assert(s.Story.Quests.Values.OfType<PostQuest>().Count(q=>q.Status == QuestStatus.Completed)==5, "Posta görevleri eksik.");
+            Assert(StoryDirector.EventOnSearch(s,GlacierMonastery.Gate) is null, "Kuzgun bir gün beklemeli.");
+            s.AdvanceHours(24);
+            Assert(StoryDirector.EventOnSearch(s,GlacierMonastery.Gate)?.Id == "post-answer", "Kuzgun dönmedi.");
+            Play(s,"post-answer","collect");
+            Assert(StoryDirector.EventOnSearch(s,GlacierMonastery.Gate) is null, "Kuzgun iki kez döndü.");
+        }
+    }
+
+    private static void PostFight()
+    {
+        var s = OpenDesk();
+        var desk = (PostDesk)StoryDirector.ResumeEvent(s)!;
+        foreach (int letter in new[] {0,1,2})
+            foreach (string door in PostDesk.People.Where(x => x != PostDesk.Letters[letter].Recipient))
+            {
+                var probe = Reload(s);
+                var outcome = ((PostDesk)StoryDirector.ResumeEvent(probe)!).Deliver(probe,letter,door);
+                Assert(!outcome.Success && outcome.Text.Length > 20 && GlacierMonastery.HoursLeft(probe) == 6 && GlacierMonastery.Pay(probe) == 35, "Yanlış kapı bir saat ve beş altın almalı.");
+            }
+        Assert(!desk.Deliver(s,0,GlacierMonastery.Baker).Success, "Yanlış zarf kabul edildi.");
+        StoryDirector.Postpone(s);
+        Assert(StoryDirector.EventOnSearch(s,GlacierMonastery.Gate) is PostDesk, "Haritaya dönülemedi.");
+        StoryDirector.Begin(s,desk);
+        s = SortPost(s,"102",false);
+        var guard = StoryCatalog.Find("post-guard")!;
+        Assert(!guard.Choices.Single(x => x.Id == "name").IsShown(s), "Gizli yol görünüyor.");
+        var boss = (CombatStoryEvent)Play(s,"post-guard","sign",1)!;
+        Assert(boss.PlayerDamageBonus!(s)==3,"Tokmak etkisiz.");
+        boss.Flee(s);
+        Assert(StoryDirector.EventOnSearch(s,GlacierMonastery.Gate)?.Id=="post-guard" && !guard.Choices.Single(x => x.Id == "sign").IsAvailable(s),"Kaçınca defter buzda kalmalı.");
+        boss = (CombatStoryEvent)Play(s,"post-guard","fight")!;
+        Fight(s,boss);
+        Assert(StoryDirector.Finish(s,boss)?.Id == "post-found","Kael bulunmadı.");
+        Assert(Play(s,"post-found","continue")?.Id == "post-receipt","Hesap açılmadı.");
+        var receipt = StoryCatalog.Find("post-receipt")!;
+        Assert(receipt.Choices.Where(x => x.IsShown(s)).Select(x => x.Id).SequenceEqual(["pay"]), "Kael ölünce bağış olmaz.");
+        int gold = s.Player.Gold;
+        Assert(Play(s,"post-receipt","pay") is null && s.Player.Gold == gold+35, "Mektup suya dönmeliydi ya da ücret yanlış.");
+        Assert(!s.Player.Inventory.Items.Any(x=>x.Name is "Kuryenin Pelerini" or "Un Lekeli Mektup") && s.Living.Reputation("glacier") == -2,"Kael’in ölümü cezasız kaldı.");
+
+        // Kim olduğunu bile bile öldüren ücret alamaz.
+        s = SortPost(OpenDesk(),"120",true);
+        boss = (CombatStoryEvent)Play(s,"post-guard","fight")!;
+        Fight(s,boss);
+        StoryDirector.Finish(s,boss);
+        Play(s,"post-found","continue");
+        gold = s.Player.Gold;
+        Assert(receipt.Choices.Where(x => x.IsShown(s)).Select(x => x.Id).SequenceEqual(["leave"]), "Ücret seçeneği kaldı.");
+        Play(s,"post-receipt","leave");
+        Assert(s.Player.Gold == gold && s.Story.Quest(GlacierMonastery.Main).Status == QuestStatus.Completed, "Görev kapanmadı.");
+    }
+
+    private static void PostSign()
+    {
+        var s = SortPost(OpenDesk(),"210",false);
+        Assert(Play(s,"post-guard","sign",20)?.Id == "post-receipt","Uydurma ad kabul edilmedi.");
+        Play(s,"post-receipt","share");
+        Play(s,"post-letter","keep");
+        s = Reload(s);
+        Assert(s.Player.Inventory.Items.OfType<QuestItem>().Count(x=>x.QuestKey=="post:letter")==1, "Mektup eksik.");
+        Assert(StoryDirector.EventOnSearch(s,GlacierMonastery.Gate)?.Id == "post-camp", "Yatak açılmadı.");
+    }
+
+    private static void PostAvalanche()
+    {
+        // Kırmızı mumu sona bırakıp iki uzun iş yapan kuleye tam altıda varır.
+        var s = SortPost(OpenDesk(),"201",true);
+        Assert(s.Story.Flags["post:ending"] == "avalanche" && s.Hour == 6, "Çan çalmadı.");
+        s = Reload(s);
+        Assert(StoryDirector.ResumeEvent(s)?.Id == "post-avalanche", "Çığ gösterilmedi.");
+        Assert(Play(s,"post-avalanche","dig")?.Id == "post-tower", "Kule sahnesi yok.");
+        Play(s,"post-tower","continue");
+        Assert(s.Story.Quest(GlacierMonastery.Main).Status == QuestStatus.Failed && s.Story.Quest(GlacierMonastery.Baker).Status == QuestStatus.Completed
+            && s.Living.Reputation("glacier") == -2 && StoryDirector.Urgent(s) is null, "Başarısızlık eksik yazıldı.");
+
+        // Köyden ayrılmak geceyi durdurmaz, haber yolda ulaşır.
+        s = OpenDesk();
+        StoryDirector.Postpone(s);
+        s.PlaceAt(new HexCoordinate(0,0));
+        s.AdvanceHours(8);
+        var news = StoryDirector.EventOnStep(s,s.CurrentHex,false)!;
+        Assert(news.Id == "post-avalanche" && news.Choices.Single(x => x.IsShown(s)).Id == "far", "Uzaktaki oyuncu haber almadı.");
+        Assert(Play(s,"post-avalanche","far") is null, "Uzaktan kuleye gidildi.");
+
+        // Eski kayıt: masaya oturmuş, bir mektup dağıtmış.
+        s = PrologueDoneSession();
+        foreach (string id in new[] {GlacierMonastery.Main,GlacierMonastery.Baker,GlacierMonastery.Sexton,GlacierMonastery.Ringer}) s.Story.Quest(id).Start();
+        s.Story.MarkCompleted("post-arrival");
+        s.Story.Quest(GlacierMonastery.Baker).Complete();
+        s.Story.SetFlag("post:target",GlacierMonastery.Sexton);
+        s = Reload(s);
+        Assert(StoryDirector.EventOnSearch(s,GlacierMonastery.Gate)?.Id == "post-arrival", "Yrsa kuralı yeniden anlatmalı.");
+        Assert(Play(s,"post-arrival","start") is PostDesk && GlacierMonastery.Delivered(s,GlacierMonastery.Baker), "Dağıtılmış mektup geri geldi.");
+    }
+
+    private static StoryEvent? AshStop(GameSession s, string site, string choice)
+    {
+        var routes = (AshRoutes)StoryCatalog.Find("ash-routes")!;
+        StoryDirector.Begin(s, routes);
+        routes.Resolve(s, new StoryChoice(site, "", "", []), null);
+        Assert(StoryDirector.Finish(s, routes)?.Id == site, "Yanlış yere gidildi.");
+        return Play(s, site, choice);
+    }
+
+    private static StoryEvent? OpenGates(GameSession s, string order)
+    {
+        var gates = (AshGates)Play(s, "ash-dam", "open")!;
+        gates.Resolve(s, new StoryChoice(order, "", "", []), null);
+        return StoryDirector.Finish(s, gates);
+    }
+
+    // Üç işi bitirir ve herkesi sala bindirir.
+    private static GameSession AshBoarded(string kiln, string tower, string school, string count)
+    {
+        var s = PrologueDoneSession();
+        Play(s, "ash-letter", "take");
+        Assert(StoryDirector.Markers(s).Any(x => x.Hex == AshHighlands.Bank) && AshHighlands.HoursLeft(s) == 168, "Yedi gün başlamadı.");
+        VisitMine(s, AshHighlands.Bank, "ash-ferry");
+        Assert(AshHighlands.HoursLeft(s) < 168, "Yol süreden düşmedi.");
+        Assert(Play(s, "ash-ferry", "begin") is AshRoutes && !AshHighlands.Reachable(s, AshHighlands.School), "Okul en sona kalmalı.");
+        int left = AshHighlands.HoursLeft(s);
+        Assert(AshStop(s, AshHighlands.Tower, tower) is AshRoutes && !AshHighlands.Reachable(s, AshHighlands.School), "Ocak bitmeden okul açıldı.");
+        s = Reload(s);
+        AshStop(s, AshHighlands.Kiln, kiln);
+        Assert(AshHighlands.Reachable(s, AshHighlands.School), "Okul açılmadı.");
+        Assert(AshStop(s, AshHighlands.School, school)?.Id == "ash-count", "Sayım açılmadı.");
+        int spent = (kiln == "cool" ? 24 : 2) + (tower == "stones" ? 24 : 2) + (school == "plan" ? 12 : 1);
+        Assert(AshHighlands.HoursLeft(s) == left - spent, "Harcanan süre yanlış.");
+        Play(s, "ash-count", count);
+        return s;
+    }
+
+    private static void AshReturn()
+    {
+        var s = AshBoarded("cool", "stones", "plan", "thirteen");
+        Assert(StoryDirector.ResumeEvent(s)?.Id == "ash-return" && s.Story.Quest(AshHighlands.Secret).Status == QuestStatus.NotStarted, "Sal Rhea için dönmedi.");
+        Assert(Play(s, "ash-return", "continue")?.Id == "ash-dam", "Bende çıkılmadı.");
+        Assert(OpenGates(s, AshGates.Order)?.Id == "ash-home", "Doğru sıra köyü kurtarmalı.");
+        int gold = s.Player.Gold;
+        Assert(Play(s, "ash-home", "visit")?.Id == "ash-pay" && s.Player.Gold == gold && s.Living.Reputation("ash") == 2, "Para erken verildi ya da güven artmadı.");
+        Play(s, "ash-pay", "pay");
+        s = Reload(s);
+        Assert(s.Player.Gold == gold+60 && s.Story.Quests.Values.OfType<AshQuest>().Count(q => q.Status == QuestStatus.Completed) == 5, "Beş görev bitmedi.");
+        Assert(s.Player.Inventory.Items.Count(i => i.Name == "Rhea'nın Düğümü") == 1 && s.Player.Inventory.Items.Any(i => i.Name == "Köz Aynası"), "Ödül kayboldu veya çoğaldı.");
+        var bank = StoryDirector.EventOnSearch(s, AshHighlands.Bank)!;
+        Assert(bank.Id == "ash-bank" && !bank.Choices.Single(c => c.Id == "rest").IsShown(s), "Yatak bağışsız açıldı.");
+        s.AdvanceHours(200);
+        Assert(StoryDirector.Urgent(s) is null, "Biten iş yeniden süre saydı.");
+
+        // Taş asılmadan on üç demek Rhea’yı kurtarmaz.
+        s = AshBoarded("bucket", "trap", "scrape", "thirteen");
+        Assert(StoryDirector.ResumeEvent(s)?.Id == "ash-dam" && s.Story.Flags["ash:rhea"] == "behind" && AshHighlands.Pay(s) == 45, "Halatı bırakan olmamalı.");
+    }
+
+    private static void AshSpill()
+    {
+        // Süre yolda dolar: köy gider, kimse ölmez, haber yolda ulaşır.
+        var s = PrologueDoneSession();
+        Play(s, "ash-letter", "take");
+        s.AdvanceHours(167);
+        Assert(StoryDirector.Urgent(s) is null, "Köy erken yok oldu.");
+        s.AdvanceHours(1);
+        s = Reload(s);
+        var news = StoryDirector.EventOnStep(s, s.CurrentHex, false)!;
+        Assert(news.Id == "ash-exile" && news.Choices.Single(c => c.IsShown(s)).Id == "far" && s.Story.Quest(AshHighlands.Main).Status == QuestStatus.Failed, "Yedinci gün köyü almadı.");
+        Play(s, "ash-exile", "far");
+        Assert(StoryDirector.Urgent(s) is null && s.Living.Evacuated("ash") && s.Living.Reputation("ash") == -2, "Kayıp eksik yazıldı.");
+        Assert(StoryDirector.EventOnSearch(s, AshHighlands.Bank)?.Id == "ash-ruins", "Yıkıntılar açılmadı.");
+
+        // Rhea geride kaldıysa köyü bırakmak onu öldürür.
+        s = AshBoarded("bucket", "trap", "scrape", "twelve");
+        Assert(Play(s, "ash-dam", "spill")?.Id == "ash-rope", "Rhea’nın sonu gösterilmedi.");
+        Play(s, "ash-rope", "look");
+        s = Reload(s);
+        Assert(AshHighlands.RheaDead(s) && StoryDirector.EventOnSearch(s, AshHighlands.Bank)?.Id == "ash-pier", "Boş iskele açılmadı.");
+
+        // Karşıya geçtiyse yaşar.
+        s = AshBoarded("bucket", "stones", "scrape", "thirteen");
+        Play(s, "ash-return", "continue");
+        Assert(Play(s, "ash-dam", "spill")?.Id == "ash-exile" && !AshHighlands.RheaDead(s), "Rhea karşı kıyıdayken öldü.");
+
+        // Süre bir işin ortasında dolarsa biten iş sayılır, okul başlamaz.
+        s = PrologueDoneSession();
+        Play(s, "ash-ferry", "begin");
+        s.AdvanceHours(150);
+        Assert(AshStop(s, AshHighlands.Kiln, "cool")?.Id == "ash-exile" && AshHighlands.Saved(s, AshHighlands.Kiln)
+            && s.Story.Quest(AshHighlands.Tower).Status == QuestStatus.Failed, "Süre işin ortasında yanlış doldu.");
+
+        // Eski kayıt: dört adımlık sürümde yarım kalmış, bent önünde bekliyor.
+        s = PrologueDoneSession();
+        foreach (string id in new[] {AshHighlands.Main,AshHighlands.Kiln,AshHighlands.Tower,AshHighlands.School,AshHighlands.Secret}) s.Story.Quest(id).Start();
+        s.Story.Quest(AshHighlands.Kiln).Complete();
+        s.Story.MarkCompleted("ash-ferry");
+        s.Story.SetFlag("ash:time","0");
+        s.Story.SetFlag("ash:battle");
+        s = Reload(s);
+        Assert(AshHighlands.HoursLeft(s) == 168 && StoryDirector.EventOnSearch(s, AshHighlands.Bank)?.Id == "ash-ferry", "Eski kayıt yeni süreyle başlamadı.");
+        Play(s, "ash-ferry", "begin");
+        Assert(AshHighlands.Saved(s, AshHighlands.Kiln) && AshHighlands.Reachable(s, AshHighlands.Tower) && !AshHighlands.Reachable(s, AshHighlands.School), "Eski ziyaret sayılmadı.");
+    }
+
+    private static void AshFight()
+    {
+        foreach (string order in new[] {"gbk","kgb","kbg","bgk","bkg"})
+        {
+            var x = AshBoarded("bucket", "trap", "plan", "twelve");
+            Assert(OpenGates(x, order)?.Id == "ash-titan", order + " devi uyandırmalı.");
+        }
+        var s = AshBoarded("cool", "trap", "scrape", "twelve");
+        var boss = (CombatStoryEvent)OpenGates(s, "bkg")!;
+        Assert(boss.PlayerDamageBonus!(s) == 3, "Zincir çalışmadı.");
+        var fled = Reload(s);
+        boss.Flee(fled);
+        Assert(StoryDirector.Urgent(fled)?.Id == "ash-rope" && AshHighlands.VillageLost(fled), "Kaçınca köy gitmeli.");
+        Fight(s,boss);
+        Assert(StoryDirector.Finish(s,boss)?.Id == "ash-home", "Köy kurtulmadı.");
+        Play(s, "ash-home", "visit");
+        int gold = s.Player.Gold;
+        Play(s, "ash-pay", "share");
+        Assert(s.Player.Gold == gold && StoryDirector.EventOnSearch(s, AshHighlands.Bank)!.Choices.Single(c => c.Id == "rest").IsShown(s), "Bağış yatağı açmadı.");
+        Assert(!s.Player.Inventory.Items.Any(i => i.Name == "Rhea'nın Düğümü"), "Gizli ödül koşulsuz verildi.");
+    }
+
+    private static void MineSong()
+    {
+        var s = MineReady("hay", "slow");
+        Play(s, "mine-hall", "ring");
+        Assert(RingBells(s, MineBells.Tune(s))?.Id == "mine-rescue", "Ezgiyi tekrarlamak kapıyı açmalı.");
+        Assert(!s.Story.HasFlag("mine:slain") && !s.Story.HasFlag("mine:cache"), "Gereksiz savaş veya ganimet.");
+        int gold = s.Player.Gold;
+        Play(s, "mine-rescue", "back");
+        VisitMine(s, SlateMines.Entrance, "mine-report");
+        Play(s, "mine-report", "pay");
+        Assert(s.Player.Gold == gold+50 && !s.Story.HasFlag("mine:bed"), "Ücret ile yatak birbirine karıştı.");
+        Assert(s.Story.Quest(SlateMines.Vault).Status == QuestStatus.NotStarted, "Bulunmayan gizli görev günlüğe girdi.");
+    }
+
+    private static void FlourCartRoutes()
+    {
+        var ration = ShopCatalog.For(LocationService.Market).Single(x => x.Id == "ration");
+        Assert(ration.CreateItem() is Consumable { IsCookingIngredient: true }, "Fırın azığı kampta kullanılabilmeli.");
+        foreach (string sheet in new[] { "inn", "bridge", "mill", "fort", "bread", "shutters", "wagon" })
+            Assert(PngSize(Path.Combine(FlourCartQuest.FilmFolder, sheet + ".png")) == (1200, 800), $"Ara sahne ölçüsü yanlış: {sheet}");
+        foreach (string route in new[] { "persuade", "escort", "wall", "door", "shelf" })
+        {
+            GameSession session = PrologueDoneSession();
+            var quest = session.Story.Quest(FlourCartQuest.Key);
+            bool mill = route is "wall" or "door" or "shelf", bad = route is "door" or "shelf", bread = route is "persuade" or "wall";
+            Assert(FlourCartQuest.BakerWaiting(session), "Fırıncı görevi sunmalı.");
+            Play(session, FlourCartQuest.Offer, "accept");
+            Assert(Deadline.Find("flour:due").Left(session) == 72 && StoryDirector.EventOnStep(session, FlourCartQuest.Bridge, true)?.Id == "flour-bridge", "Köprü tetiklenmeli.");
+            if (route == "escort")
+            {
+                Assert(Play(session, "flour-bridge", "persuade", 1)?.Id == "flour-bridge", "Başarısız ikna diğer seçenekleri açık bırakmalı.");
+                Assert(session.Story.HasFlag("flour:refused") && quest.ActiveObjective?.Id == "bridge", "Yük teslim edilmemeli.");
+            }
+            Play(session, "flour-bridge", mill ? "mill" : route, 20);
+            Assert(StoryProgress.FromSaveData(session.Story.ToSaveData()).Quest(quest.Id).ActiveObjective == quest.ActiveObjective, "Yüklemede hedef değişti.");
+            if (mill)
+            {
+                Assert(session.Map.FindPath(FlourCartQuest.Bridge, FlourCartQuest.Mill).Count > 0, "Değirmen erişilebilir olmalı.");
+                Assert(StoryDirector.EventOnSearch(session, FlourCartQuest.Mill)?.Id == "flour-mill", "Değirmen aranabilmeli.");
+                Assert(Play(session, "flour-mill", "cross", 1)?.Id == "flour-sacks", "Yığınlar gösterilmedi.");
+                session = Reload(session);
+                quest = session.Story.Quest(FlourCartQuest.Key);
+                Assert(StoryDirector.ResumeEvent(session)!.Choices.Select(c => c.SuccessText).Distinct().Count() == 1, "Yanlış yığın seçilirken belli oldu.");
+                Play(session, "flour-sacks", route);
+            }
+            if (route != "persuade")
+            {
+                string delivery = mill ? "flour-two-loads" : "flour-garrison";
+                Assert(StoryDirector.EventOnStep(session, StoryCatalog.Redburg, true)?.Id == delivery, "Kapıda yük boşaltılmalı.");
+                Play(session, delivery, "deliver");
+                Assert(StoryDirector.EventOnSearch(session, StoryCatalog.Redburg)?.Id == "redburg-archive", "Arşive girilebilmeli.");
+            }
+            int gold = session.Player.Gold;
+            if (route != "escort")
+            {
+                string home = bad ? "flour-spoiled" : "flour-bread";
+                Assert(StoryDirector.EventOnStep(session, StoryCatalog.Greenford, true)?.Id == home, "Fırında yanlış sahne açıldı.");
+                Play(session, home, bad ? "own" : route == "wall" ? "share" : "deliver");
+            }
+            else
+            {
+                Play(session, FlourCartQuest.ClosedShop, "continue");
+                Assert(!StoryCatalog.Find(FlourCartQuest.ClosedShop)!.CanTrigger(session), "Kepenk sahnesi tekrarladı.");
+            }
+            Assert(session.Player.Gold == gold + (route == "persuade" ? 20 : 0), "Marta’nın ücreti yanlış.");
+            Assert(quest.Status == (bad ? QuestStatus.Failed : QuestStatus.Completed) && !FlourCartQuest.BakerWaiting(session) && FlourCartQuest.BakeryClosed(session) == !bread, "Görev kapanmalı.");
+            Assert(session.Living.Reputation("greenford") == route switch { "persuade" => 2, "wall" => 3, "escort" => -2, "door" => -1, _ => -4 }, "Köy güveni yanlış: " + route);
+            Assert(session.Living.RoomPrice("greenford") == 0 == (route == "wall"), "Bağış yatak parasını kaldırmalı.");
+            Assert(FlourCartQuest.LocalPrice(session,"greenford",LocationService.Market,"ration",4) == (bread ? 2 : 4), "Köy fiyatı yanlış.");
+            Assert(FlourCartQuest.LocalPrice(session,"quest-castle",LocationService.Market,"ration",4) == 4, "Köy indirimi kaleye taşındı.");
+            Assert(FlourCartQuest.SponsoredAccess(session,"quest-castle",LocationService.Barracks) == (route != "persuade"), "Kışla izni yanlış.");
+            Assert(!FlourCartQuest.SponsoredAccess(session,"quest-castle",LocationService.WarRoom), "Savaş odası açıldı.");
+        }
+        var late = PrologueDoneSession();
+        Play(late, FlourCartQuest.Offer, "accept");
+        late.AdvanceHours(72);
+        late = Reload(late);
+        Assert(StoryDirector.Urgent(late)?.Id == "flour-late" && FlourCartQuest.BakeryClosed(late), "Üç gün sonra fırın sönmeli.");
+        Play(late, "flour-late", "close");
+        Assert(StoryDirector.Urgent(late) is null && late.Living.Reputation("greenford") == -2, "Sönen fırın iki kez gösterildi.");
+    }
+
+    private static void NoticeTexts()
+    {
+        var s = PrologueDoneSession();
+        foreach (var n in new Inn(s,"greenford").AvailableNotices())
+        {
+            var paper = n.Notice ?? throw new InvalidOperationException(n.Id + " kâğıdı yok.");
+            Assert(n.IsOffer && n.Pages.Count == 1 && n.Pages[0].Length is > 60 and < 170, n.Id + " önizlemesi panoya sığmaz.");
+            Assert(paper.Letter.Count(c => c is '.' or '?') >= 4 && paper.Signature != "" && paper.FirstStop.Contains(" · "), n.Id + " işi anlatmıyor.");
+            Assert(n.Choices.Single().Label.StartsWith("İşi üstlen"), n.Id + " düğmesi neyi kabul ettirdiğini söylemiyor.");
+            // İlk durak, kabulden sonra günlükteki ilk hedefle aynı yeri söyler.
+            Play(s, n.Id, "take");
+            string goal = s.Story.Quests.Values.Last(q => q.Status == QuestStatus.Active && q is SideQuest).ActiveObjective!.Text;
+            Assert(goal.Contains(paper.FirstStop.Split(' ')[0]), n.Id + " günlükte başka yere gönderiyor: " + goal);
+            foreach (var q in s.Story.Quests.Values.Where(q => q is SideQuest && q.Status == QuestStatus.Active)) q.Complete();
+        }
+    }
+
+    private static void QuestStepTexts()
+    {
+        var coordinate = new System.Text.RegularExpressions.Regex(@"\(-?\d+, ?-?\d+\)");
+        foreach (var q in StoryCatalog.CreateQuests().Where(q => q is SideQuest))
+            Assert(!coordinate.IsMatch(q.Description + string.Join(" ", q.Objectives.Select(o => o.Text))) && q.Objectives.All(o => o.Text.Length > 15), q.Id + " hedefi koordinatla ya da eksik yazılmış.");
+        foreach (var (quest, arrival) in new[] { (SlateMines.Shift,"mine-arrival"), (AshHighlands.Main,"ash-ferry"), (GlacierMonastery.Main,"post-arrival"),
+            (FrostpinePass.Main,"pine-arrival"), (LanternSpur.Main,"lamp-arrival"), (BirchFord.Main,"ford-arrival") })
+        {
+            var s = PrologueDoneSession();
+            var q = s.Story.Quest(quest);
+            Assert(QuestSteps.For(s,q) == "", quest + " başlamadan adım yazdı.");
+            q.Start();
+            Assert(QuestSteps.For(s,q) == "", quest + " varmadan ilk hedefi değiştirdi.");
+            Play(s, arrival, StoryCatalog.Find(arrival)!.Choices[0].Id);
+            string State() => string.Join("|", s.Story.Flags.OrderBy(x => x.Key)) + string.Join("|", s.Story.Quests.Values.Select(x => x.Status + string.Join(",", x.CompletedObjectives)));
+            string state = State();
+            string step = QuestSteps.For(s,q);
+            Assert(step.Length > 30 && step != q.ActiveObjective!.Text, quest + " varınca aynı hedefi yineliyor.");
+            Assert(State() == state, quest + " günlüğü okumak kaydı değiştirdi.");
+        }
+    }
+
+    private static void LocalGoalTexts()
+    {
+        foreach (var q in LivingCatalog.Default.Quests.Values)
+        {
+            Assert(q.Str("reason").Length is > 60 and < 240, q.Id() + " özeti");
+            foreach (var stage in q.List("stages"))
+                Assert(stage.Str("goalText").Length is > 25 and < 150, q.Id() + "/" + stage.Id() + " hedefi");
+            foreach (var end in q.List("outcomes"))
+                Assert(end.Str("journalText").Length > 25, q.Id() + "/" + end.Id() + " sonucu");
+        }
+    }
+
+    private static void InnBoardState()
+    {
+        var s = PrologueDoneSession();
+        var inn = new Inn(s,"greenford");
+        var other = new Inn(s,"other");
+        Assert(!other.AvailableNotices().Any() && !other.BakerHere && !other.HasFood, "Yeşilgeçit içerikleri başka hana taşındı.");
+        var notices = inn.AvailableNotices().ToList();
+        Assert(notices.Select(n => n.Id).Distinct().Count()==7 && inn.BakerHere && inn.Conversation!=null,"Han hedefleri eksik.");
+        Assert(!inn.MarkRead("unknown") && !other.MarkRead(BellQuest.Offer), "Yanlış ilan okunmuş.");
+        foreach (var n in notices)
+        {
+            Assert(inn.MarkRead(n.Id) && !inn.MarkRead(n.Id), "İlan iki kez kaydedildi.");
+            StoryDirector.Begin(s,n);
+            StoryDirector.Postpone(s);
+        }
+        s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        inn = new Inn(s,"greenford");
+        Assert(inn.AvailableNotices().Count()==7 && notices.All(n=>inn.WasRead(n.Id)), "Ertelenen ilan kayıtta kayboldu.");
+        foreach (var n in notices) Play(s,n.Id,"take");
+        Assert(!inn.AvailableNotices().Any() && inn.BakerHere && inn.Conversation!=null, "İlanlar ana görevi veya fırıncıyı engelledi.");
+    }
+
+    private static void InnServices()
+    {
+        var s = PrologueDoneSession();
+        s.Player.Gold = 2;
+        s.Player.ReceiveDamage(2);
+        int health = s.Player.Health, count = s.Player.Inventory.Items.Count;
+        var inn = new Inn(s,"greenford");
+        Assert(!inn.Rest() && s.Player.Gold==2 && s.Player.Health==health,"Yetersiz altınla oda tutuldu.");
+        Assert(!inn.TakeFood() && !inn.AskAboutHearth(), "Araştırmadan azık alındı.");
+        var success = new Inn(GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData())),"greenford");
+        Assert(success.SearchHearth(new FixedDiceRoller(20))?.RawValue==20 && success.TakeFood(),"Doğal 20 ile azık bulunamadı.");
+        Assert(inn.SearchHearth(new FixedDiceRoller(1))?.RawValue==1 && !inn.TakeFood(),"Doğal 1 ile azık alındı.");
+        s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        inn = new Inn(s,"greenford");
+        Assert(inn.SearchHearth(new FixedDiceRoller())==null && inn.AskAboutHearth(),"Başarısız arama kayboldu.");
+        Assert(inn.TakeFood() && !inn.TakeFood() && s.Player.Inventory.Items.Count==count+1,"Azık tekrar alınabildi.");
+        inn.Listen();
+        s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        inn = new Inn(s,"greenford");
+        Assert(inn.HeardRumor && !inn.TakeFood() && s.Player.Inventory.Items.Count==count+1,"Han kaydı geri yüklenemedi.");
+        Assert(!new Inn(s,"other").HeardRumor,"Söylenti başka hana taşındı.");
+        s.Player.Gold = 3;
+        Assert(inn.Rest() && s.Player.Gold==0 && s.Player.Health==s.Player.MaxHealth && !inn.Rest(),"Oda ücreti veya iyileşme yanlış.");
+    }
+
+    private static void BellRoute(string ending, string option, bool gift)
+    {
+        var s = PrologueDoneSession();
+        Assert(BellQuest.CanRead(s), "Kayıp ilanı yok.");
+        string? witnesses = StoryDirector.EventAtInn(s,"greenford")?.Id;
+        StoryEvent? next = Play(s,BellQuest.Offer,"take");
+        Assert(next == null && !BellQuest.CanRead(s) && witnesses == StoryDirector.EventAtInn(s,"greenford")?.Id,
+            "İlan ana görevle çakıştı.");
+        void Visit(HexCoordinate site, string expected)
+        {
+            Assert(StoryDirector.Markers(s).Any(x => x.Hex == site), "İşaret bulunamadı.");
+            next = Travel(s,site);
+            Assert(next?.Id == expected, $"Yolun sonunda {expected} yerine {next?.Id} geldi.");
+            Assert(StoryDirector.EventOnSearch(s,site)?.Id == expected, "Aramayla devam edilemedi.");
+        }
+        void Step(string id, string choice = "continue", int roll = 20)
+        {
+            Assert(next?.Id == id, $"Beklenen {id}, gelen {next?.Id}");
+            Assert(next!.Choices.Single(c => c.Id == choice).IsAvailable(s), $"Seçim kilitli: {id}/{choice}");
+            next = Play(s,id,choice,roll);
+            if (next != null)
+            {
+                s = GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+                Assert(StoryDirector.ResumeEvent(s)?.Id == next.Id, "Kayıttan dönemedi: " + next.Id);
+            }
+        }
+
+        Visit(BellQuest.Mill,"bell-chair");
+        Step("bell-chair");
+        Step("bell-mill");
+        bool early = option == "hire";
+        Step("bell-wife",early ? "read" : "go");
+        if (early) Step("bell-record");
+        Assert(next == null && Deadline.Find("bell:due").Left(s) == BellQuest.Hours - (early ? 2 : 0), "Değirmen taşının süresi yanlış.");
+        Visit(BellQuest.Pier,"bell-cross");
+        int before = s.TotalHours, health = s.Player.Health;
+        Step("bell-cross",gift ? "follow" : "steer",gift ? 1 : 20);
+        Assert(s.Story.HasFlag("bell:lost-oar") == gift && s.TotalHours == before + (gift ? 4 : 0) && s.Player.Health == health - (gift ? 3 : 0),"Zar sonucu yanlış.");
+        Step("bell-landing");
+        Step("bell-memory");
+        Step("bell-reply","stay");
+        Assert(next!.Choices.Single(c => c.Id == "recover").IsShown(s) == early, "Batık atölye çizimi görmeden açıldı.");
+        if (ending == "repair")
+        {
+            var talk = new StoryCheck(BackgroundStat.Charisma,10);
+            int voice = SkillCheckStoryEvent.CheckBonus(s,talk);
+            Step("bell-prepare","pull");
+            Assert(SkillCheckStoryEvent.CheckBonus(s,talk) == voice-3, "İpi çekmenin bedeli yok.");
+            if (!early)
+            {
+                Step("bell-prepare","read");
+                Step("bell-record");
+            }
+            health = s.Player.Health;
+            Step("bell-prepare","recover",1);
+            Assert(next?.Id == "bell-prepare" && s.Player.Health == health-4, "Boş dalışın bedeli yok.");
+            Step("bell-prepare","recover");
+            s.Player.Gold = early ? 0 : 6;
+            Assert(next!.Choices.Single(c => c.Id == "pay").IsAvailable(s) != early, "Demirci ücreti yanlış.");
+            Step("bell-smith",early ? "help" : "pay");
+            Assert(s.Player.Gold == 0, "Ocak ücreti yanlış.");
+            Step("bell-prepare","decide");
+            s.Player.Gold = 10;
+            Step("bell-choice","repair");
+            Assert(SkillCheckStoryEvent.CheckBonus(s,talk) == voice, "Onarılan çan sesi geri vermedi.");
+        }
+        else
+        {
+            Step("bell-prepare","mark");
+            Step("bell-prepare","decide");
+            Assert(!next!.Choices.Single(c => c.Id == "repair").IsShown(s), "Gizli tokmak göründü.");
+            Step("bell-choice","back");
+            Step("bell-prepare","decide");
+            if (ending == "break") Step("bell-choice","break");
+            else
+            {
+                Step("bell-choice","ring");
+                Step("bell-rings","back");
+                Step("bell-choice","ring");
+                Step("bell-rings",ending == "ring" ? "red" : "blue");
+            }
+        }
+        string film = ending switch { "break" => "can-07a", "ring" => "can-07b", "repair" => "can-07c", "wrong" => "can-blue", _ => throw new ArgumentOutOfRangeException(nameof(ending)) };
+        Assert(next!.Scene.ImagePath!.EndsWith(film+".png"), "Yanlış karar filmi.");
+        Step("bell-"+ending,option);
+        if (ending == "break") Step(option == "open" ? "bell-road" : "bell-high");
+        else if (ending == "ring") Step("bell-boats");
+        else if (ending == "repair")
+        {
+            Step("bell-watch");
+            Step(early ? "bell-apprentice" : "bell-lock");
+            Assert(s.Player.Gold == (early ? 0 : 10) && BellQuest.RationPrice(s,"greenford",4)==(early ? 4 : 5),"Çırak ya da azık fiyatı yanlış.");
+            s.Story.SetFlag("flour:bread");
+            Assert(FlourCartQuest.LocalPrice(s,"greenford",LocationService.Market,"ration",BellQuest.RationPrice(s,"greenford",4))==2,"Marta’nın indirimi kayboldu.");
+        }
+        Assert(next == null, "Dönüşte harita açılmadı.");
+        s.AdvanceHours(BellQuest.Hours);
+        Assert(!s.Story.HasFlag("bell:dead"), "Karardan sonra süre işledi.");
+        Visit(BellQuest.Mill,"bell-home");
+        int gold = s.Player.Gold;
+        Step("bell-home", gift ? "leave" : "take");
+        s = Reload(s);
+        int trust = (ending switch { "repair" => 3, "ring" => 2, "wrong" => -2, _ => 0 }) + (gift ? 1 : 0) - (option == "open" ? 1 : 0);
+        Assert(s.Story.Quest(BellQuest.Key).Status == QuestStatus.Completed && !StoryCatalog.Find("bell-home")!.CanTrigger(s)
+            && s.Player.Gold == gold+(gift?0:20) && s.Living.Reputation("weir")==trust, "Teslim veya ödül yanlış.");
+        BellQuest.Rest(s);
+        Assert(StoryDirector.EventOnSearch(s,BellQuest.Mill)?.Id==(gift ? "bell-seat" : null),"Tavla sahnesi erken başladı.");
+        BellQuest.Rest(s);
+        next = StoryDirector.EventOnSearch(s,BellQuest.Mill);
+        Step("bell-game");
+        Assert(StoryDirector.EventOnSearch(s,BellQuest.Mill)?.Id==(gift ? "bell-seat" : null),"Tavla tekrarlandı.");
+    }
+
+    // Çark durunca Alden kuleye gider. İki adamın bulunmuş olması onu kurtarmaz.
+    private static void BellLate()
+    {
+        foreach (bool found in new[] { false, true })
+        {
+            var s = PrologueDoneSession();
+            Play(s,BellQuest.Offer,"take");
+            s.AdvanceHours(400);
+            Assert(s.Story.IsActive(BellQuest.Key), "Alden’le konuşmadan süre işledi.");
+            foreach (string id in new[] { "bell-chair", "bell-mill" }) Play(s,id,"continue");
+            Play(s,"bell-wife","go");
+            if (found)
+            {
+                Play(s,"bell-cross","row",20);
+                foreach (string id in new[] { "bell-landing", "bell-memory" }) Play(s,id,"continue");
+                Play(s,"bell-reply","stay");
+            }
+            s.AdvanceHours(BellQuest.Hours-1);
+            Assert(!s.Story.HasFlag("bell:dead"), "Taş erken çatladı.");
+            s.AdvanceHours(1);
+            s = Reload(s);
+            Assert(StoryDirector.Urgent(s)?.Id == "bell-late" && s.Story.Quest(BellQuest.Key).Status == QuestStatus.Failed && s.World.WheelStopped, "Çark durmadı.");
+            Assert(StoryText.Format(s,"{bellgec}").Contains(found ? "üçüncü" : "merdivenden"), "Alden’in son gecesi yanlış anlatıldı.");
+            Assert(StoryDirector.Urgent(s)?.Scene.ImagePath?.EndsWith("can-late.png") == true, "bell-late: can-late.png");
+            Play(s,"bell-late","lock");
+            Assert(StoryDirector.Urgent(s) is null && s.Living.Reputation("weir") == -3 && BellQuest.RationPrice(s,"greenford",4) == 5 &&
+                StoryDirector.EventOnSearch(s,BellQuest.Mill)?.Id == "bell-empty", "Boş değirmen gösterilmedi.");
+        }
+    }
+
+    private static void NeighbourNews()
+    {
+        var helpers=ResidentData.All.Where(p=>p.Person.NpcId.EndsWith("-yoldas")).ToArray();
+        var dice=new FixedDiceRoller(20);
+        var destinations=new HashSet<string>();
+        foreach(var branch in new[]{"first","second"})
+        {
+            var s=PrologueDoneSession();
+            foreach(var p in helpers)
+            {
+                var talk=new ResidentTalk(s,p);
+                talk.Choose(talk.Options.Single(c=>c.Success.Next=="choice"),dice);
+                talk.Choose(talk.Options.Single(c=>c.Success.Next==branch),dice);
+            }
+            var items=NewsCatalog.Events.Values.Where(x=>x.Type=="craft" && x.Id.EndsWith("-"+branch)).ToArray();
+            Assert(items.Length==17,"Bölgesel haber sayısı");
+            var morning=s.Day*24+6;
+            s.AdvanceHours(morning-s.TotalHours-1);
+            foreach(var item in items)
+            {
+                var local=item.CanLearn[0].NpcId;
+                Assert(s.News.Known(item.Id,local)==null && !s.News.Topics(local).Any(x=>x.Item==item),"Erken sızıntı");
+            }
+            s.AdvanceHours(1);
+            var baseline=new Dictionary<string,int>();
+            foreach(var item in items)
+            {
+                string town=ResidentData.All.Single(x=>x.Person.NpcId==item.CanLearn[0].NpcId).Person.Settlement;
+                baseline[town]=s.Living.Reputation(town);
+                Assert(baseline[town]>0 && s.News.Known(item.Id,item.CanLearn[0].NpcId)?.Hour==morning,"Yerel haber");
+                Assert(s.News.Known(item.Id,item.CanLearn[1].NpcId)==null,"Uzak alıcı erken öğrendi");
+            }
+            var loaded=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+            foreach(var pair in baseline)Assert(loaded.Living.Reputation(pair.Key)==pair.Value,"Tekrarlanan yerel itibar");
+            loaded.AdvanceHours(24*20);
+            foreach(var item in items)
+            {
+                var remote=item.CanLearn[1];
+                var h=loaded.News.Known(item.Id,remote.NpcId)!;
+                destinations.Add(remote.NpcId);
+                Assert(h.Hour>morning && h.Source==remote.Path.Single(),"Güzergâh");
+                if(item.Id=="neighbour-citadel-"+branch)
+                {
+                    Assert(h.Hour==4*24+6+87,"Doğu devriyesi saati");
+                    Assert(loaded.Living.Reputation("windmill")==baseline["windmill"]+(branch=="first"?2:-1),"Yelhisar itibarı");
+                }
+                foreach(var dest in item.CanLearn)
+                {
+                    var topic=loaded.News.Topics(dest.NpcId).Single(x=>x.Item.Id==item.Id);
+                    Assert(!topic.Share && topic.Text.Length>10,"Tepki metni");
+                    if(item.Id=="neighbour-citadel-second" && dest==remote)
+                        Assert(loaded.News.ReputationImpact(topic)==-1,"Haber etkisi toplam itibardan ayrı");
+                    string answer=loaded.News.Respond(topic,branch=="first"?"confirm":"explain",dice);
+                    Assert(answer.Length>0 && !loaded.News.Topics(dest.NpcId).Any(x=>x.Item==item),"İkinci yanıt");
+                }
+            }
+            var again=GameSession.FromSaveData(JsonRoundTrip(loaded.ToSaveData()));
+            foreach(var pair in baseline)Assert(again.Living.Reputation(pair.Key)==loaded.Living.Reputation(pair.Key),"Tekrarlanan uzak itibar");
+            foreach(var npc in destinations)Assert(!again.News.Topics(npc).Any(t=>t.Item.Type=="craft"),"Kayıtta tekrar");
+        }
+        Assert(helpers.All(p=>destinations.Contains(p.Person.NpcId)),"Haber almayan yardımcı");
+    }
+
+    private static void NeighbourTalks()
+    {
+        var helpers=ResidentData.All.Where(p=>p.Person.NpcId.EndsWith("-yoldas")).ToArray();
+        Assert(helpers.Length==17 && helpers.Select(p=>p.Person.Settlement).Distinct().Count()==17,"Yardımcılar");
+        var dice=new FixedDiceRoller(10);
+        foreach(var branch in new[]{"first","second"})
+        {
+            var s=PrologueDoneSession();
+            foreach(var p in helpers)
+            {
+                var talk=new ResidentTalk(s,p);
+                void Go(string id)=>talk.Choose(talk.Options.Single(x=>x.Success.Next==id),dice);
+                Go("work"); Go("custom"); Go("choice"); Go(branch);
+                Assert(new ResidentTalk(s,p).Current!.Id==branch,p.Person.Name);
+            }
+            var loaded=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+            loaded.AdvanceHours(24);
+            foreach(var p in helpers)
+            {
+                var talk=new ResidentTalk(loaded,p);
+                Assert(talk.Current!.Id==branch+"-later",p.Person.Name);
+                talk.Choose(talk.Options[0],dice);
+                Assert(!talk.Options.Any(c=>c.Success.Next=="choice"),"Karar tekrarı");
+            }
+            loaded.Story.SetFlag("ash:ending","spill");
+            loaded.Story.SetFlag("bell:drained");
+            foreach(var p in helpers.Where(p=>p.Person.Settlement is "ash" or "weir"))
+                Assert(new ResidentTalk(loaded,p).Current!.Id=="changed","Dünya değişimi");
+        }
+    }
+
+    private static void ResidentPrograms()
+    {
+        var people = ResidentData.All;
+        Assert(people.Length==40 && people.Select(p=>p.Person.Settlement).Distinct().Count()==18,"Kadro");
+        var s=PrologueDoneSession();
+        foreach(var p in people)
+        {
+            for(int i=0;i<24;i++)
+            {
+                var slot=p.Now(s);
+                Assert(slot.From<=s.Hour && slot.To>s.Hour,p.Person.Name);
+                s.AdvanceHours(1);
+            }
+            Assert(new ResidentTalk(s,p).Options.Length>0,p.Person.Name);
+        }
+        Assert(s.Hour==12,"Eski kayıtta öğlen");
+        s.Story.SetFlag("ash:ending","spill");
+        Assert(people.Where(p=>p.Person.Settlement=="ash").All(p=>p.Now(s).Place=="square"),"Lavda tahliye");
+        s.AdvanceHours(9);
+        Assert(people.Single(p=>p.Person.NpcId=="frost-yerli").Now(s).Place=="08-17","Borga");
+        s.Player.Gold=10;
+        Assert(new Inn(s,"greenford").Rest() && s.Hour==5,"Han gece yarısı");
+    }
+
+    private static void GreenfordHours()
+    {
+        var s=PrologueDoneSession();
+        var baker=ResidentData.All.Single(p=>p.Person.NpcId=="emine");
+        var farmer=ResidentData.All.Single(p=>p.Person.NpcId=="ciftci");
+        s.Flags["world:day"]="1";
+        s.Flags["world:hour"]="4";
+        // Yağmur ikinci gün 10.00–15.00 arasında kurulur. Gerçek takvim WeatherTests içinde sınanır.
+        s.Weather.Script=(_,hour)=>hour is >=34 and <39?Sky.Rain:Sky.Clear;
+        Assert(!GreenfordDay.Baking(s) && !GreenfordDay.Selling(s),"Un gelmeden üretim");
+        s.Story.Quest(FlourCartQuest.Key).Complete();
+        s.Story.SetFlag("flour:bread");
+        Assert(GreenfordDay.Baking(s) && !GreenfordDay.Selling(s),"İlk tepsi");
+        s.AdvanceHours(2);
+        Assert(GreenfordDay.Selling(s) && baker.Now(s).Place=="bakery","Açılış");
+        s.AdvanceHours(12);
+        Assert(!GreenfordDay.Baking(s) && !GreenfordDay.Selling(s) && baker.Now(s).Place=="inn","Paydos");
+        s.AdvanceHours(3);
+        Assert(baker.Now(s).Place=="bakery","Eve dönüş");
+        s.AdvanceHours(12);
+        Assert(!GreenfordDay.Raining(s) && farmer.Now(s).Place=="square","Açık hava");
+        s.AdvanceHours(1);
+        Assert(GreenfordDay.Raining(s) && farmer.Now(s).Place=="inn","Yağmurda han");
+        s.AdvanceHours(5);
+        Assert(!GreenfordDay.Raining(s) && farmer.Now(s).Place=="market","Pazara dönüş");
+    }
+
+    private static void ResidentFlour()
+    {
+        var s=PrologueDoneSession();
+        var e=ResidentData.All.Single(p=>p.Person.NpcId=="emine");
+        ResidentTalk Talk()=>new(s,e);
+        var a=Talk();
+        Assert(a.Current!.Id=="teklif" && e.Now(s).Place=="inn","İlk selam");
+        Assert(a.Choose(a.Options.First(c=>c.Success.Action=="offer_flour"),new FixedDiceRoller())=="offer_flour","Teklif");
+        Assert(Talk().Current!.Id=="teklif-yine","İkinci selam");
+        var q=s.Story.Quest(FlourCartQuest.Key);
+        q.Start();
+        Assert(Talk().Current!.Id=="yolda","Yol");
+        s.Story.SetFlag("flour:sponsor");
+        Assert(Talk().Current!.Id=="yolda-kefil","Kefil");
+        q.Complete();
+        Assert(Talk().Current!.Id=="kapali" && e.Now(s).Place=="square","Kapalı");
+        s.Story.SetFlag("flour:bread");
+        Assert(Talk().Current!.Id=="iki-sofra","İki yük");
+        s.Story.Flags.Remove("flour:sponsor");
+        var b=Talk();
+        Assert(b.Current!.Id=="acik" && b.Choose(b.Options.First(c=>c.Success.Action=="open_bakery"),new FixedDiceRoller())=="open_bakery","Fırın");
+    }
+
+    private static void ResidentMemory()
+    {
+        foreach(int raw in new[]{1,20})
+        {
+            var s=PrologueDoneSession();
+            s.AdvanceHours(11);
+            s.Story.Quest(FlourCartQuest.Key).Complete();
+            s.Story.SetFlag("flour:sponsor");
+            var e=ResidentData.All.Single(p=>p.Person.NpcId=="emine");
+            var talk=new ResidentTalk(s,e);
+            var dice=new FixedDiceRoller(raw);
+            talk.Choose(talk.Options.Single(c=>c.Success.Next=="kapali-is"),dice);
+            talk.Choose(talk.Options.Single(c=>c.Check!=null),dice);
+            Assert(talk.Roll!.RawValue==raw && talk.Passed==(raw==20),"Gerçek zar");
+            var loaded=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+            Assert(loaded.Hour==23 && new ResidentTalk(loaded,e).Current!.Id==(raw==20?"kapali-iyi":"kapali-ip"),"Hatırlanan sonuç");
+        }
+    }
+
+    private static void NewsDelivery()
+    {
+        Assert(NewsCatalog.Events.Count>=88 && NewsCatalog.Reactions.Length>=331,"Haber paketi eksik");
+        var s=PrologueDoneSession();
+        int start=s.TotalHours;
+        s.Story.SetFlag("flour:bread");
+        s.AdvanceHours(14);
+        Assert(s.News.Known("news-bread-home","hanci")!=null,"Han habersiz");
+        s.AdvanceHours(26);
+        Assert(s.News.Known("news-bread-home","birch-yerli")==null,"Haber erken");
+        var copy=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        s.AdvanceHours(221);
+        copy.AdvanceHours(221);
+        var heard=copy.News.Known("news-bread-home","birch-yerli");
+        Assert(copy.TotalHours==start+261 && heard!=null && heard==s.News.Known("news-bread-home","birch-yerli"),"Yüklemede haber değişti");
+        foreach(var data in ResidentData.All) _=copy.News.Topics(data.Person.NpcId);
+    }
+
+    private static void NewsCorrection()
+    {
+        var s=PrologueDoneSession();
+        s.AdvanceHours(14);
+        Assert(s.News.Known("news-emine-water","emine")==null && s.News.Known("news-emine-water","hanci")!=null,"Su söylentisi");
+        s.Story.SetFlag("npc:tuccar:memory:ilan");
+        var topic=s.News.Topics("birch-yerli").Single(x=>x.Item.Id=="news-scale-confessed");
+        Assert(topic.Share && s.News.Known("news-emine-water","hanci")==null,"Düzeltme");
+        s.News.Tell(topic);
+        s.News.Respond(topic,"explain",new FixedDiceRoller(20));
+        s.AdvanceHours(261);
+        Assert(s.News.Known(topic.Item.Id,"birch-yerli")?.Source=="player" &&
+            !s.News.Topics("birch-yerli").Any(x=>x.Item==topic.Item),"İkinci puan");
+    }
+
+    private static void NewsSecret()
+    {
+        var s=PrologueDoneSession();
+        s.Story.SetFlag("npc:emine:memory:centik-sirri");
+        s.AdvanceHours(720);
+        var topic=s.News.Topics("ciftci").Single(x=>x.Item.Id=="news-notch-secret");
+        Assert(topic.Secret && topic.Share && s.News.Known(topic.Item.Id,"ciftci")==null,"Sır yayıldı");
+        s.News.Tell(topic);
+        s=GameSession.FromSaveData(JsonRoundTrip(s.ToSaveData()));
+        s.News.Respond(topic,"confirm",new FixedDiceRoller(20));
+        Assert(s.Flags["social:relation:emine:trust"]=="-25" && s.News.Known(topic.Item.Id,"hanci")==null,"Güven");
+    }
+
+    private static void NewsEvidence()
+    {
+        var s=PrologueDoneSession();
+        s.Flags["cleared:0,0"]="1";
+        s.News.Battle(["wolf","wolf"]);
+        s.Story.SetFlag("npc:glacier-yerli:memory:adi-yolla");
+        s.AdvanceHours(187);
+        Assert(s.News.Known("news-road-bandits","hanci")==null && s.News.Known("news-ayda-letters","yolcu")==null,"Erken haber");
+        s.News.Battle(["highway-bandit","bandit-scout"]);
+        s.AdvanceHours(8);
+        Assert(s.News.Known("news-road-bandits","hanci")!=null,"Haydut haberi");
+        s.AdvanceHours(329);
+        Assert(s.News.Known("news-ayda-letters","yolcu") is { Version:0, Channel:"letter" },"Mektup");
+    }
+
+    private static void NewsBranches()
+    {
+        foreach(bool both in new[]{true,false})
+        {
+            var s=PrologueDoneSession();
+            s.Story.Quest(FlourCartQuest.Key).Complete();
+            s.Story.SetFlag("flour:sponsor");
+            if(both) s.Story.SetFlag("flour:bread");
+            s.Story.SetFlag("archive:source","officer");
+            if(both) s.Story.SetFlag("archive:seen");
+            s.AdvanceHours(66);
+            Assert(s.Flags.ContainsKey("social:event:news-bread-both")==both &&
+                s.Flags.ContainsKey("social:event:news-bread-castle")!=both &&
+                !s.Flags.ContainsKey("social:event:news-bread-home"),"Un sonuçları karıştı");
+            Assert((s.News.Known("news-archive-seen","citadel-yerli")!=null)==both,"Arşiv tanığı");
+        }
+    }
+
+    private static void NewsRoom()
+    {
+        var s=PrologueDoneSession();
+        s.Flags["cleared:0,0"]="1";
+        s.News.Battle(["highway-bandit","bandit-scout"]);
+        s.AdvanceHours(8);
+        var topic=s.News.Topics("hanci").Single(t=>t.Item.Id=="news-road-bandits");
+        s.News.Respond(topic,"confirm",new FixedDiceRoller(20));
+        var inn=new Inn(s,"greenford");
+        int gold=s.Player.Gold;
+        Assert(inn.RoomPrice==2 && inn.Rest() && s.Player.Gold==gold-2 && inn.RoomPrice==3,"İndirim");
+        s.Story.SetFlag("flour:bread");
+        var save=s.ToSaveData();
+        save=save with { Flags=save.Flags.Where(k=>!k.Key.StartsWith("social:") && k.Key!="world:day").ToDictionary() };
+        var old=GameSession.FromSaveData(JsonRoundTrip(save));
+        Assert(old.Day==1 && old.News.Known("news-bread-home","birch-yerli")?.Channel=="legacy","Eski haber");
+    }
+
+    private static void NewsLie()
+    {
+        var s=PrologueDoneSession();
+        s.Flags["cleared:0,0"]="1";
+        s.News.Battle(["highway-bandit","bandit-scout"]);
+        s.AdvanceHours(389);
+        var save=s.ToSaveData();
+        string key="social:known:news-road-bandits:reeds-yerli";
+        save=save with { Flags=new Dictionary<string,string>(save.Flags) { [key]=System.Text.Json.JsonSerializer.Serialize(new HeardNews(s.TotalHours,3,"carrier","gossip")) } };
+        s=GameSession.FromSaveData(JsonRoundTrip(save));
+        var topic=s.News.Topics("reeds-yerli").Single(t=>t.Item.Id=="news-road-bandits");
+        var dice=new FixedDiceRoller(20);
+        s.News.Respond(topic,"confirm",dice);
+        int trust=int.Parse(s.Flags["social:relation:reeds-yerli:trust"]);
+        Assert(s.News.CanCorrect(topic),"Yanlış doğrulama kaydı yok");
+        s.News.Respond(topic,"explain",dice);
+        Assert(!s.News.CanCorrect(topic) && s.News.Known(topic.Item.Id,"reeds-yerli")?.Version==0 &&
+            int.Parse(s.Flags["social:relation:reeds-yerli:trust"])==trust-10,"Yalan düzeltme");
+    }
+
     private static GameSession StorySession(PlayerCharacter? player = null)
     {
         player ??= Player("Kahraman");
@@ -1367,8 +3480,9 @@ internal static class Program
     private static GameSession TowerSession(bool compromise = true)
     {
         GameSession session = GateOpenSession(compromise);
-        Play(session, "corrupted-refugees", "remember", 20);
-        Play(session, "erased-patrol", "oath", 20);
+        NameRefugees(session);
+        Play(session, "erased-patrol", "word");
+        Play(session, "patrol-order", "march");
         Play(session, "memory-echo", "hold", 20);
         Play(session, "eye-bishop-confrontation", "persuade", 20);
         Play(session, "tower-gate-rest", "rest");

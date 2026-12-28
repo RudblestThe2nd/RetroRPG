@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "towns": [
+    {"settlementKey":"greenford","prosperity":50,"security":50,"population":50,"morale":50},
+    {"settlementKey":"citadel","prosperity":58,"security":68,"population":64,"morale":47},
+    {"settlementKey":"windmill","prosperity":55,"security":52,"population":54,"morale":54},
+    {"settlementKey":"amber","prosperity":60,"security":55,"population":60,"morale":54},
+    {"settlementKey":"port","prosperity":66,"security":54,"population":68,"morale":48},
+    {"settlementKey":"roots","prosperity":46,"security":46,"population":52,"morale":52},
+    {"settlementKey":"birch","prosperity":52,"security":54,"population":48,"morale":60},
+    {"settlementKey":"reeds","prosperity":42,"security":46,"population":45,"morale":50},
+    {"settlementKey":"salt","prosperity":50,"security":45,"population":36,"morale":53},
+    {"settlementKey":"slate","prosperity":48,"security":42,"population":57,"morale":45},
+    {"settlementKey":"lantern","prosperity":47,"security":45,"population":50,"morale":42},
+    {"settlementKey":"ash","prosperity":40,"security":37,"population":41,"morale":52},
+    {"settlementKey":"glacier","prosperity":41,"security":52,"population":35,"morale":56},
+    {"settlementKey":"frost","prosperity":38,"security":44,"population":30,"morale":50},
+    {"settlementKey":"weir","prosperity":43,"security":45,"population":46,"morale":44},
+    {"settlementKey":"coral","prosperity":57,"security":50,"population":60,"morale":55},
+    {"settlementKey":"bay","prosperity":42,"security":46,"population":40,"morale":49},
+    {"settlementKey":"aqueduct","prosperity":48,"security":55,"population":38,"morale":50}
+  ],
+  "outcomes": [
+    {"questId":"living-unsalted-fish","outcomeId":"salted","changes":[
+      {"settlementKey":"reeds","prosperity":4,"security":0,"population":0,"morale":3}
+    ],"reason":"Tuz geldi, balık mezadı yeniden kuruldu."},
+    {"questId":"living-unsalted-fish","outcomeId":"smoked","changes":[
+      {"settlementKey":"reeds","prosperity":5,"security":0,"population":0,"morale":4}
+    ],"reason":"Köy balığını isleyerek saklıyor, kervan geciktiğinde de satacak malı var."},
+    {"questId":"living-unsalted-fish","outcomeId":"half-salted","changes":[
+      {"settlementKey":"reeds","prosperity":2,"security":0,"population":0,"morale":1}
+    ],"reason":"Bir çuval tuz üç günlük balığı kurtardı. Kervan hâlâ yolda."},
+    {"questId":"living-unsalted-fish","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-unsalted-fish","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-vapor-ledger","outcomeId":"pear-share","changes":[],"reason":"İki defterin hesabı kapandı. Sonuç iki kişinin arasında kaldı."},
+    {"questId":"living-vapor-ledger","outcomeId":"paid-share","changes":[],"reason":"Bir yıllık su parası ödendi. Yerleşimlerin su düzeni değişmedi."},
+    {"questId":"living-vapor-ledger","outcomeId":"told","changes":[],"reason":"Hesap kapandı. Değişen, iki kişinin birbirine güveni."},
+    {"questId":"living-vapor-ledger","outcomeId":"still-vapor","changes":[],"reason":"Kervansaray hesabı kapattı. Halkın gündelik hayatına yansımadı."},
+    {"questId":"living-vapor-ledger","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-idle-wheel","outcomeId":"orhan-teaches","changes":[
+      {"settlementKey":"weir","prosperity":5,"security":0,"population":0,"morale":5}
+    ],"reason":"Bentte çark dönüyor, dört köy unu yakından alıyor."},
+    {"questId":"living-idle-wheel","outcomeId":"village-turns","changes":[
+      {"settlementKey":"weir","prosperity":5,"security":0,"population":0,"morale":4}
+    ],"reason":"Dört köy çarkı sırayla çeviriyor."},
+    {"questId":"living-idle-wheel","outcomeId":"flour-boat","changes":[
+      {"settlementKey":"weir","prosperity":2,"security":0,"population":0,"morale":0}
+    ],"reason":"Un kayıkla geliyor, çark hâlâ susuyor."},
+    {"questId":"living-idle-wheel","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-whose-iron","outcomeId":"old-blades","changes":[
+      {"settlementKey":"windmill","prosperity":4,"security":0,"population":0,"morale":3},
+      {"settlementKey":"citadel","prosperity":2,"security":0,"population":0,"morale":2}
+    ],"reason":"Kırık silahlar nal ve iğne oldu, iki yerin ocağı da çalışıyor."},
+    {"questId":"living-whose-iron","outcomeId":"quiet-fix","changes":[
+      {"settlementKey":"windmill","prosperity":3,"security":0,"population":0,"morale":2},
+      {"settlementKey":"citadel","prosperity":3,"security":0,"population":0,"morale":2}
+    ],"reason":"Demirin yarısı sivil ocaklara döndü."},
+    {"questId":"living-whose-iron","outcomeId":"read-aloud","changes":[
+      {"settlementKey":"windmill","prosperity":3,"security":0,"population":0,"morale":2},
+      {"settlementKey":"citadel","prosperity":3,"security":0,"population":0,"morale":1}
+    ],"reason":"Demir döndü. Kışladaki kırgınlık halkın sevincini azalttı."},
+    {"questId":"living-whose-iron","outcomeId":"lame-first","changes":[
+      {"settlementKey":"windmill","prosperity":1,"security":0,"population":0,"morale":1}
+    ],"reason":"Eldeki demir topal atlara yetti, öteki siparişler bekliyor."},
+    {"questId":"living-whose-iron","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-whose-iron","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-thin-bowls","outcomeId":"apprentices","changes":[
+      {"settlementKey":"amber","prosperity":4,"security":0,"population":0,"morale":4}
+    ],"reason":"Altı çırak kalay işini öğreniyor, bakırcılar dükkânlarını açık tutuyor."},
+    {"questId":"living-thin-bowls","outcomeId":"sound-mark","changes":[
+      {"settlementKey":"amber","prosperity":3,"security":0,"population":0,"morale":3}
+    ],"reason":"Sağlam kap sesinden tanınıyor, alan ne aldığını biliyor."},
+    {"questId":"living-thin-bowls","outcomeId":"banned","changes":[
+      {"settlementKey":"amber","prosperity":1,"security":0,"population":0,"morale":0}
+    ],"reason":"Ucuz kâse çarşıdan çıktı ama yolda satılmaya devam ediyor."},
+    {"questId":"living-thin-bowls","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-thin-bowls","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-bitter-root","outcomeId":"new-bed","changes":[
+      {"settlementKey":"roots","prosperity":3,"security":3,"population":0,"morale":4}
+    ],"reason":"Acı kök köprüden uzakta tuttu, hem ilaç hem köprü ayağı güvende."},
+    {"questId":"living-bitter-root","outcomeId":"own-bottles","changes":[
+      {"settlementKey":"roots","prosperity":0,"security":2,"population":0,"morale":3}
+    ],"reason":"Yedi hasta iyileşti, köprü ayağındaki köklere dokunulmadı."},
+    {"questId":"living-bitter-root","outcomeId":"small-bundle","changes":[
+      {"settlementKey":"roots","prosperity":0,"security":0,"population":0,"morale":2}
+    ],"reason":"Hastalara bir haftalık kök yetti."},
+    {"questId":"living-bitter-root","outcomeId":"cut-bridge","changes":[
+      {"settlementKey":"roots","prosperity":-3,"security":-3,"population":0,"morale":2}
+    ],"reason":"Hastalar iyileşti. Zayıflayan köprüden araba geçmiyor."},
+    {"questId":"living-bitter-root","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-bitter-root","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-lantern-oil","outcomeId":"light-rota","changes":[
+      {"settlementKey":"bay","prosperity":0,"security":4,"population":0,"morale":4}
+    ],"reason":"Fener ve evler yağı sırayla yakıyor, kimse karanlıkta yalnız kalmıyor."},
+    {"questId":"living-lantern-oil","outcomeId":"port-barrel","changes":[
+      {"settlementKey":"bay","prosperity":2,"security":4,"population":0,"morale":3}
+    ],"reason":"Limandan gelen yağ hem evlere hem fenere yetti."},
+    {"questId":"living-lantern-oil","outcomeId":"torch-line","changes":[
+      {"settlementKey":"bay","prosperity":0,"security":2,"population":0,"morale":0}
+    ],"reason":"Üç gemi kıyıyı gördü. Köy dört gece uykusuz kaldı."},
+    {"questId":"living-lantern-oil","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-lantern-oil","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-twelve-days-horse","outcomeId":"nail-on-door","changes":[],"reason":"Usta ile çırağın meselesi evde çözüldü."},
+    {"questId":"living-twelve-days-horse","outcomeId":"master-spoke","changes":[],"reason":"Usta ile çırak konuştu. Yerleşimin düzeni değişmedi."},
+    {"questId":"living-twelve-days-horse","outcomeId":"blamed-stone","changes":[],"reason":"Mesele konuşulmadan kapandı. Etkisi iki kişide kaldı."},
+    {"questId":"living-twelve-days-horse","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-fourth-petition","outcomeId":"together","changes":[],"reason":"Tek bir kayık izni verildi. İzin kuyruğu aynı kaldı."},
+    {"questId":"living-fourth-petition","outcomeId":"stamped","changes":[],"reason":"Tek bir kayık izni verildi. İzin kuyruğu aynı kaldı."},
+    {"questId":"living-fourth-petition","outcomeId":"true-refusal","changes":[],"reason":"Karar baba ile kızın arasında kaldı."},
+    {"questId":"living-fourth-petition","outcomeId":"night-boat","changes":[],"reason":"Bir kişi denizi gördü. Limanın düzeni değişmedi."},
+    {"questId":"living-fourth-petition","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-forty-year-sister","outcomeId":"nobody-elder","changes":[],"reason":"İkizlerin kırk yıllık tartışması kapandı. Etkisi bir hanede kaldı."},
+    {"questId":"living-forty-year-sister","outcomeId":"take-turns","changes":[],"reason":"İkizler büyüklüğü sırayla taşıyor. Etkisi bir hanede kaldı."},
+    {"questId":"living-forty-year-sister","outcomeId":"two-names","changes":[],"reason":"Fırın bacasında iki ad var. Fırının işi değişmedi."},
+    {"questId":"living-forty-year-sister","outcomeId":"picked-one","changes":[],"reason":"İkizler küstü. Etkisi bir hanede kaldı."},
+    {"questId":"living-forty-year-sister","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-rent-in-the-jar","outcomeId":"pell-gone","changes":[],"reason":"Hancının parası küpte kaldı. Hanın düzeni değişmedi."},
+    {"questId":"living-rent-in-the-jar","outcomeId":"sealed-jar","changes":[],"reason":"Kira parası sahibini bekliyor. Hanın düzeni değişmedi."},
+    {"questId":"living-rent-in-the-jar","outcomeId":"one-month","changes":[],"reason":"Hancı bir ayın parasını verdi. Köyün geçimi etkilenmedi."},
+    {"questId":"living-rent-in-the-jar","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-two-tollbooths","outcomeId":"one-box","changes":[
+      {"settlementKey":"roots","prosperity":4,"security":0,"population":0,"morale":4}
+    ],"reason":"Köprüde tek ücret alınıyor, iki halk kutuyu birlikte açıyor."},
+    {"questId":"living-two-tollbooths","outcomeId":"work-hour","changes":[
+      {"settlementKey":"roots","prosperity":3,"security":2,"population":0,"morale":4}
+    ],"reason":"Parası olmayan köprüde çalışıyor, bakım da ilerliyor."},
+    {"questId":"living-two-tollbooths","outcomeId":"day-night","changes":[
+      {"settlementKey":"roots","prosperity":2,"security":0,"population":0,"morale":1}
+    ],"reason":"İki gişe duruyor ama aynı anda ücret almıyor."},
+    {"questId":"living-two-tollbooths","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-two-tollbooths","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-two-maps","outcomeId":"well-line","changes":[
+      {"settlementKey":"salt","prosperity":5,"security":0,"population":0,"morale":3},
+      {"settlementKey":"port","prosperity":2,"security":0,"population":0,"morale":0},
+      {"settlementKey":"amber","prosperity":2,"security":0,"population":0,"morale":0}
+    ],"reason":"İki şehir kuyuyu sınır saydı, kervan bir kez ödüyor."},
+    {"questId":"living-two-maps","outcomeId":"stone-notice","changes":[
+      {"settlementKey":"salt","prosperity":5,"security":0,"population":0,"morale":2},
+      {"settlementKey":"port","prosperity":2,"security":0,"population":0,"morale":0},
+      {"settlementKey":"amber","prosperity":2,"security":0,"population":0,"morale":0}
+    ],"reason":"Sınır taşı yerine döndü, ikinci harç kalktı."},
+    {"questId":"living-two-maps","outcomeId":"half-toll","changes":[
+      {"settlementKey":"salt","prosperity":2,"security":0,"population":0,"morale":1}
+    ],"reason":"Harç yarıya indi. İki şehir hâlâ anlaşamıyor."},
+    {"questId":"living-two-maps","outcomeId":"salt-stamp","changes":[
+      {"settlementKey":"salt","prosperity":4,"security":0,"population":0,"morale":3}
+    ],"reason":"Kervansarayın damgası iki şehirde de geçiyor."},
+    {"questId":"living-two-maps","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-two-maps","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-two-payrolls","outcomeId":"paid-return","changes":[
+      {"settlementKey":"slate","prosperity":3,"security":0,"population":-2,"morale":5}
+    ],"reason":"Madenciler dönüş parasıyla gidiyor, ocakta el azaldı."},
+    {"questId":"living-two-payrolls","outcomeId":"home-raise","changes":[
+      {"settlementKey":"slate","prosperity":4,"security":0,"population":0,"morale":5}
+    ],"reason":"Ocakta ücret arttı, madenciler kaldı."},
+    {"questId":"living-two-payrolls","outcomeId":"open-vote","changes":[
+      {"settlementKey":"slate","prosperity":2,"security":0,"population":-5,"morale":0}
+    ],"reason":"Kırk madenciden on dördü gitti, yirmi altısı kaldı."},
+    {"questId":"living-two-payrolls","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-unclosed-pass","outcomeId":"nine-lamps","changes":[
+      {"settlementKey":"frost","prosperity":3,"security":6,"population":0,"morale":4},
+      {"settlementKey":"windmill","prosperity":3,"security":0,"population":0,"morale":2}
+    ],"reason":"Dokuz fener geçidi kışın da açık tutuyor, ilaç Yelhisar’a ulaşıyor."},
+    {"questId":"living-unclosed-pass","outcomeId":"bell-hour","changes":[
+      {"settlementKey":"frost","prosperity":2,"security":5,"population":0,"morale":3},
+      {"settlementKey":"windmill","prosperity":2,"security":0,"population":0,"morale":1}
+    ],"reason":"Geçit çan saatleriyle işliyor, giden ile dönenin sayısı eşit."},
+    {"questId":"living-unclosed-pass","outcomeId":"open-all-winter","changes":[
+      {"settlementKey":"frost","prosperity":3,"security":-4,"population":0,"morale":-2},
+      {"settlementKey":"windmill","prosperity":3,"security":0,"population":0,"morale":1}
+    ],"reason":"Yol açık ama işaret taşları karda görünmüyor. Bekçi her akşam iki kez sayıyor."},
+    {"questId":"living-unclosed-pass","outcomeId":"winter-depot","changes":[
+      {"settlementKey":"windmill","prosperity":1,"security":0,"population":0,"morale":3},
+      {"settlementKey":"frost","prosperity":-2,"security":3,"population":0,"morale":0}
+    ],"reason":"Geçit kışın kapalı, ilaç Yelhisar’da depolandı."},
+    {"questId":"living-unclosed-pass","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-unclosed-pass","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-nine-ells","outcomeId":"pocket-official","changes":[
+      {"settlementKey":"citadel","prosperity":0,"security":0,"population":0,"morale":3}
+    ],"reason":"Dönüş cebi kaputun resmî parçası oldu."},
+    {"questId":"living-nine-ells","outcomeId":"cloth-paid","changes":[],"reason":"Kumaşın parası ödendi, kışlanın düzeni aynı kaldı."},
+    {"questId":"living-nine-ells","outcomeId":"moths-blamed","changes":[],"reason":"Eksik kumaş güvelere yazıldı. Kimse ceza almadı."},
+    {"questId":"living-nine-ells","outcomeId":"halide-named","changes":[
+      {"settlementKey":"citadel","prosperity":0,"security":0,"population":0,"morale":-4}
+    ],"reason":"Kaputların astarı söküldü, askerlerin cebi gitti."},
+    {"questId":"living-nine-ells","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-left-shoe-crate","outcomeId":"shoes-paired","changes":[
+      {"settlementKey":"port","prosperity":0,"security":0,"population":0,"morale":2},
+      {"settlementKey":"reeds","prosperity":0,"security":0,"population":0,"morale":2}
+    ],"reason":"Kırk çift çocuk ayakkabısı kıştan önce dağıtıldı."},
+    {"questId":"living-left-shoe-crate","outcomeId":"tariff-changed","changes":[
+      {"settlementKey":"port","prosperity":1,"security":0,"population":0,"morale":4}
+    ],"reason":"Çocuk ayakkabısı limandan harçsız geçiyor."},
+    {"questId":"living-left-shoe-crate","outcomeId":"corvane-held","changes":[
+      {"settlementKey":"port","prosperity":0,"security":0,"population":0,"morale":-2}
+    ],"reason":"Ayakkabılar depoda kaldı, çocuklar kışı bekliyor."},
+    {"questId":"living-left-shoe-crate","outcomeId":"looked-away","changes":[],"reason":"Sandık ortadan kayboldu. Limanda bir şey değişmedi."},
+    {"questId":"living-left-shoe-crate","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-false-lamp-slips","outcomeId":"name-wall","changes":[
+      {"settlementKey":"lantern","prosperity":2,"security":3,"population":0,"morale":6}
+    ],"reason":"Işık artık fişle değil, duvardaki adla veriliyor."},
+    {"questId":"living-false-lamp-slips","outcomeId":"seller-caught","changes":[
+      {"settlementKey":"lantern","prosperity":3,"security":4,"population":0,"morale":4}
+    ],"reason":"Sahte fiş satışı bitti, alınan para geri verildi."},
+    {"questId":"living-false-lamp-slips","outcomeId":"slips-honoured","changes":[
+      {"settlementKey":"lantern","prosperity":1,"security":2,"population":0,"morale":5}
+    ],"reason":"Bir hafta herkes ışık aldı, fişe gerek kalmadı."},
+    {"questId":"living-false-lamp-slips","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-false-lamp-slips","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-cut-nets","outcomeId":"marked-lane","changes":[
+      {"settlementKey":"reeds","prosperity":4,"security":3,"population":0,"morale":4},
+      {"settlementKey":"weir","prosperity":0,"security":3,"population":0,"morale":2}
+    ],"reason":"Dar geçidin ortası işaretlendi, ağlar da gece geçen hastalar da güvende."},
+    {"questId":"living-cut-nets","outcomeId":"night-season","changes":[
+      {"settlementKey":"reeds","prosperity":2,"security":3,"population":0,"morale":3},
+      {"settlementKey":"weir","prosperity":0,"security":3,"population":0,"morale":2}
+    ],"reason":"Geceleri altı saat ağ kaldırılıyor, geçit açık."},
+    {"questId":"living-cut-nets","outcomeId":"nets-paid","changes":[
+      {"settlementKey":"reeds","prosperity":2,"security":0,"population":0,"morale":1}
+    ],"reason":"Yedi ağ yenilendi. Gece geçişi için düzen kurulmadı."},
+    {"questId":"living-cut-nets","outcomeId":"wren-named","changes":[
+      {"settlementKey":"reeds","prosperity":2,"security":1,"population":0,"morale":1},
+      {"settlementKey":"weir","prosperity":0,"security":-4,"population":0,"morale":-5}
+    ],"reason":"Kesikler durdu. Bent köylerinin gece hasta taşıyan kayığı bağlandı."},
+    {"questId":"living-cut-nets","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-cut-nets","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-ninth-handful","outcomeId":"tobin-came","changes":[
+      {"settlementKey":"birch","prosperity":0,"security":0,"population":0,"morale":5}
+    ],"reason":"Dokuzuncu avucu köyden ayrılan bir çocuk taşıdı."},
+    {"questId":"living-ninth-handful","outcomeId":"guest-hand","changes":[
+      {"settlementKey":"birch","prosperity":0,"security":0,"population":0,"morale":4}
+    ],"reason":"Dokuzuncu avucu bir yolcu taşıdı, köy bunu saydı."},
+    {"questId":"living-ninth-handful","outcomeId":"other-barn","changes":[
+      {"settlementKey":"birch","prosperity":0,"security":0,"population":0,"morale":4}
+    ],"reason":"Komşu ambardan bir çocuk dokuzuncu avucu taşıdı."},
+    {"questId":"living-ninth-handful","outcomeId":"empty-place","changes":[
+      {"settlementKey":"birch","prosperity":0,"security":0,"population":0,"morale":1}
+    ],"reason":"Ambar sekiz avuçla açıldı, dokuzuncunun yeri belli edildi."},
+    {"questId":"living-ninth-handful","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-empty-chair","outcomeId":"rope-raised","changes":[
+      {"settlementKey":"coral","prosperity":0,"security":0,"population":0,"morale":3}
+    ],"reason":"Suda bekleyen ip toplandı, köyün yası hafifledi."},
+    {"questId":"living-empty-chair","outcomeId":"chair-shared","changes":[
+      {"settlementKey":"coral","prosperity":0,"security":0,"population":0,"morale":5}
+    ],"reason":"Boş iskemle artık aç gelenin yeri."},
+    {"questId":"living-empty-chair","outcomeId":"stone-kept","changes":[
+      {"settlementKey":"coral","prosperity":0,"security":0,"population":0,"morale":3}
+    ],"reason":"Dönmeyen dalgıcın hatırası iskemlede duruyor."},
+    {"questId":"living-empty-chair","outcomeId":"one-more-year","changes":[],"reason":"İskemle bir yıl daha boş kalacak. Âdet sürüyor."},
+    {"questId":"living-empty-chair","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-low-door","outcomeId":"dug-floor","changes":[],"reason":"Bir evin tabanı indirildi. Etkisi o hanede kaldı."},
+    {"questId":"living-low-door","outcomeId":"two-lintels","changes":[],"reason":"Bir evin iki sövesi oldu. Etkisi o hanede kaldı."},
+    {"questId":"living-low-door","outcomeId":"answered-knock","changes":[],"reason":"Bir hanede kapı yükseltildi. Etkisi o hanede kaldı."},
+    {"questId":"living-low-door","outcomeId":"stays-low","changes":[],"reason":"Kapı olduğu gibi kaldı."},
+    {"questId":"living-low-door","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-who-takes-the-chair","outcomeId":"two-chairs","changes":[
+      {"settlementKey":"glacier","prosperity":0,"security":2,"population":0,"morale":4}
+    ],"reason":"Manastırda hastanın da hekimin de oturacak yeri var."},
+    {"questId":"living-who-takes-the-chair","outcomeId":"patient-sits","changes":[
+      {"settlementKey":"glacier","prosperity":0,"security":2,"population":0,"morale":4}
+    ],"reason":"Hastalar artık oturarak bakılıyor."},
+    {"questId":"living-who-takes-the-chair","outcomeId":"who-hurts","changes":[
+      {"settlementKey":"glacier","prosperity":0,"security":3,"population":0,"morale":4}
+    ],"reason":"Sıra canı en çok yananın."},
+    {"questId":"living-who-takes-the-chair","outcomeId":"ayda-sat","changes":[],"reason":"Bir kişi ilk kez dinlendi. Şifa evinin kuralı değişmedi."},
+    {"questId":"living-who-takes-the-chair","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-follow-the-shells","outcomeId":"kept-trail","changes":[
+      {"settlementKey":"salt","prosperity":0,"security":1,"population":0,"morale":0}
+    ],"reason":"Çölde kabuk izini bilen yolcu susuz kalmıyor."},
+    {"questId":"living-follow-the-shells","outcomeId":"mapped-spring","changes":[
+      {"settlementKey":"salt","prosperity":5,"security":4,"population":0,"morale":3}
+    ],"reason":"Kervan yolunda haritaya işlenmiş yeni bir su var."},
+    {"questId":"living-follow-the-shells","outcomeId":"recorded-spring","changes":[
+      {"settlementKey":"aqueduct","prosperity":2,"security":2,"population":0,"morale":3}
+    ],"reason":"Yeni su kemerin defterine geçti."},
+    {"questId":"living-follow-the-shells","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-stair-into-the-ceiling","outcomeId":"met-halfway","changes":[
+      {"settlementKey":"slate","prosperity":0,"security":4,"population":0,"morale":4}
+    ],"reason":"Madenin yukarı açılan ikinci bir çıkışı var."},
+    {"questId":"living-stair-into-the-ceiling","outcomeId":"stair-opened","changes":[
+      {"settlementKey":"slate","prosperity":1,"security":5,"population":0,"morale":3}
+    ],"reason":"Merdiven açıldı, madenciler yeni çıkışı kullanıyor."},
+    {"questId":"living-stair-into-the-ceiling","outcomeId":"black-moves","changes":[],"reason":"Taşa dokunulmadı. Madenin çıkışları aynı."},
+    {"questId":"living-stair-into-the-ceiling","outcomeId":"sign-hung","changes":[
+      {"settlementKey":"slate","prosperity":0,"security":1,"population":0,"morale":0}
+    ],"reason":"Kapalı merdivenin girişine uyarı asıldı."},
+    {"questId":"living-stair-into-the-ceiling","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-wandering-buoy","outcomeId":"monthly-chart","changes":[
+      {"settlementKey":"bay","prosperity":2,"security":5,"population":0,"morale":3},
+      {"settlementKey":"port","prosperity":2,"security":3,"population":0,"morale":1}
+    ],"reason":"Harita her ay yenileniyor, gemiler kumluğun yerini biliyor."},
+    {"questId":"living-wandering-buoy","outcomeId":"bell-buoy","changes":[
+      {"settlementKey":"bay","prosperity":1,"security":5,"population":0,"morale":4},
+      {"settlementKey":"port","prosperity":1,"security":2,"population":0,"morale":0}
+    ],"reason":"Çanlı şamandıra gece de duyuluyor."},
+    {"questId":"living-wandering-buoy","outcomeId":"fixed-buoy","changes":[
+      {"settlementKey":"bay","prosperity":0,"security":-3,"population":0,"morale":-3}
+    ],"reason":"Şamandıra haritaya uydu, kumluk uymadı. Koyda geçiş hâlâ tehlikeli."},
+    {"questId":"living-wandering-buoy","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-wandering-buoy","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-under-the-patch","outcomeId":"new-beam","changes":[
+      {"settlementKey":"birch","prosperity":4,"security":6,"population":0,"morale":4},
+      {"settlementKey":"greenford","prosperity":2,"security":0,"population":0,"morale":1}
+    ],"reason":"Köprünün kirişi yenilendi, hasat iki yakaya geçiyor."},
+    {"questId":"living-under-the-patch","outcomeId":"paid-beam","changes":[
+      {"settlementKey":"birch","prosperity":4,"security":6,"population":0,"morale":3},
+      {"settlementKey":"greenford","prosperity":2,"security":0,"population":0,"morale":1}
+    ],"reason":"Yeni kiriş takıldı, hasat iki yakaya geçiyor."},
+    {"questId":"living-under-the-patch","outcomeId":"ferry-line","changes":[
+      {"settlementKey":"birch","prosperity":2,"security":3,"population":0,"morale":3},
+      {"settlementKey":"greenford","prosperity":1,"security":0,"population":0,"morale":0}
+    ],"reason":"Yük kayıkla, insanlar köprüden geçiyor."},
+    {"questId":"living-under-the-patch","outcomeId":"three-day-load","changes":[
+      {"settlementKey":"birch","prosperity":1,"security":-3,"population":0,"morale":0},
+      {"settlementKey":"greenford","prosperity":2,"security":0,"population":0,"morale":1}
+    ],"reason":"Hasat üç günde geçti, köprüdeki çatlak uzadı."},
+    {"questId":"living-under-the-patch","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-upper-road-families","outcomeId":"fallow-settled","changes":[
+      {"settlementKey":"greenford","prosperity":3,"security":0,"population":8,"morale":5}
+    ],"reason":"Altı aile boş tarlaya yerleşti."},
+    {"questId":"living-upper-road-families","outcomeId":"oven-row","changes":[
+      {"settlementKey":"greenford","prosperity":4,"security":0,"population":6,"morale":3}
+    ],"reason":"Aileler fırının çevresine ev kurdu, fırında ikinci göz yanıyor."},
+    {"questId":"living-upper-road-families","outcomeId":"wagons-ready","changes":[
+      {"settlementKey":"greenford","prosperity":0,"security":0,"population":2,"morale":2}
+    ],"reason":"Beş araba yola çıktı, altısı avluda kaldı."},
+    {"questId":"living-upper-road-families","outcomeId":"on-the-list","changes":[
+      {"settlementKey":"greenford","prosperity":0,"security":0,"population":0,"morale":-3}
+    ],"reason":"Aileler listeye yazıldı, arabaları hâlâ avluda."},
+    {"questId":"living-upper-road-families","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-tomas-slate","outcomeId":"keep-talking","changes":[],"reason":"İki kişi yeniden anlaşıyor. Etkisi aralarında kaldı."},
+    {"questId":"living-tomas-slate","outcomeId":"sentence-finished","changes":[],"reason":"Yazı tahtası sahibine döndü. Etkisi iki kişide kaldı."},
+    {"questId":"living-tomas-slate","outcomeId":"hand-signs","changes":[
+      {"settlementKey":"weir","prosperity":0,"security":0,"population":0,"morale":3}
+    ],"reason":"Bentlerde sekiz kişi elle konuşmayı öğrendi."},
+    {"questId":"living-tomas-slate","outcomeId":"quiet-night","changes":[],"reason":"Üç kişi bir akşamı birlikte geçirdi."},
+    {"questId":"living-tomas-slate","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-dark-branch","outcomeId":"copper-road","changes":[
+      {"settlementKey":"amber","prosperity":4,"security":5,"population":0,"morale":4},
+      {"settlementKey":"salt","prosperity":3,"security":4,"population":0,"morale":2}
+    ],"reason":"Bakır aynalar eski kervan kolunu ay ışığıyla aydınlatıyor."},
+    {"questId":"living-dark-branch","outcomeId":"lamp-turns","changes":[
+      {"settlementKey":"amber","prosperity":3,"security":4,"population":0,"morale":4},
+      {"settlementKey":"salt","prosperity":2,"security":3,"population":0,"morale":2}
+    ],"reason":"Üç köy eski kolda sırayla kandil yakıyor."},
+    {"questId":"living-dark-branch","outcomeId":"oil-share","changes":[
+      {"settlementKey":"amber","prosperity":3,"security":4,"population":0,"morale":4},
+      {"settlementKey":"salt","prosperity":2,"security":3,"population":0,"morale":2}
+    ],"reason":"Limandan gelen yağ eski kolu aydınlatıyor."},
+    {"questId":"living-dark-branch","outcomeId":"paid-guides","changes":[
+      {"settlementKey":"amber","prosperity":2,"security":3,"population":0,"morale":2},
+      {"settlementKey":"salt","prosperity":1,"security":2,"population":0,"morale":1}
+    ],"reason":"Altı çocuk kılavuz eski kolun yolunu ezbere biliyor."},
+    {"questId":"living-dark-branch","outcomeId":"moon-calendar","changes":[
+      {"settlementKey":"amber","prosperity":1,"security":1,"population":0,"morale":1}
+    ],"reason":"Eski kol ayın dört karanlık gecesi dışında kullanılıyor."},
+    {"questId":"living-dark-branch","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-floor-behind-mirrors","outcomeId":"mirror-classroom","changes":[
+      {"settlementKey":"lantern","prosperity":3,"security":0,"population":0,"morale":10}
+    ],"reason":"Kapalı kat on sekiz sıralık derslik oldu."},
+    {"questId":"living-floor-behind-mirrors","outcomeId":"mirrors-shared","changes":[
+      {"settlementKey":"lantern","prosperity":5,"security":0,"population":0,"morale":7}
+    ],"reason":"Makinenin aynaları otuz iki eve dağıtıldı."},
+    {"questId":"living-floor-behind-mirrors","outcomeId":"beam-sold","changes":[
+      {"settlementKey":"lantern","prosperity":0,"security":-5,"population":0,"morale":-8},
+      {"settlementKey":"citadel","prosperity":0,"security":5,"population":0,"morale":0}
+    ],"reason":"Makine kışlaya satıldı. Madende geniş bir yarık kaldı."},
+    {"questId":"living-floor-behind-mirrors","outcomeId":"floor-sealed","changes":[
+      {"settlementKey":"lantern","prosperity":0,"security":3,"population":0,"morale":0}
+    ],"reason":"Kuyudaki yarık kapatıldı."},
+    {"questId":"living-floor-behind-mirrors","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-six-hours-of-tide","outcomeId":"names-read","changes":[
+      {"settlementKey":"port","prosperity":0,"security":0,"population":0,"morale":9},
+      {"settlementKey":"coral","prosperity":0,"security":0,"population":0,"morale":4}
+    ],"reason":"On dokuz kayıp yolcunun adı limandaki taşta."},
+    {"questId":"living-six-hours-of-tide","outcomeId":"doors-visited","changes":[
+      {"settlementKey":"port","prosperity":0,"security":0,"population":0,"morale":9}
+    ],"reason":"On dokuz aile yakınlarına ne olduğunu öğrendi, her yıl limanda buluşuyor."},
+    {"questId":"living-six-hours-of-tide","outcomeId":"ledger-sold","changes":[
+      {"settlementKey":"port","prosperity":0,"security":0,"population":0,"morale":-6}
+    ],"reason":"Defter armatörün kasasında, aileler cevap alamadı."},
+    {"questId":"living-six-hours-of-tide","outcomeId":"nothing-said","changes":[],"reason":"Aileler eski belirsizlikle yaşamaya devam ediyor."},
+    {"questId":"living-six-hours-of-tide","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-man-in-the-ledger","outcomeId":"joss-stays","changes":[
+      {"settlementKey":"frost","prosperity":2,"security":8,"population":0,"morale":5},
+      {"settlementKey":"windmill","prosperity":2,"security":2,"population":0,"morale":0}
+    ],"reason":"Sığınağın bekçisi var, sobası her gece yanıyor."},
+    {"questId":"living-man-in-the-ledger","outcomeId":"aldric-returns","changes":[],"reason":"Adam kendi adıyla gitti. Sığınak eskisi gibi bekçisiz."},
+    {"questId":"living-man-in-the-ledger","outcomeId":"ledger-confessed","changes":[
+      {"settlementKey":"frost","prosperity":2,"security":7,"population":0,"morale":4},
+      {"settlementKey":"windmill","prosperity":2,"security":2,"population":0,"morale":0}
+    ],"reason":"Defter düzeldi, sığınağın odun payı ve bekçisi yerinde."},
+    {"questId":"living-man-in-the-ledger","outcomeId":"handed-over","changes":[],"reason":"Adam loncaya verildi. Sığınak eskisi gibi bekçisiz."},
+    {"questId":"living-man-in-the-ledger","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-muddy-feet","outcomeId":"dike-held","changes":[
+      {"settlementKey":"roots","prosperity":4,"security":12,"population":0,"morale":10},
+      {"settlementKey":"weir","prosperity":0,"security":0,"population":0,"morale":3}
+    ],"reason":"Set tuttu, kırk ev ve tarlalar kuru kaldı."},
+    {"questId":"living-muddy-feet","outcomeId":"houses-moved","changes":[
+      {"settlementKey":"roots","prosperity":-8,"security":0,"population":0,"morale":-4}
+    ],"reason":"Kırk ev su altında. Aileler köprünün öbür ucuna yerleşti."},
+    {"questId":"living-muddy-feet","outcomeId":"bed-saved","changes":[
+      {"settlementKey":"roots","prosperity":-10,"security":-5,"population":0,"morale":-12}
+    ],"reason":"İlaç kurtuldu, kırk ev sulara gitti."},
+    {"questId":"living-muddy-feet","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-four-course-war","outcomeId":"merrin-exposed","changes":[
+      {"settlementKey":"citadel","prosperity":5,"security":3,"population":0,"morale":5},
+      {"settlementKey":"windmill","prosperity":3,"security":0,"population":0,"morale":3}
+    ],"reason":"Merrin’in stokladığı demir açık satışa çıktı."},
+    {"questId":"living-four-course-war","outcomeId":"convoy-swapped","changes":[
+      {"settlementKey":"windmill","prosperity":5,"security":3,"population":0,"morale":7},
+      {"settlementKey":"citadel","prosperity":3,"security":0,"population":0,"morale":2}
+    ],"reason":"Kırk sandık kılıç sabana dönüyor, demir açık satışta."},
+    {"questId":"living-four-course-war","outcomeId":"quiet-deal","changes":[
+      {"settlementKey":"citadel","prosperity":-3,"security":0,"population":0,"morale":-4},
+      {"settlementKey":"windmill","prosperity":-2,"security":-2,"population":0,"morale":-6}
+    ],"reason":"Demir satışı tek tüccarın elinde kaldı."},
+    {"questId":"living-four-course-war","outcomeId":"half-convoy","changes":[
+      {"settlementKey":"windmill","prosperity":0,"security":0,"population":0,"morale":2}
+    ],"reason":"Silah yükünün yarısı durduruldu."},
+    {"questId":"living-four-course-war","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-twelfth-chair","outcomeId":"chair-given","changes":[
+      {"settlementKey":"windmill","prosperity":4,"security":2,"population":0,"morale":8}
+    ],"reason":"Kharzug çobanlarının mecliste sandalyesi, ovada kışlık otlağı var."},
+    {"questId":"living-twelfth-chair","outcomeId":"page-returned","changes":[
+      {"settlementKey":"windmill","prosperity":4,"security":1,"population":0,"morale":5},
+      {"settlementKey":"citadel","prosperity":0,"security":0,"population":0,"morale":-2}
+    ],"reason":"Çobanlar kışlık otlakta. Kızılburç arşivindeki eksik söz herkesin dilinde."},
+    {"questId":"living-twelfth-chair","outcomeId":"grass-opened","changes":[
+      {"settlementKey":"windmill","prosperity":4,"security":1,"population":0,"morale":4}
+    ],"reason":"Kışlık otlak açıldı, ovaya et ve peynir geliyor."},
+    {"questId":"living-twelfth-chair","outcomeId":"envoys-sent-away","changes":[],"reason":"Elçiler döndü. Yelhisar’ın geçimi değişmedi, çobanların kırgınlığı itibarda tutulur."},
+    {"questId":"living-twelfth-chair","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-unpaid-guards","outcomeId":"guards-hired","changes":[
+      {"settlementKey":"windmill","prosperity":6,"security":10,"population":0,"morale":6},
+      {"settlementKey":"citadel","prosperity":3,"security":4,"population":0,"morale":0}
+    ],"reason":"Eski muhafızlar kervanlara eşlik ediyor, ova yolu açık."},
+    {"questId":"living-unpaid-guards","outcomeId":"wages-paid","changes":[
+      {"settlementKey":"windmill","prosperity":4,"security":8,"population":0,"morale":5},
+      {"settlementKey":"citadel","prosperity":0,"security":4,"population":0,"morale":7}
+    ],"reason":"Dokuz aylık ücretler ödendi, baskınlar bitti."},
+    {"questId":"living-unpaid-guards","outcomeId":"halvard-killed","changes":[
+      {"settlementKey":"windmill","prosperity":2,"security":6,"population":0,"morale":0},
+      {"settlementKey":"citadel","prosperity":1,"security":3,"population":0,"morale":-3}
+    ],"reason":"Baskınlar bitti. Ücretler ödenmedi, garnizon kırgın."},
+    {"questId":"living-unpaid-guards","outcomeId":"band-dissolved","changes":[
+      {"settlementKey":"windmill","prosperity":2,"security":5,"population":0,"morale":-1},
+      {"settlementKey":"citadel","prosperity":1,"security":3,"population":0,"morale":0}
+    ],"reason":"Ova sakin. Hanlarda iş arayan eski muhafızlar var."},
+    {"questId":"living-unpaid-guards","outcomeId":"long-way","changes":[
+      {"settlementKey":"windmill","prosperity":-2,"security":2,"population":0,"morale":0}
+    ],"reason":"Kervanlar güvenli ama beş gün daha uzun yoldan gidiyor."},
+    {"questId":"living-unpaid-guards","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-unpaid-guards","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-once-a-year-bloom","outcomeId":"yearly-harvest","changes":[
+      {"settlementKey":"port","prosperity":3,"security":8,"population":0,"morale":9},
+      {"settlementKey":"bay","prosperity":2,"security":0,"population":0,"morale":3}
+    ],"reason":"Hastalar iyileşti, öz her yıl güvenle toplanıyor."},
+    {"questId":"living-once-a-year-bloom","outcomeId":"fever-broken","changes":[
+      {"settlementKey":"port","prosperity":0,"security":6,"population":0,"morale":8}
+    ],"reason":"Kırk iki hasta iyileşti. Gelecek yıl için öz kalmadı."},
+    {"questId":"living-once-a-year-bloom","outcomeId":"isle-closed","changes":[
+      {"settlementKey":"port","prosperity":0,"security":-2,"population":0,"morale":-3},
+      {"settlementKey":"bay","prosperity":0,"security":2,"population":0,"morale":2}
+    ],"reason":"Ada kapatıldı. Ateş dokuz gece sürdü, üç kişi öldü."},
+    {"questId":"living-once-a-year-bloom","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-once-a-year-bloom","outcomeId":"expired","changes":[],"reason":"Süre doldu, sorun kendi yolunda kapandı. Sürenin dolması ceza sayılmaz."},
+    {"questId":"living-red-thread-letters","outcomeId":"letters-corrected","changes":[
+      {"settlementKey":"slate","prosperity":2,"security":0,"population":0,"morale":6}
+    ],"reason":"On bir aile gerçeği biliyor, aylığı madenden alıyor."},
+    {"questId":"living-red-thread-letters","outcomeId":"son-returned","changes":[
+      {"settlementKey":"slate","prosperity":0,"security":0,"population":0,"morale":2},
+      {"settlementKey":"ash","prosperity":0,"security":0,"population":0,"morale":3}
+    ],"reason":"Ölü yazılan bir madenci evine döndü, öteki aileler de umutlandı."},
+    {"questId":"living-red-thread-letters","outcomeId":"caldris-handed","changes":[
+      {"settlementKey":"slate","prosperity":-2,"security":0,"population":0,"morale":-4}
+    ],"reason":"Mektuplarla birlikte on bir evin aylığı da kesildi."},
+    {"questId":"living-red-thread-letters","outcomeId":"letters-continue","changes":[],"reason":"Mektuplar ve aylıklar eskisi gibi gidiyor."},
+    {"questId":"living-red-thread-letters","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."},
+    {"questId":"living-house-left-to-a-donkey","outcomeId":"house-opened","changes":[
+      {"settlementKey":"greenford","prosperity":0,"security":0,"population":3,"morale":8}
+    ],"reason":"Wendel’in evi yolda kalanlara açık."},
+    {"questId":"living-house-left-to-a-donkey","outcomeId":"barnaby-in-birch","changes":[
+      {"settlementKey":"greenford","prosperity":0,"security":0,"population":2,"morale":5},
+      {"settlementKey":"birch","prosperity":0,"security":0,"population":0,"morale":5}
+    ],"reason":"Aile evde kaldı, Barnaby her sabah iki köyü dolaşıyor."},
+    {"questId":"living-house-left-to-a-donkey","outcomeId":"sold-fairly","changes":[
+      {"settlementKey":"greenford","prosperity":4,"security":0,"population":0,"morale":3}
+    ],"reason":"Yeni yol geçti, ahırdaki ailenin çatısı yapıldı."},
+    {"questId":"living-house-left-to-a-donkey","outcomeId":"barnaby-decided","changes":[
+      {"settlementKey":"greenford","prosperity":0,"security":0,"population":0,"morale":2}
+    ],"reason":"Karar bekliyor, bu sürede kimse evden çıkarılmadı."},
+    {"questId":"living-house-left-to-a-donkey","outcomeId":"abandoned","changes":[],"reason":"Görev bırakıldı. Vazgeçmek yerleşimin değerlerini değiştirmez."}
+  ]
+}

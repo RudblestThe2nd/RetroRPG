@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "places": [
+    {
+      "biome": "Plains",
+      "name": "Yol kenarı",
+      "unlit": "Çitin yanında rüzgâr az. Uzaktan bir araba sesi geliyor.",
+      "lit": "Ateşin ışığı yola vuruyor. Geçen biri seni uzaktan görebilir.",
+      "quiet": [
+        "Gece sakin geçti. Sabah battaniyen çiyden ıslanmıştı.",
+        "Gece çite bir baykuş kondu, bir süre sana baktı, sonra uçup gitti."
+      ],
+      "wood": "Kırık çit tahtaları kuru.",
+      "fireDc": 0,
+      "cold": false,
+      "beasts": [
+        "wild-dog",
+        "charging-boar"
+      ],
+      "beastLine": "Otların arasında iki göz parladı. Bir hayvan yiyeceğinin kokusunu almış.",
+      "outlaw": "highway-bandit",
+      "outlawLine": "Yoldan gelen bir adam battaniyene bastı. “Güzel yer seçmişsin. Burada kalmak parayla.”",
+      "visitorArt": "civilian/male/civilian-traveler-male",
+      "visitor": "Yaya yolcu",
+      "visitorLine": "“Ateşini köprüden gördüm. Bugün yirmi mil yürüdüm, ayaklarım ağrıyor. Biraz oturabilir miyim?”",
+      "gift": "honey",
+      "proverb": "“Yol kenarında uyuyan, haberi herkesten önce alır.”",
+      "recipe": {
+        "name": "Değirmen Bulamacı",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yabani Bal",
+            "Şifalı Ot"
+          ]
+        ],
+        "healing": 9,
+        "effect": "share",
+        "text": "Un kokan koyu bir bulamaç. Yeşilgeçit’te tencere masanın ortasına konur, herkes oradan yer."
+      }
+    },
+    {
+      "biome": "Forest",
+      "name": "Orman içi",
+      "unlit": "Dallar gökyüzünü kapatmış. Yer yosunlu, ayak sesi duyulmuyor.",
+      "lit": "Kıvılcımlar yaprakların altında sönüyor. Işık birkaç ağaç öteye kadar gidiyor.",
+      "quiet": [
+        "Gece boyunca yalnız yaprakların sesini duydun. Kimse gelmedi.",
+        "Gece bir geyik ateşin yanına kadar geldi, külü kokladı ve gitti."
+      ],
+      "wood": "Yerde kuru dal bol.",
+      "fireDc": 0,
+      "cold": false,
+      "beasts": [
+        "wolf",
+        "dire-boar"
+      ],
+      "beastLine": "Ulumalar birden kesildi. Çok yakında, çalıların arasında bir şey nefes alıyor.",
+      "outlaw": "bandit-scout",
+      "outlawLine": "Ağacın arkasından bir yay göründü. “Kalkma. Keseni buraya at, sonra uyumaya devam et.”",
+      "visitorArt": "civilian/female/civilian-villager-elder-female",
+      "visitor": "Dal toplayan yaşlı kadın",
+      "visitorLine": "“Akhuş’a huş dalı götürüyorum. Karanlıkta bile elimle tanırım onu. Ateşinde biraz ellerimi ısıtabilir miyim?”",
+      "gift": "herb",
+      "proverb": "“Yola çıkanın kaşığı kapıda bekler. Dönünce alır.”",
+      "recipe": {
+        "name": "Kaşık Çorbası",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Şifalı Ot"
+          ]
+        ],
+        "healing": 9,
+        "effect": "calm",
+        "text": "Huş kabuğunda kaynatılan otlu çorba. Akhuş’ta yola çıkacak olana son akşam bu çorba verilir."
+      }
+    },
+    {
+      "biome": "Swamp",
+      "name": "Sazlık kıyısı",
+      "unlit": "Yer yumuşak, hava nemli. Sazların arasından kürek sesi geliyor.",
+      "lit": "Duman sise karışıyor. Kurbağalar ışığın çevresine toplandı.",
+      "quiet": [
+        "Sis sabaha kadar kalkmadı. Kimse de gelmedi.",
+        "Gece üç kısa, bir uzun kürek sesi duydun. Kayık yanaşmadan geçti."
+      ],
+      "wood": "Dallar nemli, zor tutuşuyor.",
+      "fireDc": 11,
+      "cold": false,
+      "beasts": [
+        "giant-toad",
+        "marsh-serpent"
+      ],
+      "beastLine": "Su sessizce yükseldi. Ortasında iki göz var, sana bakıyor.",
+      "outlaw": "mire-goblin",
+      "outlawLine": "Sazların arasından çamurlu bir adam çıktı ve keseni gösterdi. “Onu ver, seni rahat bırakalım.”",
+      "visitorArt": "profession/female/profession-fisher-female",
+      "visitor": "Sisten çıkan balıkçı",
+      "visitorLine": "“Kürekle seslendim, cevap gelmedi. Kayığımı bağladım. Sis kalkana kadar ateşinin yanında kalabilir miyim?”",
+      "gift": "herb",
+      "proverb": "“Siste yalan söyleme. Sesin sana geri döner.”",
+      "recipe": {
+        "name": "Saz Közlemesi",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yol Azığı",
+            "Azık"
+          ]
+        ],
+        "healing": 7,
+        "effect": "alert",
+        "text": "Yiyecek ıslak saza sarılıp köze gömülür. Sazlık’ta gece nöbeti tutanlar bunu yer."
+      }
+    },
+    {
+      "biome": "Desert",
+      "name": "Kanyon dibi",
+      "unlit": "Taşlarda hâlâ gündüzün sıcağı var. Birazdan soğuyacaklar.",
+      "lit": "Burada rüzgâr yok, ateş dümdüz yanıyor. Kaya duvarındaki gölgen senden üç kat büyük.",
+      "quiet": [
+        "Gece çok sakindi. Gökyüzü yıldızla doluydu.",
+        "Gece uzaktan bir kervan çanı duydun. Sabah baktın, hiç iz yoktu."
+      ],
+      "wood": "Kuru çalı az bulunuyor.",
+      "fireDc": 10,
+      "cold": false,
+      "beasts": [
+        "dune-jackal",
+        "giant-scorpion"
+      ],
+      "beastLine": "Kumun altında bir şey sana doğru geliyor. Yalnız arkasında bıraktığı çizgi görünüyor.",
+      "outlaw": "dune-bandit",
+      "outlawLine": "Kayanın üstünden bir ses geldi. “Suyun sende kalsın. Bana altınlarını ver.”",
+      "visitorArt": "profession/male/profession-merchant-male",
+      "visitor": "Geride kalmış kervancı",
+      "visitorLine": "“Devem yavaş, kervan beni geride bıraktı. Suyum var ama ateşim yok. Bu gece yanında kalabilir miyim?”",
+      "gift": "honey",
+      "proverb": "“Susuz gelene önce su verilir. Kim olduğu sonra sorulur.”",
+      "recipe": {
+        "name": "Tuz Yolu Lokması",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yol Azığı",
+            "Azık"
+          ]
+        ],
+        "healing": 7,
+        "effect": "share",
+        "text": "Yiyecek tuzlu külde pişirilip ortadan bölünür. Tuz Yolu’nda yarısını yanındakine vermek âdettir."
+      }
+    },
+    {
+      "biome": "Snow",
+      "name": "Kar altı",
+      "unlit": "Hava çok soğuk, nefesin donuyor. Ateş yakmadan uyursan üşürsün.",
+      "lit": "Ateşin çevresindeki kar eriyor. Buz duvarı ışığı mavi yansıtıyor.",
+      "quiet": [
+        "Kar bütün gece yağdı. Sabah hiç ayak izi kalmamıştı, seninkiler de silinmişti.",
+        "Gece biri konuşuyor sandın, kalkıp baktın. Yalnız rüzgârmış."
+      ],
+      "wood": "Dallar buz tutmuş.",
+      "fireDc": 13,
+      "cold": true,
+      "beasts": [
+        "frost-wolf",
+        "snow-stalker"
+      ],
+      "beastLine": "Karda yeni pençe izleri var. Bir hayvan çadırının çevresinde iki kez dolaşmış.",
+      "outlaw": "tundra-raider",
+      "outlawLine": "Karın içinden kürklü bir adam kalktı. “Battaniyen sende kalsın, üşüme. Ben altınlarını alayım.”",
+      "visitorArt": "civilian/male/civilian-pilgrim-male",
+      "visitor": "Manastıra yürüyen hacı",
+      "visitorLine": "“Manastıra bir mektup götürüyorum. Kime olduğunu söyleyemem, söz verdim. Ateşinde ellerimi ısıtabilir miyim?”",
+      "gift": "honey",
+      "proverb": "“Karda bağırma, çığ düşer. Söyleyeceğini yaz.”",
+      "recipe": {
+        "name": "Keşiş Lapası",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yabani Bal"
+          ]
+        ],
+        "healing": 10,
+        "effect": "calm",
+        "text": "Kaynayan lapanın üstüne en son bal konur. Buzul Manastırı’nda kimse tabağını bitirmeden konuşmaz."
+      }
+    },
+    {
+      "biome": "Mountain",
+      "name": "Geçit kıyısı",
+      "unlit": "Rüzgâr uçurumdan yukarı doğru esiyor. Ateş yakmadan uyursan üşürsün.",
+      "lit": "Ateş taşların arasında. Rüzgâr onu söndüremiyor.",
+      "quiet": [
+        "Rüzgâr bütün gece çadırı çekiştirdi ama kazıklar dayandı.",
+        "Gece bir taş yuvarlandı ve uzun süre düştü. Sonra yine sessizlik oldu."
+      ],
+      "wood": "Rüzgâr kıvılcımı söndürüyor.",
+      "fireDc": 12,
+      "cold": true,
+      "beasts": [
+        "cliff-goat",
+        "giant-eagle"
+      ],
+      "beastLine": "Yukarıdan taşlar döküldü. Arkalarından bir hayvan iniyor.",
+      "outlaw": "mountain-bandit",
+      "outlawLine": "Bir adam geçidin önünü kesti. “Aşağısı uzun yol. Altınların sana ağır gelir, biz taşıyalım.”",
+      "visitorArt": "civilian/male/civilian-villager-elder-male",
+      "visitor": "Yaşlı taşçı",
+      "visitorLine": "“Son sığınaktan çıkarken sobaya odun attım, arkamdan biri gelir diye. Demek gelecek olan senmişsin. Oturabilir miyim?”",
+      "gift": "herb",
+      "proverb": "“Arkandan gelene ateş bırak. Bir gün arkadan gelen sen olursun.”",
+      "recipe": {
+        "name": "Kor Ekmeği",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yol Azığı",
+            "Azık"
+          ]
+        ],
+        "healing": 7,
+        "effect": "alert",
+        "text": "Yiyecek közün altında sertleşene kadar pişer. Ayazçam’da nöbetçi kabuğunu, uyuyacak olan içini yer."
+      }
+    },
+    {
+      "biome": "Tropical",
+      "name": "Kıyı",
+      "unlit": "Dalgalar kayalara vurup çekiliyor. Yakında bir halat gıcırdıyor.",
+      "lit": "Tuzlu odun yeşil alevle yanıyor. Denizdekiler ateşini fener sanabilir.",
+      "quiet": [
+        "Gece deniz yükseldi, ateşine bir karış kala durdu.",
+        "Bütün gece dalga sesi dinledin. Güzel uyudun."
+      ],
+      "wood": "Kıyıya vurmuş kuru tahta var.",
+      "fireDc": 0,
+      "cold": false,
+      "beasts": [
+        "giant-centipede",
+        "constrictor-serpent"
+      ],
+      "beastLine": "Palmiyenin gölgesi kıpırdadı ama rüzgâr esmiyor. Orada bir şey var.",
+      "outlaw": "tribal-raider",
+      "outlawLine": "Kıyıya sessizce bir kayık yanaştı, içinden bir adam indi. “Burada kalacaksan bize para vereceksin.”",
+      "visitorArt": "civilian/female/civilian-dockworker-female",
+      "visitor": "Gece vardiyasından dönen hamal",
+      "visitorLine": "“Ateşini fener sandım, iki kez selam verdim. Cevap gelmeyince merak ettim. Vardiyam yeni bitti, biraz oturabilir miyim?”",
+      "gift": "honey",
+      "proverb": "“Eve dönmeden önce düğümünü çöz, borcunu öde.”",
+      "recipe": {
+        "name": "Rıhtım Ezmesi",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yabani Bal",
+            "Şifalı Ot"
+          ]
+        ],
+        "healing": 9,
+        "effect": "alert",
+        "text": "Yiyecek tuzlu suyla ezilir, üstüne ne varsa konur. Rıhtım hamalları bunu ayakta, işe ara vermeden yer."
+      }
+    },
+    {
+      "biome": "Volcanic",
+      "name": "Kül yatağı",
+      "unlit": "Taşlar sıcak. Yerin altından derin bir uğultu geliyor.",
+      "lit": "Burası zaten sıcak, ateşe pek gerek yok. Yine de başında oturmak güzel.",
+      "quiet": [
+        "Gece kar gibi kül yağdı. Sabah battaniyen griydi ama hiç üşümedin.",
+        "Gece yer bir kez sarsıldı, sonra durdu. Başka bir şey olmadı."
+      ],
+      "wood": "Sıcak taşlar çalıyı kendiliğinden tutuşturuyor.",
+      "fireDc": 0,
+      "cold": false,
+      "beasts": [
+        "ash-hound",
+        "cinder-bat"
+      ],
+      "beastLine": "Külün içinde yan yana iki kor gördün. Sonra göz kırptılar.",
+      "outlaw": "ash-raider",
+      "outlawLine": "Yüzünü külle boyamış bir adam geldi. “Burada her şey yanar. Altınların da yanmasın, bize ver.”",
+      "visitorArt": "profession/female/profession-carpenter-artisan-female",
+      "visitor": "Cam boncuk satan kadın",
+      "visitorLine": "“Yeni doğan bir bebeğe boncuk götürüyorum. Karanlıkta düşüp kırarım diye gece yürümüyorum. Yanında oturabilir miyim?”",
+      "gift": "herb",
+      "proverb": "“Komşunun ocağını söndüren, bir gün kendi evinde üşür.”",
+      "recipe": {
+        "name": "Kül Çöreği",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yabani Bal"
+          ]
+        ],
+        "healing": 10,
+        "effect": "calm",
+        "text": "Ballı hamur sıcak taşın üstünde pişirilir. Kül Yaylası’nda gece korkan çocuklara verilir."
+      }
+    },
+    {
+      "biome": "Underground",
+      "name": "Maden kovuğu",
+      "unlit": "Tavandan su damlıyor. Işık olmadan bir adım ötesi görünmüyor.",
+      "lit": "Işık kristallerden yansıyor. Bir ateş yaktın ama sanki kırk ateş var.",
+      "quiet": [
+        "Uyuyana kadar su damlalarını saydın. Kaçta kaldığını hatırlamıyorsun.",
+        "Uzakta iki kez duvara vuruldu. Madenciler birbirine haber veriyormuş."
+      ],
+      "wood": "Eski destek tahtaları kuru ama az.",
+      "fireDc": 10,
+      "cold": false,
+      "beasts": [
+        "cave-rat",
+        "cave-spider"
+      ],
+      "beastLine": "Karanlıkta bir pençe taşı çizdi. Sonra arkasından onlarcası geldi.",
+      "outlaw": "tunnel-goblin",
+      "outlawLine": "Çantanın yanında küçük bir el gördün. “Burada ışık yakmak paralı. Birazcık altın ver, giderim.”",
+      "visitorArt": "profession/male/profession-miner-male",
+      "visitor": "Vardiyası bitmiş madenci",
+      "visitorLine": "“Vardiyam bitti, lambamın yağı da bitti. Karanlıkta kaldım, senin ışığını görünce geldim. Yanında oturabilir miyim?”",
+      "gift": "herb",
+      "proverb": "“Karanlıkta kalırsan duvara vur. Cevap gelirse yalnız değilsin.”",
+      "recipe": {
+        "name": "Lamba Başı Aşı",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yol Azığı",
+            "Azık"
+          ]
+        ],
+        "healing": 7,
+        "effect": "alert",
+        "text": "Yiyecek lambanın ısısında yavaş yavaş pişer. Madenciler yemeğe oturmadan önce tavanı dinler, çökme sesi var mı diye."
+      }
+    },
+    {
+      "biome": "Corrupted",
+      "name": "Mor sınır",
+      "unlit": "Taşların arasında mor bir ışık var ama ısıtmıyor. Unutmamak için kendi adını içinden söylüyorsun.",
+      "lit": "Alev mor yanıyor ama ısıtıyor. Duman yukarı çıkmıyor, kuleye doğru gidiyor.",
+      "quiet": [
+        "Uyuyup uyumadığından emin değilsin. Sabah ateş hâlâ yanıyordu.",
+        "Bütün gece kimse gelmedi. Yine de rahat edemedin."
+      ],
+      "wood": "Tahta burada zor tutuşuyor.",
+      "fireDc": 13,
+      "cold": false,
+      "beasts": [
+        "void-rat",
+        "twisted-hound"
+      ],
+      "beastLine": "Gölgen yerden kalktı. Ama sen hâlâ yatıyordun.",
+      "outlaw": "",
+      "outlawLine": "",
+      "visitorArt": "",
+      "visitor": "",
+      "visitorLine": "",
+      "gift": "herb",
+      "proverb": "",
+      "recipe": {
+        "name": "Son Somun",
+        "slots": [
+          [
+            "Yol Azığı",
+            "Azık"
+          ],
+          [
+            "Yabani Bal",
+            "Şifalı Ot"
+          ]
+        ],
+        "healing": 9,
+        "effect": "calm",
+        "text": "Basit bir somun. Nerenin yemeği olduğunu kimse bilmiyor ama kokusu evini hatırlatıyor."
+      }
+    }
+  ],
+  "memories": {
+    "origin-village": "Sabahları tarlaya sis inerdi. Annen seni göremez, çamurdaki ayak izlerine bakıp bulurdu.",
+    "origin-city": "Çatıdan çatıya atlardınız. En geniş aralığa kendi aranızda bir ad takmıştınız. O adı artık senden başka hatırlayan yok.",
+    "origin-frontier": "Karakolun çanı gece iki kez çalarsa yatağın altına girerdin, öyle öğretmişlerdi. Bir gece üç kez çaldı. Ne yapacağını bilemedin.",
+    "origin-coast": "Akşamları dönen tekneleri sayardın. Bir akşam hepsi döndü ama birinin içinde kimse yoktu.",
+    "origin-mountain": "Kar kapıyı kapatınca pencereden çıkardınız. İlk çıkan ötekilere el uzatırdı. Çoğu zaman ilk çıkan sendin.",
+    "origin-temple": "Tapınağın çanını bir kez izinsiz çaldın. Bütün mahalle dua etmeye geldi. Çalanın sen olduğunu kimseye söylemedin.",
+    "family-farmers": "Kötü geçen yıl babanın tabağı hep boştu. “Ben tarlada yedim,” derdi. Tarlada yiyecek olmadığını sonradan anladın.",
+    "family-artisans": "İlk yaptığın şey eğriydi. Ailen onu rafın en üstüne koydu. Seninle alay ettiklerini sandın. Meğer gurur duyuyorlarmış.",
+    "family-merchants": "Teraziyi sen tutardın. Bir kez parmağınla hafifçe bastın. Müşteri fark etmedi ama annen etti.",
+    "family-soldiers": "Kapının arkasında üç çift çizme dururdu. Bir sabah iki çift kaldı. Boş kalan yere kimse başka bir şey koymadı.",
+    "family-nobles": "Uzun yemek masasının ucunda otururdun, kimse seni duymazdı. Bir gece masanın altına girdin. Yokluğunu fark eden olmadı.",
+    "family-wanderers": "Her durakta yere bir taş gömerdin, dönünce bulmak için. Aynı yere hiç dönmediniz.",
+    "childhood-woods": "Bir tilkinin izini yarım gün takip ettin. Sonunda onun da seni takip ettiğini anladın.",
+    "childhood-streets": "Kışın üç arkadaş fırının arkasındaki sıcak duvara yaslanırdınız. En sıcak yer ortasıydı, orada sırayla otururdunuz.",
+    "childhood-books": "Son sayfası kopmuş bir kitabın vardı. Her gece ona başka bir son uydururdun. Birini hâlâ çok seviyorsun.",
+    "childhood-workshop": "Ustan uyurken onun yarım bıraktığı işi bitirdin. Sabah bir şey demedi. Öğlen sana kendi çekicini verdi.",
+    "childhood-barracks": "Tahta kılıçla ilk kez kazandığın gün, yendiğin çocuk seni omzuna alıp kışlada dolaştırdı.",
+    "childhood-caravan": "Bir kervancı sana altı dilde “su” demeyi öğretti. Yedincisi kendi köyünün diliydi ve onu unutmuştu. O gün ağladı.",
+    "education-self": "Kendi kendine öğrenirken bazı şeyleri yanlış öğrendin. O yanlışlardan biri bir gün hayatını kurtardı.",
+    "education-guild": "Çıraklar geceleri ustanın sesini taklit ederdi. Usta bir gece kapıda durup dinledi, güldü ve size doğrusunu gösterdi.",
+    "education-temple": "Eski bir ilahide kimsenin okuyamadığı bir kelime vardı. Sen okudun, sana inanmadılar. Doğru okuduğundan hâlâ eminsin.",
+    "education-military": "Talimde düşeni beklemek yasaktı. Bir gün düşen arkadaşını bekledin. Cezayı birlikte çektiniz.",
+    "education-academy": "Bir derste hocanın yanıldığını fark ettin ama söylemedin. O sayfa hâlâ aklında.",
+    "education-court": "Bir davette yanlış çatalı alan bir kız sana gülümsedi. O akşam yemeğinizi birlikte mutfakta yediniz.",
+    "profession-hunter": "Bir geyiğe nişan almıştın. Başını kaldırıp sana baktı ve kaçmadı. Ok atmadın. O akşam yalnız ekmek yedin.",
+    "profession-guard": "Bir gece nöbette kapıyı açık bıraktın, çünkü dışarıda biri ağlıyordu. Kim olduğunu hiç öğrenmedin.",
+    "profession-healer": "Kurtaramadığın bir hasta sana teşekkür etti. Kurtardıklarının çoğu etmemişti.",
+    "profession-trader": "Bir müşteri sana yanlışlıkla fazla para verdi. Geri vermek için üç gün peşinden gittin. Yol o paradan pahalıya geldi.",
+    "profession-scout": "Kafilenin en önündeydin. Arkana baktığında yolda kimse yoktu. Bir saat boyunca yapayalnızdın ve bunu sevdin.",
+    "profession-scribe": "Okuma yazma bilmeyen birinin veda mektubunu yazdın. Son satırı o söylemedi, sen ekledin. Bunu ona hiç anlatmadın.",
+    "turning-raid": "O sabah duman kokusunu ekmek kokusu sandın. Acıkmıştın. Sonra bağırışları duydun.",
+    "turning-exile": "Evinden gönderildiğin gün kimse dışarı çıkıp bakmadı. Yalnız bir perde kıpırdadı. Hangi evdi, hâlâ hatırlıyorsun.",
+    "turning-relic": "Kalıntıyı bulduğun gün cebinde taşıdın. Akşama kadar iki kez kendi kendine ısındı.",
+    "turning-debt": "Alacaklı kapıya geldiğinde sana bakmadı, evin duvarlarına baktı. Ev kaç para eder, onu hesaplıyordu.",
+    "turning-oath": "Yemin ederken sesin titredi. Karşındaki bunu fark etti ama etmemiş gibi yaptı. Onu bu yüzden hiç unutmadın.",
+    "turning-loss": "Son konuşmanızda önemli bir şey söylemediniz, yağmurdan söz ettiniz. Son konuşma olduğunu bilmiyordunuz.",
+    "goal-glory": "Çocukken meydandaki kahraman heykelinin yüzünü çamurla boyadın. Bekçi seni yakaladı ama kızmadı. “O da çocukken yaramazmış,” dedi.",
+    "goal-wealth": "İlk altınını üç gün yastığının altında sakladın. Dördüncü gün onunla bir arkadaşına ayakkabı aldın.",
+    "goal-knowledge": "Çocukken birine “Neden?” diye sordun, cevap vermedi. O cevabı hâlâ arıyorsun.",
+    "goal-revenge": "Onun yüzünü her gece hatırlıyorsun. Bu gece biraz bulanıktı. Unutmaktan mı korkuyorsun, unutamamaktan mı, bilmiyorsun.",
+    "goal-protect": "Bir gece korkan bir çocuk uykusunda elini tuttu. Kolun uyuştu ama uyanmasın diye sabaha kadar kıpırdamadın.",
+    "goal-freedom": "Bir gün sabahtan akşama kadar durmadan yürüdün. Kimse sana nereye gittiğini sormadı. En mutlu günlerinden biriydi.",
+    "village-child": "Harman yerinde uyuyakalmıştın. Uyandığında üstünde üç ayrı battaniye vardı. Geçen her komşu üstünü örtmüş.",
+    "city-orphan": "Uyumak için kendine bir çatı altı bulmuştun. Yağmurlu gecelerde orası sana saray gibi gelirdi.",
+    "noble-family": "Bir gün salonun saatini durdurdun. Bütün ev o gün her işe geç kaldı ve kimse nedenini anlamadı.",
+    "soldier-family": "Babanın miğferini başına takardın, gözlerini kapatırdı. Baban miğfere vurup çınlatırdı. İkiniz de gülerdiniz.",
+    "temple-student": "Akşamları mumları söndürmek senin işindi. Sonuncuyu hep biraz geç söndürürdün, çünkü karanlıkta yalnız kalmayı sevmezdin.",
+    "wandering-merchant": "Yolda sattığın bir düğmeyi yıllar sonra bir çocuğun paltosunda gördün. Bir şey söylemedin ama bütün gün mutluydun."
+  },
+  "nightmares": {
+    "turning-raid": "Rüyanda biri kapıya vuruyor ama kalkamıyorsun. Kapının altından duman giriyor. Uyandığını sanıyorsun, hâlâ rüyadasın.",
+    "turning-exile": "Rüyanda kendi sokağındasın. Evlerin hepsi boş. Kapını çalıyorsun. İçeriden kendi sesin, “Seni tanımıyorum,” diyor.",
+    "turning-relic": "Rüyanda kalıntı avucunda ısınıyor. Elini açıp bırakmak istiyorsun ama açamıyorsun.",
+    "turning-debt": "Rüyanda alacaklı önüne bir defter koyuyor. Adının yanı boş. Sana kalemi uzatıyor. “Ne kadar borcun olduğunu sen yaz,” diyor.",
+    "turning-oath": "Rüyanda yeminini tekrar ediyorsun. Her seferinde bir kelimesini unutuyorsun. Sonunda yalnız söz verdiğin kişinin adı kalıyor.",
+    "turning-loss": "Rüyanda onu görüyorsun, yağmurdan söz ediyor. Ona önemli bir şey söylemek istiyorsun ama sen de yalnız yağmurdan söz edebiliyorsun.",
+    "": "Rüyanda bir merdivenden iniyorsun. Aşağıda ışık var. İndikçe ışık senden uzaklaşıyor."
+  }
+}

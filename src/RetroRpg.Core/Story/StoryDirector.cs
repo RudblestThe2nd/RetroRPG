@@ -30,6 +30,7 @@ public static class StoryDirector
     {
         if (!UsesMainStory(session)) return null;
         return Matching(session, StoryTriggerKind.Pass, hex, null)
+               ?? Urgent(session)
                ?? (routeEnd ? Matching(session, StoryTriggerKind.Arrive, hex, null) : null)
                ?? Resumable(session, hex);
     }
@@ -38,15 +39,28 @@ public static class StoryDirector
     public static StoryEvent? EventOnSearch(GameSession session, HexCoordinate hex)
     {
         if (!UsesMainStory(session)) return null;
-        return Matching(session, StoryTriggerKind.Search, hex, null)
+        return Urgent(session)
+               ?? Matching(session, StoryTriggerKind.Search, hex, null)
                ?? Matching(session, StoryTriggerKind.Arrive, hex, null)
                ?? Resumable(session, hex);
     }
 
+    // Süresi dolan işin sonucu. Oyuncu uzakta olsa da ilk fırsatta gösterilir.
+    public static StoryEvent? Urgent(GameSession session) => !UsesMainStory(session) || session.Story.IsFinished ? null
+        : new[] { "ash-exile", "ash-rope", "post-avalanche", "pine-snatched", "lamp-burned", "bell-late", "flour-late", "kok-night", "house-fire" }.Select(StoryCatalog.Find).FirstOrDefault(x => x!.CanTrigger(session));
+
     public static StoryEvent? EventAtInn(GameSession session, string locationId) =>
         UsesMainStory(session) ? Matching(session, StoryTriggerKind.Inn, null, locationId) : null;
 
-    public static void Begin(GameSession session, StoryEvent storyEvent) => session.Story.ActiveNodeId = storyEvent.Id;
+    public static void Begin(GameSession session, StoryEvent storyEvent)
+    {
+        session.Story.ActiveNodeId = storyEvent.Id;
+        if (storyEvent is not CombatStoryEvent { EntersRested: true }) return;
+        session.Player.Heal(session.Player.MaxHealth);
+        session.Player.Injuries.Clear();
+        session.Player.RestorePowerPoints();
+        session.Companions.Restore();
+    }
 
     // Olay biter: tek-sefer bilgisi yazılır ve sıradaki zincir olayı seçilir.
     // Sıradaki olay kayda yazılır; böylece autosave'den devam edilince aynı noktadan sürer.
@@ -84,7 +98,7 @@ public static class StoryDirector
         if (!UsesMainStory(session)) return [];
         return session.Story.Quests.Values
             .Where(x => x.Status == QuestStatus.Active)
-            .SelectMany(x => x is WaystoneQuest || x is SideQuest
+            .SelectMany(x => x is WaystoneQuest || (x is SideQuest && x is not FlourCartQuest and not MineQuest and not BellQuest)
                 ? x.Objectives.Where(o => !x.IsObjectiveDone(o.Id))
                 : x.ActiveObjective is QuestObjective active ? [active] : [])
             .Where(x => x.Site is not null)

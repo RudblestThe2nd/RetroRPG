@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "npcId": "aqueduct-yerli",
+  "name": "Dorna Suyolu",
+  "race": "dwarf",
+  "settlement": "aqueduct",
+  "job": "Su yolu yürüyücüsü",
+  "goal": "Giren ve çıkan su defterini vicdanıyla birlikte denk kapatmak.",
+  "secret": "Kaçağın yerini biliyor. Yaşlı Grimvek’in armut ağacını suluyor. Eksik suyu iki yıldır deftere “buhar” diye yazıyor.",
+  "voice": "Verdiği sözü kendi tekrarlar ve tanığını adıyla gösterir. Hesap şaşınca adımlarını sayar.",
+  "knowledge": "Kanalları, iki defterin âdetini ve kaçağın gittiği yeri bilir. Su Divanı’nın büyük davasını dışarıdan izler. Kemerin gizli kollarının hepsini bildiğini söylemez.",
+  "sources": [
+    "SettlementCustom.cs aqueduct",
+    "RegionalDetails.cs 06-13",
+    "Halklar belgesi, Cüceler · Suyun duyulduğu yer",
+    "Adı, halkı, Grimvek ve armut ağacı öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "amber-yerli",
+      "name": "Sabine Marr",
+      "note": "Su saatini ona bildirir. Birbirlerinin eski borcunu her görüşmede düzeltirler."
+    },
+    {
+      "npcId": "salt-yerli",
+      "name": "Vashar Sekizyol",
+      "note": "Su payı için deveyi tanık yazdırmaya çalışan tuzcu. Bir kere kabul etti, pişman."
+    },
+    {
+      "npcId": "windmill-yerli",
+      "name": "Toran Bakırsap",
+      "note": "Katırı Çakıl’ın nalbantı. Parayı tanıksız almaya çalışır."
+    },
+    {
+      "npcId": null,
+      "name": "Grimvek",
+      "note": "Kemer dibinde tek ağacıyla yaşayan eski su işçisi."
+    }
+  ]
+}

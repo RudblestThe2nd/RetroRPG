@@ -1,0 +1,463 @@
+[
+  {
+    "settlementKey": "citadel",
+    "npcId": "citadel-yerli",
+    "observation": "Sıradaki asker kaputunun sağ dirseği incelmiş. İpliklerin arasına sur taşının gri tozu girmiş. Nöbetçi hep aynı mazgala yaslanıyor demek. Agnes ağzındaki iğneyle dirseği gösteriyor.",
+    "choices": [
+      {
+        "id": "patch-inside",
+        "label": "Yamayı içten dik",
+        "result": "Eski bir kaputun eteğinden parça kesip dirseğin altına koyuyorsun. Agnes ilmekleri dışarıdan görünmeyecek kadar kısa atıyor. Nöbetçi kolunu rahat büküyor, sonra yamayı bulmak için üç kez çeviriyor.",
+        "revisit": "Mm. Dur, iğne. İçten yaman tutmuş. Nöbetçi öteki dirseği de getirdi, sağlamdı. Beğenmiş, o kadar."
+      },
+      {
+        "id": "patch-outside",
+        "label": "Dışına kalın yama vur",
+        "result": "Kalın bir parçayı dirseğin üstüne oturtup çevresini çift dikişle geçiyorsun. Kol biraz sert bükülüyor. Nöbetçi dirseğini pencerenin taşına dayayıp deniyor. Taş bu kez yamayı aşındıracak.",
+        "revisit": "Mm. Dıştan vurduğun yama sapasağlam. Nöbetçi onunla ceviz kırıyormuş. Kaput bu dedim, havan değil."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/citadel-yerli.json",
+      "Content/Schedules/citadel-yerli.json#12-18:07-12",
+      "Content/Dialogues/citadel-yerli.json#kaput",
+      "Content/Dialogues/citadel-yerli.json#yine",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#citadel",
+      "devir/CLAUDE_HALKLAR.md#İnsanlar"
+    ]
+  },
+  {
+    "settlementKey": "windmill",
+    "npcId": "windmill-yerli",
+    "observation": "Kapıdaki yük kısrağı ön ayağını yere basmıyor. Kuru ot sapları toynağındaki çatlağa dolmuş. Toran ayağı dizine almış, kuyruğuyla sinekleri kovuyor. “Dur hele,” diyor. Sana mı ata mı, belli değil.",
+    "choices": [
+      {
+        "id": "clean-hoof",
+        "label": "Çatlağı temizle, yağla",
+        "result": "Ot saplarını toynak bıçağıyla tek tek çıkarıyorsun. Toran çatlağa koyun yağı sürüyor. Kısrak ayağını yavaşça basıyor. Sahibi yola bugün çıkabilecek, ama yükünü kendi sırtlayacak.",
+        "revisit": "Dur hele. Temizlediğin toynak yere düz basıyor. Kısrak bıçağı görünce ayağını kendi uzattı, benden usta çıktı."
+      },
+      {
+        "id": "wrap-felt",
+        "label": "Islak keçeyle sar",
+        "result": "Süvari çadırından artan mavi keçeyi ıslatıp toynağa bağlıyorsun. Kuruyan tırnak suyu çekecek. Kısrak bu gece yola çıkmıyor. Sahibi yükünü indiriyor, eyeri başının altına koyuyor.",
+        "revisit": "Dur hele. Keçe işe yaradı, çatlak yumuşadı. Kısrak keçenin ucunu da yedi. Mavi yerini sevmiş."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/windmill-yerli.json",
+      "Content/Schedules/windmill-yerli.json#6-12:blacksmith",
+      "Content/Dialogues/windmill-yerli.json#selam",
+      "Content/Dialogues/windmill-yerli.json#yine",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#windmill",
+      "devir/CLAUDE_HALKLAR.md#Ejderdoğanlar"
+    ]
+  },
+  {
+    "settlementKey": "birch",
+    "npcId": "birch-yerli",
+    "observation": "Merrin’in önünde rüzgârın indirdiği bir huş dalı yatıyor. Kabuğu soğuk, kırık ucu hâlâ yaş. Merrin dalı kulağına tutup tırnağıyla vuruyor. “İçi sağlam,” diyor. “Yalnız acelesi var. Yaş kalırsa küflenir.”",
+    "choices": [
+      {
+        "id": "split-branch",
+        "label": "Dalı yar, gölgeye koy",
+        "result": "Dalı damarı boyunca yarıyorsun. Merrin iki yarıyı gölgeye yatırıyor, kesik yüzlerini ayrı yana çeviriyor. “Birbirine bakarlarsa eğrilirler.” Bu daldan iki kepçe çıkacak, kuruyunca.",
+        "revisit": "Yardığın dal kuruyor. Yarısı azıcık eğildi, komşusuna bakmış demek. Ondan sos kepçesi olur, sos zaten kenardan akar."
+      },
+      {
+        "id": "strip-bark",
+        "label": "Kabuğunu şerit soy",
+        "result": "Kabuk uzun bir şerit hâlinde kalkıyor, altı ıslak ve pembe. Merrin şeridi eski bir bıçağın sapına sarıyor. Bıçak artık elden kaymıyor. Soyulan dal çabuk çatlayacağı için sobalıkların yanına gidiyor.",
+        "revisit": "Kabuğunu sardığın bıçak elimde. Demin yine düşürdüm, bu sefer sapından tuttum. Eskiden öbür yanından tutuyordum."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/birch-yerli.json",
+      "Content/Schedules/birch-yerli.json#6-12:08-04",
+      "Content/Dialogues/birch-yerli.json#selam",
+      "Content/Dialogues/birch-yerli.json#oymak",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#birch",
+      "devir/CLAUDE_HALKLAR.md#Buçukluklar"
+    ]
+  },
+  {
+    "settlementKey": "amber",
+    "npcId": "amber-yerli",
+    "observation": "Sabine ocaktan çıkan kâseyi soğusun diye kuma gömmüş. Çıkarınca ağzının bir yanı dalgalı kalıyor. “Tak,” diyor, elinde çekiç yokken bile. “Su buradan kaçar. Sırası gelen ailenin payı yere gider.”",
+    "choices": [
+      {
+        "id": "roll-rim",
+        "label": "Ağzını dışa kıvır",
+        "result": "Kâsenin ağzını yavaş yavaş dışa kıvırıyorsun, son vuruşları Sabine atıyor. Artık iki elle sıkı tutuluyor, su dökmüyor. Yalnız ötekilerin içine girmiyor, rafta tek başına yer kaplıyor.",
+        "revisit": "Tak. Kıvırdığın kâse rafa sığmadı, kapıya astım. Gelen önce onu soruyor. Satılık değil dedim. Israr etti, otuz akçe dedim."
+      },
+      {
+        "id": "grind-rim",
+        "label": "Ağzını taşla düzle",
+        "result": "Dalgalı yeri ıslak kumtaşına sürte sürte indiriyorsun. Kenar düzeliyor, kâse bir parmak alçalıyor. Sabine onu çocukların su taşıdığı kâselerin yanına koyuyor. Az alır, kolay taşınır.",
+        "revisit": "Tak. Alçalttığın kâse çocuklarda. Az su alıyor, hiç dökülmüyor. Büyüğü de istedi. Senin elin titremiyor, dedim."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/amber-yerli.json",
+      "Content/Schedules/amber-yerli.json#6-12:blacksmith",
+      "Content/Dialogues/amber-yerli.json#selam",
+      "Content/Dialogues/amber-yerli.json#ters",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#amber",
+      "devir/CLAUDE_HALKLAR.md#İnsanlar"
+    ]
+  },
+  {
+    "settlementKey": "roots",
+    "npcId": "roots-yerli",
+    "observation": "Köklerin arasından ince bir lif kapı aralığına doğru uzamış. Liora tarağını bırakıp lifin ucunu avucuna alıyor. “İyi niyetli, ama yanlış yere gidiyor,” diyor hızlı hızlı. “Kapıya sıkışırsa bir mevsim küser.”",
+    "choices": [
+      {
+        "id": "clay-path",
+        "label": "Kilden yol göster",
+        "result": "Life dokunmadan yanına ıslak kilden ince bir yol sürüyorsun. Liora lifin ucunu kilin başına bırakıyor. Bugün kıpırdamıyor. Kapı rahat kapanıyor, lif de nemin peşinden yukarı dönecek.",
+        "revisit": "Kilden yolun duruyor, lif ucunu değdirmiş. Tırnak kadar! Kutlayacaktım, kimseyi ikna edemedim."
+      },
+      {
+        "id": "guide-line",
+        "label": "Eşiğin yanına ip ger",
+        "result": "İki kalın kökün arasına ip geriyorsun. Liora elini senin elinin altına koyuyor, ne kadar sıkacağını böyle gösteriyor. Lif ipin üstüne yatıyor. Kapıdan bir karış uzak, ama ip her gün yoklanacak.",
+        "revisit": "Gerdiğin ipi yokluyorum. Biraz sıktım, ama az. Ne kadar az diye sorma, elini ver göstereyim."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/roots-yerli.json",
+      "Content/Schedules/roots-yerli.json#6-12:06-03",
+      "Content/Dialogues/roots-yerli.json#selam",
+      "Content/Dialogues/roots-yerli.json#kopru",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#roots",
+      "devir/CLAUDE_HALKLAR.md#Elfler"
+    ]
+  },
+  {
+    "settlementKey": "reeds",
+    "npcId": "reeds-yerli",
+    "observation": "Mezattan kalan balık sepetlerine güneş vurmuş. Erlin’in kucağında bir demet saz var, gölgenin kaçtığı yeri ayağıyla gösteriyor. “Gölge gitti, balık gidiyor! Bir kapak, iki kapak, kim örüyor?”",
+    "choices": [
+      {
+        "id": "tight-lid",
+        "label": "Sazı sık ör",
+        "result": "Sazları aralık bırakmadan örüyorsun. Kapağın altı akşam gibi karanlık oluyor, balığın gözü parlak kalıyor. Ama ağırlaşıyor. Erlin bir ucundan tutuyor, öteki ucunu sana sayarak kaldırtıyor.",
+        "revisit": "Sık kapak, ağır kapak! İki kişi kaldırıyor, balık altında uyuyor. Bir, iki, uyandırmadım!"
+      },
+      {
+        "id": "wet-lid",
+        "label": "Seyrek ör, ıslat",
+        "result": "Arası açık bir kapak örüp suya batırıyorsun. Rüzgâr ıslak sazdan geçtikçe sepet serinliyor. Tek elle kalkacak kadar hafif. Erlin yanına bir kova koyuyor, kurudukça yeniden ıslatılacak.",
+        "revisit": "Seyrek kapak yine kurudu! Geçene kovayı gösteriyorum, bir avuç su atıyor, sebebini sormuyor. Bir, iki, serin!"
+      }
+    ],
+    "sources": [
+      "Content/NPCs/reeds-yerli.json",
+      "Content/Schedules/reeds-yerli.json#12-18:square",
+      "Content/Dialogues/reeds-yerli.json#selam",
+      "Content/Dialogues/reeds-yerli.json#hizli",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#reeds",
+      "devir/CLAUDE_HALKLAR.md#Elfler"
+    ]
+  },
+  {
+    "settlementKey": "port",
+    "npcId": "port-yerli",
+    "observation": "Deniz rüzgârı kayık izinlerini masadan kaldırıyor. Cora bir eliyle mührü, öbür eliyle yığını tutuyor. “Bir, uçmasınlar. İki, ıslanmasınlar. Üç, bende üçüncü el yok.”",
+    "choices": [
+      {
+        "id": "sailcloth-folder",
+        "label": "Yelken bezine sar",
+        "result": "Eski bir yelkenden parça kesip dosya gibi katlıyorsun. Cora kat yerlerine balmumu sürüyor. Kâğıtlar kuru, yazılar yerinde. Yalnız her kayıkçı için bezi açıp yeniden sarmak gerekiyor, sıra uzuyor.",
+        "revisit": "Bir, bez dosya kuru. İki, içi yelken kokuyor. Üç, sırada bekleyenler iç çekiyor. Üçüncüyü kayda geçmedim."
+      },
+      {
+        "id": "brass-rings",
+        "label": "Pirinç halkayla tut",
+        "result": "Tersane ocağının ıskarta pirinç halkalarını kâğıtların üstüne diziyorsun. Kayıkçılar kendi iznini halkanın içinden görüp gösteriyor. Sıra hızlanıyor. En üstteki kâğıdın köşesi tuzlu suyla kabarıyor.",
+        "revisit": "Bir, halkalar duruyor. İki, biri eksik. Üç, bir çocuğun bileğinde gördüm. Geri istemenin maddesi yok."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/port-yerli.json",
+      "Content/Schedules/port-yerli.json#6-12:market",
+      "Content/Dialogues/port-yerli.json#selam",
+      "Content/Dialogues/port-yerli.json#merhaba",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#port",
+      "devir/CLAUDE_HALKLAR.md#Yarı elfler"
+    ]
+  },
+  {
+    "settlementKey": "salt",
+    "npcId": "salt-yerli",
+    "observation": "Terazinin yanında pembe bir tuz kalıbı bekliyor. Köşesinden ince bir çatlak girmiş. Vashar kalıbı ışığa kaldırıyor. “Babaannem buna tuzun yolu derdi,” diyor. “Deve de yürüyünce, yol ikiye ayrılır.”",
+    "choices": [
+      {
+        "id": "split-block",
+        "label": "Çatlaktan ikiye böl",
+        "result": "Keskiyi çatlağa koyup bir kez vuruyorsun. İki yarım da düz çıkıyor. Vashar birini devenin sağına, birini soluna ayırıyor. Yük dengeleniyor. Dökülen bir avuç tuz avludaki ortak sofraya gidiyor.",
+        "revisit": "Böldüğün kalıba iki alıcı çıktı. İkisi de büyük yarıyı istiyor. İkisini de haklı buldum, şimdi ben haksızım."
+      },
+      {
+        "id": "wrap-block",
+        "label": "Palmiye lifiyle sar",
+        "result": "Kalıbı palmiye lifine sarıp çaprazından bağlıyorsun. Vashar alıcının tarafını tutup bir tur daha istiyor. Kalıp bütün kalıyor. Yük kabarınca devenin öbür yanına da denk bir çuval bulmak gerekiyor.",
+        "revisit": "Sardığın kalıp hâlâ bütün. Lifini açtırmıyorlar, deve üstüne başını koymuş. Uyuyanın yastığı çekilmez."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/salt-yerli.json",
+      "Content/Schedules/salt-yerli.json#6-12:market",
+      "Content/Dialogues/salt-yerli.json#selam",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#salt",
+      "devir/CLAUDE_HALKLAR.md#Tieflingler"
+    ]
+  },
+  {
+    "settlementKey": "slate",
+    "npcId": "slate-yerli",
+    "observation": "Zorka fren kolunu çekiyor. Tekerlek bağırıyor, ses mavi taşta dolaşıp geri geliyor. Tahta takozun yüzü cam gibi parlamış. “Kayıyor,” diyor. “Tutması lazım. Dur.”",
+    "choices": [
+      {
+        "id": "score-block",
+        "label": "Takozu taşla çiz",
+        "result": "Bir arduvaz kırığıyla takozun yüzüne çapraz çizikler atıyorsun. Zorka kolu çekiyor. Vagon iki karış önce duruyor. Tekerlek hâlâ bağırıyor, hattın öbür ucundakiler vagonun geldiğini uzaktan duyuyor.",
+        "revisit": "Çizdiğin takoz tutuyor. Bağırıyor da. Raydan çekiliyorlar. Tamam. Dur."
+      },
+      {
+        "id": "leather-block",
+        "label": "Takoza deri çak",
+        "result": "Zorka eski bir kayıştan parça kesiyor, sen takoza çakıyorsun. Vagon yumuşakça duruyor. O kadar sessiz ki Zorka kola teneke bir kupa asıyor. Kupa tıngırdayınca raydaki çekilecek.",
+        "revisit": "Deri tuttu. Kupa çalıyor. Biri çay var sanıp geldi. Verdim. Tamam."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/slate-yerli.json",
+      "Content/Schedules/slate-yerli.json#6-13:square",
+      "Content/Dialogues/slate-yerli.json#selam",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#slate",
+      "devir/CLAUDE_HALKLAR.md#Yarı orklar"
+    ]
+  },
+  {
+    "settlementKey": "ash",
+    "npcId": "ash-yerli",
+    "observation": "Ivara çantasını dizine boşaltmış. Kundak bezlerinin kıvrımlarına ince siyah kül dolmuş. Birini silkeleyince ikiniz de öksürüyorsunuz. “Bebek hapşırarak gelsin, olur,” diyor. “Ama külüyle gelmesin.”",
+    "choices": [
+      {
+        "id": "rinse-cloths",
+        "label": "Bezleri yıka, ipe ger",
+        "result": "Bezleri iki kovada çalkalayıp iki kazık arasına geriyorsun. Su griye dönüyor, bezler yumuşuyor. Kuruyana kadar çanta boş. Ivara başlarında bekliyor, geçenlere nasıl doğduklarını anlatıyor.",
+        "revisit": "Kulak geldi! Yıkadığın bezler yumuşacık. Birini de başıma bağladım, bebeklerin haberi yok."
+      },
+      {
+        "id": "wrap-cloths",
+        "label": "Fırçala, deriye sar",
+        "result": "Kuru külü fırçayla alıp bezleri üçer üçer deriye sarıyorsun. Çanta hemen kapanıyor, Ivara şimdi çağırsalar kalkıp gidebilir. Bezler biraz sert. Kundaktan önce avuçta ovulacaklar.",
+        "revisit": "Deriye sardıkların tertemiz, kulak. Ova ova yumuşatıyorum. Seni sardıkları bez bu kadar temiz değildir, canım."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/ash-yerli.json",
+      "Content/Schedules/ash-yerli.json#6-12:square",
+      "Content/Dialogues/ash-yerli.json#selam",
+      "Content/Dialogues/ash-yerli.json#yine",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#ash",
+      "devir/CLAUDE_HALKLAR.md#Tieflingler",
+      "src/RetroRpg.Core/World/Residents.cs#spill"
+    ]
+  },
+  {
+    "settlementKey": "glacier",
+    "npcId": "glacier-yerli",
+    "observation": "Basamakta gece karı buza dönmüş. Kethri süpürgesinin sapıyla vuruyor. Tık. Ses boş geliyor, buzun altında su kalmış. “Buraya basan iner,” diyor kısık sesle. “Hepsini birden.”",
+    "choices": [
+      {
+        "id": "break-ice",
+        "label": "Buzu kır, kenara yığ",
+        "result": "Buzu kırıp parçaları basamağın dış kenarına yığıyorsun. Alttan çıplak taş çıkıyor. Kethri yığını karla sıvayıp avucuyla bastırıyor. İnenlerin eli artık alçak bir duvara değiyor. Yol biraz daraldı.",
+        "revisit": "Kar duvarın duruyor. Çocuklar üstüne küçük bir kardan adam koymuş. O tutunmuyor. Tık."
+      },
+      {
+        "id": "spread-ash",
+        "label": "Fırın külü serp",
+        "result": "Bram’ın fırınından bir kova kül getirip basamağa serpiyorsun. Ayak kaymıyor, yol geniş kalıyor. Gri izler sıcak revakın içine kadar uzuyor. Kethri izlere bakıyor, sonra süpürgeyi sana veriyor.",
+        "revisit": "Kül iyi. Kayan yok. İzleri okuyorum. Sen iki kere fırına gitmişsin. Tık tık."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/glacier-yerli.json",
+      "Content/Schedules/glacier-yerli.json#6-12:square",
+      "Content/Dialogues/glacier-yerli.json#selam",
+      "Content/Dialogues/glacier-yerli.json#yine",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#glacier",
+      "devir/CLAUDE_HALKLAR.md#Githyankiler"
+    ]
+  },
+  {
+    "settlementKey": "frost",
+    "npcId": "frost-yerli",
+    "observation": "Yol kenarındaki işaret taşı yan yatmış. Altındaki toprak donup kabarmış. Borga taşın çevresini dolanıyor, çizmesiyle hafifçe itiyor. “Taşta kabahat yok,” diyor. “Altı oturmamış.”",
+    "choices": [
+      {
+        "id": "gravel-bed",
+        "label": "Altına çakıl döşe",
+        "result": "Kabarmış toprağı kazıp çukuru çakılla dolduruyorsun. Borga taşı indiriyor, iki yanından itiyor. Kıpırdamıyor. Eriyen su artık çakılın arasından akıp gidecek. İşin sonunda ellerin buz, taş eski yerinde.",
+        "revisit": "Çakılın üstündeki taş oturmuş. İttim, sırtımı dayadım, bir çay içtim. Çayı da döktürmedi. Tanığım sensin."
+      },
+      {
+        "id": "move-marker",
+        "label": "Taşı kaya dibine çek",
+        "result": "Taşı kızakla on adım yukarı, sağlam kayanın dibine çekiyorsunuz. Burada devrilmez, ama dönemeçten görünmüyor. Borga üstüne ikinci bir taş koyuyor. İki taş çamların arasından seçiliyor.",
+        "revisit": "Kaya dibindeki taş yeni yerine oturmuş. Dönemeçten baktım, üst üste iki taş, omuzlu bir adam gibi. Selam verdim."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/frost-yerli.json",
+      "Content/Schedules/frost-yerli.json#6-13:square",
+      "Content/Dialogues/frost-yerli.json#selam",
+      "Content/Dialogues/frost-yerli.json#siginak",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#frost",
+      "devir/CLAUDE_HALKLAR.md#Cüceler"
+    ]
+  },
+  {
+    "settlementKey": "lantern",
+    "npcId": "lantern-yerli",
+    "observation": "Tezgâhta kurmalı bir teneke köstebek var. Kurulunca hep sola dönüp masadan düşüyor. Brindle onu camgöbeği ışığa kaldırıyor. “Bir yanı ağır, sebebi güzel, içine… çorba kaçmış. Kur beni.”",
+    "choices": [
+      {
+        "id": "copper-foot",
+        "label": "Patisine pul tak",
+        "result": "Köstebeğin sağ patisine bir bakır pul lehimliyorsun. Artık düz gidiyor, ama yavaş. Duvara varınca burnunu dayayıp zembereği bitene kadar kazıyor. Sahibi en çok orasını beğeniyor.",
+        "revisit": "Köstebek düz gidiyor, duvara dayanıyor, kazıyor, kazıyor! Taşta minicik bir çizik açmış. Beş yüz yıla kalmaz… karşıya geçer."
+      },
+      {
+        "id": "guide-wheel",
+        "label": "Burnuna teker tak",
+        "result": "Burnunun altına ıskarta bir çarktan teker takıyorsun. Köstebek yine sola dönüyor, ama masanın kenarına gelince tekeri boşa çıkıp geri kıvrılıyor. Brindle dört köşede de deniyor. Dördünde de düşmüyor.",
+        "revisit": "Tekerli köstebek düşmüyor! Sahibi masadan masaya köprü kurdu, köprü düştü, köstebek… düşmedi. Köprüyü de getirdi. Kur beni."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/lantern-yerli.json",
+      "Content/Schedules/lantern-yerli.json#6-13:08-07",
+      "Content/Dialogues/lantern-yerli.json#selam",
+      "Content/Dialogues/lantern-yerli.json#sebep",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#lantern",
+      "devir/CLAUDE_HALKLAR.md#Gnomlar"
+    ]
+  },
+  {
+    "settlementKey": "weir",
+    "npcId": "weir-yerli",
+    "observation": "Nell yeni bir yılan balığı sepeti örüyor. Dövülmüş ıslak saz dizinden sarkıyor. Parmağını sepetin ağzından sokup çıkarıyor. “Ufağı da girer bunun,” diyor. “Girince beni bekler, ben de onu ayıklarım.”",
+    "choices": [
+      {
+        "id": "leave-gap",
+        "label": "Dibinde göz bırak",
+        "result": "Dipte iki sazın arasını parmak kadar açık bırakıyorsun. Nell deliğin kenarını ince iple sağlamlaştırıyor. Yavrular kendi kendine çıkabilecek. Sepet daha az balıkla, ama ayıklanmış gelecek.",
+        "revisit": "Gözlü sepetin iyi çalışıyor. Ufaklar çıkıyor, ördek delikten içeri bakıyor. Girmeye kalkarsa ondan da kira alırım."
+      },
+      {
+        "id": "double-mouth",
+        "label": "Ağzına ikinci halka ör",
+        "result": "Ağzın içine sazdan ikinci bir halka örüyorsun. Giren balık geri dönemeyecek. Sepet dolu gelecek, yavrular da içinde. Nell yanına su dolu bir kova koyuyor. Küçükler elle seçilip bırakılacak.",
+        "revisit": "Çift ağızlı sepetin dolu geliyor. Ufakları kovadan suya salıyorum. Biri yine geldi, yüzünden tanıdım."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/weir-yerli.json",
+      "Content/Schedules/weir-yerli.json#12-18:square",
+      "Content/Dialogues/weir-yerli.json#selam",
+      "Content/Dialogues/weir-yerli.json#sepet",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#weir",
+      "devir/CLAUDE_HALKLAR.md#İnsanlar",
+      "src/RetroRpg.Core/Story/BellQuest.cs#closed",
+      "src/RetroRpg.Core/Story/BellQuest.cs#drained"
+    ]
+  },
+  {
+    "settlementKey": "coral",
+    "npcId": "coral-yerli",
+    "observation": "Neyra’nın dalış sepeti ağır ağır sudan çıkıyor. Sık hasırın içi hâlâ turkuaz su dolu. Neyra uzun uzun susuyor, sonra hepsini bir nefeste söylüyor. “Sepet denizi de getiriyor, ben denizi istemiyorum, midyeyi istiyorum.”",
+    "choices": [
+      {
+        "id": "net-bottom",
+        "label": "Dibine ağ geçir",
+        "result": "Sepetin hasır dibini kesip yerine ağ geçiriyorsun. Yukarı çıkarken suyu boşalıyor, ip elini kesmiyor. İki küçük midye gözlerden suya düşüyor. Neyra arkalarından bakıp başıyla selam veriyor.",
+        "revisit": "…Ağ dipli sepet hafif, küçük midyeler düşüyor, büyüyünce gelin dedim, baloncuk çıktı, anlaştık sayıyorum."
+      },
+      {
+        "id": "pulley-line",
+        "label": "İpe makara kur",
+        "result": "Korkuluktaki dalış düğümlerine dokunmadan ayrı bir makara asıyorsun. Kum torbası inerken sepet yukarı geliyor. En küçük midye bile içinde. Her seferinde torbayı yeniden yukarı almak gerekiyor.",
+        "revisit": "…Makara çalışıyor, sepet çıkıyor, torba iniyor, ben ortada ikisine de selam veriyorum, nefesim oraya gidiyor."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/coral-yerli.json",
+      "Content/Schedules/coral-yerli.json#6-12:square",
+      "Content/Dialogues/coral-yerli.json#selam",
+      "Content/Dialogues/coral-yerli.json#dugum",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#coral",
+      "devir/CLAUDE_HALKLAR.md#Drowlar"
+    ]
+  },
+  {
+    "settlementKey": "bay",
+    "npcId": "bay-yerli",
+    "observation": "Rhogar iki koyu taş ayırmış. Birini dalga dümdüz etmiş, ama ince. Öteki kalın, yüzü pütürlü. Pullarının arasındaki tuzu silip iri elini taşların üstüne koyuyor. “Ya-zı bekleyecek taş,” diyor. “Hangisi?”",
+    "choices": [
+      {
+        "id": "flat-stone",
+        "label": "İnce, düz taşı al",
+        "result": "Düz taşı iki ucundan kaldırıp kuru yosuna sarıyorsunuz. Yüzü hazır, ovmaya gerek yok. Rhogar onu şapelin içinde, rüzgâr almayan duvara ayırıyor. İnce taşta keskiye hafif vurmak gerekecek.",
+        "revisit": "Düz ta-şın içeride. Yanında yüksek sesle konuşmuyorum. Ses taşı çatlatmaz. Bi-li-yo-rum. Yine de."
+      },
+      {
+        "id": "rough-stone",
+        "label": "Kalın taşı kumla ov",
+        "result": "Pütürlü yüzü ıslak kumla ovuyorsun. Kolların ağrıyor, taşın içinden koyu mor bir renk çıkıyor. Kalın olduğu için şapelin dışında, denize karşı durabilecek. Yerine iki kişi zor taşıyor.",
+        "revisit": "Ovduğun taş dışarıda. Yağmur üstünde dur-mu-yor. Martı duruyor. Onu da siliyorum."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/bay-yerli.json",
+      "Content/Schedules/bay-yerli.json#12-18:square",
+      "Content/Dialogues/bay-yerli.json#selam",
+      "Content/Dialogues/bay-yerli.json#bos",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#bay",
+      "devir/CLAUDE_HALKLAR.md#Ejderdoğanlar",
+      "devir/CLAUDE_HALKLAR.md#Ejderhalar"
+    ]
+  },
+  {
+    "settlementKey": "aqueduct",
+    "npcId": "aqueduct-yerli",
+    "observation": "Pirinç başlık elini yakıyor, altındaki taş serin. Dorna başlığı çevirdikçe gıcırtı üç kemere birden yayılıyor. Kulağını taşa dayıyor. “Kum girmiş dişine,” diyor. “Kum dedim, kum. Tanığım kulağım.”",
+    "choices": [
+      {
+        "id": "clean-thread",
+        "label": "Başlığı sök, kumu al",
+        "result": "Dorna sürgüyü indiriyor, sen başlığı söküp dişlerindeki kızıl kumu fırçalıyorsun. Kollardan biri kısa süre susuyor. Kapıda testisiyle bekleyen kadın yüksek sesle sayıyor. Kırka varmadan su geri geliyor, başlık sessiz.",
+        "revisit": "Sökerim dedin, söktün. Başlık susuyor. Çakıl da dinledi, kulağını kıpırdatmadı. Tanık sayılır."
+      },
+      {
+        "id": "linen-seal",
+        "label": "Yağlı keten sar",
+        "result": "Başlığı sökmeden yuvasına yağlı keten doluyorsun. Su hiç kesilmiyor. Gıcırtı boğuk bir mırıltıya iniyor, ama başlık ağır dönüyor. Dorna keteni ne zaman değiştireceğini taşa tebeşirle yazıyor.",
+        "revisit": "Keten tutuyor. Değiştireceğim gün taşta yazılı. Değiştiririm dedim, değiştiririm. Unutursam başlık bağırır, o da tanık."
+      }
+    ],
+    "sources": [
+      "Content/NPCs/aqueduct-yerli.json",
+      "Content/Schedules/aqueduct-yerli.json#13-18:06-13",
+      "Content/Dialogues/aqueduct-yerli.json#yine",
+      "Content/Dialogues/aqueduct-yerli.json#dinle",
+      "src/RetroRpg.Game/Screens/SettlementDrawings.cs#aqueduct",
+      "devir/CLAUDE_HALKLAR.md#Cüceler"
+    ]
+  }
+]

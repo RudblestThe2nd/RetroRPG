@@ -1,0 +1,8 @@
+RetroRPG'de diğer geliştirici eşzamanlı olarak C# motorunu, sesleri ve görselleri yapıyor. Sen sadece Content/StreetDraft/ altına yaz. Diğer dosyalar salt okunur. Commit, push, derleme, görsel üretimi yapma. Başlamadan DEVIR.md, Content/NPCs, Schedules, Dialogues, Regional, Social/09-NEIGHBOURS.json ve belgelerdeki halk kültürlerini incele. Mevcut adları koru. Yeni karakter ekleme.
+
+18 yerleşim için kısa Türkçe sokak sohbetleri yaz. Content/StreetDraft/talks.json UTF-8 tek bir JSON dizisi olsun. Örnek kayıt
+{"town":"windmill","id":"windmill-nal","when":"daily","lines":[{"npc":"windmill-yoldas","text":"Usta, bu nal yine eğri olmuş."},{"npc":"windmill-yerli","text":"Atın ayağını gördün mü sen?"}]}
+
+Her kayıtta 2–5 dönüşümlü replik, her biri en fazla 48 karakter. İki konuşmacı yerel gerçek npcId olmalı. Yelhisar dahil 17 bölgede <town>-yerli ve <town>-yoldas ikilisi için yerleşim başına 3 daily, 1 first, 1 second yaz. first/second yoldaş kararının karşılıklarıdır, usta haberi duyduktan sonra kullanılacak. Her iki kararı ilgili JSON'dan doğrula. Pilot nal şakasını tekrarlama. Yeşilgeçit (greenford) için emine/ciftci, tuccar/yolcu, sifaci/emine çiftlerinin her birine ikişer daily yaz. Toplam 91 kayıt. id eşsiz ASCII küçük harf ve tire. Başka alan ekleme.
+
+Kişilerin işi, mizacı, yaşadıkları coğrafya ve kültürü konuşmadan anlaşılsın. Küçük sürtüşmeler, yerel espriler, gündelik iyilikler olsun. Klişe, ırk karikatürü, sahne direktifi, gizli bilgi, henüz duyulmamış haber, kalıcı dünya durumuyla çelişen söz olmasın. Günlük sohbetler mekân ve saatten bağımsız olsun. Yerleşim, çift, tür, uzunluk, benzersizlik ve toplamları denetleyen dogrula.mjs ile kısa RAPOR.md yaz. Eksikleri açıkça belirt. Bu kapsamda direkt başla.

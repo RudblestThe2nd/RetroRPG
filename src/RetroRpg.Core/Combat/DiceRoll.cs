@@ -27,11 +27,16 @@ public sealed class AttackRoll(int rawValue, int bonus, int targetArmorClass, in
     public int CriticalThreshold { get; } = Math.Clamp(criticalThreshold, 2, 20);
     public bool IsCritical => RawValue >= CriticalThreshold;
     public bool IsHit => !IsNaturalOne && (IsNaturalTwenty || Total >= TargetArmorClass);
+    public DamageResult? Damage { get; internal set; }
+    // Bu isabetin açtığı ya da ağırlaştırdığı yara.
+    public Characters.Injury? Injury { get; internal set; }
 }
 
 public sealed class InitiativeRoll(int rawValue, int bonus) : D20Roll(rawValue, bonus);
 
 public sealed record DamageResult(int DieValue, int Bonus, bool IsCritical)
 {
-    public int Total => Math.Max(1, (IsCritical ? DieValue * 2 : DieValue) + Bonus);
+    public int Sides { get; init; }
+    public bool Shielded { get; init; }
+    public int Total => Math.Max(1, ((IsCritical ? DieValue * 2 : DieValue) + Bonus) / (Shielded ? 2 : 1));
 }

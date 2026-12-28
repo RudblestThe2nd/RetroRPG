@@ -1,0 +1,376 @@
+[
+  {
+    "settlementKey": "citadel",
+    "npcId": "citadel-yerli",
+    "from": 12,
+    "to": 18,
+    "place": "07-12",
+    "observation": "Bir nöbetçi kaputunu getirmiş, sağ dirseği incelmiş. Hep aynı mazgala yaslandığı için taş kumaşı aşındırıyor. Agnes, “Bir yama ister,” diyor. “İçten mi dikelim, dıştan mı? Bana bir el ver.”",
+    "choices": [
+      {
+        "id": "patch-inside",
+        "label": "Yamayı içten dik",
+        "result": "Eski bir kaputtan parça kesip dirseğin içine koyuyorsun, Agnes küçük dikişlerle tutturuyor. Yama dışarıdan hiç belli olmuyor. Nöbetçi kolunu büküyor, rahat. Yalnız kumaş yine taşa sürtünecek, bir gün yeniden incelir.",
+        "revisit": "İçten diktiğimiz yama duruyor, dışarıdan görünmüyor. Nöbetçi beğendi, öteki kaputunu da getirdi."
+      },
+      {
+        "id": "patch-outside",
+        "label": "Yamayı dıştan dik",
+        "result": "Dirseğin üstüne kalın bir parça koyup çevresini iki sıra dikiyorsun. Yama göze batıyor, kol da biraz sert bükülüyor. Ama nöbetçi mazgala yaslanınca artık kumaş değil, yama aşınacak.",
+        "revisit": "Dıştan diktiğimiz yama sapasağlam. Nöbetçiye biraz kaba görünmüş ama dirseği artık üşümüyor."
+      }
+    ]
+  },
+  {
+    "settlementKey": "windmill",
+    "npcId": "windmill-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "blacksmith",
+    "observation": "Kapıda bir yük kısrağı ön ayağını yere basmıyor. Toynağındaki çatlağa kuru ot dolmuş. Toran ayağı kaldırıp sana gösteriyor. “Sahibi bugün yola çıkmak istiyor. Temizleyip mi gönderelim, sarıp dinlendirelim mi?”",
+    "choices": [
+      {
+        "id": "clean-hoof",
+        "label": "Temizle, yağ sür",
+        "result": "Çatlaktaki otları bıçağın ucuyla tek tek çıkarıyorsun, Toran üstüne yağ sürüyor. Kısrak ayağını yere basıyor. Sahibi bugün yola çıkabilir ama Toran yükü ata değil, kendi sırtına almasını söylüyor.",
+        "revisit": "Temizlediğin toynak iyi. Sahibi yükü gerçekten kendi taşımış. At dinlenmiş, adam yorulmuş."
+      },
+      {
+        "id": "wrap-felt",
+        "label": "Islak keçeyle sar",
+        "result": "Keçeyi ıslatıp toynağa sarıyorsun, sertleşen tırnak yumuşasın diye. Kısrağın bu gece dinlenmesi gerek. Sahibi söylenerek yükünü indiriyor, sonra atın yanına oturup boynunu okşuyor.",
+        "revisit": "Keçe iyi geldi, kısrak sabah düzgün bastı. Çatlak da kapanıyor. Bir gece beklemeye değdi."
+      }
+    ]
+  },
+  {
+    "settlementKey": "birch",
+    "npcId": "birch-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "08-04",
+    "observation": "Merrin rüzgârın kırdığı bir huş dalını tezgâha koymuş. Tırnağıyla vurup dinliyor. “İçi sağlam ama daha yaş. Böyle bırakırsam küflenir. Yarıp kepçelik mi kurutalım, yoksa kabuğunu mu alalım?”",
+    "choices": [
+      {
+        "id": "split-branch",
+        "label": "Dalı yar, kurut",
+        "result": "Dalı boydan ikiye yarıyorsun. Merrin parçaları gölgeye, birbirine değmeyecek biçimde koyuyor. Güneşte kurursa çatlarmış. Bir ay sonra bu daldan iki kepçe çıkacak.",
+        "revisit": "Yardığın dal güzel kuruyor. Bir yarısı biraz eğildi, onu sos kepçesi yaparım. Eğri kepçe sosu daha iyi alır."
+      },
+      {
+        "id": "strip-bark",
+        "label": "Kabuğunu soy",
+        "result": "Kabuğu uzun bir şerit hâlinde soyuyorsun. Merrin onu eski bir bıçağın sapına sıkıca sarıyor, bıçak artık elden kaymıyor. Kabuğu soyulan dal çabuk çatlar, o yüzden odunların yanına gidiyor.",
+        "revisit": "Kabuğu sardığımız bıçağı her gün kullanıyorum. Artık elimden kaymıyor. Dalı da dün sobada yaktım."
+      }
+    ]
+  },
+  {
+    "settlementKey": "amber",
+    "npcId": "amber-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "blacksmith",
+    "observation": "Sabine yeni dövdüğü su kâsesini gösteriyor. Ağzının bir yanı dalgalı kalmış. “Su buradan dökülür. Burada herkesin suyu ölçülü, bir yudum bile önemli. Kenarı kıvıralım mı, taşla düzeltelim mi?”",
+    "choices": [
+      {
+        "id": "roll-rim",
+        "label": "Kenarını kıvır",
+        "result": "Kâsenin kenarını küçük vuruşlarla dışa kıvırıyorsun, son düzeltmeyi Sabine yapıyor. Artık su dökmüyor, tutması da kolay. Yalnız kenarı genişledi, öteki kâselerin içine girmiyor.",
+        "revisit": "Kıvırdığın kâse rafa sığmadı, duvara astım. Gelen önce onu görüyor, aynısından üç tane daha istediler."
+      },
+      {
+        "id": "grind-rim",
+        "label": "Kenarını taşla düzelt",
+        "result": "Dalgalı yeri ıslak taşa sürterek düzeltiyorsun. Kâse biraz alçalıyor, artık daha az su alıyor ama hiç dökmüyor. Sabine onu çocukların kullandığı küçük kâselerin yanına koyuyor.",
+        "revisit": "Düzelttiğin kâseyi bir çocuk aldı. Eline tam uydu, eve kadar bir damla dökmeden götürmüş."
+      }
+    ]
+  },
+  {
+    "settlementKey": "roots",
+    "npcId": "roots-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "06-03",
+    "observation": "Ağacın ince bir kökü kapı eşiğine doğru uzamış. Liora eğilip bakıyor. “Kapı kapanınca ezilecek. Kesmek istemiyorum, o da canlı. Başka yöne büyütmemiz gerek. Bana yardım eder misin?”",
+    "choices": [
+      {
+        "id": "clay-path",
+        "label": "Islak kille yön ver",
+        "result": "Kökün yanından duvara doğru ıslak kilden ince bir yol yapıyorsun. Kökler nemin olduğu yere büyür. Bugün bir değişiklik görülmüyor ama kök artık kapıya değil, kile doğru uzayacak.",
+        "revisit": "Kök kile doğru dönmeye başladı! Daha tırnak kadar ama yönü doğru. Her sabah kili ıslatıyorum."
+      },
+      {
+        "id": "guide-line",
+        "label": "İple kenara çek",
+        "result": "İki kalın kökün arasına ip geriyorsun. Liora ince kökü ipin üstüne yatırıyor, sıkmadan. Kapı artık rahat kapanıyor. Kök büyüdükçe ipin gevşetilmesi gerekecek, yoksa keser.",
+        "revisit": "Gerdiğin ip işe yarıyor. Dün biraz gevşettim, kök kalınlaşmış. Kapı da artık takılmıyor."
+      }
+    ]
+  },
+  {
+    "settlementKey": "reeds",
+    "npcId": "reeds-yerli",
+    "from": 12,
+    "to": 18,
+    "place": "square",
+    "observation": "Mezattan kalan balık sepetlerine güneş vurmuş. Erlin kucağında sazlarla koşturuyor. “Gölge kaydı, balıklar bozulacak! Üstlerine kapak örmemiz lazım. Sık mı örelim, seyrek mi?”",
+    "choices": [
+      {
+        "id": "tight-lid",
+        "label": "Sık bir kapak ör",
+        "result": "Sazları hiç boşluk bırakmadan örüyorsun. Kapağın altı karanlık ve serin kalıyor. Yalnız kapak çok ağır oldu, kaldırmak için iki kişi gerekiyor. Erlin bir ucundan, sen öteki ucundan tutup kapatıyorsunuz.",
+        "revisit": "Sık kapak balığı akşama kadar taze tutuyor. Kaldırırken komşuyu çağırıyorum, o da bir balık alıp gidiyor."
+      },
+      {
+        "id": "wet-lid",
+        "label": "Seyrek ör, ıslat",
+        "result": "Seyrek bir kapak örüp suya batırıyorsun. Rüzgâr ıslak sazdan geçtikçe altı serinliyor. Kapak hafif, tek elle açılıyor. Ama kurudukça yeniden ıslatmak gerek. Erlin yanına bir kova su koyuyor.",
+        "revisit": "Seyrek kapak iyi çalışıyor. Islatmayı unutmayayım diye kovayı önüme koydum, her geçişte ayağım takılıyor."
+      }
+    ]
+  },
+  {
+    "settlementKey": "port",
+    "npcId": "port-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "market",
+    "observation": "Rüzgâr kayık izinlerini masadan uçuruyor. Cora bir eliyle kâğıtları, öteki eliyle mührü tutuyor. “Bunlar uçarsa kimse limandan çıkamaz. Kâğıtları tutacak bir şey bulmama yardım eder misiniz?”",
+    "choices": [
+      {
+        "id": "sailcloth-folder",
+        "label": "Beze sarıp koru",
+        "result": "Eski bir yelkenden parça kesip dosya gibi katlıyorsun. Cora üstüne balmumu sürüyor, su da geçirmiyor. Kâğıtlar artık uçmuyor ve ıslanmıyor. Yalnız her izin için dosyayı açıp kapatmak gerekiyor, sıra biraz uzuyor.",
+        "revisit": "Dosya kâğıtları kuru tutuyor. Sıra yavaş ilerliyor ama dünden beri tek izin kaybolmadı."
+      },
+      {
+        "id": "brass-rings",
+        "label": "Üstüne halka koy",
+        "result": "Tersaneden kalma pirinç halkaları kâğıtların üstüne koyuyorsun. Ağır oldukları için rüzgâr kaldıramıyor. Sıra da hızlı ilerliyor. Ama kâğıtlar açıkta kaldığı için kenarları deniz suyuyla kabarıyor.",
+        "revisit": "Halkalar işe yarıyor, sıra çabuk bitiyor. Biri kayboldu, bir çocuğun bileğinde gördüm. Onda kalsın."
+      }
+    ]
+  },
+  {
+    "settlementKey": "salt",
+    "npcId": "salt-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "market",
+    "observation": "Terazinin yanında büyük bir pembe tuz kalıbı duruyor. Köşesinden ince bir çatlak girmiş. Vashar, “Deve yürürken sallanır, bu yolda kırılır,” diyor. “Şimdi düzgünce bölelim mi, yoksa sarıp bütün mü gönderelim?”",
+    "choices": [
+      {
+        "id": "split-block",
+        "label": "Çatlaktan böl",
+        "result": "Keskiyi çatlağa koyup bir kez vuruyorsun. Kalıp düzgün iki parçaya ayrılıyor. Vashar birini devenin sağına, birini soluna bağlıyor, yük dengeleniyor. Dökülen tuz da ortak mutfağa gidiyor.",
+        "revisit": "Böldüğün kalıp sağ salim ulaştı. Alıcı iki parça istemiyordu ama kırık tuz da istemezdi, anlaştık."
+      },
+      {
+        "id": "wrap-block",
+        "label": "Sarıp bütün gönder",
+        "result": "Kalıbı palmiye lifiyle sıkıca sarıp bağlıyorsun. Bütün kalıp daha pahalıya satılır. Ama tek yanı ağır geldiği için Vashar devenin öteki yanına aynı ağırlıkta bir çuval bağlamak zorunda kalıyor.",
+        "revisit": "Sardığın kalıp kırılmadan vardı, iyi fiyata gitti. Alıcı lifi de istedi, onu ayrıca sattım."
+      }
+    ]
+  },
+  {
+    "settlementKey": "slate",
+    "npcId": "slate-yerli",
+    "from": 6,
+    "to": 13,
+    "place": "square",
+    "observation": "Zorka vagonun fren kolunu çekiyor. Tekerlek gıcırdıyor ama vagon geç duruyor. Tahta takozun yüzü aşınıp kayganlaşmış. “Kayıyor,” diyor. “Bu yokuşta tehlikeli. Tutması lazım. Yardım et.”",
+    "choices": [
+      {
+        "id": "score-block",
+        "label": "Takozu taşla çiz",
+        "result": "Takozun kaygan yüzüne taşla çapraz çizikler atıyorsun. Zorka kolu çekiyor, vagon eskisinden iki karış önce duruyor. Tekerlek hâlâ gıcırdıyor ama bunun bir yararı var, raydakiler vagonun geldiğini duyuyor.",
+        "revisit": "Çizdiğin takoz tutuyor. Gıcırdıyor da. İyi. Duyan raydan çekiliyor."
+      },
+      {
+        "id": "leather-block",
+        "label": "Takoza deri çak",
+        "result": "Zorka eski bir kayıştan parça kesiyor, sen takoza çakıyorsun. Vagon yumuşak ve sessiz duruyor. Fazla sessiz. Raydaki işçiler duymaz diye Zorka fren koluna teneke bir kupa asıyor.",
+        "revisit": "Deri iyi tutuyor. Kupa da çalıyor. Bir kez çay molası sandılar. Alıştılar."
+      }
+    ]
+  },
+  {
+    "settlementKey": "ash",
+    "npcId": "ash-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "square",
+    "observation": "Ivara doğum çantasını boşaltmış. Kundak bezlerinin arasına ince kül dolmuş. “Bu akşam bir doğum olabilir,” diyor. “Bebeği bu bezlere saramam. Yıkayalım mı, yoksa fırçalayıp deriye mi saralım?”",
+    "choices": [
+      {
+        "id": "rinse-cloths",
+        "label": "Yıka, ipe as",
+        "result": "Bezleri iki kovada yıkayıp ipe asıyorsun. Su griye dönüyor, bezler yumuşacık oluyor. Ama kuruyana kadar çanta boş. Ivara ipin yanına oturuyor, bir gözü bezlerde, bir gözü yolda.",
+        "revisit": "Yıkadığın bezler tam zamanında kurudu. O gece bir kız doğdu. İlk onlara sarıldı."
+      },
+      {
+        "id": "wrap-cloths",
+        "label": "Fırçala, deriye sar",
+        "result": "Külü fırçayla temizleyip bezleri deriye sarıyorsun, artık içine toz girmez. Çanta hemen hazır, Ivara çağrılırsa gidebilir. Bezler yıkanmadığı için biraz sert, kullanmadan önce eliyle yumuşatacak.",
+        "revisit": "Deriye sardığın bezlere hiç kül girmedi. O gece çağırdılar, beklemeden çıktım. İyi ki öyle yapmışız."
+      }
+    ]
+  },
+  {
+    "settlementKey": "glacier",
+    "npcId": "glacier-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "square",
+    "observation": "Merdivende gece yağan kar buza dönmüş. Kethri süpürgesinin sapıyla buza vuruyor. “Süpürmek… yetmiyor,” diyor kısık sesle. “Biri düşecek. Kırabiliriz ya da üstüne kül serpebiliriz.”",
+    "choices": [
+      {
+        "id": "break-ice",
+        "label": "Buzu kır",
+        "result": "Buzu kırıp parçaları basamağın kenarına yığıyorsun, altından taş çıkıyor. Kethri yığını karla sıvayıp alçak bir duvar yapıyor. İnenler ona tutunabiliyor. Merdiven biraz daraldı ama güvenli.",
+        "revisit": "Yaptığımız duvar… duruyor. Çocuklar üstüne küçük bir kardan adam koydu. Yıkmadım."
+      },
+      {
+        "id": "spread-ash",
+        "label": "Kül serp",
+        "result": "Fırından bir kova kül getirip basamaklara serpiyorsun. Ayak artık kaymıyor, merdiven de geniş kalıyor. Yalnız herkes külü ayağıyla içeri taşıyor. Kethri gri izlere bakıyor, sonra süpürgesini yeniden eline alıyor.",
+        "revisit": "Kimse kaymadı. Ama her gün… içeriyi süpürüyorum. Olsun, düşmelerinden iyi."
+      }
+    ]
+  },
+  {
+    "settlementKey": "frost",
+    "npcId": "frost-yerli",
+    "from": 6,
+    "to": 13,
+    "place": "square",
+    "observation": "Yol kenarındaki işaret taşı yan yatmış. Altındaki toprak donup kabarmış. Borga taşı itip deniyor. “Taş sağlam, zemini bozuk,” diyor. “Zeminini düzeltelim ya da taşı daha sağlam bir yere taşıyalım.”",
+    "choices": [
+      {
+        "id": "gravel-bed",
+        "label": "Altına çakıl döşe",
+        "result": "Bozuk toprağı kazıp yerine çakıl dolduruyorsun. Borga taşı üstüne oturtuyor, iki yandan itiyor, kıpırdamıyor. Su artık çakılın arasından akacak, toprak bir daha kabarmayacak. Ellerin buz kesti.",
+        "revisit": "Çakılın üstündeki taş dimdik duruyor. İki kez don yaptı, kıpırdamadı. İyi iş çıkardık."
+      },
+      {
+        "id": "move-marker",
+        "label": "Kayanın dibine taşı",
+        "result": "Taşı kızakla yukarıdaki kayanın dibine çekiyorsunuz. Orada devrilmez ama yolun dönemecinden görünmüyor. Borga üstüne ikinci bir taş koyuyor, şimdi uzaktan da seçiliyor.",
+        "revisit": "Kaya dibindeki işaret iyi duruyor. Üst üste iki taşı bir yolcu insan sanmış, selam vermiş."
+      }
+    ]
+  },
+  {
+    "settlementKey": "lantern",
+    "npcId": "lantern-yerli",
+    "from": 6,
+    "to": 13,
+    "place": "08-07",
+    "observation": "Tezgâhta kurmalı bir teneke köstebek var. Kurulunca hep sola dönüp masadan düşüyor. Brindle, “Bir yanı ağır kalmış,” diyor. “Sağına ağırlık koyabiliriz. Ya da önüne tekerlek takarız. Sen hangisini denerdin?”",
+    "choices": [
+      {
+        "id": "copper-foot",
+        "label": "Ayağına ağırlık koy",
+        "result": "Köstebeğin sağ ayağına küçük bir bakır pul lehimliyorsun. Artık dümdüz gidiyor ama daha yavaş. Duvara varınca da durmuyor, zembereği bitene kadar kazıyor. Brindle buna gülüyor, “Tam köstebek işte.”",
+        "revisit": "Köstebek düz gidiyor! Sahibi evde duvarı kazdırıyormuş. Duvar sağlam, köstebek de. Çok sevindi."
+      },
+      {
+        "id": "guide-wheel",
+        "label": "Önüne teker tak",
+        "result": "Köstebeğin burnunun altına küçük bir teker takıyorsun. Hâlâ sola dönüyor ama masanın kenarına gelince teker boşa çıkıyor ve onu geri çeviriyor. Brindle dört köşede de deniyor, hiç düşmüyor.",
+        "revisit": "Tekerli köstebek hâlâ masadan düşmedi. Sahibi düşürmek için her yolu denemiş, başaramamış."
+      }
+    ]
+  },
+  {
+    "settlementKey": "weir",
+    "npcId": "weir-yerli",
+    "from": 12,
+    "to": 18,
+    "place": "square",
+    "observation": "Nell yılan balığı için yeni bir sepet örüyor. “Yavrular da giriyor buna,” diyor. “Onları tutarsak seneye balık kalmaz. Dibine çıkabilecekleri bir delik bırakabiliriz ya da ağzını sıkılaştırıp sonra elle ayırırız.”",
+    "choices": [
+      {
+        "id": "leave-gap",
+        "label": "Dibine delik bırak",
+        "result": "Sepetin dibinde parmak kadar bir aralık bırakıyorsun, Nell çevresini iple sağlamlaştırıyor. Yavrular buradan çıkabilecek, büyükler kalacak. Sepet daha az balıkla gelecek ama ayıklamak gerekmeyecek.",
+        "revisit": "Delikli sepet iyi çalışıyor. İçinde yalnız büyük balık kalıyor, küçükler kendi çıkıp gidiyor."
+      },
+      {
+        "id": "double-mouth",
+        "label": "Ağzını çift ör",
+        "result": "Sepetin ağzına içeriden ikinci bir halka örüyorsun. Giren hiçbir balık çıkamayacak, yavrular da. Nell yanına su dolu bir kova koyuyor. Her sabah küçükleri seçip suya geri bırakacak.",
+        "revisit": "Sepet dolup taşıyor. Küçükleri her sabah suya bırakıyorum. Uzun sürüyor ama değiyor."
+      }
+    ]
+  },
+  {
+    "settlementKey": "coral",
+    "npcId": "coral-yerli",
+    "from": 6,
+    "to": 12,
+    "place": "square",
+    "observation": "Neyra midye sepetini sudan çekiyor. Sepetin dibi sık örülü olduğu için su boşalmıyor, ip elini kesiyor. “Midyeden çok su taşıyorum,” diyor. “Dibini değiştirelim ya da çekmeyi kolaylaştıralım. Yardım eder misin?”",
+    "choices": [
+      {
+        "id": "net-bottom",
+        "label": "Dibine ağ geçir",
+        "result": "Sepetin dibini kesip yerine ağ geçiriyorsun. Artık yukarı çıkarken suyu boşalıyor, sepet çok hafif. Küçük midyeler de ağın arasından denize düşüyor. Neyra, “Onlar büyüsün, sonra alırım,” diyor.",
+        "revisit": "Ağ dipli sepet çok hafif, ellerim de iyileşti. Küçükler denizde kalıyor, seneye toplarım."
+      },
+      {
+        "id": "pulley-line",
+        "label": "İpe makara kur",
+        "result": "Korkuluğa bir makara asıyorsun. Kum torbası aşağı inerken sepeti yukarı çekiyor, Neyra yalnız ipi tutuyor. Hiçbir midye düşmüyor. Ama her seferinde kum torbasını yeniden yukarı çekmek gerekiyor.",
+        "revisit": "Makara işimi çok kolaylaştırdı. Kum torbasını çekmek de yoruyor ama ip artık elimi kesmiyor."
+      }
+    ]
+  },
+  {
+    "settlementKey": "bay",
+    "npcId": "bay-yerli",
+    "from": 12,
+    "to": 18,
+    "place": "square",
+    "observation": "Rhogar denizde ölen bir balıkçı için ad taşı seçiyor. Önünde iki taş var. “Bu ince ve düz, yazması kolay,” diyor. “Bu kalın ama pütürlü. Yağmura dayanır. Hangisini hazırlayalım?”",
+    "choices": [
+      {
+        "id": "flat-stone",
+        "label": "İnce taşı seç",
+        "result": "İnce taşı birlikte kaldırıp yosuna sarıyorsunuz. Yüzü hazır, hemen yazılabilir. Ama dışarıda rüzgâra dayanmaz. Rhogar onu şapelin içindeki duvara koyacak. Ailesi adı orada, kuru bir yerde okuyacak.",
+        "revisit": "Taş şapelin içinde, adı yazıldı. Annesi geldi, uzun uzun baktı. Harfleri eliyle okudu."
+      },
+      {
+        "id": "rough-stone",
+        "label": "Kalın taşı ov",
+        "result": "Pütürlü yüzü ıslak kumla ovuyorsun. Kolların yoruluyor ama taş düzeliyor, altından koyu mor bir renk çıkıyor. Bu taş yağmura dayanır. Şapelin önüne, denize bakan yere konacak.",
+        "revisit": "Taşı denize karşı diktik. Yağmur yağdı, yazıya bir şey olmadı. Arkadaşları tekneden selam veriyor."
+      }
+    ]
+  },
+  {
+    "settlementKey": "aqueduct",
+    "npcId": "aqueduct-yerli",
+    "from": 13,
+    "to": 18,
+    "place": "06-13",
+    "observation": "Su vanasının pirinç başlığı dönerken gıcırdıyor. Dorna kulağını taşa dayayıp dinliyor. “İçine kum girmiş,” diyor. “Böyle kalırsa bir gün hiç dönmez. Söküp temizleyelim ya da keten sarıp idare edelim.”",
+    "choices": [
+      {
+        "id": "clean-thread",
+        "label": "Sök, temizle",
+        "result": "Dorna suyu kesiyor. Sen başlığı söküp içindeki kumu fırçayla temizliyorsun. Su bir süre akmıyor, testisiyle bekleyen bir kadın söyleniyor. Sonra su geri geliyor. Başlık artık sessiz ve kolay dönüyor.",
+        "revisit": "Temizlediğin başlık hiç ses çıkarmıyor. Bekleyen kadın da geldi, teşekkür etti. Şaşırdım."
+      },
+      {
+        "id": "linen-seal",
+        "label": "Yağlı keten sar",
+        "result": "Başlığı sökmeden kenarına yağlı keten sarıyorsun, su hiç kesilmiyor. Gıcırtı azalıyor ama kum hâlâ içeride, başlık da ağır dönüyor. Dorna temizlenmesi gereken günü tebeşirle taşa yazıyor.",
+        "revisit": "Keten tutuyor, şimdilik su akıyor. Temizleme gününü taşa yazdım, unutmam. Unutursam gıcırtı hatırlatır."
+      }
+    ]
+  }
+]

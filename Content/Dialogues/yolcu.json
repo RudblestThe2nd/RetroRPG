@@ -1,0 +1,672 @@
+{
+  "version": 1,
+  "npcId": "yolcu",
+  "entries": [
+    {
+      "node": "haber-kapali",
+      "when": [
+        "seen",
+        "flour:closed",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "haber-acik",
+      "when": [
+        "seen",
+        "flour:bread",
+        "!memory:un-haberi"
+      ]
+    },
+    {
+      "node": "mektup-sonuc",
+      "when": [
+        "memory:mektup"
+      ]
+    },
+    {
+      "node": "donus-sonuc",
+      "when": [
+        "memory:donecek"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. Ben Zarek. Eskiden dağdan yolcu geçirirdim. Biri yanıma gelince hâlâ kaç kişi olduğumuzu sayarım. Şimdi iki kişiyiz.",
+      "choices": [
+        {
+          "text": "Neden sayıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sayim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Adın ne demiştin?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ad",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kervan enkazını gördün mü?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kervan",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Beni sayma, gidiyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Yine geldin, iyi. Otur, akşama kadar odun kıracağım, konuşacak vaktim var.",
+      "choices": [
+        {
+          "text": "Akşamları kimi çağırıyorsun?",
+          "when": [
+            "!memory:sis-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "cagri",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kethri için ne yapacağına karar verdin mi?",
+          "when": [
+            "memory:sis-sirri",
+            "!memory:mektup",
+            "!memory:donecek"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Neden herkesi sayıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sayim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kervan enkazını gördün mü?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kervan",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ad",
+      "dialogue": "Zarek. Kafilede bir Zarek daha vardı, karışmasın diye bana annemin adını da eklediler. Zarek Zerha. Annem bunu duyunca bir hafta herkese anlattı.",
+      "choices": [
+        {
+          "text": "Neden herkesi sayıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sayim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Memnun oldum, Zarek.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sayim",
+      "dialogue": "Siste önünü göremezsin. Kaybolan var mı diye sık sık sayım yaparız. Herkese bir başkasının adı verilir, sıran gelince onun adını söylersin. O da cevap verir. Böylece kimse sessizce kaybolmaz.",
+      "choices": [
+        {
+          "text": "Sana kimin adı verilmişti?",
+          "when": [
+            "!memory:sis-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "cagri",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Güzel düşünülmüş.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kervan",
+      "dialogue": "Görmedim, ben dere tarafından geldim. Yalnız köye getirdikleri kırık tekerleği gördüm. Görmediğim şey hakkında konuşmam. Sen oradaydın galiba, ayakkabında aynı çamur var.",
+      "choices": [
+        {
+          "text": "Evet, oradaydım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cagri",
+      "dialogue": "Kethri’yi. Kafilemdeydi. Geçen kış dağda kaldı. Buradan beni duyamaz, biliyorum. Yine de her akşam adını söylüyorum. Söylemezsem onu ben de unutmuş olurum.",
+      "choices": [
+        {
+          "text": "O gün dağda ne oldu?",
+          "when": [
+            "!memory:sis-soruldu"
+          ],
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "success": {
+            "next": "sir",
+            "remember": "sis-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-kacti",
+            "remember": "sis-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Bu akşam yanında durabilir miyim?",
+          "when": [
+            "memory:sis-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir",
+            "remember": "sis-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Söylemeye devam et.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-kacti",
+      "dialogue": "Bunu konuşmak istemiyorum. Odunlar bekliyor, Vark’a kırk iki kütük borcum var.",
+      "choices": [
+        {
+          "text": "Kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir",
+      "dialogue": "Otur, anlatayım. Siste sayım yapıyorduk. Kethri’nin adını söyledim, cevap gelmedi. Arkamda on dört kişi donuyordu. Durup arasaydık hepsi ölürdü. Onun yerine ben “Burada,” dedim. Herkes tamamız sandı ve yürüdük.",
+      "choices": [
+        {
+          "text": "On dört kişiyi kurtardın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sir-ondort",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Belki yaşıyordur. Dağdaki manastıra yaz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "mektup-yol",
+            "remember": "mektup",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "O geçide dön, onu orada ara.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "donus-yol",
+            "remember": "donecek",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bana anlattığın için sağ ol.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-ondort",
+      "dialogue": "Herkes öyle derdi, eğer anlatsaydım. Ben de kendime öyle söylüyorum. Ama yola on beş kişi çıkmıştık ve yalan söylediğimi kimse bilmiyor.",
+      "choices": [
+        {
+          "text": "Dağdaki manastıra yaz. Onu gören olmuştur.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "mektup-yol",
+            "remember": "mektup",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Geçide dön, onu orada ara.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "donus-yol",
+            "remember": "donecek",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Veremedim. Her akşam adını söylüyorum, sonra yatıyorum. Bu bana yetiyor sanıyordum. Yetmiyor.",
+      "choices": [
+        {
+          "text": "Manastıra yaz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "mektup-yol",
+            "remember": "mektup",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Geçide dön, onu orada ara.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "donus-yol",
+            "remember": "donecek",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "mektup-yol",
+      "dialogue": "Kime yazacağım? “Kethri’yi gören var mı?” diye mi, doğrudan ona mı? Ona yazarsam yaşadığına inanıyorum demektir. Ona yazacağım.",
+      "choices": [
+        {
+          "text": "Doğru olan bu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "donus-yol",
+      "dialogue": "Orada Borga’yı da göreceğim. Ona, Kethri’nin sağ salim indiğini söylemiştim. İki kişiye birden doğruyu söylemem gerekecek. Kar açılınca yola çıkarım.",
+      "choices": [
+        {
+          "text": "Yolun açık olsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "mektup-sonuc",
+      "dialogue": "Mektup manastıra giden bir arabayla yola çıktı. Daha cevap yok. Akşamları yine sesleniyorum. Eskiden özür diler gibi söylerdim adını, şimdi çağırır gibi söylüyorum.",
+      "choices": [
+        {
+          "text": "Mektuba ne yazdın?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "mektup-ne",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "mektup-ne",
+      "dialogue": "“O gün senin yerine ben cevap verdim. Yanlıştı. Yaşıyorsan bunu bil, bana kızabilirsin.” Vark okudu, sonra gözüne toz kaçtığını söyledi.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "donus-sonuc",
+      "dialogue": "Kar açılınca geçide gidiyorum. Önce Vark’a borcumu bitireceğim. Dün akşam bağırmadım, sesimi yola saklıyorum. Üç kişi kapıma gelip hasta mısın diye sordu.",
+      "choices": [
+        {
+          "text": "Sesine alışmışlar.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "donus-ses",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Başka ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "donus-ses",
+      "dialogue": "Öyleymiş. Şifacı da her akşam camını açıp dinliyormuş. Ben onu rahatsız ettiğimi sanıyordum. Kendimi yalnız sandığım her akşam aslında dinleyen biri varmış.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-kapali",
+      "dialogue": "Dün fırının önünde on bir kişi bekliyordu, bugün dört. Azalmaları iyi bir şey değil. Ekmek bulmadılar, beklemekten vazgeçtiler.",
+      "choices": [
+        {
+          "text": "O un kaledeki yaralılara gitti.",
+          "when": [
+            "flour:sponsor",
+            "!flour:bad"
+          ],
+          "check": null,
+          "success": {
+            "next": "kapali-kale",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ben de fark ettim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kapali-kale",
+      "dialogue": "Orada da altı kişi varmış. Altı kişiyi kurtarmak için on bir kişiyi aç bırakmak… Ben de dağda böyle bir hesap yaptım. Sayı doğru çıkıyor ama insanın içi rahat etmiyor.",
+      "choices": [
+        {
+          "text": "Haklısın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "haber-acik",
+      "dialogue": "Bu sabah fırının önünde on bir kişi vardı. On biri de elinde ekmekle çıktı. Uzun zamandır yaptığım en güzel sayım buydu.",
+      "choices": [
+        {
+          "text": "Sen de aldın mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "acik-sen",
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "On ikincisi benim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": "un-haberi",
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "acik-sen",
+      "dialogue": "Ben sıraya girmeyi unutmuşum. Marta dışarı çıkıp elime bir somun verdi. “On iki,” dedi. Meğer o da sayıyormuş.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

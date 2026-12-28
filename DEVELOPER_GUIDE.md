@@ -211,18 +211,19 @@ Metinler küçük kutuya sığmıyorsa fontu rastgele küçültme. Önce kısa m
 
 ## 7. Dünya haritası ve hareket
 
-Çalışma zamanı haritası `assets/final-production-v4/maps/world-map-parchment-2d-v1.png` üzerindedir.
+Oyun `maps/hex/world-map-continent.png` görselini kullanır. Patikalar `src/RetroRpg.Core/World/Roads.txt` dosyasından derleme sırasında Core içine alınır.
 
-- 15 sütun x 12 satır, toplam 180 küçük hex.
-- Hex ağı varsayılan görünmez; `H` veya `HEX: AÇIK/KAPALI` ile açılır.
-- Oyuncu hedefi seçer, BFS rotası önizlenir, onaydan sonra token komşu hexler arasında yürür.
+- Her satır çift yönlü bir patikadır. 1672 × 941 referansındaki koordinatları ondalık basamaktan kurtarmak için 10 ile çarparak yaz. Kavşak için iki patikada aynı noktayı kullan. Yol ayrımları arasında noktaları en fazla iki referans pikseli arayla yerleştir.
+- `RoadNetwork.AddPlaces` yer adlarını ve eski hikâye koordinatlarını duraklara bağlar. `H` adları gizler. Kule etiketsiz kalır.
+- `RoadNetwork.FindPath` Dijkstra ile en kısa mesafeyi bulur. `RoadWalk` süreye göre ilerler. `GameSession.StepOnRoad` bağlantı ve kilitleri denetler. Kayıttaki `RoadKey` yol noktasını saklar. 81 × 32 hücre biyomlar, olaylar ve eski kayıtlar için kullanılır.
+- Patikaya tıklamak yürüyüşü başlatır. Etikete tıklamak, Shift ile seçim veya günlükten hedef göstermek rotayı önizler. Enter onaylar.
 - Seçim, rota ve görev işaretleri ayrı çalışma zamanı katmanlarıdır.
 - Düşman ve gizli tehlike tokenı çizilmez.
-- Geçilmez alanlar görsel ve kural olarak dağ, lav, uçurum, bataklık çukuru, kanyon veya çökme ile temsil edilir; düz X/şerit kullanılmaz.
+- Yürüyüş sadece kayıtlı bağlantılar üzerinden yapılır. Kırmızı ve siyah kılavuzlar ekrana çizilmez.
 - Mor bölgenin tek girişi güney kapısıdır. Üç Yol Taşı tamamlanmadan açılmaz.
 - Göz Kulesi hexinde rastgele encounter yoktur; hikâye/boss olayı zorunludur.
 
-Yeni engel veya geçit eklerken `HexMap` içindeki kilit durumu, BFS testi, harita görseli ve görev bayrağı birlikte güncellenmelidir.
+Yeni geçit eklerken `HexMap` kilidini ve `RoadNetwork` durağını birlikte tanımla. `--roads qa/roads-test` yer adlarını, köprüyü ve kale yolunu geçici kayıtlarla sınar.
 
 ## 8. D20 ve savaş kuralları
 
@@ -246,7 +247,7 @@ Yeni zar kuralı eklerken üretim kodu `IDiceRoller`, test kodu `FixedDiceRoller
 
 ## 9. Kayıt, yükleme ve sürümleme
 
-Kayıt yolu: `%LocalAppData%\RetroRpg\Saves\slot-1.json`.
+Kayıt yolu: `%LocalAppData%\RetroRpg\Saves\slot-1.json` … `slot-5.json`. Her oyunun kendi yeri vardır, kuralları `SaveGameService.cs` içindedir.
 
 Mevcut kayıt sürümü 5'tir (`GameSession.SaveVersion`). Sürüm 5; eşya nadirliği, silah geliştirme bonusu ve tüketilebilir durum temizleme kimliğini ekler. Seviye, XP ve sınıf gücü sürüm 4'ten; ana hikâye `GameSaveData.Story` (`StoryProgressSaveData`) alanından devam eder. Sürüm 1–4 kayıtları güvenli varsayılanlarla açılır. Eski sürüm dosyasının üzerine ilk kez yazılmadan önce `slot-1.v{N}-backup.json` yedeği alınır.
 
@@ -372,6 +373,22 @@ Kalpaklı Süvari daha önceki bölümlere eklenmez, sürekli görev NPC'sine d�
 6. Sonuçtan sonra autosave al.
 7. Başarı, başarısızlık, save/load ve tekrar tetiklenmeme testi ekle.
 
+### Yeni yankı, iz veya gizli yer
+
+- Geçmişin sahneleri `Core/Story/Echoes.cs` içindedir. `Clue` izin hangi odada ve hangi noktada bulunduğunu, `Echo` sahnenin sayfalarını ve günlük satırını tutar. Noktanın adı `RoomDetails` içindeki adla aynı olmalı. Arşive giremeyen oyuncu için ikinci bir yer ver.
+- Konuşma satırı `Ad|söz` biçiminde yazılır. Sayfa resmi `echoes` klasöründeki dosya adı ya da `oda:03/ors-bg` gibi bir oda resmidir. Oyunlu an için `EchoPlay` değeri ekle ve çizimini `EchoScreen.Play.cs` içinde yap. Oyunlu an kaybedilmemeli, klavyeyle de bitmeli.
+- Odadaki noktanın o an ne söyleyeceğine `RoomNotes.Read` karar verir. Sıra: yeni iz, ejderha söylentisi, açık görev, sonradan anlam kazanan yer. Erken gelen oyuncuya sır verme.
+- Haritada yeri öğrenilene kadar görünmeyecek durak `Core/World/SecretPlaces.cs` içine yazılır. Yeni bir `RoadSection` değeri ister, yolu ve adı o kesim açılınca belirir.
+- Ejderhalar `Dragons.cs`, türkü görevi `ThirdVerse.cs`, Kharad’daki kapı `FathersHouse.cs` içindedir. `--echoes` hepsini ekrandan oynar.
+
+### İnanç ve yoldaşlar
+
+- Tanrılar, sözler ve son paragraflar `Core/World/Faith.Gods.cs`, oyuncunun anlatabildiği davranışlar `Faith.Deeds.cs`, düşler `Faith.Dreams.cs` içindedir. Yeni davranış oyunun var olan bir kaydından okunmalı ve `FaithTests` içindeki `Did` listesine eklenmeli, yoksa test düşer.
+- Zar ve isabet kutsaması yalnız `PlayerCharacter.Favor` üzerinden geçer. İkinci bir bonus yeri açma.
+- Yoldaşların kuralları `Core/Companions` klasöründedir. Yeni konuşma `CompanionScenes.Camp.cs`, itiraz `Conscience.cs`, final satırı `CompanionEpilogue.cs` içine yazılır. Defterden önce duyulamayacak söz `Secret` ile yazılır.
+- Haritayı bir hedefle açarken `Host.ShowMapAt(hex)` kullan. Haritadan önce bir yoldaş sahnesi açılabilir, `CurrentScreen` hemen `MapScreen` olmayabilir.
+- `--faith` ve `--companions` iki sistemi ekrandan oynar, `TogetherTests.cs` ikisini birlikte dener.
+
 ## 13. Asset üretim ve entegrasyon standardı
 
 - Tam ekran sahne ve sinematik kare: 800x800 PNG.
@@ -426,7 +443,7 @@ Bir aşama kabul ölçütlerini geçmeden sonraki aşamaya geçilmemelidir. En k
 - Karakter oluşturma, ırk/sınıf/geçmiş, özellik puanı, özet ve hikâye seçimi çalışır.
 - 2D parşömen dünya haritası, küçük görünmez hexler, rota seçimi ve yürüyüş çalışır.
 - Savaş, d20 animasyonu, saldırı türleri, sekiz durum etkisi, beş düşman davranışı, silah teknikleri, nadir ganimet, kaçış, ölüm ve autosave çalışır.
-- Menü/biyom/savaş/yerleşim/han/kamp/hikâye/ölüm müzikleri, biyom ve mekân ortam katmanları ile savaş efektleri çalışır; müzik+ortam ve efekt sesleri ayrı ayarlanır. Üretilen WAV döngüleri `%LocalAppData%\RetroRpg\AudioCache` altında tutulur.
+- Menü/biyom/savaş/yerleşim/han/kamp/hikâye/ölüm müzikleri, biyom ve mekân ortam katmanları ile savaş efektleri çalışır; müzik+ortam ve efekt sesleri ayrı ayarlanır. Hava, yer sesleri ve müzik gerçek kayıttır, `assets/final-production-v6/audio` altındaki `weather`, `places` ve `music` klasörlerinden çalar.
 - 50 savaş dışı encounter, yerleşimler, mağaza, han ve muhafız erişimi çalışır.
 - Kader Yolları: Göz Kulesi prologdan dört finale kadar oynanabilir; 46 sinematik karenin tamamı `StorySceneScreen`/`EndingScreen` içinde kullanılır.
 - Hikâye kodu `src/RetroRpg.Core/Story/` altındadır: olaylar ve görevler `StoryCatalog`, tetik/zincir/işaretler `StoryDirector`, final kuralları `EndingRules`, durum `StoryProgress`. Yeni olay eklerken `StoryCatalog` içine aynı kalıpla ekle; aynı hexteki olaylarda liste sırası önceliği belirler.

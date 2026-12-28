@@ -1,6 +1,7 @@
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
+using System.Runtime.InteropServices;
 
 namespace RetroRpg.Game;
 
@@ -10,11 +11,11 @@ internal enum PanelStyle { PurpleHeader, Stone, StoneWood, GoldFrame }
 internal static class UiTheme
 {
     public static readonly Color Background = Color.FromArgb(30, 29, 28);
-    public static readonly Color Gold = Color.FromArgb(230, 181, 128);
-    public static readonly Color Text = Color.FromArgb(243, 226, 201);
-    public static readonly Color Muted = Color.FromArgb(179, 164, 148);
-    public static readonly Color Danger = Color.FromArgb(214, 54, 54);
-    public static readonly Color Success = Color.FromArgb(92, 200, 110);
+    public static readonly Color Gold = Color.FromArgb(255, 201, 124);
+    public static readonly Color Text = Color.FromArgb(255, 242, 216);
+    public static readonly Color Muted = Color.FromArgb(215, 198, 180);
+    public static readonly Color Danger = Color.FromArgb(253, 113, 99);
+    public static readonly Color Success = Color.FromArgb(117, 230, 151);
     public static readonly Color Ink = Color.FromArgb(18, 16, 20);
 
     private static readonly PrivateFontCollection PixelFonts = new();
@@ -25,11 +26,23 @@ internal static class UiTheme
     public static Font Body { get; private set; } = new("Consolas", 11, FontStyle.Bold);
     public static Font Small { get; private set; } = new("Consolas", 9, FontStyle.Bold);
 
+    private static Font Compact { get; set; } = Small;
+    private static readonly Font ClearBody = new("Tahoma",19,FontStyle.Regular,GraphicsUnit.Pixel);
+    private static readonly Font ClearSmall = new("Tahoma",17,FontStyle.Regular,GraphicsUnit.Pixel);
+    private static readonly Font ClearCompact = new("Tahoma",15,FontStyle.Regular,GraphicsUnit.Pixel);
+    public static bool ReadingMode { get; set; }
+    internal static Font Readable(Font font)
+    {
+        if (!ReadingMode) return font;
+        if (font==Body) return ClearBody;
+        if (font==Small) return ClearSmall;
+        return font==Compact ? ClearCompact : font;
+    }
     public static void Initialize(string gameDesignRoot)
     {
         if (_fontInitialized) return;
         _fontInitialized = true;
-        string fontPath = Path.Combine(gameDesignRoot, "ui", "assets", "fonts", "PixelifySans-Variable.ttf");
+        string fontPath = Path.Combine(gameDesignRoot, "ui", "assets", "fonts", "KaderYollari.ttf"); // Çizimleri: tools/KaderFont.py
         if (!File.Exists(fontPath)) return;
 
         try
@@ -37,10 +50,11 @@ internal static class UiTheme
             PixelFonts.AddFontFile(fontPath);
             FontFamily family = PixelFonts.Families[0];
             FontStyle bold = family.IsStyleAvailable(FontStyle.Bold) ? FontStyle.Bold : FontStyle.Regular;
-            Title = new Font(family, 28, bold, GraphicsUnit.Pixel);
-            Heading = new Font(family, 20, bold, GraphicsUnit.Pixel);
-            Body = new Font(family, 16, bold, GraphicsUnit.Pixel);
-            Small = new Font(family, 13, FontStyle.Regular, GraphicsUnit.Pixel);
+            Title = new Font(family, 32, bold, GraphicsUnit.Pixel);
+            Heading = new Font(family, 23, bold, GraphicsUnit.Pixel);
+            Body = new Font(family, 20, bold, GraphicsUnit.Pixel);
+            Small = new Font(family, 17, bold, GraphicsUnit.Pixel);
+            Compact = new Font(family, 15, bold, GraphicsUnit.Pixel);
         }
         catch (ArgumentException)
         {
@@ -53,11 +67,20 @@ internal static class UiTheme
         g.InterpolationMode = InterpolationMode.NearestNeighbor;
         g.PixelOffsetMode = PixelOffsetMode.None;
         g.SmoothingMode = SmoothingMode.None;
-        g.TextRenderingHint = TextRenderingHint.SingleBitPerPixelGridFit;
+        // GridFit harfleri tam piksele yuvarlar ve farkı kelime aralarından alır, küçük yazıda kelimeler birleşir.
+        g.TextRenderingHint = TextRenderingHint.AntiAlias;
     }
 
     public static void DrawText(Graphics g, string text, Font font, Color color, float x, float y)
     {
+        var origin = new Rectangle((int)MathF.Round(x), (int)MathF.Round(y), 1, 1);
+        if (ExpandArea(g, ref origin, out var saved))
+        {
+            try { DrawText(g,text,font,color,origin.X,origin.Y); }
+            finally { g.Restore(saved!); }
+            return;
+        }
+        font=Readable(font);
         using var shadow = new SolidBrush(Color.FromArgb(220, 0, 0, 0));
         using var brush = new SolidBrush(color);
         int px = (int)MathF.Round(x), py = (int)MathF.Round(y);
@@ -65,75 +88,92 @@ internal static class UiTheme
         g.DrawString(text, font, brush, px, py);
     }
 
-    public static void DrawTextCentered(Graphics g, string text, Font font, Color color, Rectangle area)
-    {
-        using var format = new StringFormat(StringFormat.GenericTypographic)
-        {
-            Alignment = StringAlignment.Center,
-            LineAlignment = StringAlignment.Center,
-            Trimming = StringTrimming.EllipsisCharacter,
-            FormatFlags = StringFormatFlags.NoWrap
-        };
-        using var shadow = new SolidBrush(Color.FromArgb(220, 0, 0, 0));
-        using var brush = new SolidBrush(color);
-        var shadowArea = new RectangleF(area.X + 1, area.Y + 1, area.Width, area.Height);
-        g.DrawString(text, font, shadow, shadowArea, format);
-        g.DrawString(text, font, brush, area, format);
-    }
-
-    public static void DrawWrapped(Graphics g, string text, Font font, Color color, Rectangle area)
-    {
-        using var brush = new SolidBrush(color);
-        g.DrawString(text, font, brush, area);
-    }
-
-    public static void DrawWrappedCentered(Graphics g, string text, Font font, Color color, Rectangle area)
-    {
-        using var format = new StringFormat(StringFormat.GenericTypographic)
-        {
-            Alignment = StringAlignment.Center,
-            LineAlignment = StringAlignment.Center,
-            Trimming = StringTrimming.EllipsisWord
-        };
-        using var shadow = new SolidBrush(Color.FromArgb(220, 0, 0, 0));
-        using var brush = new SolidBrush(color);
-        g.DrawString(text, font, shadow, new RectangleF(area.X + 1, area.Y + 1, area.Width, area.Height), format);
-        g.DrawString(text, font, brush, area, format);
-    }
-
-    // Ekran görüntüsü QA'sı için: iki yazı boyutuna da sığmayan metinler burada toplanır.
+    // Aynı ölçüm ve çizim kuralları düğmeler, parşömen ve diyaloglar için geçerlidir.
     public static List<string> OverflowReports { get; } = [];
+    public static string ScreenName { get; set; } = "";
 
-    // Metni satır kırarak alana ortalar. Normal boyut sığmazsa bir küçük boyut denenir;
-    // o da sığmazsa metin kısaltılır ve QA raporuna yazılır.
-    // ink: parşömen gibi açık zeminde gölgesiz mürekkep yazısı.
-    public static void DrawWrappedFit(Graphics g, string text, Font font, Font fallback, Color color, Rectangle area, bool ink = false)
+    public static void DrawTextCentered(Graphics g, string text, Font font, Color color, Rectangle area) =>
+        Label(g,text,font,color,area,wrap:false);
+
+    public static void DrawWrapped(Graphics g, string text, Font font, Color color, Rectangle area) =>
+        Label(g,text,font,color,area,left:true);
+
+    public static void DrawWrappedCentered(Graphics g, string text, Font font, Color color, Rectangle area) =>
+        Label(g,text,font,color,area);
+
+    public static void DrawWrappedFit(Graphics g, string text, Font font, Font fallback, Color color, Rectangle area, bool ink=false) =>
+        Label(g,text,font,color,area,ink:ink,fallback:fallback);
+
+    public static void DrawLeft(Graphics g, string text, Font font, Font fallback, Color color, Rectangle area, bool ink=false) =>
+        Label(g,text,font,color,area,left:true,ink:ink,fallback:fallback);
+
+    public static void DrawInkCentered(Graphics g, string text, Font font, Color color, Rectangle area) =>
+        Label(g,text,font,color,area,ink:true);
+
+    // Sarılmış yazının tuttuğu yükseklik. Paragrafları alt alta dizen ekranlar kullanır.
+    public static int TextHeight(Graphics g, string text, Font font, int width)
     {
-        using var format = new StringFormat(StringFormat.GenericTypographic) { Alignment = StringAlignment.Center };
-        Font chosen = Fits(g, text, font, area, format) ? font : fallback;
-        if (!Fits(g, text, chosen, area, format) && !OverflowReports.Contains(text)) OverflowReports.Add(text);
-        if (ink) DrawInkCentered(g, text, chosen, color, area);
-        else DrawWrappedCentered(g, text, chosen, color, area);
+        using var format=new StringFormat(StringFormat.GenericTypographic) { FormatFlags=0 };
+        return (int)Math.Ceiling(g.MeasureString(text,Readable(font),width,format).Height);
     }
 
-    public static void DrawInkCentered(Graphics g, string text, Font font, Color color, Rectangle area)
+    private static void Label(Graphics g,string text,Font font,Color color,Rectangle area,
+        bool wrap=true,bool ink=false,bool left=false,Font? fallback=null)
     {
-        using var format = new StringFormat(StringFormat.GenericTypographic)
+        if (string.IsNullOrEmpty(text) || area.Width<=0 || area.Height<=0) return;
+        if (ExpandArea(g, ref area, out var saved))
         {
-            Alignment = StringAlignment.Center,
-            LineAlignment = StringAlignment.Near,
-            Trimming = StringTrimming.EllipsisWord
+            try { Label(g,text,font,color,area,wrap,ink,left,fallback); }
+            finally { g.Restore(saved!); }
+            return;
+        }
+        using var format=new StringFormat(StringFormat.GenericTypographic)
+        {
+            Alignment=left ? StringAlignment.Near : StringAlignment.Center,
+            LineAlignment=StringAlignment.Near,
+            Trimming=StringTrimming.None,
+            FormatFlags=wrap ? 0 : StringFormatFlags.NoWrap
         };
-        using var brush = new SolidBrush(color);
-        int measuredHeight = Math.Min(area.Height,
-            (int)Math.Ceiling(g.MeasureString(text, font, area.Width, format).Height));
-        int y = area.Y + (area.Height - measuredHeight) / 2;
-        // Dikey başlangıcı tam piksele sabitlemek parşömendeki siyah harflerin kaymasını engeller.
-        g.DrawString(text, font, brush, new Rectangle(area.X, y, area.Width, measuredHeight), format);
+        // Yalnız kısa ve dar etiketlerde kompakt boyuta kadar in.
+        bool Fits(Font f)
+        {
+            SizeF size=g.MeasureString(text,Readable(f),wrap ? area.Width : 10000,format);
+            return size.Width<=area.Width+1 && size.Height<=area.Height+2;
+        }
+        Font face=font;
+        if(!Fits(face))
+        {
+            if (face.Size>Heading.Size && Fits(Heading)) face=Heading;
+            else if (face.Size>Body.Size && Fits(Body)) face=Body;
+            else if (fallback!=null && Fits(fallback)) face=fallback;
+            else if (Fits(Small)) face=Small;
+            else if (!wrap && !text.Contains('\n') && area.Height>=40)
+            {
+                Label(g,text,font,color,area,wrap:true,ink:ink,left:left);
+                return;
+            }
+            else
+            {
+                face=Compact;
+                if (!Fits(face) && ScreenName.Length>0)
+                {
+                    string report=$"{ScreenName} {area} {text.Replace('\n',' ')}";
+                    if (!OverflowReports.Contains(report)) OverflowReports.Add(report);
+                }
+            }
+        }
+        face=Readable(face);
+        int height=(int)Math.Ceiling(g.MeasureString(text,face,area.Width,format).Height);
+        if (!left) area.Y+=Math.Max(0,(area.Height-height)/2);
+        area.Height=Math.Min(area.Height+2,height+2);
+        if (!ink)
+        {
+            using var shadow=new SolidBrush(Color.FromArgb(210,0,0,0));
+            g.DrawString(text,face,shadow,new RectangleF(area.X+1,area.Y+1,area.Width,area.Height),format);
+        }
+        using var brush=new SolidBrush(color);
+        g.DrawString(text,face,brush,area,format);
     }
-
-    private static bool Fits(Graphics g, string text, Font font, Rectangle area, StringFormat format) =>
-        g.MeasureString(text, font, area.Width, format).Height <= area.Height;
 
     public static void DrawPanel(Graphics g, UiImages images, PanelStyle style, Rectangle dest)
     {
@@ -186,6 +226,23 @@ internal static class UiTheme
             }
     }
 
+    public static void DrawStoryPicture(Graphics g, UiImages images, string path, int height)
+    {
+        var image = images.Get(path);
+        if (image is not null && image.Width > image.Height)
+        {
+            DrawImage(g, image, new Rectangle(0,0,800,height));
+            return;
+        }
+        DrawImage(g, images.Get("assets/final-production-v6/story/cinematics/story-pillars.png"),
+            new Rectangle(0,0,800,height));
+        int side = height - 24;
+        int left = (800-side)/2;
+        using var edge = new Pen(Color.FromArgb(188,135,80),2);
+        g.DrawRectangle(edge,left-3,1,side+6,side+6);
+        DrawImage(g,image,new Rectangle(left,4,side,side));
+    }
+
     public static void DrawImage(Graphics g, Image? image, Rectangle dest)
     {
         if (image is null) DrawMissingBox(g, dest);
@@ -193,8 +250,29 @@ internal static class UiTheme
     }
 
     // Görseli oranını koruyarak alana sığdırır ve ortalar.
-    public static void DrawImageFit(Graphics g, Image? image, Rectangle area)
+    // Yerleşim yatayda genişler. Yazı ve simgeler yeni kutuda doğal oranlarıyla çizilir.
+    private static bool ExpandArea(Graphics g, ref Rectangle area, out GraphicsState? saved)
     {
+        saved = null;
+        using var matrix = g.Transform;
+        var m = matrix.Elements;
+        if (m[0] <= 1.001f || m[1] != 0 || m[2] != 0 || m[3] != 1) return false;
+        int left = (int)Math.Round(area.Left * m[0]);
+        area = Rectangle.FromLTRB(left, area.Top, (int)Math.Round(area.Right * m[0]), area.Bottom);
+        saved = g.Save();
+        g.ResetTransform();
+        g.TranslateTransform(m[4],m[5]);
+        return true;
+    }
+
+    public static void DrawImageFit(Graphics g, Image? image, Rectangle area, bool trimEdges = false)
+    {
+        if (ExpandArea(g, ref area, out var saved))
+        {
+            try { DrawImageFit(g,image,area,trimEdges); }
+            finally { g.Restore(saved!); }
+            return;
+        }
         if (image is null)
         {
             DrawMissingBox(g, area);
@@ -205,7 +283,14 @@ internal static class UiTheme
         // Bütün oyun assetleri piksel-arttır; küçültmede de yumuşatma yapılmaz.
         InterpolationMode previous = g.InterpolationMode;
         g.InterpolationMode = InterpolationMode.NearestNeighbor;
-        g.DrawImage(image, area.X + (area.Width - width) / 2, area.Y + (area.Height - height) / 2, width, height);
+        var target = new Rectangle(area.X + (area.Width - width) / 2, area.Y + (area.Height - height) / 2, width, height);
+        if (trimEdges)
+        {
+            // Bazı atlas hücrelerinin kenarlarında komşu simgenin bir satırı kalmış.
+            int inset = Math.Max(1, Math.Min(image.Width, image.Height) / 30);
+            g.DrawImage(image, target, Rectangle.Inflate(new Rectangle(Point.Empty, image.Size), -inset, -inset), GraphicsUnit.Pixel);
+        }
+        else g.DrawImage(image, target);
         g.InterpolationMode = previous;
     }
 
@@ -230,19 +315,23 @@ internal static class UiTheme
             buffer.DrawImage(image, new Rectangle(0, 0, lowWidth, lowHeight));
         }
 
-        int top = low.Height, bottom = -1;
-        for (int y = 0; y < low.Height; y++)
-            for (int x = 0; x < low.Width; x++)
+        // Pikseller toplu okunup yazılır. Tek tek okumak savaş karesinin en pahalı işiydi.
+        int top = lowHeight, bottom = -1;
+        var data = low.LockBits(new(0, 0, lowWidth, lowHeight), ImageLockMode.ReadWrite, PixelFormat.Format32bppArgb);
+        var pixels = new int[lowWidth * lowHeight];
+        Marshal.Copy(data.Scan0, pixels, 0, pixels.Length);
+        for (int y = 0, i = 0; y < lowHeight; y++)
+            for (int x = 0; x < lowWidth; x++, i++)
             {
-                Color color = low.GetPixel(x, y);
-                if (color.A < 96)
+                int color = pixels[i];
+                if (color >>> 24 < 96)
                 {
-                    low.SetPixel(x, y, Color.Transparent);
+                    pixels[i] = 0xffffff;
                     continue;
                 }
-                int r = color.R / 16 * 16;
-                int green = color.G / 16 * 16;
-                int b = color.B / 16 * 16;
+                int r = color >> 16 & 0xf0;
+                int green = color >> 8 & 0xf0;
+                int b = color & 0xf0;
                 if (wounds.Stage > 0)
                 {
                     top = Math.Min(top, y);
@@ -250,12 +339,14 @@ internal static class UiTheme
                 }
                 if (wounds.Flash > 0)
                 {
-                    r += (240 - r) * wounds.Flash / 4;
-                    green += (16 - green) * wounds.Flash / 4;
-                    b += (24 - b) * wounds.Flash / 4;
+                    r += (240 - r) * wounds.Flash / 7;
+                    green += (16 - green) * wounds.Flash / 7;
+                    b += (24 - b) * wounds.Flash / 7;
                 }
-                low.SetPixel(x, y, Color.FromArgb(255, r, green, b));
+                pixels[i] = unchecked((int)0xff000000) | r << 16 | green << 8 | b;
             }
+        Marshal.Copy(pixels, 0, data.Scan0, pixels.Length);
+        low.UnlockBits(data);
         wounds.DrawMarks(low, top, bottom);
 
         InterpolationMode previous = g.InterpolationMode;
@@ -289,6 +380,30 @@ internal static class UiTheme
         DrawTextCentered(g, "?", Title, Color.White, center);
     }
 
+    // Hikâyede ve yoldaki karşılaşmalarda aynı kontrolü ve aynı zar yüzünü göster.
+    public static void DrawSkillCheck(Graphics g, UiImages images, string title,
+        RetroRpg.Core.Combat.D20Roll roll, int difficulty, int ticks)
+    {
+        DrawImage(g, images.Get("assets/final-production-v5/ui/modals/runtime-800/dice-result-panel-v1.png"),
+            new(150, 100, 500, 570));
+        DrawTextCentered(g, "YETENEK ZARI", Heading, Text, new(291, 151, 218, 33));
+        RollingD20.Draw(g, new(305, 217, 190, 190), roll.RawValue, ticks);
+        bool reveal = RollingD20.Landed(ticks);
+        bool success = RetroRpg.Core.Story.SkillCheckStoryEvent.Succeeds(roll, difficulty);
+        string[] labels = ["ZAR", $"TOPLAM ({roll.Bonus:+0;-0;+0})", "ZORLUK"];
+        string[] numbers = [reveal ? roll.RawValue.ToString() : "…", reveal ? roll.Total.ToString() : "…", difficulty.ToString()];
+        for (int i = 0; i < 3; i++)
+        {
+            int y = 420 + i * 36;
+            DrawTextCentered(g, labels[i], Body, Text, new(295, y, 146, 33));
+            DrawTextCentered(g, numbers[i], Body, Gold, new(451, y, 52, 33));
+        }
+        DrawTextCentered(g, reveal ? success ? "BAŞARILI" : "BAŞARISIZ" : "ZAR ATILIYOR", Body,
+            reveal && success ? Success : Text, new(287, 531, 226, 36));
+        DrawPanel(g, images, PanelStyle.StoneWood, new(230, 571, 340, 62));
+        DrawWrappedCentered(g, title, Body, Gold, new(242, 575, 316, 54));
+    }
+
     public static void DrawDiceValue(Graphics g, Rectangle area, int value)
     {
         bool compact = area.Width < 80;
@@ -320,6 +435,12 @@ internal static class UiTheme
             };
             Color edge = state == PixelButtonState.Disabled ? Color.FromArgb(96, 82, 69)
                 : state == PixelButtonState.Normal ? Color.FromArgb(163, 116, 82) : Gold;
+            if (button.Enabled && (button.Skin==PixelButton.Confirm || button.Selected))
+            {
+                fill=state==PixelButtonState.Pressed ? Color.FromArgb(85,26,34)
+                    : button.IsHovered ? Color.FromArgb(158,43,47) : Color.FromArgb(121,31,42);
+                edge=Gold;
+            }
             DrawFrame(g, button.Bounds, fill, edge, state is PixelButtonState.Hover or PixelButtonState.Pressed);
         }
         else if (button.Icon is not null)
@@ -350,7 +471,7 @@ internal static class UiTheme
         if (button.Text.Length > 0 && (button.Skin is not null || button.Icon is null))
         {
             Color color = state == PixelButtonState.Disabled ? Muted : state == PixelButtonState.Hover ? Color.White : Text;
-            var textArea = button.Bounds;
+            var textArea = Rectangle.Inflate(button.Bounds,button.Bounds.Width>70 ? -7 : -1,-2);
             if (state == PixelButtonState.Pressed) textArea.Offset(0, 2);
             DrawTextCentered(g, button.Text, button.Font ?? Body, color, textArea);
         }

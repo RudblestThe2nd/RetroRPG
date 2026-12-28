@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "slate-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "06-16",
+          "activity": "İki ailenin evinde, elf komşularıyla ortak odada uyur"
+        },
+        {
+          "from": 6,
+          "to": 13,
+          "place": "square",
+          "activity": "Vagon hattında fren kolunun başında durur"
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "place": "03-10",
+          "activity": "Dokuz Klan salonunun taş sırasında mektup yazar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "06-16",
+          "activity": "Kapının iç yüzünde çocukların boyunu ölçer, mektup okur"
+        }
+      ]
+    }
+  ]
+}

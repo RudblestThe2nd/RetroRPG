@@ -21,7 +21,8 @@ public abstract class StatusEffect(string id, string name, int turns)
         int damage = before - owner.Health;
         bool skip = PreventsAction;
         RemainingTurns--;
-        string text = damage > 0 ? $"{Name.ToUpperInvariant()}: -{damage} CAN" : Name.ToUpperInvariant();
+        string name = Name.ToUpper(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"));
+        string text = damage > 0 ? $"{name}: -{damage} CAN" : name;
         return new StatusTurnResult(text, damage, skip);
     }
 
@@ -68,6 +69,30 @@ public sealed class CurseEffect(int turns = 3) : StatStatusEffect("curse", "Lane
 {
     public override int AttackModifier => -2;
     public override int DamageModifier => -1;
+}
+
+// Silah tekniklerinin bıraktığı kısa etkiler. Aynı etki yinelenirse süresi yenilenir, sayısı birikmez.
+public sealed class ExposedEffect(int turns = 2) : StatStatusEffect("exposed", "Açık", turns)
+{
+    public override int ArmorModifier => -1;
+}
+
+public sealed class OffBalanceEffect(int turns = 2) : StatStatusEffect("off-balance", "Dengesiz", turns)
+{
+    public override int AttackModifier => -3;
+    public override int ArmorModifier => -2;
+}
+
+// Hasar zarını EnemyNpc.DamageDie düşürür.
+public sealed class DisarmedEffect(int turns = 3) : StatStatusEffect("disarmed", "Silahsız", turns)
+{
+    public override int AttackModifier => -2;
+}
+
+// Kaçışı EnemyTurns engeller.
+public sealed class PinnedEffect(int turns = 3) : StatStatusEffect("pinned", "Çivili", turns)
+{
+    public override int AttackModifier => -3;
 }
 
 public sealed class StatusEffectCollection

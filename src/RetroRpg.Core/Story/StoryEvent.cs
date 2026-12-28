@@ -33,6 +33,14 @@ public sealed record StoryScene(string? SequenceId, int FirstFrame, int FrameCou
     public static StoryScene Meaning(string id, string frameMeaning) => new(id, 0, 1, 0, null, frameMeaning);
 
     public static StoryScene Image(string path) => new(null, 0, 1, 0, path);
+    public bool AnimatedSheet { get; init; }
+    // Dört karelik tabakanın tek karesi durağan gösterilir. Closeup karenin sol altına yaklaşır.
+    public int? Still { get; init; }
+    public bool Closeup { get; init; }
+    public bool PlayReel { get; init; }
+    public bool MovingCart { get; init; }
+    // Sahne dünya haritasının ilgili bölgesini bugünkü hâliyle gösterir.
+    public bool LiveMap { get; init; }
 }
 
 public sealed record StoryCheck(BackgroundStat Stat, int Difficulty, BackgroundStat? AlternateStat = null,
@@ -43,11 +51,17 @@ public sealed record StoryChoice(string Id, string Label, string SuccessText, IR
 {
     public static StoryChoice Continue(string label = "DEVAM ET") => new("continue", label, "", []);
 
+    public string? SuccessImage { get; init; }
+    public string? FailureImage { get; init; }
     public StoryCheck? Check { get; init; }
     public string FailureText { get; init; } = "";
     public IReadOnlyList<StoryConsequence> Failure { get; init; } = [];
     public Func<GameSession, bool>? Requirement { get; init; }
     public string RequirementText { get; init; } = "";
+
+    // Koşulu tutmayan gizli seçenek pasif değil, hiç görünmez. Oyuncu neyi kaçırdığını buradan öğrenmez.
+    public bool Hidden { get; init; }
+    public bool IsShown(GameSession session) => !Hidden || IsAvailable(session);
 
     // false ise sonuçtan sonraki kareler (örneğin taşın uyanışı) bu seçimde oynamaz;
     // seçim yalnız bir savaşı başlatır ve uyanış zaferden sonra ayrı olayda gösterilir.
@@ -60,6 +74,14 @@ public sealed record StoryOutcome(bool Success, string Text, IReadOnlyList<Story
 {
     public string Summary => string.Join(" · ",
         new[] { Text }.Concat(Consequences.Select(x => x.Summary)).Where(x => x.Length > 0));
+}
+
+// Handa açılan kâğıt. Pages[0] panodaki önizlemedir, Letter kâğıtta okunur.
+// Margin kâğıda sonradan başka birinin yazdığı not, Voice kâğıdı gösteren kişinin sözüdür.
+public sealed record StoryNotice(string Letter, string Signature, string FirstStop)
+{
+    public string Margin { get; init; } = "";
+    public string Voice { get; init; } = "";
 }
 
 // Bütün hikâye olaylarının tabanı: kararlı kimlik, sahne, metin, tetik ve tek-sefer bilgisi.
@@ -80,6 +102,10 @@ public abstract class StoryEvent
     // Seçimden önceki karelerin anlatımı; AfterPages sonuçtan sonra oynayan kareler içindir.
     public IReadOnlyList<string> Pages { get; }
     public IReadOnlyList<string> AfterPages { get; init; } = [];
+
+    // Seçim karesinde, seçenekler açılmadan önce sırayla okunan ek sayfalar.
+    public IReadOnlyList<string> Details { get; init; } = [];
+    public StoryNotice? Notice { get; init; }
     public StoryTrigger Trigger { get; init; } = StoryTrigger.Chain;
     public Func<GameSession, bool>? Requirement { get; init; }
     public bool OneShot { get; init; } = true;
@@ -100,6 +126,10 @@ public abstract class StoryEvent
     public IReadOnlyList<string> Next { get; init; } = [];
 
     public virtual IReadOnlyList<StoryChoice> Choices => [StoryChoice.Continue()];
+
+    // Kabul etmesi beklenen iş: tek seçenek yeni görev başlatır ve oyuncu uzaklaşabilir.
+    public bool IsOffer => CanPostpone && Choices.Count == 1 &&
+        Choices[0].Success.Concat(Always).Any(x => x is QuestConsequence { Starts: true });
 
     public virtual bool CanTrigger(GameSession session) =>
         (!OneShot || !session.Story.HasCompleted(Id)) && (Requirement?.Invoke(session) ?? true);
@@ -137,9 +167,11 @@ public sealed class SkillCheckStoryEvent(string id, string title, StoryScene sce
 
     public static int CheckBonus(GameSession session, StoryCheck check)
     {
-        int bonus = WorldEncounter.CheckBonus(session.Player, check.Stat);
-        if (check.AlternateStat is BackgroundStat alternate)
-            bonus = Math.Max(bonus, WorldEncounter.CheckBonus(session.Player, alternate));
+        // Sesini çanda bırakan oyuncu insanları ikna etmekte zorlanır.
+        int Part(BackgroundStat stat) => WorldEncounter.CheckBonus(session.Player, stat) -
+            (stat == BackgroundStat.Charisma && BellQuest.Voiceless(session) ? BellQuest.Hoarse : 0);
+        int bonus = Part(check.Stat);
+        if (check.AlternateStat is BackgroundStat alternate) bonus = Math.Max(bonus, Part(alternate));
         return bonus + (check.Bonus?.Invoke(session) ?? 0);
     }
 
@@ -178,8 +210,14 @@ public sealed class CombatStoryEvent(string id, string title, Func<GameSession, 
     // Kaçınca silinecek bayrak; böylece olayın sahibi tekrar denenebilir ve hikâye kilitlenmez.
     public string? FleeClearsFlag { get; init; }
 
+    // Kaçışın hikâyedeki bedeli.
+    public Action<GameSession>? OnFlee { get; init; }
+
     // Doluysa düşman, oyuncunun ilk gerçek eyleminden sonra bu scripted yenilgiyi uygular.
     public string? FateStrikeEventId { get; init; }
+
+    // Kaçışı olmayan savaşa oyuncu tam güçle girer. Yoksa az canla kaydedilmiş oyun her yüklemede aynı yenilgiye döner ve kilitlenir.
+    public bool EntersRested { get; init; }
 
     // Yenilen düşman çözülüp yok olmaz; final kararı için sahnede kalır.
     public bool EnemyRemainsOnDefeat { get; init; }
@@ -188,7 +226,8 @@ public sealed class CombatStoryEvent(string id, string title, Func<GameSession, 
 
     public EnemyNpc CreateEnemy(GameSession session) => createEnemy(session);
 
-    public EnemyTurnResult EnemyTurn(GameSession session, EnemyNpc enemy, CombatService combat)
+    // target: grup savaşında vurulan yoldaş. Kaderin Hükmü her zaman oyuncuya iner.
+    public EnemyTurnResult EnemyTurn(GameSession session, EnemyNpc enemy, CombatService combat, PlayerCharacter? target = null)
     {
         if (FateStrikeEventId is string strikeId && !session.Story.ScriptedDefeatPlayed &&
             StoryCatalog.Find(strikeId) is ScriptedDefeatStoryEvent strike)
@@ -196,16 +235,20 @@ public sealed class CombatStoryEvent(string id, string title, Func<GameSession, 
             strike.Strike(session);
             return new EnemyTurnResult(EnemyTurnKind.ScriptedDefeat, null);
         }
-        AttackRoll roll = combat.Attack(enemy, session.Player);
+        AttackRoll roll = combat.Attack(enemy, target ?? session.Player);
         return new EnemyTurnResult(session.Player.IsAlive ? EnemyTurnKind.Attack : EnemyTurnKind.PlayerDown, roll);
     }
 
-    public StoryOutcome Victory(GameSession session) =>
-        Apply(session, true, $"{Title} kazanıldı.", VictoryConsequences, null);
+    public StoryOutcome Victory(GameSession session)
+    {
+        session.Living.RecordBoss(Id, Title);
+        return Apply(session, true, $"{Title} kazanıldı.", VictoryConsequences, null);
+    }
 
     public void Flee(GameSession session)
     {
         if (FleeClearsFlag is not null) session.Story.Flags.Remove(FleeClearsFlag);
+        OnFlee?.Invoke(session);
         session.Story.ActiveNodeId = null;
     }
 
@@ -275,6 +318,22 @@ public static class StoryText
             "plaque" => "anı levhasının yankısı",
             _ => "arşiv görevlisinin bıraktığı not"
         };
+        if (text.Contains("{kok}")) text = text.Replace("{kok}", RootsQuest.Outlook(session, session.Story.Flags.GetValueOrDefault("kok:weigh", "")));
+        if (text.Contains("{kok")) text = RootsQuest.Fill(session, text);
+        if (text.Contains("{verse")) text = ThirdVerse.Fill(session, text);
+        if (text.Contains("{house")) text = FathersHouse.Fill(session, text);
+        if (text.Contains("{isim")) text = ErasedPeople.Fill(session, text);
+        if (text.Contains("{sinir}")) text = text.Replace("{sinir}", FathersHouse.Border(session));
+        if (text.Contains("{ash")) text = AshHighlands.Fill(session, text);
+        if (text.Contains("{pine")) text = FrostpinePass.Fill(session, text);
+        if (text.Contains("{lamp")) text = LanternSpur.Fill(session, text);
+        if (text.Contains("{bell")) text = BellQuest.Fill(session, text);
+        if (text.Contains("{flour")) text = FlourCartQuest.Fill(session, text);
+        if (text.Contains("{ford")) text = BirchFord.Fill(session, text);
+        if (text.Contains("{posta")) text = GlacierMonastery.Fill(session, text);
+        if (text.Contains("{hesap}")) text = text.Replace("{hesap}", Dragons.Ledger(session));
+        if (text.Contains("{altin")) text = text.Replace("{altin}", session.Player.Gold.ToString())
+            .Replace("{altin+}", (session.Player.Gold + 7).ToString()).Replace("{altin-}", (session.Player.Gold < 6 ? session.Player.Gold + 15 : session.Player.Gold - 6).ToString());
         return text.Replace("{kisi}", person.Name).Replace("{bag}", person.Relation).Replace("{kaynak}", source);
     }
 }

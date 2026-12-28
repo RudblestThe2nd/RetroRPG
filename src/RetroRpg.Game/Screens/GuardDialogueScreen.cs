@@ -31,16 +31,24 @@ internal sealed class GuardDialogueScreen : GameScreen
         for (int i = 0; i < AccessApproachCatalog.All.Count; i++)
         {
             AccessApproach approach = AccessApproachCatalog.All[i];
-            var button = AddButton(new PixelButton(new Rectangle(110, 470 + i * 64, 270, 52), approach.Label, () => Attempt(approach))
+            var button = AddButton(new PixelButton(new Rectangle(110, 470 + i * 64, 270, 52), approach switch
+            {
+                IntimidationApproach=>$"TEHDİT {GuardPower.Check.Minimum}+",
+                PersuasionApproach=>$"İKNA {NewsCheck.RequiredRoll(AccessApproachCatalog.Difficulty(service)-session.Factions.GuardHelp,approach.Bonus(session.Player))}+",
+                _=>approach.Label
+            }, () => CompanionObjectionScreen.Ask(Host, _session, approach is IntimidationApproach ? Conscience.Threat : "", () => Attempt(approach)))
             { Skin = PixelButton.MedievalLarge, Font = UiTheme.Small });
             button.Enabled = approach.CanAttempt(_session.Player, service);
             _approachButtons.Add(button);
         }
         AddButton(new PixelButton(new Rectangle(420, 598, 270, 52), "GERİ DÖN", () => Host.ShowLocation(_location))
         { Skin = PixelButton.MedievalLarge });
-        _continue = AddButton(new PixelButton(new Rectangle(420, 470, 270, 72), "İÇERİ GİR", EnterService)
+        _continue = AddButton(new PixelButton(new Rectangle(420, 470, 270, 72), "İÇERİ GİR  ·  ENTER", EnterService)
         { Skin = PixelButton.MedievalLarge, Visible = false });
     }
+
+    private PowerContest GuardPower=>new(_session.Living.OverallPower,_service==LocationService.WarRoom?22:17);
+    private int Difficulty=>_approach is IntimidationApproach?GuardPower.Check.Dc:AccessApproachCatalog.Difficulty(_service)-(_approach is PersuasionApproach?_session.Factions.GuardHelp:0);
 
     private void Attempt(AccessApproach approach)
     {
@@ -52,7 +60,7 @@ internal sealed class GuardDialogueScreen : GameScreen
             Resolve(true, "Kimliğin kabul edildi; muhafız kenara çekildi.");
             return;
         }
-        _roll = _dice.RollD20(approach.Bonus(_session.Player));
+        _roll = _dice.RollD20(approach is IntimidationApproach?GuardPower.Check.Bonus:approach.Bonus(_session.Player));
         _ticks = 22;
         _timer.Start();
         Invalidate();
@@ -64,8 +72,23 @@ internal sealed class GuardDialogueScreen : GameScreen
         if (_ticks > 0) { Invalidate(); return; }
         _timer.Stop();
         D20Roll roll = _roll!;
-        bool success = roll.IsNaturalTwenty || (!roll.IsNaturalOne && roll.Total >= AccessApproachCatalog.Difficulty(_service));
+        bool success = roll.IsNaturalTwenty || (!roll.IsNaturalOne && roll.Total >= Difficulty);
+        if (_approach is IntimidationApproach) _session.Living.RecordGuardThreat(_location.LocationId, _service, success);
         Resolve(success, success ? "Muhafız ikna oldu ve geçiş izni verdi." : "Muhafız reddetti; aynı yaklaşımı şimdi tekrar deneyemezsin.");
+    }
+
+    // Zar, toplam ve muhafızın cevabı bu ekranda kalır. Basış dönen zarı durdurur ya da izin çıktıysa içeri girer.
+    protected override bool PressOn()
+    {
+        if (!_timer.Enabled) return false;
+        _ticks = DiceWait.Hurry(_ticks);
+        return true;
+    }
+
+    public override void HandleKey(Keys key)
+    {
+        if (IsPressKey(key)) { if (!PressOn() && _success) EnterService(); }
+        else if (key == Keys.Escape && !_timer.Enabled) Host.ShowLocation(_location);
     }
 
     private void Resolve(bool success, string message)
@@ -99,14 +122,15 @@ internal sealed class GuardDialogueScreen : GameScreen
         if (_approach is not null)
             UiTheme.DrawWrappedCentered(g, _approach.Description, UiTheme.Small, UiTheme.Muted, new Rectangle(150, 285, 500, 45));
 
-        int dc = AccessApproachCatalog.Difficulty(_service);
+        int dc = Difficulty;
         if (_roll is not null)
         {
             RollingD20.Draw(g, new(320, 320, 160, 120), _roll.RawValue, _ticks, 22);
-        UiTheme.DrawTextCentered(g, $"d20 {_roll.Bonus:+#;-#;0} · ZORLUK {dc}", UiTheme.Small, UiTheme.Gold, new Rectangle(290, 430, 220, 30));
+            UiTheme.DrawTextCentered(g, _timer.Enabled ? $"Gereken {NewsCheck.RequiredRoll(dc,_roll.Bonus)}+" : DiceWait.Result(_roll, dc, _success),
+                UiTheme.Small, UiTheme.Gold, new Rectangle(140, 434, 520, 30));
         }
         else if (!_success)
-            UiTheme.DrawTextCentered(g, $"İKNA: KARİZMA · GÖZDAĞI: GÜÇ · ZORLUK {dc}", UiTheme.Small, UiTheme.Gold, new Rectangle(190, 400, 420, 30));
+            UiTheme.DrawTextCentered(g, "12+ için zarda en az 12 gelmeli.", UiTheme.Small, UiTheme.Gold, new Rectangle(190, 400, 420, 30));
     }
 
     protected override void Dispose(bool disposing) { if (disposing) _timer.Dispose(); base.Dispose(disposing); }

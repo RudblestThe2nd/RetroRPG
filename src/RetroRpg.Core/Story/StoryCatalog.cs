@@ -6,7 +6,7 @@ using RetroRpg.Core.World;
 
 namespace RetroRpg.Core.Story;
 
-// Kader Yolları: Göz Kulesi — bütün görevler ve hikâye olayları kararlı kimliklerle burada tanımlanır.
+// Kader Yolları — bütün görevler ve hikâye olayları kararlı kimliklerle burada tanımlanır.
 // Olayların sırası önemlidir: aynı hexte birden fazla olay varsa listede önce gelen oynar.
 public static class StoryCatalog
 {
@@ -39,10 +39,10 @@ public static class StoryCatalog
     private const string VaelorFirstAttack = "characters/story-boss-sprites-v1/sprites/vaelor/vaelor-bas-haritaci-attack-v1.png";
     private const string VaelorFinalIdle = "characters/story-boss-sprites-v1/sprites/vaelor/vaelor-kader-gozu-idle-v1.png";
     private const string VaelorFinalAttack = "characters/story-boss-sprites-v1/sprites/vaelor/vaelor-kader-gozu-attack-v1.png";
-    private const string BishopIdle = "characters/boss-sprites-v1/sprites/corrupted/eye-bishop/corrupted-eye-bishop-idle-v1.png";
-    private const string BishopAttack = "characters/boss-sprites-v1/sprites/corrupted/eye-bishop/corrupted-eye-bishop-attack-v1.png";
-    private const string GuardianIdle = "characters/boss-sprites-v1/sprites/mountain/stormclaw-matriarch/mountain-stormclaw-matriarch-idle-v1.png";
-    private const string GuardianAttack = "characters/boss-sprites-v1/sprites/mountain/stormclaw-matriarch/mountain-stormclaw-matriarch-attack-v1.png";
+    private const string BishopIdle = "characters/boss-sprites-v2/corrupted-eye-bishop-idle-v1.png";
+    private const string BishopAttack = "characters/boss-sprites-v2/corrupted-eye-bishop-attack-v1.png";
+    private const string GuardianIdle = "characters/boss-sprites-v2/mountain-stormclaw-matriarch-idle-v1.png";
+    private const string GuardianAttack = "characters/boss-sprites-v2/mountain-stormclaw-matriarch-attack-v1.png";
 
     public static QuestItem BlackMap() => new("Kara Harita Parçası", "story:black-map");
     public static QuestItem RootShard() => new("Kök Taşı Parçası", "story:waystone-root");
@@ -81,11 +81,11 @@ public static class StoryCatalog
             new QuestObjective("gate", "Güney kapısı", "Mor bölgenin güney kapısından (-5,-3) gir.", HexMap.PurpleGate),
             new QuestObjective("tower", "Kule kapısı", "Göz Kulesi'nin (-3,-5) kapısına ulaş.", HexMap.EyeTower)),
         new SideQuest(RefugeesQuest, "Adını Unutanlar",
-            "Kapının ardındaki mülteciler kendi adlarını birer birer unutuyor.",
-            new QuestObjective("names", "Mülteciler", "Mültecilere adlarını hatırlat.", HexMap.PurpleGate)),
+            "Mor kapının ardındaki mülteciler adlarını unutmuş. Doğru ad onları geri getiriyor, yanlış ad siliyor.",
+            new QuestObjective("names", "Mülteciler", "Defterdeki adları doğru kişilere söyle.", HexMap.PurpleGate)),
         new SideQuest(PatrolQuest, "Silinmiş Devriye",
-            "Haritadan silinen bir devriye hâlâ var olmayan bir yolu bekliyor.",
-            new QuestObjective("oath", "Devriye", "Devriyeye eski yeminini hatırlat.", PatrolSite)),
+            "Haritadan silinen sekiz asker, artık olmayan bir yolu bekliyor. Kimse gelip nöbetin bittiğini söylememiş.",
+            new QuestObjective("oath", "Devriye", "Devriyenin parolasına cevap ver ve son emrini söyle.", PatrolSite)),
         new MainQuest(BishopQuest, "Göz Piskoposu",
             "Kuleye giden son köprüyü Vaelor'un Göz Piskoposu tutuyor.", null,
             new QuestObjective("bridge", "Köprü", "Piskoposu savaşla, iknayla ya da göz mührünü bozarak aş.", BridgeSite)),
@@ -103,7 +103,19 @@ public static class StoryCatalog
             new QuestObjective("vaelor", "Vaelor", "Vaelor'u gerçek savaşta yen.")),
         new MainQuest(FinalChoiceQuest, "Yolların Kaderi",
             "Vaelor yenildi. Kader Merceği'nin ve yolların kaderine sen karar vereceksin.", null,
-            new QuestObjective("choice", "Final kararı", "Vaelor'un ve Kader Merceği'nin kaderini seç."))
+            new QuestObjective("choice", "Final kararı", "Vaelor'un ve Kader Merceği'nin kaderini seç.")),
+        new FlourCartQuest(),
+        new BellQuest(),
+        new RootsQuest(),
+        ThirdVerse.Quest(),
+        FathersHouse.Quest(),
+        .. CompanionQuests.Quests(),
+        .. SlateMines.Quests(),
+        .. AshHighlands.Quests(),
+        .. GlacierMonastery.Quests(),
+        .. FrostpinePass.Quests(),
+        .. LanternSpur.Quests(),
+        .. BirchFord.Quests()
     ];
 
     private static readonly Dictionary<string, string> QuestTitles = CreateQuests().ToDictionary(x => x.Id, x => x.Title);
@@ -118,7 +130,13 @@ public static class StoryCatalog
         new(EndingRules.Watcher, "Yeni Gözcü Ol", _ => true, "Mercek'i kendine bağlarsın.")
     ];
 
-    public static IReadOnlyList<StoryEvent> All { get; } = CreateEvents();
+    public static IReadOnlyList<StoryEvent> CampaignEvents { get; } = CreateEvents();
+    // Un arabası kale kapısında teslim edilir. Arşiv içeride, ÇEVREYİ ARA ile hâlâ erişilebilir.
+    public static IReadOnlyList<StoryEvent> All { get; } =
+        [.. FlourCartQuest.Events(), .. BellQuest.Events(), .. SlateMines.Events(), .. AshHighlands.Events(), .. GlacierMonastery.Events(),
+         .. FrostpinePass.Events(), .. LanternSpur.Events(), .. BirchFord.Events(), .. CampaignEvents, .. RootsQuest.Events(),
+         .. ThirdVerse.Events(), .. FathersHouse.Events(), .. PainterVisit.Events(), .. Dragons.Events(),
+         .. CompanionScenes.Events()];
 
     public static StoryEvent? Find(string id) => All.FirstOrDefault(x => x.Id == id);
 
@@ -126,7 +144,7 @@ public static class StoryCatalog
     [
         Prologue(), GreenfordWitness(), CaravanWreckSearch(), RedburgArchive(), ArchiveAlternative(),
         RootWaystone(), SkyWaystone(), SkyGuardianFight(), SkyWaystoneSeized(), SunWaystone(), BrokenArchiveMessage(), PurpleGateOpening(),
-        CorruptedRefugees(), ErasedPatrol(), MemoryEcho(), EyeBishopConfrontation(), EyeBishopFight(),
+        .. ErasedPeople.Events(), MemoryEcho(), EyeBishopConfrontation(), EyeBishopFight(),
         TowerGateRest(), TowerArchive(), TowerPrison(), FateLensChamber(), VaelorFirstFight(), TowerFall(),
         RiderRevival(), FatebreakerReturn(), VaelorSecondForm(), VaelorFinalFight(),
         .. Endings
@@ -183,7 +201,7 @@ public static class StoryCatalog
     };
 
     private static StoryEvent GreenfordWitness() => new DialogueStoryEvent("greenford-witness", "Yeşilgeçit Hanı",
-        StoryScene.Image("assets/final-production-v5/scenes/settlements/04-inn-tavern-interior-v1.png"),
+        StoryScene.Image("assets/final-production-v6/story/cinematics/main-story/pixel/witness.png"),
         ["Handa herkes kervanı hatırlıyor ama yolu hatırlamıyor. Köylülere göre Kızılburç arşivi, haritalardan silinen her yolun kaydını tutar."],
         [
             new StoryChoice("survivor", "Kurtardığın yolcuyu dinle",
@@ -231,7 +249,7 @@ public static class StoryCatalog
     };
 
     private static StoryEvent RedburgArchive() => new SkillCheckStoryEvent("redburg-archive", "Kızılburç Arşivi",
-        StoryScene.Image("assets/final-production-v5/scenes/settlements/10-great-hall-war-room-v1.png"),
+        StoryScene.Image("assets/final-production-v6/story/cinematics/main-story/pixel/archive.png"),
         ["Kızılburç arşivi muhafızlı salonun ardında. Silinen yolların kaydı burada olmalı; fakat görevli yabancılara kapıyı açmak istemiyor."],
         [
             new StoryChoice("persuade", "Muhafızı ikna et", "Muhafız kapıyı açtı ve seni arşive götürdü.", ArchiveSuccess())
@@ -251,7 +269,7 @@ public static class StoryCatalog
                 Check = new StoryCheck(BackgroundStat.Dexterity, 13,
                     Bonus: s => (ClassIn(s, "rogue", "ranger") ? 2 : 0) + (s.Story.HasFlag("clue:back-gate") ? 2 : 0)),
                 FailureText = "Bir nöbetçi seni gördü; kaçarken yaralandın ve arşiv kapandı.",
-                Failure = [.. ArchiveFailure(), new CostConsequence(health: -2)]
+                Failure = [.. ArchiveFailure(), new FlagConsequence("archive:seen"), new CostConsequence(health: -2)]
             }
         ])
     {
@@ -281,7 +299,7 @@ public static class StoryCatalog
     ];
 
     private static StoryEvent ArchiveAlternative() => new SkillCheckStoryEvent("archive-alternative", "Göz İşaretli İz",
-        StoryScene.Image("assets/final-production-v5/scenes/settlements/11-dungeon-secret-passage-v1.png"),
+        StoryScene.Image("assets/final-production-v6/story/cinematics/main-story/pixel/officer.png"),
         ["Kalenin altındaki geçitte göz işaretli bir subay ve duvara gömülü eski bir anı levhası var. İkisi de Yol Taşları'nı biliyor."],
         [
             new StoryChoice("officer", "Subayı sıkıştır",
@@ -412,7 +430,7 @@ public static class StoryCatalog
 
     private static StoryEvent SkyGuardianFight() => new CombatStoryEvent("sky-guardian-fight", "Zirve Muhafızı",
         _ => new MiniBossNpc("Zirve Muhafızı", "boss.mountain.stormclaw-matriarch", 16, 11, new FighterClass(), 15,
-            "Fırtına Pençesi") { Weapon = new Weapon("storm-claw", "Fırtına Pençesi", 0, 0, 6) },
+            "Fırtına Pençesi") { Weapon = new Weapon("storm-claw", "Fırtına Pençesi", 0, 0, 6), Traits = EnemyTraits.Large },
         GuardianIdle, GuardianAttack,
         [.. WaystoneDone(SkyQuest, "sky", "seize", SkyShard, "Karar: zorla alma."),
          new ReputationConsequence("mountain", -1), MountainPass()])
@@ -509,62 +527,6 @@ public static class StoryCatalog
 
     // ---------------------------------------------------------------- Bölüm III: Mor bölge
 
-    private static StoryEvent CorruptedRefugees() => new SkillCheckStoryEvent("corrupted-refugees", "Adını Unutanlar",
-        StoryScene.Meaning("corrupted-region-v1", "forgotten-refugees"),
-        ["Kapının ardında küçük bir mülteci kampı var. İnsanların yüzleri soluyor; çoğu kendi adını hatırlayamıyor."],
-        [
-            new StoryChoice("remember", "Adlarını birlikte hatırla", "Her biri adını yüksek sesle söyledi; yüzlerine renk döndü.",
-                [new QuestConsequence(RefugeesQuest, QuestChange.Complete, note: "Mülteciler adlarını hatırladı."),
-                 new ReputationConsequence("refugees", 2), new ItemConsequence(Potion)])
-            {
-                Check = new StoryCheck(BackgroundStat.Charisma, 12, Bonus: s => ClassIn(s, "bard") ? 2 : 0),
-                FailureText = "Adlar sisle birlikte silindi; mülteciler seni de unutmaya başladı.",
-                Failure = [new QuestConsequence(RefugeesQuest, QuestChange.Fail, note: "Adlar sisle silindi."), new CostConsequence(health: -2)]
-            },
-            new StoryChoice("share", "Erzağını paylaş", "Sıcak bir öğün, birkaç adı geri getirdi.",
-                [new CostConsequence(supplies: 1),
-                 new QuestConsequence(RefugeesQuest, QuestChange.Complete, note: "Erzak paylaşıldı."),
-                 new ReputationConsequence("refugees", 1)])
-            {
-                Requirement = s => s.Player.Inventory.Find<Consumable>() is not null,
-                RequirementText = "Paylaşacak erzak veya iksir gerekir"
-            },
-            new StoryChoice("pass", "Yoluna devam et", "Mültecileri geride bıraktın.",
-                [new QuestConsequence(RefugeesQuest, QuestChange.Fail, note: "Mültecileri geride bıraktın.")])
-        ])
-    {
-        Trigger = StoryTrigger.Pass(HexMap.PurpleGate),
-        Requirement = s => s.Story.PurpleGateOpen,
-        Always = [new QuestConsequence(MainThree, QuestChange.CompleteObjective, "gate")]
-    };
-
-    private static StoryEvent ErasedPatrol() => new SkillCheckStoryEvent("erased-patrol", "Silinmiş Devriye",
-        StoryScene.Meaning("corrupted-region-v1", "erased-patrol"),
-        ["Köprüde yarısı silinmiş bir devriye yürüyor. Askerler artık var olmayan bir yolu korumak için emir bekliyor."],
-        [
-            new StoryChoice("oath", "Yeminlerini hatırlat", "Devriye yeminini hatırladı ve Piskopos'a karşı seninle yürüyecek.",
-                [new QuestConsequence(PatrolQuest, QuestChange.Complete, note: "Devriye sana katıldı."),
-                 new FlagConsequence("ally:erased-patrol")])
-            {
-                Check = new StoryCheck(BackgroundStat.Wisdom, 12,
-                    Bonus: s => HasChoice(s, "family-soldiers", "profession-guard", "education-military", "soldier-family") ? 2 : 0),
-                FailureText = "Askerler seni yabancı sandı ve saldırdı; geri çekildin.",
-                Failure = [new QuestConsequence(PatrolQuest, QuestChange.Fail, note: "Devriye silindi."), new CostConsequence(health: -3)]
-            },
-            new StoryChoice("sneak", "Sessizce geç", "Devriyenin gölgesinden geçtin; onlar yürümeye devam ediyor.",
-                [new QuestConsequence(PatrolQuest, QuestChange.Fail, note: "Devriyeyi geride bıraktın.")])
-            {
-                Check = new StoryCheck(BackgroundStat.Dexterity, 11),
-                FailureText = "Bir mızrak seni sıyırdı, ama karşı tarafa geçtin.",
-                Failure = [new QuestConsequence(PatrolQuest, QuestChange.Fail, note: "Devriyeyi geride bıraktın."), new CostConsequence(health: -3)]
-            }
-        ])
-    {
-        Trigger = StoryTrigger.Pass(PatrolSite),
-        Requirement = s => s.Story.PurpleGateOpen,
-        Always = [new QuestConsequence(PatrolQuest, QuestChange.Start)]
-    };
-
     private static StoryEvent MemoryEcho() => new SkillCheckStoryEvent("memory-echo", "Anı Yankısı",
         StoryScene.Meaning("corrupted-region-v1", "memory-echo"),
         ["Altın bir ışık köprünün üstünde sana el uzatıyor. Bu {kisi}, {bag}; ya da Mercek'in ondan bıraktığı yankı."],
@@ -624,8 +586,9 @@ public static class StoryCatalog
     ];
 
     private static StoryEvent EyeBishopFight() => new CombatStoryEvent("eye-bishop-fight", "Göz Piskoposu",
-        s => new MiniBossNpc("Göz Piskoposu", "boss.corrupted.eye-bishop", s.Story.HasFlag("ally:erased-patrol") ? 12 : 18, 12,
-            new ClericClass(), 25, "Göz Işını") { Weapon = new Weapon("eye-ray", "Göz Işını", 0, 0, 6) },
+        // Canı öteki baş düşmanlar gibi oyuncunun seviyesiyle büyür. Silinmiş devriye yanındaysa savaşa yaralı girer.
+        s => new MiniBossNpc("Göz Piskoposu", "boss.corrupted.eye-bishop", (s.Story.HasFlag("ally:erased-patrol") ? 10 : 18) + 3 * s.Player.Level, 12,
+            new ClericClass(), 25, "Göz Işını") { Weapon = new Weapon("eye-ray", "Göz Işını", 0, 0, 8), Traits = EnemyTraits.Armed },
         BishopIdle, BishopAttack, BishopDone("defeated"))
     {
         Requirement = s => s.Story.HasFlag("bishop:fight") && s.Story.Quest(BishopQuest).Status != QuestStatus.Completed,
@@ -643,7 +606,7 @@ public static class StoryCatalog
     // ---------------------------------------------------------------- Bölüm IV: Göz Kulesi
 
     private static StoryEvent TowerGateRest() => new DialogueStoryEvent("tower-gate-rest", "Kule Kapısı",
-        StoryScene.Image("assets/final-production-v1/scenes/routes/corrupted/05-corrupted-arrival-v1.png"),
+        StoryScene.Image("assets/final-production-v6/story/cinematics/main-story/pixel/gate.png"),
         ["Kule kapısının önünde mor sisin değmediği küçük bir taş çember var. Burası Vaelor'un salonundan önceki son dinlenme noktası."],
         [new StoryChoice("rest", "Dinlen ve hazırlan", "Yaralarını sardın ve kuleye girdin.", [CostConsequence.FullHeal()])])
     {
@@ -658,7 +621,7 @@ public static class StoryCatalog
     };
 
     private static StoryEvent TowerArchive() => new DialogueStoryEvent("tower-archive", "Vaelor'un Arşivi",
-        StoryScene.Image("assets/final-production-v5/scenes/settlements/10-great-hall-war-room-v1.png"),
+        StoryScene.Image("assets/final-production-v6/story/cinematics/main-story/pixel/darkarchive.png"),
         ["Silinmiş yolların haritalarında aynı not var: 'Salgın ve savaş yolla gelir. Yol yoksa acı da yok.' Vaelor dünyayı yok etmek değil, yalnızlaştırmak istiyor."])
     {
         Always = [new FlagConsequence("tower:archive-read"), new QuestConsequence(FateLensQuest, QuestChange.CompleteObjective, "archive")],
@@ -666,7 +629,7 @@ public static class StoryCatalog
     };
 
     private static StoryEvent TowerPrison() => new SkillCheckStoryEvent("tower-prison", "Unutulanlar Hapishanesi",
-        StoryScene.Image("assets/final-production-v5/scenes/settlements/11-dungeon-secret-passage-v1.png"),
+        StoryScene.Image("assets/final-production-v6/story/cinematics/main-story/pixel/prison.png"),
         ["Hapishanede adları silinmiş insanlar ışıktan zincirlerle bekliyor. Zincirlerden biri {kisi} adını fısıldıyor."],
         [
             PrisonChoice("chain", "Zinciri kır", new StoryCheck(BackgroundStat.Strength, 13)),
@@ -676,7 +639,8 @@ public static class StoryCatalog
         ])
     {
         Always = [new QuestConsequence(FateLensQuest, QuestChange.CompleteObjective, "prison")],
-        Next = ["fate-lens-chamber"]
+        Next = ["roots-ash-warned", "roots-ash", "roots-shore-saved", "roots-shore",
+            "roots-record", "roots-silence", "fate-lens-chamber"]
     };
 
     private static StoryChoice PrisonChoice(string id, string label, StoryCheck check) =>
@@ -688,7 +652,7 @@ public static class StoryCatalog
         };
 
     private static StoryEvent FateLensChamber() => new DialogueStoryEvent("fate-lens-chamber", "Kader Merceği Odası",
-        StoryScene.Image("scenes/biomes/08-eye-tower-abyss.png"),
+        StoryScene.Image("assets/final-production-v6/story/cinematics/main-story/pixel/lens.png"),
         ["Kulenin tepesinde dev bir göz bütün yolları izliyor. Cebindeki üç taş parçası titriyor; Mercek onlarla ne yapacağını soruyor."],
         [
             new StoryChoice("share", "Taşları halklara bağla", "Taşları halkların yollarına bağlamaya karar verdin.", [new FlagConsequence("lens:intent", "share")]),
@@ -758,7 +722,8 @@ public static class StoryCatalog
                 new QuestConsequence(ReturnQuest, QuestChange.Start)
             ])])
     {
-        Requirement = s => s.Story.ScriptedDefeatPlayed && !s.Story.FatebreakerGranted
+        Requirement = s => s.Story.ScriptedDefeatPlayed && !s.Story.FatebreakerGranted,
+        Next = ["companion-after-fall"]
     };
 
     private static StoryEvent FatebreakerReturn() => new ScriptedDefeatStoryEvent("fatebreaker-return", "Kaderbozan Dönüş",
@@ -782,7 +747,7 @@ public static class StoryCatalog
             "Kader Merceği seni göremiyor; Kaderbozan Zırhı yazgını gizliyor.",
             "Merceğe vurduğunda yüzeyi çatlıyor. Vaelor'un yollarla bağı kopmaya başlıyor.",
             "Vaelor Mercek'in gücünü kendine çekiyor ve gözlerle dolu ikinci biçimine dönüşüyor.",
-            "Üç Yol Taşı'nın ışığı sana uzanıyor: saldırına +2 isabet ve taş başına +1 hasar."
+            "Üç Yol Taşı'nın ışığı sana uzanıyor: saldırına +2 isabet ve taş başına +1 hasar. Yaraların kapanıyor, gücün yerine geliyor."
         ],
         [StoryChoice.Continue("SAVAŞA HAZIRLAN")])
     {
@@ -792,8 +757,9 @@ public static class StoryCatalog
 
     // Gerçek, kazanılabilir boss savaşı. Yenilgi normal ölüm ekranı ve son autosave akışıdır.
     private static StoryEvent VaelorFinalFight() => new CombatStoryEvent("vaelor-final-fight", "Vaelor, Kader Gözü",
-        _ => new MainBossNpc("Vaelor, Kader Gözü", "boss.story.vaelor", 24, 11, new WizardClass(), 60, 2)
-            { Weapon = new Weapon("fate-ray", "Kader Işını", 0, 0, 6) },
+        // Canı seviyeyle büyür. Sabit 24 can seviye 6'da iki üç vuruşta bitiyordu. Ölçümü: --boss-sim.
+        s => new MainBossNpc("Vaelor, Kader Gözü", "boss.story.vaelor", 26 + 5 * s.Player.Level, 12, new WizardClass(), 60, 2)
+            { Weapon = new Weapon("fate-ray", "Kader Işını", 0, 0, 10) },
         VaelorFinalIdle, VaelorFinalAttack,
         [
             new FlagConsequence(StoryFlags.VaelorState, nameof(VaelorState.Defeated)),
@@ -804,6 +770,7 @@ public static class StoryCatalog
     {
         Requirement = s => s.Story.HasCompleted("vaelor-second-form") && s.Story.VaelorState == VaelorState.FirstVictory,
         EnemyRemainsOnDefeat = true,
+        EntersRested = true,
         ResumeAt = HexMap.EyeTower,
         PlayerAttackBonus = StoneAttackBonus,
         PlayerDamageBonus = StoneDamageBonus,
@@ -814,6 +781,6 @@ public static class StoryCatalog
 
     private static bool ClassIn(GameSession session, params string[] classIds) => classIds.Contains(session.Player.Class.Id);
 
-    private static bool HasChoice(GameSession session, params string[] ids) =>
+    internal static bool HasChoice(GameSession session, params string[] ids) =>
         ids.Contains(session.Player.Background.Id) || session.Player.Background.Choices.Any(x => ids.Contains(x.Id));
 }

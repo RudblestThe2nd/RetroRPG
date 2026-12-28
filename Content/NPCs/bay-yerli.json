@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "bay-yerli",
+  "name": "Rhogar Ocaklı",
+  "race": "dragonborn",
+  "settlement": "bay",
+  "job": "Ad oymacısı",
+  "goal": "Yanlış kazıdığı bir harfi, yasını tutan anneyi ikinci kez üzmeden düzeltmek.",
+  "secret": "Serim’in levhasına “Seril” yazdı. Annesi Thessa okuma bilmiyor, her cuma gelip yanlış adı öpüyor.",
+  "voice": "Harf harf düşünür, önemli sözcükleri heceler. Sessizliği uzarsa iri elini taşın üstüne koyar.",
+  "knowledge": "Şapelin levhalarını, fenerin üç kez kısılmasını ve denizcilerin kâse âdetini bilir. Denizdeki ejderhayı yalnız anlatılarda bilir. Halkının ilk yurduna dair kesin konuşmaz.",
+  "sources": [
+    "SettlementCustom.cs bay",
+    "RegionalDetails.cs 08-09",
+    "Halklar belgesi, Ejderdoğanlar ve Ejderhalar · Batık Kraliçe’nin payı",
+    "Adı, halkı, Thessa ve Serim öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "port-yerli",
+      "name": "Cora Vael",
+      "note": "Kayıp listesini yollar. Rhogar hatayı fark ettiğinde ilk iş onun yazısını suçladı."
+    },
+    {
+      "npcId": "windmill-yerli",
+      "name": "Toran Bakırsap",
+      "note": "Keskilerini o döver. Üç yüzlerin yıl dönümünde birbirlerine ekmek gönderirler."
+    },
+    {
+      "npcId": null,
+      "name": "Thessa",
+      "note": "Serim’in annesi. Rhogar’a her hafta örgü getirir, hepsi kuyruğuna dar gelir."
+    }
+  ]
+}

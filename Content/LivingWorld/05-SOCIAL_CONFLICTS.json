@@ -1,0 +1,4020 @@
+{
+  "schemaVersion": 1,
+  "conflicts": [
+    {
+      "id": "living-vapor-ledger-dispute",
+      "title": "Eksik su hesabı",
+      "partyNpcIds": [
+        "aqueduct-yerli",
+        "salt-yerli"
+      ],
+      "cause": "Kemerden gelen su her gün iki kova eksik. Dorna deftere iki yıldır “buhar” yazıyor, Vashar buna inanmıyor.",
+      "positions": [
+        {
+          "npcId": "aqueduct-yerli",
+          "says": "Vashar suyun hesabını soruyor. Deftere “buhar” yazdım. Başka bir şey söylersem birinin başı derde girer.",
+          "authorNote": "Suyun Grimvek’in ağacına gittiğini biliyor."
+        },
+        {
+          "npcId": "salt-yerli",
+          "says": "Günde iki kova su buharlaşmaz, hele kışın. Dorna’nın bir şey sakladığını biliyorum ama ne olduğunu bilmiyorum.",
+          "authorNote": "Emanet şişesinde boyalı su var. Bu sahnede açılmaz."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          },
+          {
+            "kind": "playerInSettlement",
+            "settlementKey": "salt"
+          }
+        ]
+      },
+      "linkedNewsIds": [
+        "news-buhar-secret"
+      ],
+      "linkedQuestId": "living-vapor-ledger",
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "keep-quiet",
+          "atNpcId": "salt-yerli",
+          "label": "“Bu ikinizin arasında, karışmayacağım.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Vashar başını salladı. “Karışmamakla da bir şey söylemiş oldun,” dedi. Bir şey bildiğini anladı ama sormadı.",
+            "effects": [
+              {
+                "id": "keep-quiet-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "salt-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": -10
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "tell-mahur",
+          "atNpcId": "salt-yerli",
+          "label": "Suyun Grimvek’in ağacına gittiğini söyle.",
+          "when": [
+            {
+              "kind": "playerKnowsNews",
+              "newsId": "news-buhar-secret"
+            }
+          ],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vashar bir süre sustu. “Bir ihtiyarın ağacıymış,” dedi. “Bunu bana Dorna söyleseydi keşke.” Hesabı bir daha sormayacak.",
+            "effects": [
+              {
+                "id": "tell-mahur-tell",
+                "type": "tellNews",
+                "shareId": "living-share-vapor-to-mahur"
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "ask-dorna",
+          "atNpcId": "aqueduct-yerli",
+          "label": "“Vashar’a gerçeği sen anlat. Kızmayacak.”",
+          "when": [
+            {
+              "kind": "playerKnowsNews",
+              "newsId": "news-buhar-secret"
+            }
+          ],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 13
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Dorna derin bir nefes aldı. “Haklısın. İlk kervanla ona mektup yollayacağım. Her şeyi yazacağım.”",
+            "effects": [
+              {
+                "id": "ask-dorna-later",
+                "type": "scheduleEffects",
+                "afterHours": 37,
+                "cancelWhen": [],
+                "effects": [
+                  {
+                    "id": "ask-dorna-tell",
+                    "type": "tellNews",
+                    "shareId": "living-share-vapor-by-dorna"
+                  },
+                  {
+                    "id": "ask-dorna-bond",
+                    "type": "changeNpcBond",
+                    "fromNpcId": "salt-yerli",
+                    "toNpcId": "aqueduct-yerli",
+                    "dimension": "trust",
+                    "amount": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Yarın yazarım,” dedi Dorna. Sesinden yazmayacağı belliydi.",
+            "effects": []
+          }
+        },
+        {
+          "id": "stop-asking",
+          "atNpcId": "salt-yerli",
+          "label": "“Hesabı bugünlük kapatın, sonra konuşursunuz.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vashar defteri kapattı ama rahatlamadı. “Yarın iki kova daha eksik gelecek,” dedi.",
+            "effects": []
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-last-in-the-milling-line",
+      "title": "Sıranın sonundaki çuval",
+      "partyNpcIds": [
+        "emine",
+        "ciftci"
+      ],
+      "cause": "Marta’nın çuvalı öğütme sırasında hep sona kalıyor. Ne zaman sorsa Tilda konuyu değiştiriyor.",
+      "positions": [
+        {
+          "npcId": "emine",
+          "says": "Sıra tahtasında ikinciydim, sabah baktım sonuncuyum. Un yetişmeyince dün ekmeği eksik çıkardım. Tilda’ya sordum, tarlaya kaçtı.",
+          "authorNote": "Kırgın ama suçlayacak kimse bulamıyor."
+        },
+        {
+          "npcId": "ciftci",
+          "says": "Sırayı ben mi tutuyorum? Tahtada ne yazıyorsa o. Marta gidip oraya baksın.",
+          "authorNote": "Tahtayı kendisi değiştirdi. Utandığı için ters konuşuyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 3
+          }
+        ]
+      },
+      "linkedNewsIds": [
+        "news-grind-order"
+      ],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 168,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "blame-board",
+          "atNpcId": "emine",
+          "label": "“Tahtaya yanlış yazılmıştır.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "“Tahta kendi kendine yazmaz,” dedi Marta. “Biri adımı silmiş.” Kimden şüphelendiğini söylemedi ama Tilda’nın tarlasına doğru baktı.",
+            "effects": [
+              {
+                "id": "blame-board-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "emine",
+                "toNpcId": "ciftci",
+                "dimension": "trust",
+                "amount": -5
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "ask-swap",
+          "atNpcId": "ciftci",
+          "label": "“Bu hafta Marta’yla yer değiştir. Köyün ekmeği ondan çıkıyor.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Tilda gözlerini kaçırdı. “Tamam,” dedi. “Benim çuvalım bir hafta bekler.” Çuvalını kendi eliyle geri çekti.",
+            "effects": [
+              {
+                "id": "ask-swap-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "emine",
+                "toNpcId": "ciftci",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "ask-swap-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "ciftci",
+                "toNpcId": "emine",
+                "dimension": "fear",
+                "amount": -10
+              },
+              {
+                "id": "ask-swap-rel-emine",
+                "type": "changeNpcRelation",
+                "npcId": "emine",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Benim de evde dokuz kişilik sofram var,” dedi Tilda ve yerinden kımıldamadı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "urge-confess",
+          "atNpcId": "ciftci",
+          "label": "“Tahtadaki adları sen değiştirdin. Bunu Marta’ya söyle.”",
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "ciftci",
+              "memory": "sira-sirri"
+            }
+          ],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Tilda fırına gitti ve yaptığını anlattı. Marta uzun süre hamur yoğurdu, sonra ona bir somun uzattı. “Bir daha olursa bana söyle,” dedi. “Yer değiştiririz.”",
+            "effects": [
+              {
+                "id": "urge-confess-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "emine",
+                "toNpcId": "ciftci",
+                "dimension": "trust",
+                "amount": 15
+              },
+              {
+                "id": "urge-confess-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "ciftci",
+                "toNpcId": "emine",
+                "dimension": "fear",
+                "amount": -20
+              },
+              {
+                "id": "urge-confess-rel-ciftci",
+                "type": "changeNpcRelation",
+                "npcId": "ciftci",
+                "dimension": "trust",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Yağmurdan sonra söylerim,” dedi Tilda. Yağmur mevsimi daha başlamadı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "carry-sacks",
+          "atNpcId": "emine",
+          "label": "Marta’nın çuvalını değirmene kendin taşı.",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Çuvalı götürüp öğütülene kadar bekledin. Marta o akşam ekmeği tam çıkardı. Adını kimin sildiğini hâlâ bilmiyor.",
+            "effects": [
+              {
+                "id": "carry-sacks-hours",
+                "type": "advanceHours",
+                "hours": 5
+              },
+              {
+                "id": "carry-sacks-rel-emine",
+                "type": "changeNpcRelation",
+                "npcId": "emine",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-nights-beside-the-scale",
+      "title": "Ambarda uyuyan çiftçi",
+      "partyNpcIds": [
+        "ciftci",
+        "tuccar"
+      ],
+      "cause": "Tilda çuvallarının başında uyuyor, çünkü ambara güvenmiyor. Onu her gece orada görmek Tovin’i uykusuz bırakıyor.",
+      "positions": [
+        {
+          "npcId": "ciftci",
+          "says": "Çuvallarım eksiliyor, nasıl eksildiğini bilmiyorum. O yüzden geceleri başlarında uyuyorum.",
+          "authorNote": "Terazinin değiştiğini bilmiyor, yalnızca bir şeyin yanlış olduğunu seziyor."
+        },
+        {
+          "npcId": "tuccar",
+          "says": "Her gece ambarda biri yatıyor. Herkes bana hırsız gözüyle bakmaya başladı. Onu evine yollar mısın?",
+          "authorNote": "Eski farkı biliyor. Tilda’yı her gece gördükçe borcu büyüyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 4
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 192,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "watch-shift",
+          "atNpcId": "ciftci",
+          "label": "“Bu gece sen evinde uyu, çuvalları ben beklerim.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Tilda ilk kez yatağında uyudu. Sabah çuvallar tamdı. Tovin ise bütün gece ayaktaydı ve sana bir şey söylemek ister gibi dolaştı.",
+            "effects": [
+              {
+                "id": "watch-shift-hours",
+                "type": "advanceHours",
+                "hours": 8
+              },
+              {
+                "id": "watch-shift-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "ciftci",
+                "toNpcId": "tuccar",
+                "dimension": "trust",
+                "amount": 5
+              },
+              {
+                "id": "watch-shift-rel-ciftci",
+                "type": "changeNpcRelation",
+                "npcId": "ciftci",
+                "dimension": "closeness",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "watch-together",
+          "atNpcId": "tuccar",
+          "label": "“Bu gece ikiniz birlikte bekleyin.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Sabaha kadar karşılıklı oturdular. Çuvallardan eksilen olmadı. Tilda Tovin’in hırsız olmadığını gördü ama neden bu kadar huzursuz olduğunu anlayamadı.",
+            "effects": [
+              {
+                "id": "watch-together-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "ciftci",
+                "toNpcId": "tuccar",
+                "dimension": "closeness",
+                "amount": 8
+              },
+              {
+                "id": "watch-together-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "tuccar",
+                "toNpcId": "ciftci",
+                "dimension": "fear",
+                "amount": -5
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "public-weigh",
+          "atNpcId": "tuccar",
+          "label": "“Çuvalları herkesin önünde tart, kimsenin aklında soru kalmasın.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "wis",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Dokuz çuval herkesin önünde tartıldı, dokuzu da doğru çıktı. Tilda yatağını topladı. Bugünkü terazi doğru tartıyor.",
+            "effects": [
+              {
+                "id": "public-weigh-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "ciftci",
+                "toNpcId": "tuccar",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "public-weigh-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "tuccar",
+                "toNpcId": "ciftci",
+                "dimension": "fear",
+                "amount": -10
+              },
+              {
+                "id": "public-weigh-rep-greenford",
+                "type": "changeReputation",
+                "audienceId": "greenford",
+                "amount": 4,
+                "reasonText": "Teraziyi köyün önünde kullandırdın."
+              }
+            ]
+          },
+          "failure": {
+            "text": "Kalabalık birbirine girdi, tartı yarıda kaldı. Şimdi daha çok kişi ambardan şüpheleniyor.",
+            "effects": []
+          }
+        },
+        {
+          "id": "pay-old-gap",
+          "atNpcId": "tuccar",
+          "label": "“Terazi yıllarca eksik tarttı. Tilda’ya farkını ödemeye başla.”",
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "tuccar",
+              "memory": "terazi-sirri"
+            }
+          ],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 13
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Tovin ilk çuvala iki avuç fazla koydu. Tilda fark etti ve yüzüne baktı. Tovin gözlerini kaçırdı ama ertesi hafta da fazla koydu.",
+            "effects": [
+              {
+                "id": "pay-old-gap-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "ciftci",
+                "toNpcId": "tuccar",
+                "dimension": "trust",
+                "amount": 15
+              },
+              {
+                "id": "pay-old-gap-rel-tuccar",
+                "type": "changeNpcRelation",
+                "npcId": "tuccar",
+                "dimension": "trust",
+                "amount": 8
+              }
+            ]
+          },
+          "failure": {
+            "text": "Tovin’in rengi attı. “Yavaş konuş,” dedi ve başka bir müşteriye döndü.",
+            "effects": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "living-the-crooked-door",
+      "title": "Eğri kapı",
+      "partyNpcIds": [
+        "hanci",
+        "tuccar"
+      ],
+      "cause": "Tovin hanın eğri kapısını değiştirmek istiyor. Vark, kapının çevresindeki eski boy çizgileri yüzünden buna yanaşmıyor.",
+      "positions": [
+        {
+          "npcId": "hanci",
+          "says": "Kapı eğri, biliyorum. Ama kenarında boyumun ölçüldüğü çizgiler var. Tovin değiştirirse onlar da gider.",
+          "authorNote": "Sövede çocukluk çizgileri var. Hanın kendisinin olmadığını da söyleyemiyor."
+        },
+        {
+          "npcId": "tuccar",
+          "says": "Kapı kapanmıyor, içerisi buz gibi. Yenisini yarı fiyata yaparım dedim, Vark beni kovdu. Neden, bilmiyorum.",
+          "authorNote": "Kirasını kapıyla ödemek istiyor, ama önce utandığı bir şeyi bastırıyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 5
+          }
+        ]
+      },
+      "linkedNewsIds": [
+        "news-inn-door"
+      ],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "measure-lintel",
+          "atNpcId": "tuccar",
+          "label": "“Kapıyı değiştir ama kenarındaki tahtaya dokunma.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "int",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Tovin üç gün ölçü aldı ve kapıyı eski yuvaya uyacak biçimde kesti. Kapı ilk kez kapandı. Vark parmağını eski çizgilerin üstünde gezdirdi ve teşekkür etti.",
+            "effects": [
+              {
+                "id": "measure-lintel-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "hanci",
+                "toNpcId": "tuccar",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "measure-lintel-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "hanci",
+                "toNpcId": "tuccar",
+                "dimension": "closeness",
+                "amount": 5
+              },
+              {
+                "id": "measure-lintel-rel-hanci",
+                "type": "changeNpcRelation",
+                "npcId": "hanci",
+                "dimension": "trust",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": {
+            "text": "Tovin ölçü almak için kenar tahtasını sökmek istedi. Vark onu kapının dışına kadar geçirdi.",
+            "effects": []
+          }
+        },
+        {
+          "id": "tell-stop",
+          "atNpcId": "tuccar",
+          "label": "“O kapıyı Vark’a bir daha sorma.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Tovin alındı ama sormayı bıraktı. Kapı hâlâ kapanmıyor, han hâlâ soğuk.",
+            "effects": [
+              {
+                "id": "tell-stop-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "tuccar",
+                "toNpcId": "hanci",
+                "dimension": "closeness",
+                "amount": -5
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "rent-for-hinge",
+          "atNpcId": "hanci",
+          "label": "“Tovin’in bir aylık kirası yerine yeni bir menteşe al.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vark bunu kabul etti. Yeni menteşeyle kapı eğri kaldı ama artık kapanıyor. Çizgilere dokunulmadı.",
+            "effects": [
+              {
+                "id": "rent-for-hinge-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "tuccar",
+                "toNpcId": "hanci",
+                "dimension": "trust",
+                "amount": 8
+              },
+              {
+                "id": "rent-for-hinge-rel-tuccar",
+                "type": "changeNpcRelation",
+                "npcId": "tuccar",
+                "dimension": "closeness",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-seventh-stool-noise",
+      "title": "Kaybolan iskemle",
+      "partyNpcIds": [
+        "sifaci",
+        "hanci"
+      ],
+      "cause": "Ilvane hanın bir iskemlesini hastaları için sormadan aldı. Vark da akşam gürültüsünü kısmıyor, hastalar uyuyamıyor.",
+      "positions": [
+        {
+          "npcId": "sifaci",
+          "says": "Handaki gürültü yüzünden hastalarım uyuyamıyor. Bir de iskemle meselesi var. Hasta otursun diye aldım, sormadım. Geri verirsem hasta yere oturacak.",
+          "authorNote": "İskemleyi hastalar için tutuyor, itiraf ederse geri vermek zorunda kalacak."
+        },
+        {
+          "npcId": "hanci",
+          "says": "Yedi iskemlem vardı, altı kaldı. Kimin aldığını biliyorum. Bana sorsaydı verirdim. Beni kızdıran sormaması.",
+          "authorNote": "İskemleyi değil, sorulmadan alınmasını kafaya taktı."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 5
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 192,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "eighth-stool",
+          "atNpcId": "sifaci",
+          "label": "Ilvane’ye yeni bir iskemle al, eskisini geri versin.",
+          "when": [],
+          "cost": {
+            "gold": 3,
+            "items": []
+          },
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Ilvane eski iskemleyi temizleyip Vark’a kendisi götürdü ve sormadığı için özür diledi. Vark o akşam gürültüyü erken bitirdi.",
+            "effects": [
+              {
+                "id": "eighth-stool-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "hanci",
+                "toNpcId": "sifaci",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "eighth-stool-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "hanci",
+                "dimension": "closeness",
+                "amount": 8
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "say-where",
+          "atNpcId": "hanci",
+          "label": "“İskemlen Ilvane’de. Üstünde bir hasta oturuyor.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "“Biliyordum,” dedi Vark. “Ama hasta oturduğunu bilmiyordum.” İskemleyi geri istemedi, yerine bir fıçı koydu.",
+            "effects": [
+              {
+                "id": "say-where-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "hanci",
+                "toNpcId": "sifaci",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "quiet-hour",
+          "atNpcId": "hanci",
+          "label": "“Hastalar uyurken akşamın ilk saati sessiz geçsin.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vark ilk saatte şarkıyı yasakladı. Müşteriler söylendi ama alıştı. Hastalar uyuyunca Ilvane iskemle konusunu kendisi açtı.",
+            "effects": [
+              {
+                "id": "quiet-hour-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "hanci",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "quiet-hour-rep-healers",
+                "type": "changeReputation",
+                "audienceId": "healers",
+                "amount": 4,
+                "reasonText": "Hastalar için sessiz saat açtırdın."
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Han burası, manastır değil,” dedi Vark. Yine de bu kez biraz daha alçak sesle söyledi.",
+            "effects": []
+          }
+        },
+        {
+          "id": "shut-window",
+          "atNpcId": "sifaci",
+          "label": "“Pencereyi kapat, ses gelmez.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Ilvane pencereyi kapattı. Bir saat sonra hasta sıcaktan uyandı ve pencere yeniden açıldı.",
+            "effects": [
+              {
+                "id": "shut-window-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "hanci",
+                "dimension": "closeness",
+                "amount": -5
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-water-in-the-flour",
+      "title": "“Marta una su katıyor”",
+      "partyNpcIds": [
+        "emine",
+        "tuccar"
+      ],
+      "cause": "Köyde Marta’nın una su kattığı konuşuluyor. Çuvalların ağır gelme nedeni aslında Tovin’in terazisi, Tovin de bunu biliyor.",
+      "positions": [
+        {
+          "npcId": "emine",
+          "says": "Bugün herkes somunu alıp içine baktı. Kimse bir şey söylemedi. Hakkımda bir söylenti var, değil mi?",
+          "authorNote": "Söylentiyi duymadı. Yalnız müşterilerin tuhaf bakışını fark etti."
+        },
+        {
+          "npcId": "tuccar",
+          "says": "Marta’nın çuvalları ağır geliyormuş, su katıyormuş. Ben öyle bir şey demedim. Ama demedim diye de kimseye söylemedim.",
+          "authorNote": "Ayarladığı terazi yüzünden Marta’nın çuvalları ağır tarttı."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "playerKnowsNews",
+            "newsId": "news-emine-water"
+          },
+          {
+            "kind": "npcKnowsNews",
+            "npcId": "tuccar",
+            "newsId": "news-emine-water"
+          }
+        ]
+      },
+      "linkedNewsIds": [
+        "news-emine-water"
+      ],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 144,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "defend-emine",
+          "atNpcId": "tuccar",
+          "label": "“Marta suçsuz, bunu biliyorsun. Pazarda herkese söyle.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 13
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Tovin pazarın ortasında, “Marta’nın unu kuru, ağırlık benim terazimdendi,” dedi. Sesi titredi ama söyledi. Marta ona o gün sıcak ekmek yolladı.",
+            "effects": [
+              {
+                "id": "defend-emine-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "emine",
+                "toNpcId": "tuccar",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "defend-emine-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "tuccar",
+                "toNpcId": "emine",
+                "dimension": "fear",
+                "amount": -15
+              },
+              {
+                "id": "defend-emine-rep-greenford",
+                "type": "changeReputation",
+                "audienceId": "greenford",
+                "amount": 5,
+                "reasonText": "Marta’nın adını temizlettin."
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Bunu söylersem herkes terazimi sorar,” dedi Tovin ve tezgâhının arkasına geçti.",
+            "effects": []
+          }
+        },
+        {
+          "id": "open-sack",
+          "atNpcId": "emine",
+          "label": "“Çuvalı herkesin önünde aç, unu görsünler.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Marta çuvalı dükkânın önünde boşalttı. Un kupkuruydu. İzleyenlerin çoğu utandı ve o gün iki somun birden aldı.",
+            "effects": [
+              {
+                "id": "open-sack-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "emine",
+                "toNpcId": "tuccar",
+                "dimension": "trust",
+                "amount": 2
+              },
+              {
+                "id": "open-sack-rel-emine",
+                "type": "changeNpcRelation",
+                "npcId": "emine",
+                "dimension": "trust",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "taste-bread",
+          "atNpcId": "emine",
+          "label": "Marta’nın ekmeğinden alıp çarşıda dağıt.",
+          "when": [],
+          "cost": {
+            "gold": 2,
+            "items": []
+          },
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Herkes yedi, kimse bir kusur bulamadı. Akşama söylenti bitti. Marta bunun nedenini sonradan öğrendi.",
+            "effects": [
+              {
+                "id": "taste-bread-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "emine",
+                "toNpcId": "tuccar",
+                "dimension": "trust",
+                "amount": 3
+              },
+              {
+                "id": "taste-bread-rel-emine",
+                "type": "changeNpcRelation",
+                "npcId": "emine",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "say-nothing",
+          "atNpcId": "emine",
+          "label": "“Bir şey duymadım.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Marta omuz silkti ama inanmadı. Ertesi gün de herkes ekmeğin içine baktı.",
+            "effects": [
+              {
+                "id": "say-nothing-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "emine",
+                "toNpcId": "tuccar",
+                "dimension": "trust",
+                "amount": -5
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-name-called-at-night",
+      "title": "Gece bağırılan ad",
+      "partyNpcIds": [
+        "yolcu",
+        "sifaci"
+      ],
+      "cause": "Zarek her akşam meydanda kayıp bir yol arkadaşının adını bağırıyor. Ilvane’nin hastaları o saatte uyumaya çalışıyor.",
+      "positions": [
+        {
+          "npcId": "yolcu",
+          "says": "Kaybettiğim bir yol arkadaşım var. Her akşam adını bağırıyorum, belki duyar. Şifacının penceresi de her akşam açık. Bana kızıyor mu, bilmiyorum.",
+          "authorNote": "İsmin sahibine ulaşacağına inanıyor, ama kimseye yük olmak istemiyor."
+        },
+        {
+          "npcId": "sifaci",
+          "says": "Zarek her gece bağırıyor ve hastalarım uyanıyor. Ona sus demeye gittim, diyemedim. O adı duymak için ben de pencereyi açık bırakıyorum.",
+          "authorNote": "Sesi durdurmayı düşündü, vazgeçti. Bunu kendine de açıklamadı."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 5
+          }
+        ]
+      },
+      "linkedNewsIds": [
+        "news-sarp-calls"
+      ],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 192,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "earlier-hour",
+          "atNpcId": "yolcu",
+          "label": "“Hastalar yatmadan önce, bir saat erken bağır.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Zarek ertesi gün güneş batmadan bağırdı. Hastalar rahat uyudu. “Duyacaksa bu saatte de duyar,” dedi.",
+            "effects": [
+              {
+                "id": "earlier-hour-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "yolcu",
+                "dimension": "trust",
+                "amount": 8
+              },
+              {
+                "id": "earlier-hour-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "yolcu",
+                "toNpcId": "sifaci",
+                "dimension": "fear",
+                "amount": -8
+              },
+              {
+                "id": "earlier-hour-rel-yolcu",
+                "type": "changeNpcRelation",
+                "npcId": "yolcu",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "tell-window",
+          "atNpcId": "yolcu",
+          "label": "“Pencereyi senin için açık bırakıyor. Kızgın değil.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "wis",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Zarek yukarı baktı ve Ilvane’ye başıyla selam verdi. Ertesi akşam kapısına bir kucak odun bıraktı. O günden beri iki kişi bekliyorlar.",
+            "effects": [
+              {
+                "id": "tell-window-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "yolcu",
+                "toNpcId": "sifaci",
+                "dimension": "closeness",
+                "amount": 12
+              },
+              {
+                "id": "tell-window-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "yolcu",
+                "dimension": "closeness",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Beni avutmaya çalışma,” dedi Zarek. Sana inanmadı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "ask-silence",
+          "atNpcId": "yolcu",
+          "label": "“Bu gece bağırma, hastalar dinlensin.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Zarek o gece sustu. Ilvane iki kez pencereye geldi, sesi bekledi. Kimse iyi uyuyamadı.",
+            "effects": [
+              {
+                "id": "ask-silence-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "yolcu",
+                "dimension": "trust",
+                "amount": -3
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-whose-eel-sold",
+      "title": "Üç yılan balığının hesabı",
+      "partyNpcIds": [
+        "weir-yerli",
+        "reeds-yerli"
+      ],
+      "cause": "Nell mezata üç yılan balığı yolladı, iki tanesinin parasını aldı. Erlin o kadar hızlı satıyor ki hesabı kendisi de karıştırıyor.",
+      "positions": [
+        {
+          "npcId": "weir-yerli",
+          "says": "Üç balık yolladım, iki balık parası geldi. Erlin’in çaldığını sanmıyorum. Ama hesabı da veremiyor.",
+          "authorNote": "Dolandırıldığını düşünmüyor, ama hesabı soracak kimse yok diye canı sıkılıyor."
+        },
+        {
+          "npcId": "reeds-yerli",
+          "says": "Nell’in balıkları mı? Sattım, elbette sattım. Kaça sattığımı… bir düşüneyim. Dün çok hızlıydık.",
+          "authorNote": "Hızlı konuşunca kendi hesabını da kaçırıyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 168,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "notched-reed",
+          "atNpcId": "reeds-yerli",
+          "label": "“Her balığa bir işaret tak, satınca işareti kutuya at.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "int",
+            "dc": 10
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Erlin her balığın solungacına çentikli bir saz bağladı. Akşam çentikleri saydı, üçüncü balığın parası ortaya çıktı. Nell’e özür dileyerek ödedi.",
+            "effects": [
+              {
+                "id": "notched-reed-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "weir-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "trust",
+                "amount": 15
+              },
+              {
+                "id": "notched-reed-rel-weir",
+                "type": "changeNpcRelation",
+                "npcId": "weir-yerli",
+                "dimension": "trust",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": {
+            "text": "Erlin sazları da balıklarla birlikte müşteriye verdi. Akşam elinde sayacak bir şey kalmadı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "slow-auction",
+          "atNpcId": "reeds-yerli",
+          "label": "“Nell’in balıklarını yavaş sat, sayarak.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Erlin üç balığı tek tek, yavaş yavaş sattı. İskeledekiler bir şey oldu sandı. Hesap ilk kez tuttu.",
+            "effects": [
+              {
+                "id": "slow-auction-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "weir-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "trust",
+                "amount": 8
+              },
+              {
+                "id": "slow-auction-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "weir-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "pay-third",
+          "atNpcId": "weir-yerli",
+          "label": "Nell’e üçüncü balığın parasını sen ver.",
+          "when": [],
+          "cost": {
+            "gold": 4,
+            "items": []
+          },
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "“Bunu sen satmadın ki,” dedi Nell. Yine de aldı, kış yaklaşıyor. Erlin’in hesabı ise hâlâ karışık.",
+            "effects": [
+              {
+                "id": "pay-third-rel-weir",
+                "type": "changeNpcRelation",
+                "npcId": "weir-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-an-old-oasis-debt",
+      "title": "Babadan kalan borç",
+      "partyNpcIds": [
+        "amber-yerli",
+        "aqueduct-yerli"
+      ],
+      "cause": "Sabine de Dorna da ötekinin kendisine borçlu olduğunu söylüyor. İkisinin elindeki defter de babalarından kalma.",
+      "positions": [
+        {
+          "npcId": "amber-yerli",
+          "says": "Dorna’nın ailesi bize iki bakır kâse borçlu. Babamın defterinde yazıyor. O ise bizim borçlu olduğumuzu söylüyor.",
+          "authorNote": "Aslında borç ona değil, babasına ait."
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "says": "Sabine’in babası bizden dört gün su aldı, parasını ödemedi. Bizim defterde de bu yazıyor. Kâseden hiç söz etmedi.",
+          "authorNote": "Defterdeki eksik onu eski hesaplara da karşı titiz yaptı."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 7
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "cancel-both",
+          "atNpcId": "amber-yerli",
+          "label": "“İkisini de hesaplayalım, birbirinden düşelim.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "int",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Oturup hesapladınız. Kâselerle su neredeyse aynı tutuyor, aradaki fark bir bardak çay. Sabine çayı koydu, ikisi de defterdeki satırı çizdi.",
+            "effects": [
+              {
+                "id": "cancel-both-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "amber-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "cancel-both-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "aqueduct-yerli",
+                "toNpcId": "amber-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "cancel-both-rep-amber",
+                "type": "changeReputation",
+                "audienceId": "amber",
+                "amount": 3,
+                "reasonText": "Eski bir vaha borcunu kapattın."
+              }
+            ]
+          },
+          "failure": {
+            "text": "Eski ölçüler bugünkülere uymadı. Hesap üç kez değişti ve ikisi de kendini daha haklı buldu.",
+            "effects": []
+          }
+        },
+        {
+          "id": "call-witness",
+          "atNpcId": "aqueduct-yerli",
+          "label": "“O günleri bilen biri var. Grimvek’e soralım.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Yaşlı Grimvek ikisinin babasını da tanıyormuş. “Birbirlerine borçlarını sağken sildiler,” dedi. “Defterlere yazmayı unuttular.” İkisi de utandı.",
+            "effects": [
+              {
+                "id": "call-witness-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "aqueduct-yerli",
+                "toNpcId": "amber-yerli",
+                "dimension": "closeness",
+                "amount": 10
+              },
+              {
+                "id": "call-witness-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "amber-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "leave-ledgers",
+          "atNpcId": "amber-yerli",
+          "label": "“Bugün çözmeyin, defterler kapalı dursun.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "İkisi de defterini aldı ve gitti. Borç bir yıl daha konuşulacak.",
+            "effects": [
+              {
+                "id": "leave-ledgers-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "amber-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": -4
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-spring-has-two-names",
+      "title": "Aynı suyun iki adı",
+      "partyNpcIds": [
+        "aqueduct-yerli",
+        "salt-yerli"
+      ],
+      "cause": "Çölde bulunan su gözü haritaya girdi. Dorna onu kemerin su defterine, Vashar kervan haritasına kendi adıyla yazmak istiyor.",
+      "positions": [
+        {
+          "npcId": "aqueduct-yerli",
+          "says": "Bu göz çok küçük. Kaydını ben tutmazsam kervanlar bir haftada kurutur.",
+          "authorNote": "Suyun izinsiz kullanılmasından korkuyor."
+        },
+        {
+          "npcId": "salt-yerli",
+          "says": "Kervanlar o suya muhtaç. Dorna’nın defterine girerse her kova için izin istememiz gerekecek.",
+          "authorNote": "Kervanın orada durmasını istiyor, ama suyun paylaşılmasına karşı değil."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "livingFlag",
+            "key": "living:shell-spring",
+            "oneOf": [
+              "mapped"
+            ]
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 1,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "both-write",
+          "atNpcId": "aqueduct-yerli",
+          "label": "“İkiniz de aynı adı ve aynı kuralı yazın.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Suya onu ilk bulan devenin adını verdiler. İki deftere de aynı satır yazıldı. “Günde iki kova, fazlası yok.”",
+            "effects": [
+              {
+                "id": "both-write-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "aqueduct-yerli",
+                "toNpcId": "salt-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "both-write-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "salt-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": 8
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "turns-on-water",
+          "atNpcId": "salt-yerli",
+          "label": "“Bir gün kervan alsın, ertesi gün göz dinlensin.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "wis",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Dorna sırayı yazdı, Vashar kervancılara anlattı. Gözün başına bir kabuk koydular. Kabuk ters duruyorsa o gün su alınmıyor.",
+            "effects": [
+              {
+                "id": "turns-on-water-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "aqueduct-yerli",
+                "toNpcId": "salt-yerli",
+                "dimension": "trust",
+                "amount": 14
+              },
+              {
+                "id": "turns-on-water-rep-caravan-keepers",
+                "type": "changeReputation",
+                "audienceId": "caravan-keepers",
+                "amount": 4,
+                "reasonText": "Yeni pınara dinlenme günü koydurdun."
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Susayan deveye yarını bekle diyemem,” dedi Vashar. Anlaşamadılar.",
+            "effects": []
+          }
+        },
+        {
+          "id": "let-argue",
+          "atNpcId": "salt-yerli",
+          "label": "“Herkes kendi defterine istediğini yazsın.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Aynı suyun iki adı ve iki ayrı kuralı oldu. Yolcular hangisine uyacağını bilmiyor.",
+            "effects": [
+              {
+                "id": "let-argue-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "aqueduct-yerli",
+                "toNpcId": "salt-yerli",
+                "dimension": "trust",
+                "amount": -6
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-tin-by-temper",
+      "title": "Her gün değişen fiyat",
+      "partyNpcIds": [
+        "amber-yerli",
+        "salt-yerli"
+      ],
+      "cause": "Sabine ablasını gördüğü günler sinirli oluyor ve kalayı pahalıya satıyor. Vashar iki aydır hep o günlere denk geliyor.",
+      "positions": [
+        {
+          "npcId": "amber-yerli",
+          "says": "Kalay dün dokuz, bugün on dört. Neden mi? Çünkü bugün iyi bir gün değil. Bunu Vashar’a açıklamak zorunda değilim.",
+          "authorNote": "Ablasını gördüğü günler fiyat hep yükseliyor. Kimseye bunu söylemedi."
+        },
+        {
+          "npcId": "salt-yerli",
+          "says": "Kalay aynı kalay ama fiyatı her gelişimde başka. İki aydır hep pahalı güne denk geliyorum. Ne yaptım ona?",
+          "authorNote": "Pazarlığı sevdiği için sinirli günü de kaçırmak istemiyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 168,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "fixed-day",
+          "atNpcId": "amber-yerli",
+          "label": "“Haftanın bir günü fiyatın sabit olsun. Herkes bilsin.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "“Salı günleri dokuz,” dedi Sabine. Vashar artık salı günü geliyor. Sabine de salıları ablasıyla karşılaşmamaya bakıyor.",
+            "effects": [
+              {
+                "id": "fixed-day-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "salt-yerli",
+                "toNpcId": "amber-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "fixed-day-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "amber-yerli",
+                "toNpcId": "salt-yerli",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Dükkânımda bana gün mü öğretiyorsun?” dedi ve fiyatı bir altın daha artırdı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "tell-story",
+          "atNpcId": "salt-yerli",
+          "label": "“Fiyat sormadan önce ona bir hikâye anlat.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vashar develi bir hikâye anlattı. Sabine gülmemeye çalıştı, beceremedi. Fiyat on bire indi. Vashar bir daha önce selam veriyor, sonra fiyat soruyor.",
+            "effects": [
+              {
+                "id": "tell-story-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "amber-yerli",
+                "toNpcId": "salt-yerli",
+                "dimension": "closeness",
+                "amount": 8
+              },
+              {
+                "id": "tell-story-rel-salt",
+                "type": "changeNpcRelation",
+                "npcId": "salt-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "buy-dear",
+          "atNpcId": "salt-yerli",
+          "label": "Vashar’ın kalay farkını sen öde.",
+          "when": [],
+          "cost": {
+            "gold": 4,
+            "items": []
+          },
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Vashar teşekkür etti ve kalayı aldı. Gelecek ay aynı şey yeniden başına gelecek.",
+            "effects": [
+              {
+                "id": "buy-dear-rel-salt",
+                "type": "changeNpcRelation",
+                "npcId": "salt-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-third-patch",
+      "title": "Üç kez yamanan önlük",
+      "partyNpcIds": [
+        "citadel-yerli",
+        "windmill-yerli"
+      ],
+      "cause": "Toran eski deri önlüğüne üçüncü yamayı istiyor. Agnes yeni önlük dikmekte kararlı.",
+      "positions": [
+        {
+          "npcId": "citadel-yerli",
+          "says": "Bu önlük artık ateşten korumaz. Kocamınkini de böyle yamalamıştım. Toran’a yenisini dikeceğim dedim, istemedi.",
+          "authorNote": "Kocasının önlüğünü de yamalamıştı. Yamayı görünce kızıyor."
+        },
+        {
+          "npcId": "windmill-yerli",
+          "says": "Önlük babamındı. Bunu Agnes’e söylemedim, sana söylüyorum. Yamasın yeter, yenisini istemiyorum.",
+          "authorNote": "Önlüğün eskisi babasınınmış. Bunu Agnes’e değil, sana söylüyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "patch-inside",
+          "atNpcId": "citadel-yerli",
+          "label": "“Eski deriyi yeni önlüğün içine dik.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "int",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Agnes yeni önlüğün göğsüne eski deriyi dikti. Toran giyince elini göğsüne götürdü ve bir şey söyleyemedi. Hem güvenli hem babasının.",
+            "effects": [
+              {
+                "id": "patch-inside-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "windmill-yerli",
+                "toNpcId": "citadel-yerli",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "patch-inside-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "citadel-yerli",
+                "toNpcId": "windmill-yerli",
+                "dimension": "closeness",
+                "amount": 6
+              },
+              {
+                "id": "patch-inside-discount",
+                "type": "grantDiscount",
+                "settlementKey": "windmill",
+                "priceCategory": "armor",
+                "percent": 15,
+                "durationHours": 168
+              }
+            ]
+          },
+          "failure": {
+            "text": "İki deri birbirine tutmadı, dikiş attı. Agnes işi bırakıp önlüğü sana geri verdi.",
+            "effects": []
+          }
+        },
+        {
+          "id": "tell-father",
+          "atNpcId": "citadel-yerli",
+          "label": "“O önlük babasından kalmış. Söylemeye çekiniyor.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Agnes iğnesini bıraktı, uzun süre önlüğe baktı. Sonra üçüncü yamayı en kalın deriden dikti. “Dördüncüsüne gerek kalmadan bana gelsin,” dedi.",
+            "effects": [
+              {
+                "id": "tell-father-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "citadel-yerli",
+                "toNpcId": "windmill-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "tell-father-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "citadel-yerli",
+                "toNpcId": "windmill-yerli",
+                "dimension": "closeness",
+                "amount": 8
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "wear-old",
+          "atNpcId": "windmill-yerli",
+          "label": "“Eskisini olduğu gibi giy.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Toran sevindi. Üç gün sonra kıvılcım yamadan geçti ve kolunu yaktı. Agnes ikinize de kızdı.",
+            "effects": [
+              {
+                "id": "wear-old-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "citadel-yerli",
+                "toNpcId": "windmill-yerli",
+                "dimension": "trust",
+                "amount": -5
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-iron-merchant-stays",
+      "title": "Demirin tek satıcısı",
+      "partyNpcIds": [
+        "citadel-yerli",
+        "windmill-yerli"
+      ],
+      "cause": "Merrin’le anlaştığın için demiri hâlâ yalnız o satıyor. Toran bunu protesto etmek için kışla atlarını nallamayı bıraktı.",
+      "positions": [
+        {
+          "npcId": "citadel-yerli",
+          "says": "Merrin artık yalnız bize satıyor, fiyatı da istediği gibi yazıyor. Kışla ödüyor, Yelhisar ödeyemiyor. Bu anlaşma kimin işine yaradı?",
+          "authorNote": "Merrin’in elini iki tarafta da görmek istemiyor."
+        },
+        {
+          "npcId": "windmill-yerli",
+          "says": "Çaktığım her nalın parası Merrin’e gidiyor. Kışlanın atına nal çakmam artık. O anlaşmayı sen yaptın, bunu da bil.",
+          "authorNote": "Senin anlaşmanı doğru bulmuyor. Bunu atlara bakarak söylüyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "livingFlag",
+            "key": "living:merrin",
+            "oneOf": [
+              "deal"
+            ]
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 1,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "own-forge",
+          "atNpcId": "windmill-yerli",
+          "label": "“Demiri Merrin’den değil, doğrudan Arduvaz’dan al.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Arduvaz’dan iki araba demir geldi. Merrin müşterisini kaybetmemek için ertesi gün fiyatı düşürdü. Toran ocağını yeniden yaktı.",
+            "effects": [
+              {
+                "id": "own-forge-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "windmill-yerli",
+                "toNpcId": "citadel-yerli",
+                "dimension": "trust",
+                "amount": 8
+              },
+              {
+                "id": "own-forge-rep-windmill",
+                "type": "changeReputation",
+                "audienceId": "windmill",
+                "amount": 6,
+                "reasonText": "Yelhisar’a başka bir demir yolu buldun."
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Oradan demir gelene kadar atlar topallar,” dedi Toran. Seninle konuşmak istemedi.",
+            "effects": []
+          }
+        },
+        {
+          "id": "admit-deal",
+          "atNpcId": "citadel-yerli",
+          "label": "“O anlaşmayı ben yaptım. Yanlıştı.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "“Biliyorum,” dedi Agnes. “Söylemeni bekliyordum.” Seni affetmedi ama kapıyı da kapatmadı. Birlikte başka bir satıcı aramaya başladınız.",
+            "effects": [
+              {
+                "id": "admit-deal-rel-citadel",
+                "type": "changeNpcRelation",
+                "npcId": "citadel-yerli",
+                "dimension": "trust",
+                "amount": 5
+              },
+              {
+                "id": "admit-deal-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "citadel-yerli",
+                "toNpcId": "windmill-yerli",
+                "dimension": "trust",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "shrug",
+          "atNpcId": "windmill-yerli",
+          "label": "“Fiyat fiyattır, alışırsınız.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Toran çekicini indirdi ve sırtını döndü. O gün senin atına da nal çakmadı.",
+            "effects": [
+              {
+                "id": "shrug-rel-windmill",
+                "type": "changeNpcRelation",
+                "npcId": "windmill-yerli",
+                "dimension": "trust",
+                "amount": -4
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-a-hand-in-the-list",
+      "title": "Yanlış yazılan ad",
+      "partyNpcIds": [
+        "bay-yerli",
+        "port-yerli"
+      ],
+      "cause": "Rhogar, boğulan Serim’in levhasına adını yanlış kazıdı. Hatasını söyleyemediği için Cora’nın yolladığı listeyi suçluyor.",
+      "positions": [
+        {
+          "npcId": "bay-yerli",
+          "says": "Levhada “Seril” yazıyor, doğrusu “Serim”. Listeden öyle okudum dedim. Bunu söyledim bir kere, şimdi geri dönemiyorum.",
+          "authorNote": "Yanlışı kendisinin yaptığını biliyor. Önce onu suçladı, şimdi geri dönemiyor."
+        },
+        {
+          "npcId": "port-yerli",
+          "says": "Rhogar listeyi yanlış yazdığımı söylüyor. Üç kez kontrol ettim, doğru. O levhanın önünde bir anne ağlıyor. Yanlış benimse bilmem gerek.",
+          "authorNote": "Kendi yazısını yüzlerce kez denetledi, yanlışı bulamadı."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 7
+          },
+          {
+            "kind": "npcMemory",
+            "npcId": "bay-yerli",
+            "memory": "harf-sirri"
+          }
+        ]
+      },
+      "linkedNewsIds": [
+        "news-halil-secret"
+      ],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "tell-defne",
+          "atNpcId": "port-yerli",
+          "label": "“Listeniz doğruydu. Rhogar yanlış kazımış.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Cora uzun süre sustu. “Demek haftalardır boşuna kendimi suçlamışım,” dedi. Rhogar’a kızgın ama annesi için levhanın düzeltilmesini istiyor.",
+            "effects": [
+              {
+                "id": "tell-defne-tell",
+                "type": "tellNews",
+                "shareId": "living-share-halil-to-defne"
+              },
+              {
+                "id": "tell-defne-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "port-yerli",
+                "toNpcId": "bay-yerli",
+                "dimension": "trust",
+                "amount": -10
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "ask-rasim-own",
+          "atNpcId": "bay-yerli",
+          "label": "“Bunu Cora’ya sen söylemelisin.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 13
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Rhogar limana gitti ve hatasını kendi ağzıyla söyledi. Cora önce kızdı, sonra yeni levhanın parasını limandan çıkardı. Ad düzeltildi.",
+            "effects": [
+              {
+                "id": "ask-rasim-own-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "port-yerli",
+                "toNpcId": "bay-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "ask-rasim-own-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "bay-yerli",
+                "toNpcId": "port-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "ask-rasim-own-rel-bay",
+                "type": "changeNpcRelation",
+                "npcId": "bay-yerli",
+                "dimension": "trust",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Yarın giderim,” dedi Rhogar ve keskisini bilemeye döndü. Gitmeyeceğini ikiniz de biliyorsunuz.",
+            "effects": []
+          }
+        },
+        {
+          "id": "both-write-again",
+          "atNpcId": "bay-yerli",
+          "label": "“Listeyi birlikte yeniden yazın.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Bütün gece yan yana yazdılar. Sıra Serim’e gelince Rhogar kalemi bırakıp gerçeği söyledi. Sabah levhayı birlikte değiştirdiler.",
+            "effects": [
+              {
+                "id": "both-write-again-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "bay-yerli",
+                "toNpcId": "port-yerli",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-last-day-permit",
+      "title": "Son güne kalan izin",
+      "partyNpcIds": [
+        "port-yerli",
+        "coral-yerli"
+      ],
+      "cause": "Neyra dalış iznini her yıl son gün istiyor. Cora bu yıl dosyayı erken kapattı.",
+      "positions": [
+        {
+          "npcId": "port-yerli",
+          "says": "Neyra her yıl izin için son günün son saatinde geliyor. Bu yıl dosyayı kapattım. Kızgın değilim, neden böyle yaptığını merak ediyorum.",
+          "authorNote": "Kızgın değil. Neyra’nın son güne kadar neden beklediğini öğrenmek istiyor."
+        },
+        {
+          "npcId": "coral-yerli",
+          "says": "İzni erken alırsam Vaeris duyar ve benimle dalmak ister. Bir kez olsun tek başıma dalmak istiyorum. Bunu ona söyleyemiyorum.",
+          "authorNote": "Üçüncü iskeleyi sorulmadan önce dalmak istiyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          },
+          {
+            "kind": "chapter",
+            "min": 1
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 168,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "blank-permit",
+          "atNpcId": "port-yerli",
+          "label": "“İzni bugünden yaz, tarihi boş bırak.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Cora ilk kez bir kuralı esnetti. Neyra istediği gün, kimse bilmeden dalabilecek. Ertesi yıl izni ilk gün istemeye söz verdi.",
+            "effects": [
+              {
+                "id": "blank-permit-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "port-yerli",
+                "toNpcId": "coral-yerli",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "blank-permit-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "coral-yerli",
+                "toNpcId": "port-yerli",
+                "dimension": "fear",
+                "amount": -10
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Tarihsiz izin olmaz,” dedi Cora. Bunu söylerken üzgündü ama kalemi eline almadı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "sedat-knows",
+          "atNpcId": "coral-yerli",
+          "label": "“Vaeris’i de yazdır. Tek başına dalmak tehlikeli.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Neyra bir süre sustu, sonra Vaeris’in adını yazdırdı. Güvende olacak ama istediği bu değildi.",
+            "effects": [
+              {
+                "id": "sedat-knows-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "coral-yerli",
+                "toNpcId": "port-yerli",
+                "dimension": "trust",
+                "amount": 6
+              },
+              {
+                "id": "sedat-knows-rel-coral",
+                "type": "changeNpcRelation",
+                "npcId": "coral-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "late-fee",
+          "atNpcId": "port-yerli",
+          "label": "Gecikme harcını sen öde.",
+          "when": [],
+          "cost": {
+            "gold": 3,
+            "items": []
+          },
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Cora izni verdi ve makbuzun altına “Gelecek yıl erken gel” yazdı. Nedenini hâlâ bilmiyor.",
+            "effects": [
+              {
+                "id": "late-fee-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "port-yerli",
+                "toNpcId": "coral-yerli",
+                "dimension": "trust",
+                "amount": -2
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-a-little-wait",
+      "title": "Bekleyen ip",
+      "partyNpcIds": [
+        "weir-yerli",
+        "roots-yerli"
+      ],
+      "cause": "Nell sepetleri için haftalar önce Kökiskele’den ip istedi. Liora her seferinde “biraz bekle” diyor.",
+      "positions": [
+        {
+          "npcId": "weir-yerli",
+          "says": "Kıştan önce yirmi sepet örmem gerek. Liora üç haftadır “biraz bekle” diyor. Neyi beklediğimizi söylemiyor.",
+          "authorNote": "Kızgın değil, ama kış geliyor."
+        },
+        {
+          "npcId": "roots-yerli",
+          "says": "İp hazır ama düğümlerini çırağım Rowan attı. Meclis çırak işini satmamı istemiyor. Nell’e bunu söylesem mi, bilemedim.",
+          "authorNote": "Rowan’ın attığı düğümü kullandığını söylemek istemiyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 7
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "half-coil",
+          "atNpcId": "roots-yerli",
+          "label": "“Yarısını bugün ver, kalanı sonra gelir.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Nell yarım bobinle on sepet ördü. İpin çok sağlam olduğunu söyleyince Liora gülümsedi ama nedenini söylemedi.",
+            "effects": [
+              {
+                "id": "half-coil-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "weir-yerli",
+                "toNpcId": "roots-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "half-coil-rel-roots",
+                "type": "changeNpcRelation",
+                "npcId": "roots-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "name-the-knot",
+          "atNpcId": "roots-yerli",
+          "label": "“Düğümleri Rowan’ın attığını Nell’e söyle.”",
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "roots-yerli",
+              "memory": "dugum-sirri"
+            }
+          ],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Liora anlattı. Nell güldü. “Çocuğun ellerindeki kesiklerden anlamıştım,” dedi. İpin hepsini aldı ve parasını Rowan’a verdi.",
+            "effects": [
+              {
+                "id": "name-the-knot-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "weir-yerli",
+                "toNpcId": "roots-yerli",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "name-the-knot-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "roots-yerli",
+                "toNpcId": "weir-yerli",
+                "dimension": "closeness",
+                "amount": 8
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Meclis duyarsa çocuğu yanımdan alırlar,” dedi Liora. Susmaya karar verdi.",
+            "effects": []
+          }
+        },
+        {
+          "id": "borrow-net",
+          "atNpcId": "weir-yerli",
+          "label": "Nell’e balıkçılardan ip satın al.",
+          "when": [],
+          "cost": {
+            "gold": 2,
+            "items": []
+          },
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Balıkçı ipi kısa geldi, ancak dört sepete yetti. Nell yine de teşekkür etti ve Liora’yı beklemeye devam ediyor.",
+            "effects": [
+              {
+                "id": "borrow-net-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "weir-yerli",
+                "toNpcId": "roots-yerli",
+                "dimension": "trust",
+                "amount": -3
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-unvisited-sister",
+      "title": "Gelmeyen kardeş",
+      "partyNpcIds": [
+        "roots-yerli",
+        "reeds-yerli"
+      ],
+      "cause": "Liora kardeşi Erlin’i kaç kez Kökiskele’ye çağırdı. Erlin her seferinde işini bahane ediyor. Yüzme bilmediğini ve sudan korktuğunu söylemiyor.",
+      "positions": [
+        {
+          "npcId": "roots-yerli",
+          "says": "Kardeşimi dört kez çağırdım. Hep işi varmış. Yolun ona zor geldiğini seziyorum ama nedenini bana söylemiyor.",
+          "authorNote": "Yolun ona zor geldiğini biliyor, neden olduğunu bilmiyor."
+        },
+        {
+          "npcId": "reeds-yerli",
+          "says": "Ablamı özlüyorum. Ama oraya kayıkla gidiliyor. Ben… işim çok benim. Öyle söyle.",
+          "authorNote": "Yüzme bilmiyor. Bunu yalnız Seliane biliyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 5
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 192,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "walk-overland",
+          "atNpcId": "reeds-yerli",
+          "label": "“Kayığa binme. Karadan birlikte yürürüz.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Uzun yoldan yürüdünüz. Liora köprünün başında bekliyordu. Neden yürüdüğünü sormadı, yalnız sarıldı. Erlin üç gün kaldı.",
+            "effects": [
+              {
+                "id": "walk-overland-hours",
+                "type": "advanceHours",
+                "hours": 12
+              },
+              {
+                "id": "walk-overland-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "roots-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "closeness",
+                "amount": 10
+              },
+              {
+                "id": "walk-overland-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "reeds-yerli",
+                "toNpcId": "roots-yerli",
+                "dimension": "fear",
+                "amount": -10
+              },
+              {
+                "id": "walk-overland-rel-reeds",
+                "type": "changeNpcRelation",
+                "npcId": "reeds-yerli",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Yarın gideriz,” dedi Erlin ve balık saymaya döndü.",
+            "effects": []
+          }
+        },
+        {
+          "id": "letter-between",
+          "atNpcId": "reeds-yerli",
+          "label": "Erlin’den ablasına bir mektup götür.",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Mektupta, “Gelmek istemediğimden değil,” yazıyordu. Liora okudu ve katladı. “O zaman ben gelirim,” dedi.",
+            "effects": [
+              {
+                "id": "letter-between-hours",
+                "type": "advanceHours",
+                "hours": 6
+              },
+              {
+                "id": "letter-between-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "roots-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "trust",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "tell-liora",
+          "atNpcId": "roots-yerli",
+          "label": "“Kardeşinin gerçekten çok işi var.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Liora başını salladı ama inanmadı. Beşinci daveti yazmadı.",
+            "effects": [
+              {
+                "id": "tell-liora-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "roots-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "trust",
+                "amount": -4
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-ladle-price",
+      "title": "Merrin’in kepçeleri",
+      "partyNpcIds": [
+        "birch-yerli",
+        "reeds-yerli"
+      ],
+      "cause": "Merrin kepçelerini mezata yolluyor. Erlin onun fiyatını sormadan hepsini ucuza satıyor.",
+      "positions": [
+        {
+          "npcId": "birch-yerli",
+          "says": "Bir kepçeyi iki günde yontuyorum. Erlin daha fiyatını söylemeden iki akçeye satmış. En az dört ederdi.",
+          "authorNote": "Parayı değil, fiyatı söyleme hakkını istiyor."
+        },
+        {
+          "npcId": "reeds-yerli",
+          "says": "Merrin’in kepçeleri kapış kapış gidiyor! Hızlı satıyorum diye sevinir sanmıştım. Kızmış mı?",
+          "authorNote": "Hızlı satmanın Merrin’e iyi geldiğini sanıyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 7
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 192,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "carved-price",
+          "atNpcId": "birch-yerli",
+          "label": "“Fiyatı kepçenin sapına kazı.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Merrin her sapın ucuna küçük bir dört kazıdı. Erlin artık mezatı dörtten açıyor. İlk hafta altı kepçe beşe gitti.",
+            "effects": [
+              {
+                "id": "carved-price-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "birch-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "carved-price-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "reeds-yerli",
+                "toNpcId": "birch-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "ask-pause",
+          "atNpcId": "reeds-yerli",
+          "label": "“Satmadan önce Merrin’e fiyatını sor.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Erlin mezatı durdurdu ve sordu. Merrin kızararak, “Dört,” dedi. Kepçe beşe satıldı. Erlin bunu daha önce akıl edemediğine şaşırdı.",
+            "effects": [
+              {
+                "id": "ask-pause-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "birch-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "closeness",
+                "amount": 12
+              }
+            ]
+          },
+          "failure": {
+            "text": "Erlin sordu ama cevabı beklemeden saymaya başladı. Üç kepçe daha ucuza gitti.",
+            "effects": []
+          }
+        },
+        {
+          "id": "let-sell",
+          "atNpcId": "birch-yerli",
+          "label": "“Satılıyor ya, bırak öyle kalsın.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Merrin bir şey demedi. Ertesi hafta mezata kepçe yollamadı.",
+            "effects": [
+              {
+                "id": "let-sell-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "birch-yerli",
+                "toNpcId": "reeds-yerli",
+                "dimension": "trust",
+                "amount": -3
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-singing-bird",
+      "title": "Susmayan kuş",
+      "partyNpcIds": [
+        "slate-yerli",
+        "lantern-yerli"
+      ],
+      "cause": "Brindle’ın Zorka’ya yolladığı oyuncak kuş durmadan ötüyor. Zorka şikâyet ediyor ama geri de göndermiyor.",
+      "positions": [
+        {
+          "npcId": "slate-yerli",
+          "says": "Kuş sabahtan akşama ötüyor. Fren sesini duyamıyorum. Geri yolla diyorlar. Yollamayacağım. Yalnız biraz sussun.",
+          "authorNote": "Kuşu seviyor, ama vagondakiler gülünce bunu gizliyor."
+        },
+        {
+          "npcId": "lantern-yerli",
+          "says": "Zorka’ya yolladığım kuş susmuyormuş! Üç çarkını değiştirdim, yine ötüyor. Neyi yanlış yaptığımı bulamıyorum.",
+          "authorNote": "Kuşu bir daha bozulsun diye değil, sağlam olsun diye yaptı."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 6
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 192,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "bird-bell",
+          "atNpcId": "slate-yerli",
+          "label": "“Kuşu vagonun çanı yap. İki ötüş dur, üç ötüş yürü.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Zorka kuşu frenin yanına taktı. Madenciler onun sesini çandan daha iyi duyuyor. Artık kimse susmasını istemiyor.",
+            "effects": [
+              {
+                "id": "bird-bell-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "lantern-yerli",
+                "dimension": "closeness",
+                "amount": 10
+              },
+              {
+                "id": "bird-bell-rel-slate",
+                "type": "changeNpcRelation",
+                "npcId": "slate-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "find-gear",
+          "atNpcId": "lantern-yerli",
+          "label": "Kuşun ötmesine neden olan çarkı bul.",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "dex",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Kanadının altındaki dördüncü çark takılıyormuş. Brindle düzeltti. Kuş artık yalnız kurulunca ötüyor. Zorka günde üç kez kuruyor.",
+            "effects": [
+              {
+                "id": "find-gear-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "lantern-yerli",
+                "toNpcId": "slate-yerli",
+                "dimension": "trust",
+                "amount": 8
+              },
+              {
+                "id": "find-gear-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "lantern-yerli",
+                "dimension": "trust",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": {
+            "text": "Yanlış çarkı söktün. Kuş şimdi daha yüksek sesle ötüyor.",
+            "effects": []
+          }
+        },
+        {
+          "id": "return-bird",
+          "atNpcId": "slate-yerli",
+          "label": "“Kuşu Brindle’a geri gönder.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "“Yarın gönderirim,” dedi Zorka. Kuşu bir beze sardı ve kendi yatağının başına koydu.",
+            "effects": [
+              {
+                "id": "return-bird-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "lantern-yerli",
+                "dimension": "closeness",
+                "amount": -2
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-light-for-whose-seat",
+      "title": "Eksilen kandil",
+      "partyNpcIds": [
+        "lantern-yerli",
+        "slate-yerli"
+      ],
+      "cause": "Yeni derslik ışığını madenin yağından alıyor. Bu yüzden Zorka’nın vagonunda bir kandil eksildi.",
+      "positions": [
+        {
+          "npcId": "lantern-yerli",
+          "says": "Derslikte on sekiz çocuk var, on yedi kandil. Birini karanlıkta oturtamam. Zorka’nın kandilini o yüzden aldım.",
+          "authorNote": "Çocuklara ‘yarın gel’ dediği için onları karanlıkta bırakamıyor."
+        },
+        {
+          "npcId": "slate-yerli",
+          "says": "Vagonumda bir kandil eksik. Yolun bir yanı uçurum. Çocuklar okusun, istiyorum. Ama yolcumu da karanlıkta indiremem.",
+          "authorNote": "Çocukların ışığını kesmek istemiyor, ama yolcusunu da karanlıkta indirmek istemiyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "livingFlag",
+            "key": "living:mirror-floor",
+            "oneOf": [
+              "classroom",
+              "shared"
+            ]
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 1,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "mirror-share",
+          "atNpcId": "lantern-yerli",
+          "label": "“Vagona bir ayna takın, tek kandil iki kandil gibi yansın.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "int",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Brindle kandilin arkasına bir ayna taktı. Vagonun yolu eskisinden iyi görünüyor, çocukların kandili de yerinde kaldı.",
+            "effects": [
+              {
+                "id": "mirror-share-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "lantern-yerli",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "mirror-share-rep-lantern-workers",
+                "type": "changeReputation",
+                "audienceId": "lantern-workers",
+                "amount": 4,
+                "reasonText": "Derslikle vagonun ışığını paylaştırdın."
+              }
+            ]
+          },
+          "failure": {
+            "text": "Ayna ters açıyla durdu, ışık yola değil Zorka’nın gözüne vurdu. Zorka aynayı söktü.",
+            "effects": []
+          }
+        },
+        {
+          "id": "own-torch",
+          "atNpcId": "slate-yerli",
+          "label": "Zorka’ya yeni bir kandil al.",
+          "when": [],
+          "cost": {
+            "gold": 5,
+            "items": []
+          },
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Zorka kandili taktı, yolu kontrol etti ve başını salladı. “Tamam. Şimdi görüyorum.” Derslikteki kandile dokunulmadı.",
+            "effects": [
+              {
+                "id": "own-torch-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "lantern-yerli",
+                "dimension": "closeness",
+                "amount": 6
+              },
+              {
+                "id": "own-torch-rel-slate",
+                "type": "changeNpcRelation",
+                "npcId": "slate-yerli",
+                "dimension": "closeness",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "day-lessons",
+          "atNpcId": "lantern-yerli",
+          "label": "“Dersi gündüz, kuyunun ağzında yapın.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Çocuklar gün ışığında okumaya başladı. Kandil vagona döndü. Akşam çalışan üç çocuk ise derslere gelemiyor.",
+            "effects": [
+              {
+                "id": "day-lessons-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "lantern-yerli",
+                "dimension": "trust",
+                "amount": 8
+              },
+              {
+                "id": "day-lessons-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "lantern-yerli",
+                "toNpcId": "slate-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "fewer-seats",
+          "atNpcId": "lantern-yerli",
+          "label": "“Derslikten iki çocuk eksilsin.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "İki çocuk kapıda kaldı ve ayakta dinledi. Brindle ders boyunca onlara bakamadı.",
+            "effects": [
+              {
+                "id": "fewer-seats-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "lantern-yerli",
+                "toNpcId": "slate-yerli",
+                "dimension": "trust",
+                "amount": -5
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-second-name-on-the-plan",
+      "title": "Dayının imzası",
+      "partyNpcIds": [
+        "tuccar",
+        "lantern-yerli"
+      ],
+      "cause": "Tovin yeni çizimlerine dayısı Brindle’ın adını da yazmak istiyor. Brindle her çizimde bir kusur bulup onay vermiyor.",
+      "positions": [
+        {
+          "npcId": "tuccar",
+          "says": "Kendi çizdiğim aletleri satamıyorum, insanlar bana güvenmiyor. Altında dayımın adı olsa alırlar. Üç çizim yolladım, üçünü de geri çevirdi.",
+          "authorNote": "Dayısının onayını, ambarda bozulan güveninin yerine koymak istiyor."
+        },
+        {
+          "npcId": "lantern-yerli",
+          "says": "Çizimleri iyi, aslında çok iyi. Onaylarsam bir daha bana çizim yollamaz diye korkuyorum. O yüzden kusur arıyorum.",
+          "authorNote": "Onaylarsa yeğeninin artık ona yollamayacağından korkuyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 8
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "break-together",
+          "atNpcId": "lantern-yerli",
+          "label": "“Çizimi birlikte yapın ve birlikte sınayın.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Mektuplaşarak bir kilit tasarladılar. Tovin çizdi, Brindle yapıp zorladı. Üçüncüsü kırılmadı. Altında ikisinin de adı var.",
+            "effects": [
+              {
+                "id": "break-together-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "lantern-yerli",
+                "toNpcId": "tuccar",
+                "dimension": "closeness",
+                "amount": 10
+              },
+              {
+                "id": "break-together-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "tuccar",
+                "toNpcId": "lantern-yerli",
+                "dimension": "trust",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "approve-one",
+          "atNpcId": "lantern-yerli",
+          "label": "“Birini onayla. Yine yollar, merak etme.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Brindle en iyisini imzaladı. Tovin çizimi çerçeveletti ve ertesi hafta iki tane daha yolladı. Brindle rahatladı.",
+            "effects": [
+              {
+                "id": "approve-one-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "tuccar",
+                "toNpcId": "lantern-yerli",
+                "dimension": "closeness",
+                "amount": 10
+              },
+              {
+                "id": "approve-one-rel-tuccar",
+                "type": "changeNpcRelation",
+                "npcId": "tuccar",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Şu menteşeye bir daha bakayım,” dedi Brindle. O menteşeye dört gündür bakıyor.",
+            "effects": []
+          }
+        },
+        {
+          "id": "sign-self",
+          "atNpcId": "tuccar",
+          "label": "“Kendi adını yaz, dayına gerek yok.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Tovin adını yazdı, bir süre baktı ve sildi. “Kim alır bunu?” dedi. Çizim çekmeceye girdi.",
+            "effects": [
+              {
+                "id": "sign-self-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "tuccar",
+                "toNpcId": "lantern-yerli",
+                "dimension": "trust",
+                "amount": -3
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-letters-returned",
+      "title": "Düzeltilen mektuplar",
+      "partyNpcIds": [
+        "slate-yerli",
+        "hanci"
+      ],
+      "cause": "Zorka kuzeni Vark’a mektup yazıyor. Vark yazım yanlışlarını düzeltip mektubu geri yolluyor. Zorka buna çok kırılıyor.",
+      "positions": [
+        {
+          "npcId": "slate-yerli",
+          "says": "Vark’a, “Gel, seni özledim,” diye yazdım. Mektubu virgüllerini düzeltip geri yolladı. Gelmedi. Ne yazdığımı okumadı bile.",
+          "authorNote": "Başkalarının mektuplarını değiştirdiği için kendi mektubunun değişmesine dayanamıyor."
+        },
+        {
+          "npcId": "hanci",
+          "says": "Zorka’nın mektuplarında çok yanlış var. Düzeltip geri yolluyorum, öğrensin diye. İyi yaptığımı sanıyordum.",
+          "authorNote": "Kuzenine yardım ettiğini sanıyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 8
+          },
+          {
+            "kind": "npcMemory",
+            "npcId": "slate-yerli",
+            "memory": "mektup-sirri"
+          }
+        ]
+      },
+      "linkedNewsIds": [
+        "news-letters-cut"
+      ],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "no-correcting",
+          "atNpcId": "hanci",
+          "label": "“Virgüle bakma. Ne yazdığını oku.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vark mektubu baştan okudu ve sandalyeye oturdu. “Gel, demiş,” dedi. Ertesi sabah bir kazan çorbayla Arduvaz’a doğru yola çıktı.",
+            "effects": [
+              {
+                "id": "no-correcting-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "hanci",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "no-correcting-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "hanci",
+                "toNpcId": "slate-yerli",
+                "dimension": "closeness",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "mirror-truth",
+          "atNpcId": "slate-yerli",
+          "label": "“Sen de madencilerin mektuplarından satır çıkarıyorsun.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "wis",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Zorka durdu. “Aynı şeyi yapıyormuşum,” dedi. O gün bir mektubu ilk kez sonuna kadar okudu, kötü haberiyle birlikte.",
+            "effects": [
+              {
+                "id": "mirror-truth-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "hanci",
+                "dimension": "closeness",
+                "amount": 8
+              },
+              {
+                "id": "mirror-truth-rel-slate",
+                "type": "changeNpcRelation",
+                "npcId": "slate-yerli",
+                "dimension": "trust",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": {
+            "text": "“O başka,” dedi Zorka ve konuyu kapattı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "send-again",
+          "atNpcId": "slate-yerli",
+          "label": "“Aynı mektubu bir daha yolla.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Mektup bu kez üç yeni virgülle geri döndü. Zorka onu ocağa attı.",
+            "effects": [
+              {
+                "id": "send-again-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "hanci",
+                "dimension": "trust",
+                "amount": -3
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-thirteenth-letter",
+      "title": "Kesilen mektuplar",
+      "partyNpcIds": [
+        "slate-yerli",
+        "hanci"
+      ],
+      "cause": "Ölülerin mektupları ortaya çıkınca Zorka kendi yazdığı hiçbir şeye güvenemez oldu. İki haftadır kuzeni Vark’a yazmıyor.",
+      "positions": [
+        {
+          "npcId": "slate-yerli",
+          "says": "Kâğıdı alıyorum, yazıyorum, yırtıyorum. Her satırda bir şey saklıyormuşum gibi geliyor. Vark’a yazmayı bıraktım.",
+          "authorNote": "Ne yazsa bir satırı sakladığını düşünüyor."
+        },
+        {
+          "npcId": "hanci",
+          "says": "Zorka iki haftadır yazmıyor. Kızgın olsa anlarım. Bence yalnız ve bunu söylemiyor.",
+          "authorNote": "Kızgın olduğunu değil, yalnız kaldığını düşünüyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "livingFlag",
+            "key": "living:red-thread",
+            "oneOf": [
+              "corrected",
+              "continue",
+              "stopped"
+            ]
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 1,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "write-with",
+          "atNpcId": "slate-yerli",
+          "label": "“Birlikte yazalım. Yalnız doğruyu, tek satır.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Uzun uğraştan sonra tek satır yazdınız. “İyi değilim, gelirsen sevinirim.” Vark mektubu hiç düzeltmedi. Üç gün sonra kapıdaydı.",
+            "effects": [
+              {
+                "id": "write-with-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "hanci",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "write-with-rel-slate",
+                "type": "changeNpcRelation",
+                "npcId": "slate-yerli",
+                "dimension": "trust",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": {
+            "text": "Zorka kalemi eline aldı, bir harf yazdı ve bıraktı. “Bugün olmayacak,” dedi.",
+            "effects": []
+          }
+        },
+        {
+          "id": "carry-soup",
+          "atNpcId": "hanci",
+          "label": "Vark’ın çorbasını Zorka’ya götür.",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Zorka çorbayı içti, kâsenin altındaki kâğıdı buldu. Boştu. “Yazacak bir şey bulamamış o da,” dedi ve ilk kez güldü.",
+            "effects": [
+              {
+                "id": "carry-soup-hours",
+                "type": "advanceHours",
+                "hours": 10
+              },
+              {
+                "id": "carry-soup-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "hanci",
+                "toNpcId": "slate-yerli",
+                "dimension": "trust",
+                "amount": 6
+              },
+              {
+                "id": "carry-soup-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "slate-yerli",
+                "toNpcId": "hanci",
+                "dimension": "closeness",
+                "amount": 10
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "wait-post",
+          "atNpcId": "hanci",
+          "label": "“Bekle, elbet yazar.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Vark her akşam bir kâse fazladan çorba koyuyor ve kimse gelmeyince geri döküyor. Mektup hâlâ yok.",
+            "effects": [
+              {
+                "id": "wait-post-rel-hanci",
+                "type": "changeNpcRelation",
+                "npcId": "hanci",
+                "dimension": "closeness",
+                "amount": 2
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-swept-away-marks",
+      "title": "Süpürülen yol taşları",
+      "partyNpcIds": [
+        "frost-yerli",
+        "glacier-yerli"
+      ],
+      "cause": "Borga geçide yolcular için işaret taşları diziyor. Kethri de yolu temizlerken onları kaldırıyor. İkisi de ötekinin kim olduğunu bilmiyor.",
+      "positions": [
+        {
+          "npcId": "frost-yerli",
+          "says": "Yola yirmi iki taş diziyorum, ertesi hafta üçü eksik. Birinin aldığını biliyorum. Kim yolcunun işaretini kaldırır?",
+          "authorNote": "Taşı taşıyanın Kethri olduğunu bilmiyor. Kafileyle gittiğini sanıyor."
+        },
+        {
+          "npcId": "glacier-yerli",
+          "says": "Taşlar… buzun üstünde kayıyor. İnsan düşer. O yüzden kenara alıyorum. Kim dizdiğini biliyorum ama… beni söyleme.",
+          "authorNote": "Borga’nın işaretlerini tanıyor, ama kim olduğunu söylememeni istiyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 8
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "set-aside",
+          "atNpcId": "glacier-yerli",
+          "label": "“Taşları atma, yolun kenarına aynı sırayla diz.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Kethri taşları kenara, aynı sırayla dizdi. Borga ertesi hafta geldi, işaretlerini daha iyi bir yerde buldu ve hiçbirine dokunmadı.",
+            "effects": [
+              {
+                "id": "set-aside-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "frost-yerli",
+                "toNpcId": "glacier-yerli",
+                "dimension": "closeness",
+                "amount": 8
+              },
+              {
+                "id": "set-aside-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "glacier-yerli",
+                "toNpcId": "frost-yerli",
+                "dimension": "trust",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "bigger-stones",
+          "atNpcId": "frost-yerli",
+          "label": "“Kaymayacak kadar büyük taşlar koyalım.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "str",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Üç gün taş taşıdınız. Artık ne kayıyorlar ne de kaldırılmaları gerekiyor. Kethri çevrelerini süpürüyor.",
+            "effects": [
+              {
+                "id": "bigger-stones-hours",
+                "type": "advanceHours",
+                "hours": 10
+              },
+              {
+                "id": "bigger-stones-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "frost-yerli",
+                "toNpcId": "glacier-yerli",
+                "dimension": "trust",
+                "amount": 6
+              },
+              {
+                "id": "bigger-stones-rel-frost",
+                "type": "changeNpcRelation",
+                "npcId": "frost-yerli",
+                "dimension": "closeness",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": {
+            "text": "İlk taş elinizden kaydı ve ayağına düştü. Borga işi bıraktı, seni içeri taşıdı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "say-wind",
+          "atNpcId": "frost-yerli",
+          "label": "“Rüzgâr almıştır.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "“Rüzgâr üç taşı yan yana dizmez,” dedi Borga. Bir şey sakladığını anladı.",
+            "effects": [
+              {
+                "id": "say-wind-rel-frost",
+                "type": "changeNpcRelation",
+                "npcId": "frost-yerli",
+                "dimension": "trust",
+                "amount": -2
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-advice-by-letter",
+      "title": "Dokuz yıl geç gelen öğüt",
+      "partyNpcIds": [
+        "ash-yerli",
+        "salt-yerli"
+      ],
+      "cause": "Ivara, Nyra’nın doğumuna yetişemedi. Dokuz yıldır Vashar’a bebek bakımı öğütleri yolluyor. Nyra artık dokuz yaşında.",
+      "positions": [
+        {
+          "npcId": "ash-yerli",
+          "says": "Vashar’ın kızı doğarken yolda kaldım, yetişemedim. O günden beri mektup yazıyorum. Bir işe yarasın istiyorum.",
+          "authorNote": "Geç kaldığı için hâlâ özür diliyor, ama özür kelimesini yazmıyor."
+        },
+        {
+          "npcId": "salt-yerli",
+          "says": "Ivara dokuz yaşındaki kızım için kundak bağlamayı anlatmış. Cevap yazamıyorum. O geceyi hatırlamak istemiyorum.",
+          "authorNote": "O geceye dair başka bir şeyi hatırlatan her mektup ona ağır geliyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 9
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 300,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "lale-answers",
+          "atNpcId": "salt-yerli",
+          "label": "“Cevabı Nyra yazsın.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Nyra, “Ben artık yürüyorum ve okuma biliyorum,” diye yazdı. Ivara mektubu bütün köye okudu. Bir sonraki mektubu Nyra’ya, dokuz yaşında bir çocuğa yazdı.",
+            "effects": [
+              {
+                "id": "lale-answers-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "ash-yerli",
+                "toNpcId": "salt-yerli",
+                "dimension": "closeness",
+                "amount": 10
+              },
+              {
+                "id": "lale-answers-rel-ash",
+                "type": "changeNpcRelation",
+                "npcId": "ash-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "say-sorry",
+          "atNpcId": "ash-yerli",
+          "label": "“Öğüt yollama. Özür dilemek istiyorsan onu yaz.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Ivara tek satır yazdı. “O gece yanınızda olamadım, özür dilerim.” Vashar mektubu katlayıp göğsüne koydu ve o gün cevap yazdı.",
+            "effects": [
+              {
+                "id": "say-sorry-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "salt-yerli",
+                "toNpcId": "ash-yerli",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "say-sorry-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "salt-yerli",
+                "toNpcId": "ash-yerli",
+                "dimension": "fear",
+                "amount": -10
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Ebe geç kalmaz,” dedi Ivara. Sonra sustu, çünkü geç kalmıştı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "throw-letters",
+          "atNpcId": "salt-yerli",
+          "label": "“Mektupları sakla, okumak zorunda değilsin.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Vashar hepsini bir sandığa kaldırdı. Nyra sandığı buldu ve tek tek okudu. Babasına neden cevap vermediğini sordu.",
+            "effects": [
+              {
+                "id": "throw-letters-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "salt-yerli",
+                "toNpcId": "ash-yerli",
+                "dimension": "closeness",
+                "amount": -3
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-a-stone-not-asked-for",
+      "title": "Hatıra taşı doğru muydu?",
+      "partyNpcIds": [
+        "sifaci",
+        "coral-yerli"
+      ],
+      "cause": "Vaeris kaybettiği arkadaşını bir hatıra taşına anlattı. Ilvane ile Neyra bunun ona iyi gelip gelmediğini tartışıyor.",
+      "positions": [
+        {
+          "npcId": "sifaci",
+          "says": "Vaeris taşı gerçekten istedi mi, yoksa Neyra istediği için mi kabul etti? Bunu bilmeden içim rahat etmeyecek.",
+          "authorNote": "Kendi izinsiz kullandığı ezgiyi düşünmeden bu konuyu konuşamıyor."
+        },
+        {
+          "npcId": "coral-yerli",
+          "says": "Vaeris istedi, ben de istedim. Ama benim istediğimi gördüğü için istemiş olabilir mi? Bunu düşünmekten uyuyamıyorum.",
+          "authorNote": "Kendi taşının ne sakladığını bilmediği için emin olamıyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "livingFlag",
+            "key": "living:empty-chair",
+            "oneOf": [
+              "stone"
+            ]
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 1,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "ask-sedat",
+          "atNpcId": "coral-yerli",
+          "label": "“Bunu Vaeris’in kendisine sor.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Neyra sordu. Vaeris taşı eline aldı. “Benim istediğimdi,” dedi. “Kalsın.” Neyra o gece uyudu.",
+            "effects": [
+              {
+                "id": "ask-sedat-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "coral-yerli",
+                "toNpcId": "sifaci",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "ask-sedat-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "coral-yerli",
+                "dimension": "trust",
+                "amount": 6
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "return-stone",
+          "atNpcId": "sifaci",
+          "label": "“Taşı Vaeris’e geri verin, istediği zaman kendisi koysun.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "wis",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Vaeris taşı üç gün cebinde taşıdı. Dördüncü gün iskemlenin üstüne yeniden koydu. Bu kez kimse yanında değildi.",
+            "effects": [
+              {
+                "id": "return-stone-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "coral-yerli",
+                "dimension": "closeness",
+                "amount": 10
+              },
+              {
+                "id": "return-stone-rel-sifaci",
+                "type": "changeNpcRelation",
+                "npcId": "sifaci",
+                "dimension": "trust",
+                "amount": 5
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Alıp geri vermek de bir baskıdır,” dedi Ilvane. Bunu doğru bulmadı.",
+            "effects": []
+          }
+        },
+        {
+          "id": "stone-is-fine",
+          "atNpcId": "sifaci",
+          "label": "“Olan oldu. Bir taş için bu kadar düşünmeyin.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "“O bir taş değil, birinin hatırası,” dedi Ilvane. Neyra da duydu ve sana kırıldı.",
+            "effects": [
+              {
+                "id": "stone-is-fine-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "sifaci",
+                "toNpcId": "coral-yerli",
+                "dimension": "closeness",
+                "amount": -4
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-a-witness-for-a-shoe",
+      "title": "Tanıklı nal parası",
+      "partyNpcIds": [
+        "windmill-yerli",
+        "aqueduct-yerli"
+      ],
+      "cause": "Dorna katırının nal parasını hep bir tanığın önünde ödüyor. Toran bunu güvensizlik sayıyor.",
+      "positions": [
+        {
+          "npcId": "windmill-yerli",
+          "says": "Yirmi yıldır nal çakarım. Parasını tanık önünde veren tek müşterim Dorna. Bana hırsız mı diyor?",
+          "authorNote": "Güvenilmediğini düşünüyor."
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "says": "Toran’a güveniyorum. Ama her ödemenin tanığı olsun istiyorum. Nedenini sorma, kendimle ilgili.",
+          "authorNote": "Kendi defterinde sakladığı eksik yüzünden her ödemeyi kesin istiyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "dayCount",
+            "min": 7
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 2,
+      "reopenAfterHours": 192,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "mule-witness",
+          "atNpcId": "aqueduct-yerli",
+          "label": "“Tanık olarak katırın Çakıl yetsin.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Dorna bunu ciddiye aldı ve Çakıl’ı deftere tanık yazdı. Toran önce şaşırdı, sonra gülmekten çekicini düşürdü. Artık başka tanık istemiyor.",
+            "effects": [
+              {
+                "id": "mule-witness-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "windmill-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": 12
+              },
+              {
+                "id": "mule-witness-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "aqueduct-yerli",
+                "toNpcId": "windmill-yerli",
+                "dimension": "closeness",
+                "amount": 8
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "explain-habit",
+          "atNpcId": "windmill-yerli",
+          "label": "“Yalnız sana değil, herkese böyle öder.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "wis",
+            "dc": 11
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "“Yani benimle ilgili değil,” dedi Toran ve rahatladı. Bir sonraki nalda tanığı kendisi çağırdı.",
+            "effects": [
+              {
+                "id": "explain-habit-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "windmill-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": 10
+              },
+              {
+                "id": "explain-habit-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "windmill-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "fear",
+                "amount": -10
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Yirmi yıllık ustadan şüphelenilir mi?” dedi Toran. Onu ikna edemedin.",
+            "effects": []
+          }
+        },
+        {
+          "id": "witness-yourself",
+          "atNpcId": "aqueduct-yerli",
+          "label": "“Bu seferki tanık ben olayım.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Adın Dorna’nın defterine yazıldı. Toran parayı aldı ama selam vermedi. Gelecek ay yeni bir tanık gerekecek.",
+            "effects": [
+              {
+                "id": "witness-yourself-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "windmill-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": -3
+              },
+              {
+                "id": "witness-yourself-rel-aqueduct",
+                "type": "changeNpcRelation",
+                "npcId": "aqueduct-yerli",
+                "dimension": "closeness",
+                "amount": 4
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "tell-toran",
+          "atNpcId": "windmill-yerli",
+          "label": "Dorna’nın kendi defterinde sakladığı eksiği anlat.",
+          "when": [
+            {
+              "kind": "npcMemory",
+              "npcId": "aqueduct-yerli",
+              "memory": "armut-sirri"
+            }
+          ],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "“Demek asıl kendine güvenmiyor,” dedi Toran. Bir daha tanık konusunu açmadı. Ama Dorna, sırrını senin anlattığını öğrendi.",
+            "effects": [
+              {
+                "id": "tell-toran-1",
+                "type": "tellNews",
+                "shareId": "living-share-vapor-to-toran"
+              },
+              {
+                "id": "tell-toran-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "windmill-yerli",
+                "toNpcId": "aqueduct-yerli",
+                "dimension": "trust",
+                "amount": 8
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "living-the-ninth-pair-of-hands",
+      "title": "Tobin kimin sırasında?",
+      "partyNpcIds": [
+        "ciftci",
+        "birch-yerli"
+      ],
+      "cause": "Tobin bu yıl Akhuş’un ambarını açtı. Ailesi artık Yeşilgeçit’te yaşıyor. Tilda gelecek yıl onu kendi köyünün hasadında istiyor.",
+      "positions": [
+        {
+          "npcId": "ciftci",
+          "says": "Tobin burada yaşıyor, burada çalışıyor. Hasat günü de bizimle olmalı. Akhuş her yıl onu alıp götüremez.",
+          "authorNote": "Tobin’i kendi hasat ekibinden sayıyor."
+        },
+        {
+          "npcId": "birch-yerli",
+          "says": "Tobin gelmezse ambarımız yine kapalı kalır. Çocuğun tası da adı da kapımızda duruyor.",
+          "authorNote": "Tobin’in taşındığı ambarın kapanmasını istemiyor."
+        }
+      ],
+      "start": {
+        "when": [
+          {
+            "kind": "livingFlag",
+            "key": "living:ninth-hand",
+            "oneOf": [
+              "tobin"
+            ]
+          }
+        ]
+      },
+      "linkedNewsIds": [],
+      "linkedQuestId": null,
+      "maxOpenings": 1,
+      "reopenAfterHours": 240,
+      "fadeAfterHours": 720,
+      "choices": [
+        {
+          "id": "ask-tobin",
+          "atNpcId": "birch-yerli",
+          "label": "“Tobin’e soralım, o ne istiyor?”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "“İkisine de giderim,” dedi Tobin. “Ambar günü başka, hasat günü başka.” Büyükler takvime baktı. Çocuk haklıydı.",
+            "effects": [
+              {
+                "id": "ask-tobin-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "ciftci",
+                "toNpcId": "birch-yerli",
+                "dimension": "closeness",
+                "amount": 10
+              },
+              {
+                "id": "ask-tobin-bond-2",
+                "type": "changeNpcBond",
+                "fromNpcId": "birch-yerli",
+                "toNpcId": "ciftci",
+                "dimension": "closeness",
+                "amount": 10
+              }
+            ]
+          },
+          "failure": null
+        },
+        {
+          "id": "guest-barn",
+          "atNpcId": "ciftci",
+          "label": "“İki köy tek takvim yapsın, günler çakışmasın.”",
+          "when": [],
+          "cost": null,
+          "check": {
+            "stat": "cha",
+            "dc": 12
+          },
+          "uses": 1,
+          "next": "resolved",
+          "success": {
+            "text": "Tilda ile Merrin takvimi birlikte yazdı. Artık iki köyün çocukları da birbirinin törenine katılıyor.",
+            "effects": [
+              {
+                "id": "guest-barn-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "birch-yerli",
+                "toNpcId": "ciftci",
+                "dimension": "trust",
+                "amount": 8
+              },
+              {
+                "id": "guest-barn-rep-birch",
+                "type": "changeReputation",
+                "audienceId": "birch",
+                "amount": 5,
+                "reasonText": "Tohum taşıyan eli iki köye paylaştırdın."
+              }
+            ]
+          },
+          "failure": {
+            "text": "“Bizim günümüz dedelerimizden belli,” dedi Merrin. Tilda da kendi gününden vazgeçmedi.",
+            "effects": []
+          }
+        },
+        {
+          "id": "leave-to-elders",
+          "atNpcId": "birch-yerli",
+          "label": "“Bu kararı büyükler versin.”",
+          "when": [],
+          "cost": null,
+          "check": null,
+          "uses": 1,
+          "next": "cooling",
+          "success": {
+            "text": "Büyükler iki akşam tartıştı ve karar veremedi. Sonunda Tobin’e sormayı biri akıl etti.",
+            "effects": [
+              {
+                "id": "leave-to-elders-bond",
+                "type": "changeNpcBond",
+                "fromNpcId": "ciftci",
+                "toNpcId": "birch-yerli",
+                "dimension": "closeness",
+                "amount": -3
+              }
+            ]
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

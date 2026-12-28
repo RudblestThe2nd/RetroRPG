@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "npcId": "emine",
+  "plans": [
+    {
+      "when": [
+        "flour:waiting"
+      ],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Ocak başında uyuklar"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "inn",
+          "activity": "Yolcuları bekler"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "inn",
+          "activity": "Hancıya yardım eder"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Araba haberi sorar"
+        }
+      ]
+    },
+    {
+      "when": [
+        "flour:closed"
+      ],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "square",
+          "activity": "Nöbetçilerle ısınır"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Çuval yamar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Borçları sayar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "square",
+          "activity": "Komşulara uğrar"
+        }
+      ]
+    },
+    {
+      "when": [
+        "flour:bread"
+      ],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "bakery",
+          "activity": "Hamur yoğurur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "bakery",
+          "activity": "Ekmek pişirir"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "bakery",
+          "activity": "Tezgâhta çalışır"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "bakery",
+          "activity": "Fırını temizler"
+        }
+      ]
+    },
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Dinlenir"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "inn",
+          "activity": "Çuvalları sayar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "inn",
+          "activity": "Yolculara sorar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Hesap tutar"
+        }
+      ]
+    }
+  ]
+}

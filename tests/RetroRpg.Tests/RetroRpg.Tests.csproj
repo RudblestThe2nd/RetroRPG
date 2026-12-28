@@ -5,6 +5,7 @@
     <RootNamespace>RetroRpg.Tests</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="LivingPilot.json" LogicalName="LivingPilot.json" />
     <ProjectReference Include="..\..\src\RetroRpg.Core\RetroRpg.Core.csproj" />
   </ItemGroup>
 </Project>

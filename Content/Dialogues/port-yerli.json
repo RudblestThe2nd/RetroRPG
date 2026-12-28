@@ -1,0 +1,622 @@
+{
+  "version": 1,
+  "npcId": "port-yerli",
+  "entries": [
+    {
+      "node": "baba-gitti",
+      "when": [
+        "end:fourth-petition:night-boat"
+      ]
+    },
+    {
+      "node": "baba-birlikte",
+      "when": [
+        "end:fourth-petition:together"
+      ]
+    },
+    {
+      "node": "baba-vazgecti",
+      "when": [
+        "end:fourth-petition:true-refusal"
+      ]
+    },
+    {
+      "node": "izin-cikti",
+      "when": [
+        "end:fourth-petition:stamped"
+      ]
+    },
+    {
+      "node": "izin-cikti",
+      "when": [
+        "memory:izin-ver"
+      ]
+    },
+    {
+      "node": "konustu",
+      "when": [
+        "memory:babayla-konus"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldiniz. Kayık izni için üç şey soruyorum. Kayığın adı, kaç kişi olduğunuz ve döneceğiniz gün. Sonuncusunu yazmayanı denize bırakmıyoruz.",
+      "choices": [
+        {
+          "text": "Kayığım yok, yalnız selam vermeye geldim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "merhaba",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Masadaki pirinç çivi ne için?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "civi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sonra gelirim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Yine hoş geldiniz. Kayığınız hâlâ yok sanırım. Oturun, bugün sıra az.",
+      "choices": [
+        {
+          "text": "Babanızın izni çıktı mı?",
+          "when": [
+            "!done:fourth-petition"
+          ],
+          "check": null,
+          "success": {
+            "next": "baba",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tapınakta gemiler için ne yapıyorsunuz?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "tapinak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "merhaba",
+      "dialogue": "Buna alışık değilim, herkes bir şey istemeye gelir. Dün babam uğradı, sıradaki adam onu oğlum sandı. O elf, ben yarı elfim. Benden genç görünüyor. Çok güldü, ben gülmedim.",
+      "choices": [
+        {
+          "text": "Babanız ne istiyordu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "baba",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hoş bir hikâye.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "civi",
+      "dialogue": "Limanda çalışmaya başlayan herkes ilk kazancıyla bir pirinç çivi alır ve çalıştığı yere çakar. “Ben artık buralıyım,” demektir. Benimki kolumun tam altında, üç gömleğimi yırttı. Yine de sökmem.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "tapinak",
+      "dialogue": "Dönmeyen her gemi için bir mum yakıyoruz. Ben de adlarını deftere yazıyorum. Dönüş günü sütununu boş bırakıyorum, silmiyorum. Bazen bir gemi yıllar sonra döner. Bir kez oldu.",
+      "choices": [
+        {
+          "text": "Babanızın izni çıktı mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "baba",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "baba",
+      "dialogue": "Sairen denize çıkmak istiyor. Üç kez başvurdu, üçünü de geri çevirdim. Birinde belgesi eksikti, birinde kayığı çatlaktı, birinde de mürekkebim bitmişti. Kurallar böyle.",
+      "choices": [
+        {
+          "text": "Mürekkebiniz dolu. Bu nedenleri siz uydurmuşsunuz.",
+          "when": [
+            "!memory:ret-sirri",
+            "!memory:ret-soruldu"
+          ],
+          "check": {
+            "stat": "int",
+            "dc": 12
+          },
+          "success": {
+            "next": "ret",
+            "remember": "ret-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "ret-kacti",
+            "remember": "ret-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Mürekkep hâlâ gelmedi mi?",
+          "when": [
+            "!memory:ret-sirri",
+            "!memory:ret-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "ret-kacti",
+            "remember": "ret-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sizi asıl korkutan ne?",
+          "when": [
+            "memory:ret-soruldu",
+            "!memory:ret-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "ret",
+            "remember": "ret-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Dördüncü başvuru geldi mi?",
+          "when": [
+            "memory:ret-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kural kuraldır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ret-kacti",
+      "dialogue": "Bu yeni geldi. O gün yoktu. Kusura bakmayın, işim var. Sıradaki!",
+      "choices": [
+        {
+          "text": "Arkamda kimse yok ama peki.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "dialogue": "Annem insandı, geçen kış öldü. Babam denize hep onunla çıkardı. Şimdi yalnız çıkmak istiyor. Dönmezse beni çocukluğumdan bilen kimse kalmayacak. Bunu forma yazamam ki.",
+      "choices": [
+        {
+          "text": "Döneceği günü yazsın, siz de izni verin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ver-yol",
+            "remember": "izin-ver",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Masadan kalkın ve bunu ona kızı olarak söyleyin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "konus-yol",
+            "remember": "babayla-konus",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sizi anlıyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Geldi, bu kez hiç eksiği yok. Uydurduğum her nedeni tek tek karşılamış. Mürekkep için de, “Kendi hokkamı getirdim,” yazmış. Neden yaptığımı biliyor.",
+      "choices": [
+        {
+          "text": "İzni verin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ver-yol",
+            "remember": "izin-ver",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Mührü bırakın, onunla konuşun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "konus-yol",
+            "remember": "babayla-konus",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ver-yol",
+      "dialogue": "Kayığın adı bölümüne annemin adını yazmış. Dönüş günü yarın. Elim titriyor ama basıyorum. Yarın akşam iskelede olacağım.",
+      "choices": [
+        {
+          "text": "Dönecektir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "konus-yol",
+      "dialogue": "Bu masanın arkasından konuşmak kolay. Önüne geçince ben de onun kızıyım. Peki. Bugün erken kapatıyorum.",
+      "choices": [
+        {
+          "text": "Doğru olan bu.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "izin-cikti",
+      "dialogue": "Babam çıktı ve döndü, hem de söylediği günden önce. “Annen olmayınca sıkıldım,” dedi. Defterdeki dönüş sütununu kendi elimle doldurdum. Hiçbir satırı bu kadar severek yazmamıştım.",
+      "choices": [
+        {
+          "text": "Yine çıkacak mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine-deniz",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Masadaki pirinç çivi ne için?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "civi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "konustu",
+      "dialogue": "Konuştuk. O da korkuyormuş. Her ret kâğıdında biraz rahatlıyormuş ama söyleyememiş. Şimdi ikimiz için bir kayık bakıyoruz. Ben yüzmeyi de yeniden öğreneceğim.",
+      "choices": [
+        {
+          "text": "Bir gün tek başına çıkmak isterse?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ver-yol",
+            "remember": "izin-ver",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Masadaki pirinç çivi ne için?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "civi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine-deniz",
+      "dialogue": "Haftada bir çıkıyor. Hiç balık tutamıyor, çünkü balığı annem tutarmış, o yalnız şarkı söylermiş. Akşam dönünce anlattıklarını dinliyorum. Artık izni ben kendim yazıyorum.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "baba-gitti",
+      "dialogue": "Bugün izin masası kapalı. Babamın adını dönmeyenler defterine ben yazdım. Dönüş gününü boş bıraktım. O kayığı ona kimin bulduğunu biliyorum. Lütfen gidin.",
+      "choices": [
+        {
+          "text": "Özür dilerim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "baba-birlikte",
+      "dialogue": "Dün babamla üçüncü kez denize çıktık. Annemle ilk ağ attıkları yeri gösterdi bana. Yıllardır izin vermediğim şeyin içinde ben de varmışım. Teşekkür ederim.",
+      "choices": [
+        {
+          "text": "Yine çıkacak mısınız?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "yine-cikis",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tapınakta gemiler için ne yapıyorsunuz?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "tapinak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine-cikis",
+      "dialogue": "Her pazar. O kürek çekiyor, kolu yorulunca ben alıyorum. Hiç balık tutamadık. İkimiz de bundan şikâyetçi değiliz.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "baba-vazgecti",
+      "dialogue": "Babam başvurusunu geri çekti. Artık her akşam birlikte yemek yiyoruz ve denizden hiç söz etmiyor. Bunu istediğimi sanıyordum. Pencereden suya bakışını görünce emin olamıyorum.",
+      "choices": [
+        {
+          "text": "Bir gün birlikte çıkarsınız.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tapınakta gemiler için ne yapıyorsunuz?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "tapinak",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

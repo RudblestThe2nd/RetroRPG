@@ -10,5 +10,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\RetroRpg.Core\RetroRpg.Core.csproj" />
+    <EmbeddedResource Include="../../Content/Regional/crafts.json" LogicalName="RegionalCrafts.json" />
   </ItemGroup>
 </Project>

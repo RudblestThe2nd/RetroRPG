@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "reeds-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Doğru, uzun ses tek başına çağrı değil. Bir deneyeyim… Aynısı. Dedemin çaldığı ses. İki yüz yıldır duymamıştım.",
+      "choices": [
+        {
+          "text": "Çok güzel.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Dün akşam yine çaldım. Sazların öbür yanından biri aynı sesle karşılık verdi. Dedemin eski tayfasından biriymiş, hâlâ buradaymış. Yarın görüşeceğiz.",
+      "choices": [
+        {
+          "text": "Sepette ne vardı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Dedenin düdüğünü hatırlıyor musun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "O zaman bu gece onu yağda bekleteyim, yarına sesi açılsın. Erlin’e de söyleyeyim, yarın ilk ses onunki olmayacak. Buna çok bozulacak.",
+      "choices": [
+        {
+          "text": "Yarın dinlemeye gelirim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Düdüğü duyunca yedi kayık birden yanaştı. İçlerinden birinin küreğinde dedemin adı kazılıydı, torunları hâlâ kullanıyormuş. Mezat o gün geç başladı, kimse şikâyet etmedi.",
+      "choices": [
+        {
+          "text": "Sepette ne vardı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Dedenin düdüğünü hatırlıyor musun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "O sepete fiyat sorma, içindekiler satıldı. Ben Maelis, balıkçıyım. Tuhaf bir şey var. Sepet boş ama içinden ara sıra öksürük gibi bir ses geliyor.",
+      "choices": [
+        {
+          "text": "İçinde kurbağa mı var?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bu sesi daha önce duydun mu?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Düdüğü çalacak mısın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Ben de öyle sandım. Dibinden dedemin saz düdüğü çıktı. İki yüz yıl önce kayığı battığında kaybetmişti. İçine su dolup boşaldıkça öksürür gibi ses çıkarıyor.",
+      "choices": [
+        {
+          "text": "Dedenin düdüğünü hatırlıyor musun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Onu çalacak mısın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Dedem her mezatı onunla açardı. Üç kısa, bir uzun ses. Yaşlanınca kulağı kısa sesleri duymaz oldu, yalnız uzun olanı duyardı. Ben de o uzun sesi hatırlıyorum.",
+      "choices": [
+        {
+          "text": "Sepetin içinde ne var?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Düdüğü çalacak mısın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Çalmak istiyorum. Ama bu ses, “Boş yer var, yanaşın,” demek. Bugün iskelede yer yok, sisin içindeki kayıkları boşuna çağırırım. Nasıl çalsam?",
+      "choices": [
+        {
+          "text": "Yalnız uzun sesi çal. Çağrı sayılmaz.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Yarın mezatı bu düdükle sen aç.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

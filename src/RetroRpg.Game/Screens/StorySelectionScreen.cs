@@ -4,8 +4,8 @@ using RetroRpg.Core.Story;
 
 namespace RetroRpg.Game.Screens;
 
-// Üç hikâye yuvası. İlk yuva Kader Yolları: Göz Kulesi'dir; seçimden sonra harita değil prolog açılır.
-internal sealed class StorySelectionScreen : GameScreen
+// Üç hikâye yuvası. İlk yuva Kader Yolları’dır; seçimden sonra harita değil prolog açılır.
+internal sealed class StorySelectionScreen : CreationScreen
 {
     private static readonly Rectangle[] Cards = [new(92, 212, 190, 330), new(305, 212, 190, 330), new(518, 212, 190, 330)];
     private readonly CharacterCreationDraft _draft;
@@ -17,10 +17,10 @@ internal sealed class StorySelectionScreen : GameScreen
         for (int i = 0; i < Cards.Length; i++)
         {
             int index = i;
-            AddButton(new PixelButton(Cards[i], "", () => Select(index)) { Enabled = !StorySlotCatalog.Slots[i].IsLocked });
+            AddButton(new PixelButton(Cards[i], "", () => Select(index)) { Visible = !StorySlotCatalog.Slots[i].IsLocked });
         }
-        AddButton(new PixelButton(new Rectangle(105, 690, 220, 58), "GERİ", () => Host.ShowCharacterSummary(_draft)) { Skin = PixelButton.MedievalLarge });
-        AddButton(new PixelButton(new Rectangle(475, 690, 220, 58), "MACERAYA BAŞLA", Start) { Skin = PixelButton.MedievalLarge });
+        BackButton = AddButton(new PixelButton(new Rectangle(105, 690, 220, 58), "GERİ", () => Host.ShowCharacterSummary(_draft)) { Skin = PixelButton.MedievalLarge });
+        NextButton = AddButton(new PixelButton(new Rectangle(475, 690, 220, 58), "MACERAYA BAŞLA", Start) { Skin = PixelButton.Confirm });
     }
 
     private void Select(int index) { _selected = index; Invalidate(); }
@@ -31,29 +31,35 @@ internal sealed class StorySelectionScreen : GameScreen
         string storySlot = StorySlotCatalog.Slots[_selected].Id;
         ItemCatalog.GiveStartingKit(player, storySlot);
         var session = new GameSession(player) { PortraitIndex = _draft.PortraitIndex, StorySlotId = storySlot };
-        session.Flags["appearance:hair"] = _draft.HairStyle.ToString();
-        session.Flags["appearance:facial"] = _draft.FacialStyle.ToString();
         // Hikâye seçimi autosave alınır; StartGame prologu açar.
         Host.StartGame(session);
     }
 
-    public override void HandleKey(Keys key)
-    {
-        if (key == Keys.Escape) Host.ShowCharacterSummary(_draft);
-        else if (key == Keys.Enter) Start();
-    }
-
     protected override void Draw(Graphics g)
     {
-        UiTheme.DrawImage(g, Images.Get(AssetPath("ui.main-menu.background.wood-red-v1")), CanvasRectangle);
+        UiTheme.DrawImage(g, Images.Get(CreationLayout.Balcony), CanvasRectangle);
+        UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, new(139, 77, 522, 69));
+        UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, new(106, 560, 588, 92));
         UiTheme.DrawTextCentered(g, "BAŞLANGIÇ HİKÂYESİ", UiTheme.Title, UiTheme.Gold, new Rectangle(170, 88, 460, 48));
         for (int i = 0; i < Cards.Length; i++)
         {
-            StoryDefinition slot = StorySlotCatalog.Slots[i];
-            DrawCard(g, Cards[i], slot.Title.ToUpper(new System.Globalization.CultureInfo("tr-TR")),
-                slot.IsLocked ? "HENÜZ HAZIR DEĞİL" : "AÇIK", !slot.IsLocked, _selected == i);
+            if (StorySlotCatalog.Slots[i].IsLocked) DrawSlot(g, i);
         }
-        UiTheme.DrawWrappedCentered(g, StorySlotCatalog.Slots[_selected].Description, UiTheme.Small, UiTheme.Text, new Rectangle(160, 584, 480, 44));
+        UiTheme.DrawWrappedCentered(g, StorySlotCatalog.Slots[_selected].Description, UiTheme.Body, UiTheme.Text, new Rectangle(125, 566, 550, 80));
+    }
+
+    protected override void DrawFace(Graphics g, PixelButton button)
+    {
+        int index = Array.IndexOf(Cards, button.Bounds);
+        if (index >= 0) DrawSlot(g, index);
+        else base.DrawFace(g, button);
+    }
+
+    private void DrawSlot(Graphics g, int index)
+    {
+        StoryDefinition slot = StorySlotCatalog.Slots[index];
+        DrawCard(g, Cards[index], slot.Title.ToUpper(new System.Globalization.CultureInfo("tr-TR")),
+            slot.IsLocked ? "HENÜZ HAZIR DEĞİL" : "AÇIK", !slot.IsLocked, _selected == index);
     }
 
     private void DrawCard(Graphics g, Rectangle area, string title, string state, bool enabled, bool selected)

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "npcId": "sifaci",
+  "name": "Ilvane",
+  "race": "drow",
+  "settlement": "greenford",
+  "job": "Şifacı",
+  "goal": "Hastalarının nefesini düzenlerken kullandığı ezgiyi sahibinin rızasıyla söyleyebilmek.",
+  "secret": "Vel’Shara’dan gelen mektupta ezginin sahibinin onu dersten geri aldığı yazıyor. Üç aydır mektup cebinde, ezgi hâlâ dilinde.",
+  "voice": "Sorularını nefes sayısına böler. “Dört nefes sonra söyle.” Üzüldüğünde ellerini yıkar.",
+  "knowledge": "Kendi hastalarını, köydeki şikâyetleri ve Vel’Shara arşivinin usulünü bilir. Kışlaya giden unun haberini tedaviye gelen nöbetçiden alır. Kervanda unutulan yolun sebebini bilmez.",
+  "sources": [
+    "GreenfordScreen.cs healer hizmeti",
+    "Halklar belgesi, Drowlar · Geri alınan şarkı",
+    "EVRENIN_HIKAYESI.md, Nymera şifahaneleri",
+    "Adı, halkı, mektup ve iskemle öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "hanci",
+      "name": "Vark",
+      "note": "İskemlesini geçen baharda ödünç aldı. Akşam gürültüsü için pencereden ona bakar, bağırmaz."
+    },
+    {
+      "npcId": "yolcu",
+      "name": "Zarek Zerha",
+      "note": "Akşam bağırışları hastaları uyandırıyor. Bir gece sesini dinleyip camı kapatmaktan vazgeçti."
+    },
+    {
+      "npcId": "emine",
+      "name": "Marta",
+      "note": "Un karşılığı değiş tokuş yaparlar. Hamurdan ağrıyan bileğini o sarar."
+    },
+    {
+      "npcId": "coral-yerli",
+      "name": "Neyra",
+      "note": "Yeğeni. Mercan Köprüleri’nde dalgıç. Hatıra taşları konusunda tartışırlar."
+    }
+  ]
+}

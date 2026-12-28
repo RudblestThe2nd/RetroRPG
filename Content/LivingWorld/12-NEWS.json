@@ -1,0 +1,5760 @@
+{
+  "schemaVersion": 1,
+  "news": [
+    {
+      "id": "living-news-salt-late",
+      "type": "economicNews",
+      "title": "Tuz kervanı gecikti",
+      "trueEvent": "Kılavuz parasını alamadığı için kervan Tuz Yolu’nda bekliyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "salt-yerli",
+        "name": "Vashar Sekizyol"
+      },
+      "canTell": [
+        {
+          "npcId": "salt-yerli",
+          "name": "Vashar Sekizyol"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 63,
+            "maxHours": 183
+          },
+          "path": [
+            "kiyi-tuz",
+            "local:port"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 231
+          },
+          "path": [
+            "kiyi-tuz",
+            "sabah-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "amber-yerli",
+          "arrival": {
+            "minHours": 35,
+            "maxHours": 131
+          },
+          "path": [
+            "tuz-ilani-vaha",
+            "local:amber"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 35,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kervan gerçekten bekliyor."
+        },
+        {
+          "stance": "deny",
+          "text": "Ben öyle bir şey görmedim."
+        },
+        {
+          "stance": "explain",
+          "text": "Kervan sağlam. Kılavuz parasını bekliyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Tuz gelene kadar balığı bana ucuza ver."
+        }
+      ]
+    },
+    {
+      "id": "living-news-salt-late-again",
+      "type": "economicNews",
+      "title": "Tuz yine gecikti",
+      "trueEvent": "Aynı kervan bu mevsim ikinci kez gecikti.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "salt-yerli",
+        "name": "Vashar Sekizyol"
+      },
+      "canTell": [
+        {
+          "npcId": "salt-yerli",
+          "name": "Vashar Sekizyol"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 63,
+            "maxHours": 183
+          },
+          "path": [
+            "kiyi-tuz",
+            "local:port"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 231
+          },
+          "path": [
+            "kiyi-tuz",
+            "sabah-kayigi",
+            "local:reeds"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Evet, yine aynı kervan."
+        },
+        {
+          "stance": "deny",
+          "text": "Bu sefer gecikmedi."
+        },
+        {
+          "stance": "explain",
+          "text": "Kılavuz hâlâ peşin istiyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "İkinci sefere ikinci indirim yakışır."
+        }
+      ]
+    },
+    {
+      "id": "living-news-salt-arrived",
+      "type": "economicNews",
+      "title": "Tuz Sazlık’a vardı",
+      "trueEvent": "Oyuncu bekleyen kervanın yola çıkmasını sağladı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "reeds-yerli",
+        "name": "Erlin Sazdamar"
+      },
+      "canTell": [
+        {
+          "npcId": "reeds-yerli",
+          "name": "Erlin Sazdamar"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 36,
+            "maxHours": 108
+          },
+          "path": [
+            "saz-kayigi",
+            "local:weir"
+          ]
+        },
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 54,
+            "maxHours": 126
+          },
+          "path": [
+            "kok-kayigi",
+            "local:roots"
+          ]
+        },
+        {
+          "npcId": "birch-yerli",
+          "arrival": {
+            "minHours": 209,
+            "maxHours": 473
+          },
+          "path": [
+            "sabah-kayigi",
+            "gezici-esnaf",
+            "kisla-nobet",
+            "kale-ilani-akhus",
+            "local:birch"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kervanı yola çıkaran bendim."
+        },
+        {
+          "stance": "deny",
+          "text": "Kendi geldi, ben balık yiyordum."
+        },
+        {
+          "stance": "explain",
+          "text": "Kılavuzla kervancı anlaşınca yol açıldı."
+        },
+        {
+          "stance": "exploit",
+          "text": "O balıktan bana da pay düşer."
+        }
+      ]
+    },
+    {
+      "id": "living-news-iron-order",
+      "type": "economicNews",
+      "title": "Kışla demir topluyor",
+      "trueEvent": "Kışla iki aylık demiri tek siparişte ayırttı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "citadel-yerli",
+        "name": "Agnes Ward"
+      },
+      "canTell": [
+        {
+          "npcId": "citadel-yerli",
+          "name": "Agnes Ward"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 73,
+            "maxHours": 169
+          },
+          "path": [
+            "kale-ilani-dogu",
+            "local:windmill"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 49,
+            "maxHours": 145
+          },
+          "path": [
+            "kale-ilani-liman",
+            "local:port"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 35,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Siparişi gördüm, doğru."
+        },
+        {
+          "stance": "deny",
+          "text": "Kışlanın demire ihtiyacı yok."
+        },
+        {
+          "stance": "explain",
+          "text": "Eski silahlar değişecekmiş. Savaş için değil."
+        },
+        {
+          "stance": "exploit",
+          "text": "Demir bende var. Fiyat konuşalım."
+        }
+      ]
+    },
+    {
+      "id": "living-news-thin-bowls",
+      "type": "tradeDisputes",
+      "title": "Kalaysız kâseler",
+      "trueEvent": "Ucuz kâselerin tabanı kalaysız ve ince.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "amber-yerli",
+        "name": "Sabine Marr"
+      },
+      "canTell": [
+        {
+          "npcId": "amber-yerli",
+          "name": "Sabine Marr"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "amber-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 84,
+            "maxHours": 204
+          },
+          "path": [
+            "tuz-vaha",
+            "local:salt"
+          ]
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "arrival": {
+            "minHours": 27,
+            "maxHours": 75
+          },
+          "path": [
+            "vaha-kemer",
+            "local:aqueduct"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 68,
+            "maxHours": 332
+          },
+          "path": [
+            "bakirci-loncasi",
+            "local:port"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Birini denedim, çorbanın rengi döndü."
+        },
+        {
+          "stance": "deny",
+          "text": "Benimki sağlam çıktı."
+        },
+        {
+          "stance": "explain",
+          "text": "İçleri kalaysız. Sıcak çorba koyunca bakır karışıyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bana iki tane daha, çorbasız kullanacağım."
+        }
+      ]
+    },
+    {
+      "id": "living-news-bitter-root",
+      "type": "economicNews",
+      "title": "Köprünün kökleri azalıyor",
+      "trueEvent": "Acı kök hem panzehirde hem köprü ayağında kullanılıyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "roots-yerli",
+        "name": "Liora Köksaran"
+      },
+      "canTell": [
+        {
+          "npcId": "roots-yerli",
+          "name": "Liora Köksaran"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 54,
+            "maxHours": 126
+          },
+          "path": [
+            "kok-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:weir"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kökler gerçekten sararmış."
+        },
+        {
+          "stance": "deny",
+          "text": "Köprü sapasağlam."
+        },
+        {
+          "stance": "explain",
+          "text": "Aynı kök hem ilaç oluyor hem köprüyü tutuyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bir tutam kök bana da ayrılsın."
+        }
+      ]
+    },
+    {
+      "id": "living-news-lamp-oil",
+      "type": "economicNews",
+      "title": "Fenerin yağı bitiyor",
+      "trueEvent": "Koyda evlere yetecek yağla fenere yetecek yağ aynı fıçıda.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "bay-yerli",
+        "name": "Rhogar Ocaklı"
+      },
+      "canTell": [
+        {
+          "npcId": "bay-yerli",
+          "name": "Rhogar Ocaklı"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "bay-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 26,
+            "maxHours": 122
+          },
+          "path": [
+            "koy-kayigi",
+            "local:port"
+          ]
+        },
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 225,
+            "maxHours": 537
+          },
+          "path": [
+            "koy-kayigi",
+            "gezici-esnaf",
+            "kisla-nobet",
+            "kale-ilani-dogu",
+            "local:windmill"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Fıçının dibini gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Fener bu gece de yandı."
+        },
+        {
+          "stance": "explain",
+          "text": "Yağ gemisi başka limanda bekliyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bende yağ var. Pahalı."
+        }
+      ]
+    },
+    {
+      "id": "living-news-early-frost",
+      "type": "disasters",
+      "title": "Ovada erken don",
+      "trueEvent": "Geç kalan ekinler bir gecede dondu.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "windmill-yerli",
+        "name": "Toran Bakırsap"
+      },
+      "canTell": [
+        {
+          "npcId": "windmill-yerli",
+          "name": "Toran Bakırsap"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 207
+          },
+          "path": [
+            "dogu-devriye",
+            "local:citadel"
+          ]
+        },
+        {
+          "npcId": "frost-yerli",
+          "arrival": {
+            "minHours": 76,
+            "maxHours": 268
+          },
+          "path": [
+            "gecit-kuryesi",
+            "local:frost"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kovaların donduğunu gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Bir iki sabah serindi, o kadar."
+        },
+        {
+          "stance": "explain",
+          "text": "Geç ekilen yandı. Ambarda buğday var."
+        },
+        {
+          "stance": "exploit",
+          "text": "Kuru ot isteyen bana gelsin."
+        }
+      ]
+    },
+    {
+      "id": "living-news-pilgrims",
+      "type": "localGossip",
+      "title": "Hacılar yolda",
+      "trueEvent": "Her yılki kafile bu kez üç kat kalabalık.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "hanci",
+        "name": "Vark Kırıkzincir"
+      },
+      "canTell": [
+        {
+          "npcId": "hanci",
+          "name": "Vark Kırıkzincir"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "hanci",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "emine",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 72
+          },
+          "path": [
+            "kisla-nobet",
+            "local:citadel"
+          ]
+        },
+        {
+          "npcId": "tuccar",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Yolda yüz kişi saydım."
+        },
+        {
+          "stance": "deny",
+          "text": "Hacı değil, düğün alayıydı."
+        },
+        {
+          "stance": "explain",
+          "text": "Yalnız iki gece kalacaklar."
+        },
+        {
+          "stance": "exploit",
+          "text": "Çadırım var. Gecesi bir altın."
+        }
+      ]
+    },
+    {
+      "id": "living-news-eel-run",
+      "type": "goodDeeds",
+      "title": "Sepetler doldu",
+      "trueEvent": "Yılan balıkları bu yıl erken geçti.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "weir-yerli",
+        "name": "Nell Reed"
+      },
+      "canTell": [
+        {
+          "npcId": "weir-yerli",
+          "name": "Nell Reed"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 36,
+            "maxHours": 108
+          },
+          "path": [
+            "saz-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:roots"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Sepetlerin dolduğunu gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Üç balık gördüm, akın değil."
+        },
+        {
+          "stance": "explain",
+          "text": "Su erken ısındı, balık da erken geldi."
+        },
+        {
+          "stance": "exploit",
+          "text": "Fazlasını ben alırım, ucuza."
+        }
+      ]
+    },
+    {
+      "id": "living-news-weddings",
+      "type": "localGossip",
+      "title": "Aynı hafta üç düğün",
+      "trueEvent": "Üç aile aynı haftayı seçti.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "birch-yerli",
+        "name": "Merrin Çıkın"
+      },
+      "canTell": [
+        {
+          "npcId": "birch-yerli",
+          "name": "Merrin Çıkın"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "birch-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "ciftci",
+          "arrival": {
+            "minHours": 63,
+            "maxHours": 279
+          },
+          "path": [
+            "akhus-loncasi",
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "slate-yerli",
+          "arrival": {
+            "minHours": 126,
+            "maxHours": 438
+          },
+          "path": [
+            "ayna-yolu",
+            "maden-loncasi",
+            "local:slate"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Üçünde de yemek yedim."
+        },
+        {
+          "stance": "deny",
+          "text": "Biri nişandı."
+        },
+        {
+          "stance": "explain",
+          "text": "Üç aile aynı haftayı seçmiş, tek çalgıcı var."
+        },
+        {
+          "stance": "exploit",
+          "text": "Boş masada bana yer ayırın."
+        }
+      ]
+    },
+    {
+      "id": "living-news-mill-queue",
+      "type": "economicNews",
+      "title": "Değirmen kapandı",
+      "trueEvent": "Alden’in değirmeni kapanınca köyler başka değirmenlere gidiyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": null,
+        "name": "Un arabacıları"
+      },
+      "canTell": [
+        {
+          "npcId": null,
+          "name": "Un arabacıları"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:weir"
+          ]
+        },
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:roots"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 36,
+            "maxHours": 108
+          },
+          "path": [
+            "saz-kayigi",
+            "local:reeds"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Çark duruyor, gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Yakında döner."
+        },
+        {
+          "stance": "explain",
+          "text": "Usta kendi kapattı. Kimse zorla kapatmadı."
+        },
+        {
+          "stance": "exploit",
+          "text": "Unu olan benim, fiyatı da benim."
+        }
+      ]
+    },
+    {
+      "id": "living-news-tariff",
+      "type": "politics",
+      "title": "Limanın ikinci harcı",
+      "trueEvent": "Liman, yolun son günlük parçasını kendi yolu sayıyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "port-yerli",
+        "name": "Cora Vael"
+      },
+      "canTell": [
+        {
+          "npcId": "port-yerli",
+          "name": "Cora Vael"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 27,
+            "maxHours": 123
+          },
+          "path": [
+            "liman-ilani-tuz",
+            "local:salt"
+          ]
+        },
+        {
+          "npcId": "amber-yerli",
+          "arrival": {
+            "minHours": 62,
+            "maxHours": 230
+          },
+          "path": [
+            "liman-ilani-tuz",
+            "tuz-ilani-vaha",
+            "local:amber"
+          ]
+        },
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 126,
+            "maxHours": 294
+          },
+          "path": [
+            "gezici-esnaf",
+            "kisla-nobet",
+            "local:citadel"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Harcı ödedim, makbuzu var."
+        },
+        {
+          "stance": "deny",
+          "text": "Öyle bir harç yok."
+        },
+        {
+          "stance": "explain",
+          "text": "Yolun yalnız son parçası için alınıyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Makbuzsuz geçiş bilen biri var. Ben."
+        }
+      ]
+    },
+    {
+      "id": "living-news-double-toll",
+      "type": "tradeDisputes",
+      "title": "Bir köprü, iki ücret",
+      "trueEvent": "Köprünün elf ve gnom bakıcıları ayrı ayrı ücret alıyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "roots-yerli",
+        "name": "Liora Köksaran"
+      },
+      "canTell": [
+        {
+          "npcId": "roots-yerli",
+          "name": "Liora Köksaran"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:weir"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 54,
+            "maxHours": 126
+          },
+          "path": [
+            "kok-kayigi",
+            "local:reeds"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "İkisine de ödedim."
+        },
+        {
+          "stance": "deny",
+          "text": "Bir uçta kimse yoktu."
+        },
+        {
+          "stance": "explain",
+          "text": "İki taraf da köprünün başka yerine bakıyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Alttan geçen kayık bilirim."
+        }
+      ]
+    },
+    {
+      "id": "living-news-fever",
+      "type": "disasters",
+      "title": "Limanda ateş",
+      "trueEvent": "Kıyıya mevsim ateşi geldi. Bulaşması yavaş, geçmesi uzun.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "port-yerli",
+        "name": "Cora Vael"
+      },
+      "canTell": [
+        {
+          "npcId": "port-yerli",
+          "name": "Cora Vael"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 72
+          },
+          "path": [
+            "sabah-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "coral-yerli",
+          "arrival": {
+            "minHours": 29,
+            "maxHours": 101
+          },
+          "path": [
+            "dalgic-kayigi",
+            "local:coral"
+          ]
+        },
+        {
+          "npcId": "sifaci",
+          "arrival": {
+            "minHours": 102,
+            "maxHours": 246
+          },
+          "path": [
+            "gezici-esnaf",
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 35,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Hastaları gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Gemiciler içkiyi kaçırmış."
+        },
+        {
+          "stance": "explain",
+          "text": "Suyu kaynatın, hastayı serin tutun."
+        },
+        {
+          "stance": "exploit",
+          "text": "İlacım var ama az."
+        }
+      ]
+    },
+    {
+      "id": "living-news-sandstorm",
+      "type": "disasters",
+      "title": "Yolu yutan kum",
+      "trueEvent": "Fırtına kervansarayla vaha arasını yedi gün kapattı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "salt-yerli",
+        "name": "Vashar Sekizyol"
+      },
+      "canTell": [
+        {
+          "npcId": "salt-yerli",
+          "name": "Vashar Sekizyol"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "amber-yerli",
+          "arrival": {
+            "minHours": 35,
+            "maxHours": 131
+          },
+          "path": [
+            "tuz-ilani-vaha",
+            "local:amber"
+          ]
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "arrival": {
+            "minHours": 62,
+            "maxHours": 182
+          },
+          "path": [
+            "tuz-ilani-vaha",
+            "vaha-kemer",
+            "local:aqueduct"
+          ]
+        },
+        {
+          "npcId": "bay-yerli",
+          "arrival": {
+            "minHours": 57,
+            "maxHours": 201
+          },
+          "path": [
+            "tuz-koy",
+            "local:bay"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "İçinden geçtim, göz gözü görmüyor."
+        },
+        {
+          "stance": "deny",
+          "text": "Rüzgârdı, büyüttüler."
+        },
+        {
+          "stance": "explain",
+          "text": "Kervansarayda herkes sağ. Yalnız yol kapalı."
+        },
+        {
+          "stance": "exploit",
+          "text": "Kürek kiralarım."
+        }
+      ]
+    },
+    {
+      "id": "living-news-bottles",
+      "type": "economicNews",
+      "title": "Şişesiz iksir",
+      "trueEvent": "Cam ustalarının büyük fırını çatladı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "ash-yerli",
+        "name": "Ivara Közal"
+      },
+      "canTell": [
+        {
+          "npcId": "ash-yerli",
+          "name": "Ivara Közal"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "ash-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "sifaci",
+          "arrival": {
+            "minHours": 141,
+            "maxHours": 405
+          },
+          "path": [
+            "cam-arabasi",
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 241,
+            "maxHours": 673
+          },
+          "path": [
+            "cam-arabasi",
+            "kisla-nobet",
+            "kale-ilani-liman",
+            "liman-ilani-tuz",
+            "local:salt"
+          ]
+        },
+        {
+          "npcId": "slate-yerli",
+          "arrival": {
+            "minHours": 48,
+            "maxHours": 192
+          },
+          "path": [
+            "maden-yolcusu",
+            "local:slate"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Fırının çatlağını gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Pazarda hâlâ şişe var."
+        },
+        {
+          "stance": "explain",
+          "text": "Küçük fırın çalışıyor. İş yavaş."
+        },
+        {
+          "stance": "exploit",
+          "text": "Boş şişeni bana sat."
+        }
+      ]
+    },
+    {
+      "id": "living-news-payday",
+      "type": "localGossip",
+      "title": "Madenciler köye iniyor",
+      "trueEvent": "Geciken üç aylık ücret tek seferde ödendi.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "slate-yerli",
+        "name": "Zorka Taşomuz"
+      },
+      "canTell": [
+        {
+          "npcId": "slate-yerli",
+          "name": "Zorka Taşomuz"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "slate-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "hanci",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 279
+          },
+          "path": [
+            "maden-postasi",
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "lantern-yerli",
+          "arrival": {
+            "minHours": 57,
+            "maxHours": 249
+          },
+          "path": [
+            "maden-loncasi",
+            "local:lantern"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Madencileri handa gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Yarısı borca gitti."
+        },
+        {
+          "stance": "explain",
+          "text": "Üç ayın parası. Bir haftada bitmesin."
+        },
+        {
+          "stance": "exploit",
+          "text": "Zar masası kurayım mı?"
+        }
+      ]
+    },
+    {
+      "id": "living-news-horse-fair",
+      "type": "localGossip",
+      "title": "Ovada at pazarı",
+      "trueEvent": "Bozkırın dört yanından at getirildi.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "windmill-yerli",
+        "name": "Toran Bakırsap"
+      },
+      "canTell": [
+        {
+          "npcId": "windmill-yerli",
+          "name": "Toran Bakırsap"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 207
+          },
+          "path": [
+            "dogu-devriye",
+            "local:citadel"
+          ]
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "arrival": {
+            "minHours": 171,
+            "maxHours": 411
+          },
+          "path": [
+            "vaha-yel",
+            "vaha-kemer",
+            "local:aqueduct"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Atları gördüm, güzeldi."
+        },
+        {
+          "stance": "deny",
+          "text": "İkisi topaldı."
+        },
+        {
+          "stance": "explain",
+          "text": "Pazar altı gün. Sonra çadırlar kalkar."
+        },
+        {
+          "stance": "exploit",
+          "text": "Hangi atın iyi olduğunu söylerim. Ücretli."
+        }
+      ]
+    },
+    {
+      "id": "living-news-ferry-stop",
+      "type": "politics",
+      "title": "Kürek bırakıldı",
+      "trueEvent": "Kayıkçılar her yıl yenilenen izinleri protesto ediyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "port-yerli",
+        "name": "Cora Vael"
+      },
+      "canTell": [
+        {
+          "npcId": "port-yerli",
+          "name": "Cora Vael"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 72
+          },
+          "path": [
+            "sabah-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "coral-yerli",
+          "arrival": {
+            "minHours": 29,
+            "maxHours": 101
+          },
+          "path": [
+            "dalgic-kayigi",
+            "local:coral"
+          ]
+        },
+        {
+          "npcId": "bay-yerli",
+          "arrival": {
+            "minHours": 26,
+            "maxHours": 122
+          },
+          "path": [
+            "koy-kayigi",
+            "local:bay"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "İskelede kimse kürek çekmiyordu."
+        },
+        {
+          "stance": "deny",
+          "text": "Mola vermişlerdi."
+        },
+        {
+          "stance": "explain",
+          "text": "İzin kuyruğu üç gün sürüyor. Kayıkçı haklı."
+        },
+        {
+          "stance": "exploit",
+          "text": "Kaçak geçiren birini tanırım."
+        }
+      ]
+    },
+    {
+      "id": "living-news-lamp-slips",
+      "type": "crimes",
+      "title": "Sahte ışık fişleri",
+      "trueEvent": "Işık fişleri kopyalanıp ailelere satılıyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "lantern-yerli",
+        "name": "Brindle Zemberek"
+      },
+      "canTell": [
+        {
+          "npcId": "lantern-yerli",
+          "name": "Brindle Zemberek"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "lantern-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "slate-yerli",
+          "arrival": {
+            "minHours": 57,
+            "maxHours": 249
+          },
+          "path": [
+            "maden-loncasi",
+            "local:slate"
+          ]
+        },
+        {
+          "npcId": "tuccar",
+          "arrival": {
+            "minHours": 132,
+            "maxHours": 468
+          },
+          "path": [
+            "ayna-yolu",
+            "akhus-loncasi",
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "İki fişi yan yana gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Belki basım hatasıdır."
+        },
+        {
+          "stance": "explain",
+          "text": "Gerçek fişte on iki diş var, sahtesinde on üç."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bana da bir tane bas."
+        }
+      ]
+    },
+    {
+      "id": "living-news-pass-watch",
+      "type": "politics",
+      "title": "Geçit erken kapanıyor",
+      "trueEvent": "Gözcüler kaybolanları azaltmak için geçiş saatini kısalttı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "frost-yerli",
+        "name": "Borga Taşyolu"
+      },
+      "canTell": [
+        {
+          "npcId": "frost-yerli",
+          "name": "Borga Taşyolu"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "frost-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 76,
+            "maxHours": 268
+          },
+          "path": [
+            "gecit-kuryesi",
+            "local:windmill"
+          ]
+        },
+        {
+          "npcId": "yolcu",
+          "arrival": {
+            "minHours": 118,
+            "maxHours": 310
+          },
+          "path": [
+            "kuzey-yolcusu",
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kapıda bekledim, doğru."
+        },
+        {
+          "stance": "deny",
+          "text": "Bana kimse dur demedi."
+        },
+        {
+          "stance": "explain",
+          "text": "İki kişi donmuş geçen kış. Ondan."
+        },
+        {
+          "stance": "exploit",
+          "text": "Gece yolunu bilirim."
+        }
+      ]
+    },
+    {
+      "id": "living-news-caravan-back",
+      "type": "goodDeeds",
+      "title": "Yirmi gün sonra dönenler",
+      "trueEvent": "Kum fırtınasında kaybolan kervan eski bir kuyuda beklemiş.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "salt-yerli",
+        "name": "Vashar Sekizyol"
+      },
+      "canTell": [
+        {
+          "npcId": "salt-yerli",
+          "name": "Vashar Sekizyol"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "ash-yerli",
+          "arrival": {
+            "minHours": 306,
+            "maxHours": 786
+          },
+          "path": [
+            "kiyi-tuz",
+            "gezici-esnaf",
+            "cam-arabasi",
+            "local:ash"
+          ]
+        },
+        {
+          "npcId": "amber-yerli",
+          "arrival": {
+            "minHours": 35,
+            "maxHours": 131
+          },
+          "path": [
+            "tuz-ilani-vaha",
+            "local:amber"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kapıdan girişlerini gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Kervan hiç kaybolmamıştı."
+        },
+        {
+          "stance": "explain",
+          "text": "Kuyuda su varmış. Sabırla beklemişler."
+        },
+        {
+          "stance": "exploit",
+          "text": "O kuyunun yerini satın alırım."
+        }
+      ]
+    },
+    {
+      "id": "living-news-wolves",
+      "type": "disasters",
+      "title": "Ağılda kurt izi",
+      "trueEvent": "Aç bir sürü köylerin çevresine indi.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "birch-yerli",
+        "name": "Merrin Çıkın"
+      },
+      "canTell": [
+        {
+          "npcId": "birch-yerli",
+          "name": "Merrin Çıkın"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "birch-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "ciftci",
+          "arrival": {
+            "minHours": 63,
+            "maxHours": 279
+          },
+          "path": [
+            "akhus-loncasi",
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "hanci",
+          "arrival": {
+            "minHours": 63,
+            "maxHours": 279
+          },
+          "path": [
+            "akhus-loncasi",
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "İzleri gördüm. Büyük."
+        },
+        {
+          "stance": "deny",
+          "text": "Köpek iziydi."
+        },
+        {
+          "stance": "explain",
+          "text": "Sürü aç. Ağılı kapatın, avluya et atmayın."
+        },
+        {
+          "stance": "exploit",
+          "text": "Post alırım."
+        }
+      ]
+    },
+    {
+      "id": "living-news-cut-nets",
+      "type": "crimes",
+      "title": "Kesik ağlar",
+      "trueEvent": "Birisi geceleri yalnız dar geçitteki ağları kesiyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "reeds-yerli",
+        "name": "Erlin Sazdamar"
+      },
+      "canTell": [
+        {
+          "npcId": "reeds-yerli",
+          "name": "Erlin Sazdamar"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 36,
+            "maxHours": 108
+          },
+          "path": [
+            "saz-kayigi",
+            "local:weir"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 72
+          },
+          "path": [
+            "sabah-kayigi",
+            "local:port"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kesikler düzgün. Bıçak işi."
+        },
+        {
+          "stance": "deny",
+          "text": "Balık yırtmıştır."
+        },
+        {
+          "stance": "explain",
+          "text": "Yalnız dar geçitteki ağlar kesilmiş."
+        },
+        {
+          "stance": "exploit",
+          "text": "Ağ satarım. Yeni ve sağlam."
+        }
+      ]
+    },
+    {
+      "id": "living-news-upper-road",
+      "type": "missingPersons",
+      "title": "Evsiz kalan on bir aile",
+      "trueEvent": "Lavın evsiz bıraktığı aileler Yeşilgeçit’e indi.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": null,
+        "name": "Kül Yaylası kafilesi"
+      },
+      "canTell": [
+        {
+          "npcId": null,
+          "name": "Kül Yaylası kafilesi"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "hanci",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "ciftci",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "emine",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "tuccar",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Arabaları saydım, on bir."
+        },
+        {
+          "stance": "deny",
+          "text": "Geçip gidecekler."
+        },
+        {
+          "stance": "explain",
+          "text": "Evleri gitti. Çocukları ve fırın bacası duruyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Arabalarını ucuza alırım."
+        }
+      ]
+    },
+    {
+      "id": "living-news-dark-branch",
+      "type": "disasters",
+      "title": "Karanlıkta kalan yol",
+      "trueEvent": "Güneş Taşı için verilen karar eski kervan kolunu karanlıkta bıraktı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "salt-yerli",
+        "name": "Vashar Sekizyol"
+      },
+      "canTell": [
+        {
+          "npcId": "salt-yerli",
+          "name": "Vashar Sekizyol"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "amber-yerli",
+          "arrival": {
+            "minHours": 35,
+            "maxHours": 131
+          },
+          "path": [
+            "tuz-ilani-vaha",
+            "local:amber"
+          ]
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "arrival": {
+            "minHours": 62,
+            "maxHours": 182
+          },
+          "path": [
+            "tuz-ilani-vaha",
+            "vaha-kemer",
+            "local:aqueduct"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 63,
+            "maxHours": 183
+          },
+          "path": [
+            "kiyi-tuz",
+            "local:port"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Işık o yola düşmüyor."
+        },
+        {
+          "stance": "deny",
+          "text": "Yol yerinde duruyor."
+        },
+        {
+          "stance": "explain",
+          "text": "Yol sağlam. Yalnız geceleri işaret yok."
+        },
+        {
+          "stance": "exploit",
+          "text": "Meşale satarım, uzun yanan."
+        }
+      ]
+    },
+    {
+      "id": "living-news-raids",
+      "type": "battleResults",
+      "title": "Ovada baskın",
+      "trueEvent": "Baskıncılar yalnız yükü alıyor, kervancıya dokunmuyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "windmill-yerli",
+        "name": "Toran Bakırsap"
+      },
+      "canTell": [
+        {
+          "npcId": "windmill-yerli",
+          "name": "Toran Bakırsap"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 207
+          },
+          "path": [
+            "dogu-devriye",
+            "local:citadel"
+          ]
+        },
+        {
+          "npcId": "frost-yerli",
+          "arrival": {
+            "minHours": 76,
+            "maxHours": 268
+          },
+          "path": [
+            "gecit-kuryesi",
+            "local:frost"
+          ]
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "arrival": {
+            "minHours": 171,
+            "maxHours": 411
+          },
+          "path": [
+            "vaha-yel",
+            "vaha-kemer",
+            "local:aqueduct"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 35,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kervanı boş dönerken gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Yük yolda düşmüş."
+        },
+        {
+          "stance": "explain",
+          "text": "Kimseyi öldürmüyorlar. Defter tutuyorlar."
+        },
+        {
+          "stance": "exploit",
+          "text": "Muhafızlık yaparım. Peşin."
+        }
+      ]
+    },
+    {
+      "id": "living-news-buoy",
+      "type": "disasters",
+      "title": "Yer değiştiren şamandıra",
+      "trueEvent": "Koydaki işaret her gece başka yerde bulunuyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "bay-yerli",
+        "name": "Rhogar Ocaklı"
+      },
+      "canTell": [
+        {
+          "npcId": "bay-yerli",
+          "name": "Rhogar Ocaklı"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "bay-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 26,
+            "maxHours": 122
+          },
+          "path": [
+            "koy-kayigi",
+            "local:port"
+          ]
+        },
+        {
+          "npcId": "coral-yerli",
+          "arrival": {
+            "minHours": 29,
+            "maxHours": 149
+          },
+          "path": [
+            "ada-kayigi",
+            "local:coral"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Şamandırayı iki ayrı yerde gördüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Akıntıdır."
+        },
+        {
+          "stance": "explain",
+          "text": "Zinciri kopuk değil. Biri çekiyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Güvenli geçirecek kılavuz benim."
+        }
+      ]
+    },
+    {
+      "id": "living-news-ford-crack",
+      "type": "localGossip",
+      "title": "Köprü çatlıyor",
+      "trueEvent": "Akhuş köprüsünün geçici yaması yük taşımıyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "birch-yerli",
+        "name": "Merrin Çıkın"
+      },
+      "canTell": [
+        {
+          "npcId": "birch-yerli",
+          "name": "Merrin Çıkın"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "birch-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "ciftci",
+          "arrival": {
+            "minHours": 63,
+            "maxHours": 279
+          },
+          "path": [
+            "akhus-loncasi",
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "hanci",
+          "arrival": {
+            "minHours": 63,
+            "maxHours": 279
+          },
+          "path": [
+            "akhus-loncasi",
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Sesi duydum, kiriş çatlıyor."
+        },
+        {
+          "stance": "deny",
+          "text": "Köprü eskidir, hep ses yapar."
+        },
+        {
+          "stance": "explain",
+          "text": "Yama sağlam. Altındaki ana kiriş çatlak."
+        },
+        {
+          "stance": "exploit",
+          "text": "Yükü sırtımda geçiririm. Çuval başı."
+        }
+      ]
+    },
+    {
+      "id": "living-news-scholars",
+      "type": "localGossip",
+      "title": "On dört araştırmacı",
+      "trueEvent": "Araştırmacılar eski yol kayıtlarını karşılaştırıyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "citadel-yerli",
+        "name": "Agnes Ward"
+      },
+      "canTell": [
+        {
+          "npcId": "citadel-yerli",
+          "name": "Agnes Ward"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "hanci",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 72
+          },
+          "path": [
+            "kisla-nobet",
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 49,
+            "maxHours": 145
+          },
+          "path": [
+            "kale-ilani-liman",
+            "local:port"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Biri benden de imza istedi."
+        },
+        {
+          "stance": "deny",
+          "text": "On iki kişiydiler."
+        },
+        {
+          "stance": "explain",
+          "text": "Kayıt arıyorlar. Kimseye soru sormaya gelmediler."
+        },
+        {
+          "stance": "exploit",
+          "text": "Eski defterim var. Satılık."
+        }
+      ]
+    },
+    {
+      "id": "living-news-mirror-floor",
+      "type": "questOutcomes",
+      "title": "Kuyunun altındaki derslik",
+      "trueEvent": "Yedinci kuyunun arkasında eski bir ışık makinesi bulundu ve silah olarak kullanılmadı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "lantern-yerli",
+        "name": "Brindle Zemberek"
+      },
+      "canTell": [
+        {
+          "npcId": "lantern-yerli",
+          "name": "Brindle Zemberek"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "lantern-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "slate-yerli",
+          "arrival": {
+            "minHours": 57,
+            "maxHours": 249
+          },
+          "path": [
+            "maden-loncasi",
+            "local:slate"
+          ]
+        },
+        {
+          "npcId": "tuccar",
+          "arrival": {
+            "minHours": 132,
+            "maxHours": 468
+          },
+          "path": [
+            "ayna-yolu",
+            "akhus-loncasi",
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "birch-yerli",
+          "arrival": {
+            "minHours": 69,
+            "maxHours": 213
+          },
+          "path": [
+            "ayna-yolu",
+            "local:birch"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Aşağıya ben indim."
+        },
+        {
+          "stance": "deny",
+          "text": "Öyle bir kapı yok, ayna oyunudur."
+        },
+        {
+          "stance": "explain",
+          "text": "O ışık insanı kör ediyordu. Orduya verilmemesi iyi oldu."
+        },
+        {
+          "stance": "exploit",
+          "text": "Aynaların birini bana ayırdılar."
+        }
+      ]
+    },
+    {
+      "id": "living-news-tide-ledger",
+      "type": "questOutcomes",
+      "title": "On dokuz ad",
+      "trueEvent": "Yıllar önce kaybolan yolcu gemisinin defteri bulundu.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "port-yerli",
+        "name": "Cora Vael"
+      },
+      "canTell": [
+        {
+          "npcId": "port-yerli",
+          "name": "Cora Vael"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "coral-yerli",
+          "arrival": {
+            "minHours": 29,
+            "maxHours": 101
+          },
+          "path": [
+            "dalgic-kayigi",
+            "local:coral"
+          ]
+        },
+        {
+          "npcId": "bay-yerli",
+          "arrival": {
+            "minHours": 26,
+            "maxHours": 122
+          },
+          "path": [
+            "koy-kayigi",
+            "local:bay"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 72
+          },
+          "path": [
+            "sabah-kayigi",
+            "local:reeds"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Defteri ben getirdim."
+        },
+        {
+          "stance": "deny",
+          "text": "Adları duydum, defteri görmedim."
+        },
+        {
+          "stance": "explain",
+          "text": "On dokuz kişi vardı. Hepsinin adı yazılı."
+        },
+        {
+          "stance": "exploit",
+          "text": "Defteri satmadım. Teklif ettiler."
+        }
+      ]
+    },
+    {
+      "id": "living-news-shelter-keeper",
+      "type": "questOutcomes",
+      "title": "Sığınağın bekçisi",
+      "trueEvent": "Ayazçam sığınağının artık bir bekçisi var.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "frost-yerli",
+        "name": "Borga Taşyolu"
+      },
+      "canTell": [
+        {
+          "npcId": "frost-yerli",
+          "name": "Borga Taşyolu"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "frost-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "yolcu",
+          "arrival": {
+            "minHours": 118,
+            "maxHours": 310
+          },
+          "path": [
+            "kuzey-yolcusu",
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 76,
+            "maxHours": 268
+          },
+          "path": [
+            "gecit-kuryesi",
+            "local:windmill"
+          ]
+        },
+        {
+          "npcId": "glacier-yerli",
+          "arrival": {
+            "minHours": 100,
+            "maxHours": 364
+          },
+          "path": [
+            "sirt-postasi",
+            "local:glacier"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Bekçiyi gördüm, çorbası iyi."
+        },
+        {
+          "stance": "deny",
+          "text": "Orada kimse kalmaz."
+        },
+        {
+          "stance": "explain",
+          "text": "Kapı açık, soba yanıyor. Kış bitene kadar."
+        },
+        {
+          "stance": "exploit",
+          "text": "Odununu ben taşırım, parasını verirlerse."
+        }
+      ]
+    },
+    {
+      "id": "living-news-lower-dike",
+      "type": "questOutcomes",
+      "title": "Alçak set tuttu",
+      "trueEvent": "Kökiskele’nin aşağısındaki kırk evi, köylülerin gizlice ördüğü set taşkından kurtardı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "roots-yerli",
+        "name": "Liora Köksaran"
+      },
+      "canTell": [
+        {
+          "npcId": "roots-yerli",
+          "name": "Liora Köksaran"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 54,
+            "maxHours": 126
+          },
+          "path": [
+            "kok-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:weir"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Son sepeti ben taşıdım."
+        },
+        {
+          "stance": "deny",
+          "text": "Su zaten çekiliyordu."
+        },
+        {
+          "stance": "explain",
+          "text": "Seti köylüler ördü. Ben yalnız yardım ettim."
+        },
+        {
+          "stance": "exploit",
+          "text": "Kırk ev bana borçlu."
+        }
+      ]
+    },
+    {
+      "id": "living-news-merrin-books",
+      "type": "crimes",
+      "title": "İki orduya silah satan tüccar",
+      "trueEvent": "Demir tüccarı Aldous Merrin aynı gün iki tarafa da silah satmış.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "citadel-yerli",
+        "name": "Agnes Ward"
+      },
+      "canTell": [
+        {
+          "npcId": "citadel-yerli",
+          "name": "Agnes Ward"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 73,
+            "maxHours": 169
+          },
+          "path": [
+            "kale-ilani-dogu",
+            "local:windmill"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 49,
+            "maxHours": 145
+          },
+          "path": [
+            "kale-ilani-liman",
+            "local:port"
+          ]
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "arrival": {
+            "minHours": 138,
+            "maxHours": 402
+          },
+          "path": [
+            "kale-ilani-liman",
+            "liman-ilani-tuz",
+            "tuz-ilani-vaha",
+            "vaha-kemer",
+            "local:aqueduct"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Kanıtı ben buldum."
+        },
+        {
+          "stance": "deny",
+          "text": "Tüccar mal satar, bunda ne var?"
+        },
+        {
+          "stance": "explain",
+          "text": "İki ordunun mührü aynı sayfadaydı."
+        },
+        {
+          "stance": "exploit",
+          "text": "Merrin’in deposunda hâlâ ucuz demir var. Yerini söylerim."
+        }
+      ]
+    },
+    {
+      "id": "living-news-twelfth-chair",
+      "type": "politics",
+      "title": "Kharzug’un sandalyesi",
+      "trueEvent": "Kharzug’a verilen yazılı sözün bir sayfası yüzyıllardır saklanmış.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "windmill-yerli",
+        "name": "Toran Bakırsap"
+      },
+      "canTell": [
+        {
+          "npcId": "windmill-yerli",
+          "name": "Toran Bakırsap"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 207
+          },
+          "path": [
+            "dogu-devriye",
+            "local:citadel"
+          ]
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "arrival": {
+            "minHours": 171,
+            "maxHours": 411
+          },
+          "path": [
+            "vaha-yel",
+            "vaha-kemer",
+            "local:aqueduct"
+          ]
+        },
+        {
+          "npcId": "frost-yerli",
+          "arrival": {
+            "minHours": 76,
+            "maxHours": 268
+          },
+          "path": [
+            "gecit-kuryesi",
+            "local:frost"
+          ]
+        },
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 136,
+            "maxHours": 328
+          },
+          "path": [
+            "dogu-devriye",
+            "kale-ilani-liman",
+            "local:port"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Üç metni de ben okudum."
+        },
+        {
+          "stance": "deny",
+          "text": "Eski bir kâğıt için bu kadar gürültü yapılmaz."
+        },
+        {
+          "stance": "explain",
+          "text": "Söz verilmişti. Saklanan sayfada açıkça yazıyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Sayfayı bulan benim. Kharzug bana borçlu."
+        }
+      ]
+    },
+    {
+      "id": "living-news-guards-return",
+      "type": "questOutcomes",
+      "title": "Baskıncılar yeniden muhafız",
+      "trueEvent": "Ücreti ödenmeyen muhafızlar yeniden kervan koruyor.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "windmill-yerli",
+        "name": "Toran Bakırsap"
+      },
+      "canTell": [
+        {
+          "npcId": "windmill-yerli",
+          "name": "Toran Bakırsap"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "windmill-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "citadel-yerli",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 207
+          },
+          "path": [
+            "dogu-devriye",
+            "local:citadel"
+          ]
+        },
+        {
+          "npcId": "frost-yerli",
+          "arrival": {
+            "minHours": 76,
+            "maxHours": 268
+          },
+          "path": [
+            "gecit-kuryesi",
+            "local:frost"
+          ]
+        },
+        {
+          "npcId": "aqueduct-yerli",
+          "arrival": {
+            "minHours": 171,
+            "maxHours": 411
+          },
+          "path": [
+            "vaha-yel",
+            "vaha-kemer",
+            "local:aqueduct"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Halvard’la ben konuştum."
+        },
+        {
+          "stance": "deny",
+          "text": "Onlar baskıncıydı."
+        },
+        {
+          "stance": "explain",
+          "text": "Dokuz ay ücret almadılar. Kim olsa öfkelenirdi."
+        },
+        {
+          "stance": "exploit",
+          "text": "Onları barıştıran benim. Kervanlar bana da pay verdi."
+        }
+      ]
+    },
+    {
+      "id": "living-news-orchid",
+      "type": "questOutcomes",
+      "title": "Ada çiçeğinin ilacı",
+      "trueEvent": "Kıyı ateşi Kan Orkidesi’nin özüyle durduruldu.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "port-yerli",
+        "name": "Cora Vael"
+      },
+      "canTell": [
+        {
+          "npcId": "port-yerli",
+          "name": "Cora Vael"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "port-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "bay-yerli",
+          "arrival": {
+            "minHours": 26,
+            "maxHours": 122
+          },
+          "path": [
+            "koy-kayigi",
+            "local:bay"
+          ]
+        },
+        {
+          "npcId": "coral-yerli",
+          "arrival": {
+            "minHours": 29,
+            "maxHours": 101
+          },
+          "path": [
+            "dalgic-kayigi",
+            "local:coral"
+          ]
+        },
+        {
+          "npcId": "sifaci",
+          "arrival": {
+            "minHours": 102,
+            "maxHours": 246
+          },
+          "path": [
+            "gezici-esnaf",
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Adaya ben geçtim."
+        },
+        {
+          "stance": "deny",
+          "text": "Ateş zaten geçiyordu."
+        },
+        {
+          "stance": "explain",
+          "text": "Çiçeğe rüzgâra karşı yaklaşmak gerekiyor."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bende bir şişe daha var. Pahalı."
+        }
+      ]
+    },
+    {
+      "id": "living-news-red-thread",
+      "type": "crimes",
+      "title": "Ölenlerden gelen mektuplar",
+      "trueEvent": "Bir postacı ölü madenciler adına ailelere mektup yazıyormuş.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "slate-yerli",
+        "name": "Zorka Taşomuz"
+      },
+      "canTell": [
+        {
+          "npcId": "slate-yerli",
+          "name": "Zorka Taşomuz"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "slate-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "ash-yerli",
+          "arrival": {
+            "minHours": 48,
+            "maxHours": 192
+          },
+          "path": [
+            "maden-yolcusu",
+            "local:ash"
+          ]
+        },
+        {
+          "npcId": "salt-yerli",
+          "arrival": {
+            "minHours": 187,
+            "maxHours": 547
+          },
+          "path": [
+            "maden-postasi",
+            "kisla-nobet",
+            "kale-ilani-liman",
+            "liman-ilani-tuz",
+            "local:salt"
+          ]
+        },
+        {
+          "npcId": "lantern-yerli",
+          "arrival": {
+            "minHours": 57,
+            "maxHours": 249
+          },
+          "path": [
+            "maden-loncasi",
+            "local:lantern"
+          ]
+        },
+        {
+          "npcId": "hanci",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 279
+          },
+          "path": [
+            "maden-postasi",
+            "local:greenford"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Mektupları ben buldum."
+        },
+        {
+          "stance": "deny",
+          "text": "Ölü mektup yazmaz, uyduruyorlar."
+        },
+        {
+          "stance": "explain",
+          "text": "Mektuplar sahteydi ama parayı gerçekten yolluyordu."
+        },
+        {
+          "stance": "exploit",
+          "text": "Mektupçunun kim olduğunu bilen benim. Bana sorun."
+        }
+      ]
+    },
+    {
+      "id": "living-news-barnaby",
+      "type": "localGossip",
+      "title": "Barnaby’nin kapısı",
+      "trueEvent": "Ölen Wendel’in vasiyetinde evinin yolda kalanlara açılmasını istediği ortaya çıktı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "hanci",
+        "name": "Vark Kırıkzincir"
+      },
+      "canTell": [
+        {
+          "npcId": "hanci",
+          "name": "Vark Kırıkzincir"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "hanci",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "birch-yerli",
+          "arrival": {
+            "minHours": 83,
+            "maxHours": 203
+          },
+          "path": [
+            "kisla-nobet",
+            "kale-ilani-akhus",
+            "local:birch"
+          ]
+        },
+        {
+          "npcId": "tuccar",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "ciftci",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 24
+          },
+          "path": [
+            "local:greenford"
+          ]
+        },
+        {
+          "npcId": "slate-yerli",
+          "arrival": {
+            "minHours": 87,
+            "maxHours": 279
+          },
+          "path": [
+            "maden-postasi",
+            "local:slate"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "manual",
+        "all": []
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Eşeği ben izledim, vasiyeti de buldum."
+        },
+        {
+          "stance": "deny",
+          "text": "Eşek yok, vasiyet şaka."
+        },
+        {
+          "stance": "explain",
+          "text": "Vasiyet gerçek. Evin kapısı yolda kalana açılsın istemiş."
+        },
+        {
+          "stance": "exploit",
+          "text": "Vasiyeti bulan benim. Evde bana hep bir yatak var."
+        }
+      ]
+    },
+    {
+      "id": "news-roots-burn-warned",
+      "type": "questOutcomes",
+      "title": "Alt kuşak yandı",
+      "trueEvent": "Yolcu mühre elini koydu. Uyarılan oyma evler boşaldıktan sonra alt kuşak yandı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "roots-yerli",
+        "name": "Liora Köksaran"
+      },
+      "canTell": [
+        {
+          "npcId": "roots-yerli",
+          "name": "Liora Köksaran"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 54,
+            "maxHours": 126
+          },
+          "path": [
+            "kok-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:weir"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "existing",
+        "all": [
+          {
+            "kind": "storyFlag",
+            "key": "kok:ending",
+            "oneOf": [
+              "burn"
+            ]
+          },
+          {
+            "kind": "storyFlag",
+            "key": "kok:warned"
+          }
+        ]
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Mühürde benim elim de vardı."
+        },
+        {
+          "stance": "deny",
+          "text": "O gece başka yerdeydim."
+        },
+        {
+          "stance": "explain",
+          "text": "Önce kapıları çaldım, sonra elimi koydum."
+        },
+        {
+          "stance": "exploit",
+          "text": "Limanı kurtaran benim. Hesabı ona göre yazın."
+        }
+      ]
+    },
+    {
+      "id": "news-roots-burn-lost",
+      "type": "questOutcomes",
+      "title": "Oyma evler habersiz yandı",
+      "trueEvent": "Yolcu mühre elini koydu. Oyma evlere haber gitmeden alt kuşak yandı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "roots-yerli",
+        "name": "Liora Köksaran"
+      },
+      "canTell": [
+        {
+          "npcId": "roots-yerli",
+          "name": "Liora Köksaran"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 54,
+            "maxHours": 126
+          },
+          "path": [
+            "kok-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:weir"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "existing",
+        "all": [
+          {
+            "kind": "storyFlag",
+            "key": "kok:ending",
+            "oneOf": [
+              "burn"
+            ]
+          },
+          {
+            "kind": "storyFlag",
+            "key": "kok:warned",
+            "negate": true
+          }
+        ]
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Mühürde benim elim de vardı. Haber vermedim."
+        },
+        {
+          "stance": "deny",
+          "text": "O gece başka yerdeydim."
+        },
+        {
+          "stance": "explain",
+          "text": "Sur iskeleye inmek üzereydi. Oraya kimseyi göndermedim."
+        },
+        {
+          "stance": "exploit",
+          "text": "Limanı kurtaran benim. Gerisini sormayın."
+        }
+      ]
+    },
+    {
+      "id": "news-roots-moved",
+      "type": "questOutcomes",
+      "title": "Kökiskele karşı kıyıya geçti",
+      "trueEvent": "Kasaba kayıklarla karşı kıyıya taşındı. Kök duvarı eski meydanın üstünde kapandı.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "roots-yerli",
+        "name": "Liora Köksaran"
+      },
+      "canTell": [
+        {
+          "npcId": "roots-yerli",
+          "name": "Liora Köksaran"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 54,
+            "maxHours": 126
+          },
+          "path": [
+            "kok-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:weir"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "existing",
+        "all": [
+          {
+            "kind": "storyFlag",
+            "key": "kok:ending",
+            "oneOf": [
+              "boats"
+            ]
+          }
+        ]
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "İlk ipi ben çözdüm."
+        },
+        {
+          "stance": "deny",
+          "text": "Ben yalnız bir kayıktaydım."
+        },
+        {
+          "stance": "explain",
+          "text": "Ormanı yakmadan çıkmanın yolu buydu."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bir kasabayı taşıdım. Nakliye ucuz iş değil."
+        }
+      ]
+    },
+    {
+      "id": "news-roots-silent",
+      "type": "questOutcomes",
+      "title": "Kökiskele’nin ağaçları sustu",
+      "trueEvent": "Yolcu İlk Kök’teki dokuyu sildi. Kökler durdu, korunun hatıraları gitti.",
+      "story": {
+        "minChapter": 0,
+        "exclusiveWith": [],
+        "supersedes": [],
+        "corrects": []
+      },
+      "firstSource": {
+        "npcId": "roots-yerli",
+        "name": "Liora Köksaran"
+      },
+      "canTell": [
+        {
+          "npcId": "roots-yerli",
+          "name": "Liora Köksaran"
+        }
+      ],
+      "canLearn": [
+        {
+          "npcId": "roots-yerli",
+          "arrival": {
+            "minHours": 0,
+            "maxHours": 0
+          },
+          "path": [
+            "firstHand"
+          ]
+        },
+        {
+          "npcId": "reeds-yerli",
+          "arrival": {
+            "minHours": 54,
+            "maxHours": 126
+          },
+          "path": [
+            "kok-kayigi",
+            "local:reeds"
+          ]
+        },
+        {
+          "npcId": "weir-yerli",
+          "arrival": {
+            "minHours": 24,
+            "maxHours": 120
+          },
+          "path": [
+            "bent-kayigi",
+            "local:weir"
+          ]
+        }
+      ],
+      "secrecy": {
+        "level": 0
+      },
+      "forgetAfterDays": 30,
+      "distortionChance": 0,
+      "trigger": {
+        "status": "existing",
+        "all": [
+          {
+            "kind": "storyFlag",
+            "key": "kok:ending",
+            "oneOf": [
+              "forget"
+            ]
+          }
+        ]
+      },
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Dokuyu ben sildim."
+        },
+        {
+          "stance": "deny",
+          "text": "Ağaçların konuştuğunu kim söylemiş?"
+        },
+        {
+          "stance": "explain",
+          "text": "İki yerleşim de yerinde kaldı. Bedeli koruydu."
+        },
+        {
+          "stance": "exploit",
+          "text": "Artık sizi dinleyen ağaç yok. Bana borçlusunuz."
+        }
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "id": "living-re-salt-late-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-salt-late",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Kervan gelmedi, tuz bitti. Balığı iki gün saklayabilirim, sonrası çöp.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-salt-late-port",
+      "npcId": "port-yerli",
+      "eventId": "living-news-salt-late",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Yük gecikince iskele kirasını kim ödeyecek? Kervancı, liman diyor. Liman da kervancı diyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-salt-late-port-v1",
+      "npcId": "port-yerli",
+      "eventId": "living-news-salt-late",
+      "heardFrom": "network",
+      "heardVersion": 1,
+      "kind": "fear",
+      "when": [],
+      "text": "Kervan soyulmuş diyorlar. Doğruysa limandan çıkan her yüke muhafız yazmam gerekecek.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 2
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-salt-late-again-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-salt-late-again",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Bir kez gecikene kaza derim. İkinci kez geciken, üçüncüde de gecikir.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-salt-arrived-weir",
+      "npcId": "weir-yerli",
+      "eventId": "living-news-salt-arrived",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Balık bozulmadan tuz yetişmiş. Bu kış sofrada en azından balık olacak.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-salt-arrived-roots",
+      "npcId": "roots-yerli",
+      "eventId": "living-news-salt-arrived",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Kardeşim Erlin tuzu görünce bir saat hiç konuşmamış. Köyde hasta sanmışlar.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-vapor-mahur",
+      "npcId": "salt-yerli",
+      "eventId": "news-buhar-secret",
+      "heardFrom": "player",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Bir ihtiyarın ağacı mı? İki yıldır o deftere bakıp hırsız arıyorum. Dorna bana baştan söyleseydi suyu kendim yollardım.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "İyi. Suyun hakkını veriyor."
+        },
+        {
+          "stance": "deny",
+          "text": "Belki de gerçekten buhardır."
+        },
+        {
+          "stance": "explain",
+          "text": "Ağacın sahibi yaşlı. Dorna ona acıdı."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bunu bildiğimi unutma. Tuzu ucuza alırım."
+        }
+      ]
+    },
+    {
+      "id": "living-re-iron-order-windmill",
+      "npcId": "windmill-yerli",
+      "eventId": "living-news-iron-order",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "Kışla bütün demiri toplarsa ben neyle nal çakacağım? Askerin atı da benim ocağıma geliyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 3
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-iron-order-windmill-v1",
+      "npcId": "windmill-yerli",
+      "eventId": "living-news-iron-order",
+      "heardFrom": "network",
+      "heardVersion": 1,
+      "kind": "fear",
+      "when": [],
+      "text": "Savaş çıkacak diyorlar. Elimde yirmi sekiz çivi kaldı. Bir atı bile baştan sona nallayamam.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 5
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-thin-bowls-salt",
+      "npcId": "salt-yerli",
+      "eventId": "living-news-thin-bowls",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "O kâselerden ben de aldım. İlk çorbada rengi döndü. Ucuz diye sevinmiştim.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-bitter-root-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-bitter-root",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "Köprünün kökü çürüyor mu? Ablam her gün o köprüde çalışıyor. Ona bir şey olmasın.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 4
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-bitter-root-weir",
+      "npcId": "weir-yerli",
+      "eventId": "living-news-bitter-root",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Köprünün kökleri azalmış. Bizim bataklıkta da aynı kökten var ama yılan yatağının ortasında.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-lamp-oil-port",
+      "npcId": "port-yerli",
+      "eventId": "living-news-lamp-oil",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Fener sönerse gemi batar, evler sönerse hasta ölür. İkisinden birini seçmek zorunda kalmak istemezdim.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-early-frost-frost",
+      "npcId": "frost-yerli",
+      "eventId": "living-news-early-frost",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Ovada don varken bizde kar eriyor. Bu yıl hava ters gidiyor, yol taşlarından ikisi kaydı.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-early-frost-citadel",
+      "npcId": "citadel-yerli",
+      "eventId": "living-news-early-frost",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "Don erken geldi. Askerlerin yarısının kaputu yok ve kumaşım yetmiyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 2
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-pilgrims-emine",
+      "npcId": "emine",
+      "eventId": "living-news-pilgrims",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "İki kez ekmek çıkardım, ikisi de bitti. Tess ilk kez hiçbir şey yakmadı, başını kaldıracak vakti olmadı.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-pilgrims-tuccar",
+      "npcId": "tuccar",
+      "eventId": "living-news-pilgrims",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Hacılara kırk baston sattım. Köye bu kadar iyi bir hafta uğramamıştı.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-eel-run-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-eel-run",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Sabahtan beri yılan balığı satıyorum. Sesim gitti, balık hâlâ bitmedi.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-weddings-ciftci",
+      "npcId": "ciftci",
+      "eventId": "living-news-weddings",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Aynı hafta üç düğün var. Hepsine hediye götürmem gerek, birini atlasam bir yıl konuşurlar.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-mill-queue-weir",
+      "npcId": "weir-yerli",
+      "eventId": "living-news-mill-queue",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Çarkın sesine o kadar alışmışım ki susunca uyuyamadım. Asıl sorun un tabii. İki günlük yoldan geliyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-mill-queue-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-mill-queue",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Balık bol ama yanına ekmek yok. Un gelmeyince balık da satılmıyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-tariff-salt",
+      "npcId": "salt-yerli",
+      "eventId": "living-news-tariff",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Aynı yol için iki kez harç istiyorlar. Kervancı kazandığını yola bırakırsa bir dahaki sefere gelmez.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-tariff-amber",
+      "npcId": "amber-yerli",
+      "eventId": "living-news-tariff",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Limanın yeni harcı yüzünden her kâse yarım akçe pahalandı. Müşteri de bana kızıyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-double-toll-weir",
+      "npcId": "weir-yerli",
+      "eventId": "living-news-double-toll",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Kökiskele’ye saz götürdüm, köprüde iki kez para aldılar. Kazancım gitti.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-double-toll-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-double-toll",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Aynı köprüye iki ücret olur mu? Mezatta ben böyle yapsam beni köyden kovarlar.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-fever-sifaci",
+      "npcId": "sifaci",
+      "eventId": "living-news-fever",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "Suyu kaynatsınlar, hastayı serin tutsunlar. Ateş üç gün düşmezse beklemesinler, hemen bana haber versinler.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 0,
+        "fear": 2
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-fever-coral",
+      "npcId": "coral-yerli",
+      "eventId": "living-news-fever",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "Limandaki ateş yüzünden iki gündür kimse dalmıyor. Deniz bekler ama hastalık beklemez.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 3
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-fever-reeds-v1",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-fever",
+      "heardFrom": "network",
+      "heardVersion": 1,
+      "kind": "fear",
+      "when": [],
+      "text": "Ateş mi, veba mı? Doğrusunu söyle. Limana her gün balık yolluyorum.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 6
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-sandstorm-amber",
+      "npcId": "amber-yerli",
+      "eventId": "living-news-sandstorm",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Yedi gündür dükkânı süpürüyorum. Bakıra vurmaktan çok kum temizledim.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-sandstorm-aqueduct",
+      "npcId": "aqueduct-yerli",
+      "eventId": "living-news-sandstorm",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "Kanal kumla doldu. Baştan sona kürekle temizledim. Belim tutmuyor ama su yeniden akıyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-bottles-sifaci",
+      "npcId": "sifaci",
+      "eventId": "living-news-bottles",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Şişe bulamıyorum. İlacını içen boş şişeyi yıkayıp geri getirsin, yoksa yenisini dolduramam.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-bottles-slate",
+      "npcId": "slate-yerli",
+      "eventId": "living-news-bottles",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Mektupla şişe istedim. Boş olsun, yeter. Madende yaralı var, ilacı koyacak kap yok.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-payday-hanci",
+      "npcId": "hanci",
+      "eventId": "living-news-payday",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Madenciler üç aylığı birden almış. Handa iki gece boş masa kalmadı. Umarım eve de para götürmüşlerdir.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-horse-fair-aqueduct",
+      "npcId": "aqueduct-yerli",
+      "eventId": "living-news-horse-fair",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "At pazarında katırım Çakıl’a alıcı çıktı. Satmam. Zaten adama arkasını döndü.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-ferry-stop-coral",
+      "npcId": "coral-yerli",
+      "eventId": "living-news-ferry-stop",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Kayıkçılar kürek çekmiyor, Cora da izinleri hızlandırmıyor. İkisi de önce ötekinin geri adım atmasını bekliyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-ferry-stop-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-ferry-stop",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "Sabahları kürek sesine uyanırdım. Üç gündür iskelede kimse yok, balık da yok.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 2
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-lamp-slips-slate",
+      "npcId": "slate-yerli",
+      "eventId": "living-news-lamp-slips",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Sahte fiş alan aileler karanlıkta kalmış. İki akçe onlar için az para değil. Satanı bulsunlar.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-lamp-slips-tuccar",
+      "npcId": "tuccar",
+      "eventId": "living-news-lamp-slips",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Sahte fiş o kadar iyi oyulmuş ki ben bile ayıramazdım. Dişlerini saymak gerekiyormuş.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-pass-watch-windmill",
+      "npcId": "windmill-yerli",
+      "eventId": "living-news-pass-watch",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Geçidi kapatırlarsa yolcu donmaz. Ama bizim ilacımız da o yoldan geliyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-pass-watch-yolcu",
+      "npcId": "yolcu",
+      "eventId": "living-news-pass-watch",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Gözcüler haklı. Ben o geçitte birini kaybettim. Akşamdan sonra kimseyi bırakmasınlar.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-caravan-back-ash",
+      "npcId": "ash-yerli",
+      "eventId": "living-news-caravan-back",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Kervanbaşını ben doğurttum. Annesine söz verdim, sağ döndüğünü kendim söyleyeceğim.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-caravan-back-amber",
+      "npcId": "amber-yerli",
+      "eventId": "living-news-caravan-back",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Kervandakilerin hepsi sağ dönmüş. Bugün gelen müşteriden yarı fiyat alacağım.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-wolves-ciftci",
+      "npcId": "ciftci",
+      "eventId": "living-news-wolves",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "Kurtlar komşunun kuzusunu almış. Bizimkileri eve soktum, bu gece kapıda ben yatacağım.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 4
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-wolves-hanci",
+      "npcId": "hanci",
+      "eventId": "living-news-wolves",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Kurt izi görülmüş. Kapıyı kilitledim ama eğri olduğu için kapanmıyor. Önüne fıçı koydum.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-cut-nets-weir",
+      "npcId": "weir-yerli",
+      "eventId": "living-news-cut-nets",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Samur ağı kemirir, böyle düzgün kesemez. Bu bir bıçak işi. Orada geceleri biri dolaşıyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 2
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-upper-road-hanci",
+      "npcId": "hanci",
+      "eventId": "living-news-upper-road",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "askHelp",
+      "when": [],
+      "text": "On bir aile geldi, avluyu açtım. Para istemedim. Asıl soru, kışı nerede geçirecekleri.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-upper-road-ciftci",
+      "npcId": "ciftci",
+      "eventId": "living-news-upper-road",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "On bir aileye ne kadar buğday gerekir, hesapladım. Köyün ambarı tek başına yetmez.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-upper-road-emine",
+      "npcId": "emine",
+      "eventId": "living-news-upper-road",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "askHelp",
+      "when": [],
+      "text": "Üç tepsi ekmek yolladım, yetmedi. Dördüncüyü pişiriyorum ama unum azalıyor.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-dark-branch-amber",
+      "npcId": "amber-yerli",
+      "eventId": "living-news-dark-branch",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Kervanlar artık uzun yoldan geliyor. Eski yoldaki üç köyden ise hiç kimse gelemiyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-dark-branch-port",
+      "npcId": "port-yerli",
+      "eventId": "living-news-dark-branch",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Işığın bize geçtiğini biliyordum. O yolda üç köyün karanlıkta kaldığını kimse bana söylemedi.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-raids-citadel",
+      "npcId": "citadel-yerli",
+      "eventId": "living-news-raids",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Baskıncıların üstünde kışla kaputu varmış. Dikişini tarif ettiler. Benim dikişim. Onlar bizim eski muhafızlar.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 3
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-raids-frost-v1",
+      "npcId": "frost-yerli",
+      "eventId": "living-news-raids",
+      "heardFrom": "network",
+      "heardVersion": 1,
+      "kind": "fear",
+      "when": [],
+      "text": "Yüz atlı dağa çıkıyor diyorlar. Bu yoldan yüz at geçmez. Biri abartmış.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 5
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-buoy-port",
+      "npcId": "port-yerli",
+      "eventId": "living-news-buoy",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Şamandıranın yeri haritada yazılı. Orada değilse ya biri oynatmış ya da harita yanlış. İkincisini düşünmek istemiyorum.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-buoy-coral",
+      "npcId": "coral-yerli",
+      "eventId": "living-news-buoy",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Şamandıranın dibine daldım. Zinciri yeni kaldırılmış, üstünde yosun yok. Akıntı değil bu, biri taşıyor.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 0,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-ford-crack-ciftci",
+      "npcId": "ciftci",
+      "eventId": "living-news-ford-crack",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Köprü yük taşımazsa hasadı nasıl geçireceğim? Yağmurdan önce karşıya ulaşması gerek.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 0,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-scholars-hanci",
+      "npcId": "hanci",
+      "eventId": "living-news-scholars",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Araştırmacılardan biri odasının duvarındaki eski yazıları deftere geçirdi. Kira yerine kitap bıraktı.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-mirror-floor-slate",
+      "npcId": "slate-yerli",
+      "eventId": "living-news-mirror-floor",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "O makineyi ordu istemiş, vermemişler. İyi yapmışlar. Işığa çocukların daha çok ihtiyacı var.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-tide-ledger-bay",
+      "npcId": "bay-yerli",
+      "eventId": "living-news-tide-ledger",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "On dokuz ad için taş hazırlıyorum. Her harfi listeden üç kez okudum. Bu kez yanlış yazmayacağım.",
+      "relationEffect": {
+        "trust": 4,
+        "closeness": 4,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-tide-ledger-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-tide-ledger",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "O gemide on dokuz kişi varmış. Bugün mezatı açmadım.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 3,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-shelter-keeper-yolcu",
+      "npcId": "yolcu",
+      "eventId": "living-news-shelter-keeper",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Sığınakta artık biri bekliyormuş. O kış da olsaydı, arkadaşım belki dönerdi.",
+      "relationEffect": {
+        "trust": 4,
+        "closeness": 3,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-shelter-keeper-windmill",
+      "npcId": "windmill-yerli",
+      "eventId": "living-news-shelter-keeper",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Sığınakta soba yanıyormuş. Kışın yola çıkan atlara da bir gecelik yer var demek.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-lower-dike-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "living-news-lower-dike",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Kırk evin kırkı da kurtulmuş. Seti gece gece kendileri örmüş. Ablam anlattı, ağlıyordu.",
+      "relationEffect": {
+        "trust": 4,
+        "closeness": 3,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-lower-dike-weir",
+      "npcId": "weir-yerli",
+      "eventId": "living-news-lower-dike",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Bizden giden yirmi iki kişi çamur içinde ama gülerek döndü. Milo hâlâ anlatıyor.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 3,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-merrin-books-aqueduct",
+      "npcId": "aqueduct-yerli",
+      "eventId": "living-news-merrin-books",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Aynı kılıcı iki orduya satmış. Deftere yazdığına göre utanmamış da.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-merrin-books-port",
+      "npcId": "port-yerli",
+      "eventId": "living-news-merrin-books",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Merrin’in limanda üç gemisi var. Bugün içlerinde ne olduğuna tek tek baktıracağım.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 0,
+        "fear": 2
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-twelfth-chair-citadel",
+      "npcId": "citadel-yerli",
+      "eventId": "living-news-twelfth-chair",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Kharzug’un sandalyesine kumaş istediler. Dedelerinin eyerindeki renkten keseceğim.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-twelfth-chair-frost",
+      "npcId": "frost-yerli",
+      "eventId": "living-news-twelfth-chair",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "O taşa otuz yıldır bakıyorum. Üstündeki sözün tutulduğunu göreceğimi düşünmezdim.",
+      "relationEffect": {
+        "trust": 4,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-twelfth-chair-aqueduct",
+      "npcId": "aqueduct-yerli",
+      "eventId": "living-news-twelfth-chair",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Altı yüz yıllık söz, taşa yazıldığı için unutulmamış. İnsan önemli şeyi yazmalı.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-guards-return-citadel",
+      "npcId": "citadel-yerli",
+      "eventId": "living-news-guards-return",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Muhafızlar kaputlarını geri istedi. Yirmisi sahipsiz kaldı. Onları yıkayıp ailelerine yollayacağım.",
+      "relationEffect": {
+        "trust": 4,
+        "closeness": 4,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-guards-return-frost",
+      "npcId": "frost-yerli",
+      "eventId": "living-news-guards-return",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Muhafızlar yeniden işe başlamış. Dağ yoluna da gelseler iyi olur, burada da kurt var.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-orchid-sifaci",
+      "npcId": "sifaci",
+      "eventId": "living-news-orchid",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Orkidenin özü işe yaramış, yeni hasta gelmiyor. Bu gece ilk kez erken yatacağım.",
+      "relationEffect": {
+        "trust": 4,
+        "closeness": 3,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-orchid-coral",
+      "npcId": "coral-yerli",
+      "eventId": "living-news-orchid",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Ateş geçmiş, yeniden dalıyoruz. Adaya giden sensen, bütün iskele sana teşekkür borçlu.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 3,
+        "fear": -2
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-red-thread-ash",
+      "npcId": "ash-yerli",
+      "eventId": "living-news-red-thread",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "O kadın mektupların sahte olduğunu baştan biliyormuş. Yine de her ay kapıda beklemiş. Buna ne denir, bilmiyorum.",
+      "relationEffect": {
+        "trust": 3,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-red-thread-salt",
+      "npcId": "salt-yerli",
+      "eventId": "living-news-red-thread",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "O adam benden her ay kırmızı ip alırdı. Çok kibardı. Ne için aldığını hiç sormadım.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-red-thread-hanci",
+      "npcId": "hanci",
+      "eventId": "living-news-red-thread",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Ölmüş oğlundan para gelir mi insana? Gelmiş işte. Yazana kızsam mı, teşekkür mü etsem, bilemedim.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-barnaby-birch",
+      "npcId": "birch-yerli",
+      "eventId": "living-news-barnaby",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "thank",
+      "when": [],
+      "text": "Barnaby’nin yemliğini genişlettim. İstediği zaman gelsin, kapım ona hep açık.",
+      "relationEffect": {
+        "trust": 3,
+        "closeness": 4,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-barnaby-tuccar",
+      "npcId": "tuccar",
+      "eventId": "living-news-barnaby",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Bir eşeğin ev sahibi olduğu köyde ben hâlâ kirada oturuyorum.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-barnaby-slate",
+      "npcId": "slate-yerli",
+      "eventId": "living-news-barnaby",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Wendel iyi adammış. Evini, yağmurda kalan herkese bırakmış. Bunu eşeğinden öğrenmişler.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "living-re-halil-defne",
+      "npcId": "port-yerli",
+      "eventId": "news-halil-secret",
+      "heardFrom": "player",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Serim yerine Seril yazmış. Listemi üç kez kontrol etmiştim, doğruydu. Ama haklı çıktığıma sevinemedim. O anne her cuma yanlış adın önünde ağlıyor.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Rhogar yanlış yazdı. Biliyor."
+        },
+        {
+          "stance": "deny",
+          "text": "Harfler birbirine benziyor. Belki de yanılıyorum."
+        },
+        {
+          "stance": "explain",
+          "text": "Söyleyemedi. Thessa her cuma öpüyormuş."
+        },
+        {
+          "stance": "exploit",
+          "text": "Bunun bende bir hatırı olsun."
+        }
+      ]
+    },
+    {
+      "id": "living-re-vapor-toran",
+      "npcId": "windmill-yerli",
+      "eventId": "news-buhar-secret",
+      "heardFrom": "player",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "İki kova suyu bir ihtiyarın ağacına veriyormuş, deftere de buhar yazıyormuş. Demek her ödemede tanık istemesi bu yüzden.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": [
+        {
+          "stance": "confirm",
+          "text": "Defteri gördüm. Buhar yazıyor."
+        },
+        {
+          "stance": "deny",
+          "text": "Belki de yanlış okudum."
+        },
+        {
+          "stance": "explain",
+          "text": "Bir çocuğun suyunu gizliyordu."
+        },
+        {
+          "stance": "exploit",
+          "text": "Nal parasını bununla indirtebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "re-roots-burn-warned-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "news-roots-burn-warned",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "sadness",
+      "when": [],
+      "text": "Dumanı buradan gördük. Ablam kayıkla geldi, saçı is kokuyordu. Haber verdiğin için oradakiler yaşıyor.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 2,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "re-roots-burn-warned-weir",
+      "npcId": "weir-yerli",
+      "eventId": "news-roots-burn-warned",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Yakmadan önce kapıları çalmışsın. Evleri gitti ama canları kurtuldu, öyle diyorlar.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "re-roots-burn-lost-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "news-roots-burn-lost",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "fear",
+      "when": [],
+      "text": "On dört kişi ölmüş. Ablam ikisini tanıyordu. Kimse onlara haber vermemiş.",
+      "relationEffect": {
+        "trust": -6,
+        "closeness": -2,
+        "fear": 5
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "re-roots-burn-lost-weir",
+      "npcId": "weir-yerli",
+      "eventId": "news-roots-burn-lost",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "anger",
+      "when": [],
+      "text": "Bir kapıyı çalmak ne kadar sürer? Ben bent kapağını açmadan önce bütün evlere haber veririm.",
+      "relationEffect": {
+        "trust": -6,
+        "closeness": -2,
+        "fear": 2
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "re-roots-moved-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "news-roots-moved",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Koca kasaba karşı kıyıya taşındı. Bizim kayıkların şimdi nereye yanaşacağını kimse bilmiyor.",
+      "relationEffect": {
+        "trust": 2,
+        "closeness": 2,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "re-roots-moved-weir",
+      "npcId": "weir-yerli",
+      "eventId": "news-roots-moved",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "approval",
+      "when": [],
+      "text": "Bütün kasabayı kayıkla taşımışlar. Benden iki sepet kürek sapı istediler, hepsini yolladım.",
+      "relationEffect": {
+        "trust": 3,
+        "closeness": 1,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "re-roots-silent-reeds",
+      "npcId": "reeds-yerli",
+      "eventId": "news-roots-silent",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "sadness",
+      "when": [],
+      "text": "Ablam ağaçların sesiyle uyurdu. Üç gecedir uyuyamıyor.",
+      "relationEffect": {
+        "trust": 0,
+        "closeness": 1,
+        "fear": 1
+      },
+      "effect": null,
+      "playerResponses": null
+    },
+    {
+      "id": "re-roots-silent-weir",
+      "npcId": "weir-yerli",
+      "eventId": "news-roots-silent",
+      "heardFrom": "network",
+      "heardVersion": 0,
+      "kind": "question",
+      "when": [],
+      "text": "Evler ayakta kalmış, buna sevindim. Ama orman artık kimseye bir şey söylemiyormuş.",
+      "relationEffect": {
+        "trust": 1,
+        "closeness": 0,
+        "fear": 0
+      },
+      "effect": null,
+      "playerResponses": null
+    }
+  ],
+  "rumorChains": [
+    {
+      "eventId": "living-news-salt-late",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Kervan Tuz Yolu’nda bekliyormuş.",
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kervanı soymuşlar, tuzu yola dökmüşler.",
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "eventId": "living-news-iron-order",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Kışla iki aylık demiri ayırtmış.",
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kışla savaşa hazırlanıyormuş, demiri ondan topluyormuş.",
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "eventId": "living-news-fever",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Limanda mevsim ateşi varmış.",
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Limanda veba çıkmış, gemileri yakıyorlarmış.",
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "eventId": "living-news-raids",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Ovada kervanın yükünü almışlar.",
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yüz atlı bir ordu bütün ovayı tutmuş.",
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    }
+  ],
+  "secretShares": [
+    {
+      "id": "living-share-vapor-to-mahur",
+      "newsId": "news-buhar-secret",
+      "teller": "player",
+      "ownerNpcId": "aqueduct-yerli",
+      "toNpcId": "salt-yerli",
+      "reactionId": "living-re-vapor-mahur",
+      "when": [
+        {
+          "kind": "conflictStatus",
+          "conflictId": "living-vapor-ledger-dispute",
+          "oneOf": [
+            "open",
+            "inQuest"
+          ]
+        }
+      ],
+      "breach": "existingPenalty",
+      "warningText": "Dorna bunu sana emanet etti. Söylersen sana güveni 25, yakınlığı 15 azalır."
+    },
+    {
+      "id": "living-share-vapor-by-dorna",
+      "newsId": "news-buhar-secret",
+      "teller": "owner",
+      "ownerNpcId": "aqueduct-yerli",
+      "toNpcId": "salt-yerli",
+      "reactionId": "living-re-vapor-mahur",
+      "when": [],
+      "breach": "none",
+      "warningText": null
+    },
+    {
+      "id": "living-share-halil-to-defne",
+      "newsId": "news-halil-secret",
+      "teller": "player",
+      "ownerNpcId": "bay-yerli",
+      "toNpcId": "port-yerli",
+      "reactionId": "living-re-halil-defne",
+      "when": [
+        {
+          "kind": "conflictStatus",
+          "conflictId": "living-a-hand-in-the-list",
+          "oneOf": [
+            "open"
+          ]
+        }
+      ],
+      "breach": "existingPenalty",
+      "warningText": "Rhogar bunu sana emanet etti. Söylersen sana güveni 25, yakınlığı 15 azalır."
+    },
+    {
+      "id": "living-share-vapor-to-toran",
+      "newsId": "news-buhar-secret",
+      "teller": "player",
+      "ownerNpcId": "aqueduct-yerli",
+      "toNpcId": "windmill-yerli",
+      "reactionId": "living-re-vapor-toran",
+      "when": [
+        {
+          "kind": "conflictStatus",
+          "conflictId": "living-a-witness-for-a-shoe",
+          "oneOf": [
+            "open"
+          ]
+        }
+      ],
+      "breach": "existingPenalty",
+      "warningText": "Dorna bunu sana emanet etti. Toran’a söylersen sana güveni 25, yakınlığı 15 azalır."
+    }
+  ]
+}

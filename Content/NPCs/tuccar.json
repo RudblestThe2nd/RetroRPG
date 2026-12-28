@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "npcId": "tuccar",
+  "name": "Tovin Çeyrek",
+  "race": "gnome",
+  "settlement": "greenford",
+  "job": "Pazar tüccarı ve ambarcı",
+  "goal": "Ayarını düzelttiği terazinin altına bir başkasının da adını yazdırmak.",
+  "secret": "Ambar terazisi babasından beri her çuvalda iki avuç eksik gösteriyormuş. İki hafta önce sessizce düzeltti. Eski farkı ödemesi gerekeceği için kimseye söyleyemiyor.",
+  "voice": "Kendi cümlesini kesirle düzeltir. “Yarın gelir, hadi yarından biraz sonra.” Borç konusu açılınca eşya satmaya başlar.",
+  "knowledge": "Terazinin geçmişini ve kendi defterini bilir. Tilda’nın sıra tahtasını değiştirdiğini bilmez. Köprü haberini herkes gibi handan alır.",
+  "sources": [
+    "RegionalDetails.cs 07-02, ayar vidası",
+    "Halklar belgesi, Gnomlar · Köprünün öbür ucundaki adam",
+    "GreenfordArt.cs market ve 07-02",
+    "Adı, halkı ve terazinin geçmişi öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "ciftci",
+      "name": "Tilda Karaharman",
+      "note": "En çok ona borçlu. Tilda geceleri ambarda yatınca uykusu kaçıyor."
+    },
+    {
+      "npcId": "hanci",
+      "name": "Vark",
+      "note": "Kiracısı olduğu hancıya her ay kapı satmaya çalışır."
+    },
+    {
+      "npcId": "emine",
+      "name": "Marta",
+      "note": "Terazi yüzünden Marta’nın adının çıktığını biliyor, sesini çıkarmadı."
+    },
+    {
+      "npcId": "lantern-yerli",
+      "name": "Brindle Zemberek",
+      "note": "Dayısı. Çizimleri ona gönderip onay bekler."
+    }
+  ]
+}

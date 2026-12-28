@@ -1,0 +1,646 @@
+{
+  "version": 1,
+  "npcId": "citadel-yerli",
+  "entries": [
+    {
+      "node": "cep-kilitli",
+      "when": [
+        "end:nine-ells:moths-blamed"
+      ]
+    },
+    {
+      "node": "cep-sokuldu",
+      "when": [
+        "end:nine-ells:halide-named"
+      ]
+    },
+    {
+      "node": "cep-odendi",
+      "when": [
+        "end:nine-ells:cloth-paid"
+      ]
+    },
+    {
+      "node": "cep-resmi",
+      "when": [
+        "end:nine-ells:pocket-official"
+      ]
+    },
+    {
+      "node": "cep-resmi",
+      "when": [
+        "memory:cep-talimat"
+      ]
+    },
+    {
+      "node": "cep-gizli",
+      "when": [
+        "memory:cep-kirpinti"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Bir dakika, ağzımda iğne var. Tamam. Hoş geldin, ben Agnes. Kışlanın kaputlarını ben dikerim. Kolunu bir kaldırsana. Bir şey dikmeyeceğim, omzun düşük, ondan baktım.",
+      "choices": [
+        {
+          "text": "Bütün kaputları sen mi dikiyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kaput",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şu kumaş neden ayrı duruyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "vergi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Omzum böyle iyi.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Geldin mi? Omzun yine düşük. Çantanı hep aynı tarafta taşıyorsun, öbür omzuna da al.",
+      "choices": [
+        {
+          "text": "Eksik kumaş bulundu mu?",
+          "when": [
+            "!done:nine-ells"
+          ],
+          "check": null,
+          "success": {
+            "next": "eksik",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yine kaput mu dikiyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kaput",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "vergi",
+      "dialogue": "Kalenin vergisi. Her toptan ilk arşını onlar alır. Annem en güzel yerini keserdi. Ben lekeli yerini kesiyorum. Üç yıldır kimse bir şey demedi, demek ki bakmıyorlar bile.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kaput",
+      "dialogue": "Günde iki tane. Kumaşı kışla verir, dikişi benim. Büyükannem savaşta iki orduya da kaput dikmiş. “Üşüyen adamın hangi taraftan olduğu belli olmaz,” derdi. Ben de öyle düşünüyorum.",
+      "choices": [
+        {
+          "text": "Kışlanın kumaşı eksik çıkmış.",
+          "when": [
+            "!done:nine-ells"
+          ],
+          "check": null,
+          "success": {
+            "next": "eksik",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Eline sağlık.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "eksik",
+      "dialogue": "Dokuz arşın eksikmiş. Levazım kâtibi Oswin üç gündür arıyor. Dün gelip makasımın altına bile baktı.",
+      "choices": [
+        {
+          "text": "Dokuz arşın, bir sürü küçük cebe yeter.",
+          "when": [
+            "!memory:cep-sirri",
+            "!memory:cep-soruldu"
+          ],
+          "check": {
+            "stat": "int",
+            "dc": 13
+          },
+          "success": {
+            "next": "cep",
+            "remember": "cep-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "cep-kacti",
+            "remember": "cep-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Belki kâtip yanlış saymıştır.",
+          "when": [
+            "!memory:cep-sirri",
+            "!memory:cep-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "cep-kacti",
+            "remember": "cep-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şu kaputu bir giyebilir miyim?",
+          "when": [
+            "memory:cep-soruldu",
+            "!memory:cep-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "cep",
+            "remember": "cep-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ceplere ne yapacaksın?",
+          "when": [
+            "memory:cep-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "cep-karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Umarım bulur.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cep-kacti",
+      "dialogue": "Kumaş yıkanınca çeker, kâtip de sayarken şaşırır. İşim var, iğneyi yine ağzıma alıyorum.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cep",
+      "dialogue": "Tamam, buldun. Her kaputun içine gizli bir cep dikiyorum. İki akçe yol parası, bir de boş kâğıt koyuyorum. Eve dönemeyen ya da yazamayan olmasın. Kocam savaştan dönerken iki akçesi yoktu, karda yürüdü. Yetişemedi.",
+      "choices": [
+        {
+          "text": "Başın sağ olsun. Oğlun da mı askerdi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ogul",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bunu Oswin’e açıkça söyle, kurala yazsın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "talimat-yol",
+            "remember": "cep-talimat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Artan parçalardan dik, hesap tutsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kirpinti-yol",
+            "remember": "cep-kirpinti",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ben bir şey görmedim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ogul",
+      "dialogue": "Askerdi, döndü. Üstündeki kaputu ondan önce üç kişi giymiş. Ceplerinden bir düğme, bir kestane, bir de diş çıktı. Hepsini saklıyorum. Belki bir gün sahipleri sorar.",
+      "choices": [
+        {
+          "text": "Bu cepleri kurala yazdır.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "talimat-yol",
+            "remember": "cep-talimat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Artan parçalardan dik, kimse fark etmesin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kirpinti-yol",
+            "remember": "cep-kirpinti",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cep-karar",
+      "dialogue": "Oswin bu gece odaları arayacakmış. Dikmediğim cepleri yastığımın içine sakladım. Böyle ne kadar gider, bilmiyorum.",
+      "choices": [
+        {
+          "text": "Oswin’e açıkça söyle, kurala yazsın.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "talimat-yol",
+            "remember": "cep-talimat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Artan parçalardan dik, hesap tutsun.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kirpinti-yol",
+            "remember": "cep-kirpinti",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "talimat-yol",
+      "dialogue": "“Kaputa bir iç cep dikilir, mektup içindir.” Böyle söylerim. Oswin kurala bağlı olan her şeyi sever. Parayı da ben koyarım, ondan söz etmem.",
+      "choices": [
+        {
+          "text": "İyi fikir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kirpinti-yol",
+      "dialogue": "Artan parçalardan… On küçük parçadan bir cep çıkar. Gözüm yorulur ama kumaş eksik görünmez. Oswin de başkasını suçlamaz.",
+      "choices": [
+        {
+          "text": "Işıkta dik, gözünü yorma.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cep-resmi",
+      "dialogue": "Oldu! Artık her kaputta resmî bir iç cep var. Oswin kendi ceketine de istedi. İçine iki akçe koydum. Bulunca geri getirdi, benden düştü sanmış.",
+      "choices": [
+        {
+          "text": "Geri aldın mı?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sakir",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kalenin vergisini hâlâ veriyor musun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "vergi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sakir",
+      "dialogue": "Aldım, akşam yine koydum. Yine getirdi. Dört gündür aynı iki akçe aramızda gidip geliyor. Birinin ona iyilik yapabileceğini düşünemiyor. Dayanamazsa bir gün anlayacak.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cep-gizli",
+      "dialogue": "Artan parçalardan dikiyorum, hesap tuttu. Oswin aramayı bıraktı ama rahatlamadı, neyi kaçırdığını düşünüyor. Cepler rengârenk oldu. Asker açınca gülümsüyormuş.",
+      "choices": [
+        {
+          "text": "Artık bunu açıkça da yapabilirsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "talimat-yol",
+            "remember": "cep-talimat",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Oğlun ne diyor bu işe?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ogul-diyor",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ogul-diyor",
+      "dialogue": "Akşamları parçaları o ayırıyor. Savaşı anlatmıyor, ben de sormuyorum. Yalnız kırmızı parçaları hep bana uzatıyor. Kaputta kırmızı görmek istemiyormuş.",
+      "choices": [
+        {
+          "text": "Anlıyorum. Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cep-odendi",
+      "dialogue": "Kumaşın parası ödenince Oswin dosyayı kapattı, bir daha soran olmadı. Ben de dikmeye devam ediyorum. Kimin ödediğini biliyorum. Omzunun söküğünü getir, ücretsiz dikerim.",
+      "choices": [
+        {
+          "text": "Yine kaput mu dikiyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kaput",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Oğlun ne diyor bu işe?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ogul-diyor",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cep-kilitli",
+      "dialogue": "Oswin güve hikâyesine inandı ama depoya kilit taktı. Artık kumaşa yanımda bir memurla dokunabiliyorum. Çırağım kurtuldu, cepler bitti. Yine de sağ ol.",
+      "choices": [
+        {
+          "text": "Oğlun ne diyor bu işe?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ogul-diyor",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cep-sokuldu",
+      "dialogue": "Bütün kaputların astarını söktüler. Yüz kırk dört cep, yüz kırk dört yol parası. Bunu ona sen söyledin. İşim var, başka bir şey istiyorsan çabuk söyle.",
+      "choices": [
+        {
+          "text": "Yanlış yaptım.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

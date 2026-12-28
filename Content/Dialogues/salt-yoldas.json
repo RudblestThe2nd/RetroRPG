@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "salt-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Güzel fikir! Görev olunca reddedemez. Vashar’dan küçük bir ölçü kabı alayım, işi ciddiye alsın.",
+      "choices": [
+        {
+          "text": "Alacaktır.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Çocuk görevini çok ciddiye aldı. Her molada suyu önce kendisi deniyor, sonra herkesin içtiğini kontrol ediyor. Bana da fazla tuz yediğimi söyledi.",
+      "choices": [
+        {
+          "text": "Tuzu neden boynuzuna asıyorsun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bu tuz neden ayrı duruyor?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "En arkadan başlarsak ilk o içer, itiraz edecek vakti olmaz. Öndekiler biraz söylenir, olsun.",
+      "choices": [
+        {
+          "text": "Alışırlar.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "İşe yaradı. Öndekiler suyu beklerken ilk kez dönüp arkaya baktı ve kervanın ne kadar uzun olduğunu gördü. Şimdi herkes daha yavaş yürüyor, kimse geride kalmıyor.",
+      "choices": [
+        {
+          "text": "Tuzu neden boynuzuna asıyorsun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bu tuz neden ayrı duruyor?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Boynuzumdaki torbalara mı bakıyorsun? Soldaki tuz, sağdaki öğle yemeğim. Ben Veyra, kervan yürütürüm.",
+      "choices": [
+        {
+          "text": "Tuzu neden boynuzuna asıyorsun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bu tuz neden ayrı duruyor?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "O çocuk için ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Eyerin altına koyarsam terden eriyor. Bizim ailede küçük torbalar hep boynuza asılır. İlk yolculuğumda annem ikisine de birer kurdele bağlamıştı, yolda kaybolursam uzaktan görünsün diye.",
+      "choices": [
+        {
+          "text": "Bu tuz neden ayrı duruyor?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Susayan çocuk için ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Çölde su içip tuz almazsan bayılırsın. Bu, su içmeyi unutanlar için. Dün en arkadaki çocuk bütün gün susuz yürümüş ve kimseye söylememiş.",
+      "choices": [
+        {
+          "text": "Tuzu neden boynuzuna asıyorsun?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "O çocuk için ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Her molada ona su uzatıyorum, “Önce büyükler içsin,” diyor. Sıra ona gelene kadar kervan kalkıyor. Terbiyeli çocuk ama böyle giderse yolda düşer. Ne yapayım?",
+      "choices": [
+        {
+          "text": "Suyu dağıtma işini ona ver. İlk yudumla suyu o denesin.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Bu kez suyu en arkadan başlayarak dağıt.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

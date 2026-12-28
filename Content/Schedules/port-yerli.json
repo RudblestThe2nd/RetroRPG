@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "port-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Yelken hanında babasıyla kiraladıkları odada uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "market",
+          "activity": "Rıhtım pazarındaki gişede izin yazar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "temple",
+          "activity": "Kılavuz tapınağında dönmeyen gemilerin listesini düzeltir"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Babasıyla tavla oynar, denizden söz açtırmaz"
+        }
+      ]
+    }
+  ]
+}

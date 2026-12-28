@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "coral-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Dalgıçlar evinde, ipinin sarılı olduğu ranzada uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "İskele başından dalar, her inişe bir düğüm atar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "06-08",
+          "activity": "Yük kayıt bürosunda çıkardıklarını yazdırır"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "local",
+          "activity": "Düğümleri sayar, yastığın altındaki taşa bakar"
+        }
+      ]
+    }
+  ]
+}

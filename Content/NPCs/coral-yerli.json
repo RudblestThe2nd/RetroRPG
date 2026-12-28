@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "coral-yerli",
+  "name": "Neyra",
+  "race": "drow",
+  "settlement": "coral",
+  "job": "Dalgıç",
+  "goal": "Üçüncü iskelenin dibine neden inmediğini öğrenmek ya da bilmemeye razı olmak.",
+  "secret": "Bir hatırasını kendi isteğiyle taşa verdi. Hangisi olduğunu bilmiyor. Taşı yastığının altında buldu, üstünde kendi yazısı var.",
+  "voice": "Soluk biriktiren biri gibi uzun susar, sonra her şeyi tek nefeste söyler.",
+  "knowledge": "Dalış düğümlerini, akıntıyı ve hatıra taşlarının âdetini bilir. Taşının içindekini tahmin etmez. Kaybolan gemilerin aslını bildiğini söylemez.",
+  "sources": [
+    "SettlementCustom.cs coral",
+    "SettlementDrawings.cs Dalgıçlar evi",
+    "Halklar belgesi, Drowlar · Geri alınan şarkı",
+    "Adı, halkı ve hatıra taşı öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "sifaci",
+      "name": "Ilvane",
+      "note": "Teyzesi. Birinin hatırasını izinsiz kullanmanın ne demek olduğunu mektuplarda tartışırlar."
+    },
+    {
+      "npcId": "port-yerli",
+      "name": "Cora Vael",
+      "note": "Dalış iznini son gün yazdırır, azarını da peşin alır."
+    },
+    {
+      "npcId": null,
+      "name": "Vaeris",
+      "note": "İp tutan arkadaşı. Üçüncü iskele denince konuyu değiştiriyor."
+    }
+  ]
+}

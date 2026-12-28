@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "reeds-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 5,
+          "place": "inn",
+          "activity": "Hasır damlı handa, suya bakmayan odada uyur"
+        },
+        {
+          "from": 5,
+          "to": 12,
+          "place": "market",
+          "activity": "Mezadı açar, balıkçıları sesinden tanır"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "İskelenin kuru tarafında ağ sayar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Yolculara gidip görmediği yerleri sorar"
+        }
+      ]
+    }
+  ]
+}

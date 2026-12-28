@@ -395,7 +395,7 @@ Köprünün destek halatı yıpranmış ve tahtaları eksik.
   - Başarısızlık: Destek halatı koptu; geri çekildin. · -2 CAN
 - **Köprüyü koşarak geç** — d20 + ÇEVİKLİK, Zorluk 15
   - Başarı: Köprüyü koşarak aştın; karşı yaka açıldı. · yeni geçiş açıldı
-  - Başarısızlık: Ayağın kaydı ve başlangıç tarafına düştün. · -4 CAN
+  - Başarısızlık: Ayağın kaydı ve başlangıç tarafına düştün. · -4 CAN · bacak yarası
 - **Uzaklaş** — Zar atılmaz; ödül veya ceza yoktur.
 
 ## Donmak Üzere Olan Gezgin — Kar
@@ -431,7 +431,7 @@ Eski asansör çalışabilir ama destek kirişi çatlamış.
   - Başarısızlık: Mekanizma kilitlendi; geçit kapalı kaldı.
 - **Freni bırakıp aşağı in** — d20 + GÜÇ, Zorluk 14
   - Başarı: Freni denetleyip aşağıdaki geçide ulaştın. · yeni geçiş açıldı
-  - Başarısızlık: Asansör sertçe durdu; geri çekilmek zorunda kaldın. · -4 CAN
+  - Başarısızlık: Asansör sertçe durdu, geri çekildin. · -4 CAN · kaburga yarası
 - **Uzaklaş** — Zar atılmaz; ödül veya ceza yoktur.
 
 ## Kartal Yuvası — Dağ

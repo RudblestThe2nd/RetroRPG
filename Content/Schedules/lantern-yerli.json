@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "lantern-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "08-07",
+          "activity": "Atölyenin tezgâh altı yatağında uyur"
+        },
+        {
+          "from": 6,
+          "to": 13,
+          "place": "08-07",
+          "activity": "Vitrindeki kaideyi siler, kırık oyuncak bekler"
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "place": "05-14",
+          "activity": "Yeraltı meydanında çocuklara kuş uçurtur"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "08-07",
+          "activity": "Küçük dişleri eğeler, birini biraz ince bırakır"
+        }
+      ]
+    }
+  ]
+}

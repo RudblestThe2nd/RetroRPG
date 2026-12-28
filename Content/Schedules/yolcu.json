@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "npcId": "yolcu",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "inn",
+          "activity": "Pencereye en yakın yatakta uyur, çizmeleri ayağındadır"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "inn",
+          "activity": "Avluda Vark için odun kırar"
+        },
+        {
+          "from": 12,
+          "to": 17,
+          "place": "square",
+          "activity": "Yol ağzında gelenleri sayar"
+        },
+        {
+          "from": 17,
+          "to": 20,
+          "place": "square",
+          "activity": "Gün batarken emanet adı seslenir, cevap bekler"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "place": "inn",
+          "activity": "Kapıya yakın masada oturur"
+        }
+      ]
+    }
+  ]
+}

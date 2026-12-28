@@ -118,17 +118,18 @@ public sealed class StoryProgress
 
         // Chapter kayda okunurluk için yazılır; yüklemede görev durumlarından yeniden hesaplanır.
         story.ActiveNodeId = data.ActiveNodeId;
-        foreach (KeyValuePair<string, string> flag in data.Flags ?? new Dictionary<string, string>()) story.Flags[flag.Key] = flag.Value;
-        foreach (KeyValuePair<string, int> trust in data.Trust ?? new Dictionary<string, int>()) story.Trust[trust.Key] = trust.Value;
+        foreach (KeyValuePair<string, string> flag in data.Flags ?? new Dictionary<string, string>()) story.Flags[flag.Key] =
+            flag.Key==StoryFlags.RememberedName ? LegacyNpcNames.Update(flag.Value) : flag.Value;
+        foreach (KeyValuePair<string, int> trust in data.Trust ?? new Dictionary<string, int>()) story.Trust[trust.Key=="Orhan" ? "Alden" : trust.Key] = trust.Value;
         foreach (KeyValuePair<string, string> mode in data.WaystoneModes ?? new Dictionary<string, string>())
             story.SetFlag(StoryFlags.WaystoneMode(mode.Key), mode.Value);
         foreach (string id in data.CompletedEvents ?? []) story._completedEvents.Add(id);
         foreach (QuestSaveData quest in data.Quests ?? [])
             if (story._quests.TryGetValue(quest.Id, out Quest? target))
-                target.Restore(quest.Status, quest.CompletedObjectives ?? [], quest.Note, quest.UsedAlternative);
+                target.Restore(quest.Status, quest.CompletedObjectives ?? [], quest.Note is null ? null : LegacyNpcNames.Update(quest.Note), quest.UsedAlternative);
 
         if (data.RememberedType is not null)
-            story.Remember(new RememberedPerson(data.RememberedType, data.RememberedName ?? "", data.RememberedRelation ?? ""));
+            story.Remember(new RememberedPerson(data.RememberedType, LegacyNpcNames.Update(data.RememberedName ?? ""), data.RememberedRelation ?? ""));
         if (data.PurpleGateOpen) story.SetFlag(StoryFlags.PurpleGateOpen);
         if (data.ScriptedDefeatPlayed) story.SetFlag(StoryFlags.ScriptedDefeat);
         if (data.FatebreakerGranted) story.SetFlag(StoryFlags.Fatebreaker);

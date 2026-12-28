@@ -3,11 +3,11 @@ using RetroRpg.Core.Common;
 
 namespace RetroRpg.Game.Screens;
 
-internal sealed class AttributeAllocationScreen : GameScreen
+internal sealed class AttributeAllocationScreen : CreationScreen
 {
     private static readonly string[] Names = ["GÜÇ", "ÇEVİKLİK", "DAYANIKLILIK", "ZEKÂ", "BİLGELİK", "KARİZMA"];
     private readonly CharacterCreationDraft _draft;
-    private readonly PixelButton _continue;
+    private readonly PixelButton[] _minus=new PixelButton[6], _plus=new PixelButton[6];
 
     public AttributeAllocationScreen(MainGameForm host, CharacterCreationDraft draft) : base(host)
     {
@@ -15,11 +15,11 @@ internal sealed class AttributeAllocationScreen : GameScreen
         for (int i = 0; i < Names.Length; i++)
         {
             int index = i;
-            AddButton(new PixelButton(new Rectangle(625, 184 + i * 56, 34, 34), "−", () => Change(index, -1)) { Skin = PixelButton.Medium });
-            AddButton(new PixelButton(new Rectangle(671, 184 + i * 56, 34, 34), "+", () => Change(index, 1)) { Skin = PixelButton.Medium });
+            _minus[i]=AddButton(new PixelButton(new Rectangle(611, 230 + i * 54, 46, 44), "−", () => Change(index, -1)) { Skin = PixelButton.Medium });
+            _plus[i]=AddButton(new PixelButton(new Rectangle(672, 230 + i * 54, 46, 44), "+", () => Change(index, 1)) { Skin = PixelButton.Medium });
         }
-        AddButton(new PixelButton(new Rectangle(158, 676, 226, 52), "GERİ", () => Host.ShowCharacterCreation(_draft)) { Skin = PixelButton.MedievalLarge });
-        _continue = AddButton(new PixelButton(new Rectangle(414, 676, 226, 52), "ÖZETİ GÖR", Continue) { Skin = PixelButton.MedievalLarge });
+        BackButton = AddButton(new PixelButton(CreationLayout.Back, "GERİ", () => Host.ShowCharacterCreation(_draft)) { Skin = PixelButton.MedievalLarge });
+        NextButton = AddButton(new PixelButton(CreationLayout.Next, "ÖZETİ GÖR", Continue) { Skin = PixelButton.Confirm });
         UpdateButtons();
     }
 
@@ -33,44 +33,35 @@ internal sealed class AttributeAllocationScreen : GameScreen
         else System.Media.SystemSounds.Beep.Play();
     }
 
-    private void UpdateButtons() => _continue.Enabled = _draft.PointsRemaining == 0;
-    private void Continue() => Host.ShowCharacterSummary(_draft);
-
-    public override void HandleKey(Keys key)
+    private void UpdateButtons()
     {
-        if (key == Keys.Escape) Host.ShowCharacterCreation(_draft);
-        else if (key == Keys.Enter && _continue.Enabled) Continue();
+        NextButton.Enabled = _draft.PointsRemaining == 0;
+        for(int i=0;i<6;i++)
+        {
+            _minus[i].Enabled=_draft.AssignedPoints[i]>0;
+            _plus[i].Enabled=!NextButton.Enabled;
+        }
     }
+    private void Continue() => Host.ShowCharacterSummary(_draft);
 
     protected override void Draw(Graphics g)
     {
-        UiTheme.DrawImage(g, Images.Get("assets/final-production-v5/ui/screens/runtime-800/attribute-allocation-wood-red-v1.png"), CanvasRectangle);
-        UiTheme.DrawTextCentered(g, "ÖZELLİK PUANLARI", UiTheme.Title, UiTheme.Gold, new Rectangle(180, 34, 440, 46));
-        UiTheme.DrawTextCentered(g, $"KALAN PUAN: {_draft.PointsRemaining}", UiTheme.Heading,
-            _draft.PointsRemaining == 0 ? UiTheme.Success : UiTheme.Gold, new Rectangle(390, 116, 250, 42));
-
-        UiTheme.DrawImageFit(g, Images.Get(CharacterArt.PortraitPath(_draft.Race.Id, _draft.Gender, _draft.PortraitIndex)), new Rectangle(104, 174, 164, 154));
-        UiTheme.DrawTextCentered(g, _draft.Name, UiTheme.Heading, UiTheme.Gold, new Rectangle(96, 336, 180, 30));
-        UiTheme.DrawTextCentered(g, _draft.Race.DisplayName, UiTheme.Small, UiTheme.Text, new Rectangle(96, 370, 180, 24));
-        UiTheme.DrawTextCentered(g, _draft.CharacterClass.SubclassName, UiTheme.Small, UiTheme.Success, new Rectangle(92, 396, 188, 24));
-        UiTheme.DrawWrappedCentered(g, _draft.Background.DisplayName + "\n" + _draft.Background.Description,
-            UiTheme.Small, UiTheme.Muted, new Rectangle(102, 438, 168, 116));
-
-        PlayerCharacter preview = _draft.CreatePlayer();
-        int[] values = [preview.Stats.Strength, preview.Stats.Dexterity, preview.Stats.Constitution,
-            preview.Stats.Intelligence, preview.Stats.Wisdom, preview.Stats.Charisma];
-        for (int i = 0; i < Names.Length; i++)
+        var player=CreationLayout.Preview(_draft);
+        CreationLayout.Frame(g,Images,"ÖZELLİK PUANLARI",10,player,_draft.PortraitIndex);
+        UiTheme.DrawTextCentered(g,$"Kalan puan  ·  {_draft.PointsRemaining}",UiTheme.Heading,
+            NextButton.Enabled ? UiTheme.Success : UiTheme.Gold,new(310,166,420,48));
+        var stats=player.Stats;
+        int[] values=[stats.Strength,stats.Dexterity,stats.Constitution,stats.Intelligence,stats.Wisdom,stats.Charisma];
+        for(int i=0;i<6;i++)
         {
-            int y = 179 + i * 56;
-            UiTheme.DrawTextCentered(g, Names[i], UiTheme.Body, UiTheme.Text, new Rectangle(386, y, 122, 45));
-            UiTheme.DrawTextCentered(g, values[i].ToString(), UiTheme.Heading, UiTheme.Gold, new Rectangle(548, y, 58, 45));
-            int modifier = CharacterStats.Modifier(values[i]);
-            UiTheme.DrawTextCentered(g, modifier >= 0 ? $"+{modifier}" : modifier.ToString(), UiTheme.Small, UiTheme.Success, new Rectangle(505, y, 38, 45));
+            int y=230+i*54;
+            UiTheme.DrawPanel(g,Images,PanelStyle.Stone,new(318,y,280,44));
+            UiTheme.DrawTextCentered(g,Names[i],UiTheme.Small,UiTheme.Text,new(321,y,144,44));
+            UiTheme.DrawTextCentered(g,values[i].ToString(),UiTheme.Heading,_draft.AssignedPoints[i]>0 ? UiTheme.Gold : UiTheme.Text,new(472,y,54,44));
+            int bonus=CharacterStats.Modifier(values[i]);
+            UiTheme.DrawTextCentered(g,$"{bonus:+0;-0;+0}",UiTheme.Body,UiTheme.Success,new(537,y,50,44));
         }
-        UiTheme.DrawTextCentered(g, $"CAN {preview.MaxHealth} · AC {preview.ArmorClass}", UiTheme.Small, UiTheme.Text, new Rectangle(340, 550, 162, 38));
-        UiTheme.DrawTextCentered(g, $"ATAK {preview.AttackBonus:+#;-#;0} · İNİS. {preview.InitiativeBonus:+#;-#;0}", UiTheme.Small, UiTheme.Text, new Rectangle(520, 550, 170, 38));
-        UiTheme.DrawTextCentered(g, $"HAREKET {_draft.Race.Movement}", UiTheme.Small, UiTheme.Text, new Rectangle(340, 598, 162, 38));
-        UiTheme.DrawTextCentered(g, $"ALTIN {preview.Gold}", UiTheme.Small, UiTheme.Gold, new Rectangle(520, 598, 170, 38));
+        UiTheme.DrawTextCentered(g,$"Hareket {player.Race.Movement}   ·   İnisiyatif {player.InitiativeBonus:+0;-0;+0}",UiTheme.Body,UiTheme.Gold,new(309,562,423,32));
+        UiTheme.DrawWrappedCentered(g,"Yeşil değer zar bonusun. Her iki puanda bir artar.",UiTheme.Small,UiTheme.Text,new(325,595,392,58));
     }
-
 }

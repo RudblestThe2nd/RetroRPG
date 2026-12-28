@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "bay-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Nöbetçi evinde, denize bakan odada uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "08-09",
+          "activity": "Şapelde boş levhaları düzeltir"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Sahilde yazıya uygun taş arar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "06-10",
+          "activity": "Fenercinin yanında oturur, kısılacak ışığı bekler"
+        }
+      ]
+    }
+  ]
+}

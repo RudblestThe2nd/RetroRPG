@@ -9,6 +9,11 @@
       "direction": "south",
       "animation": "idle",
       "file": "south/fatebreaker-story-layer-south-idle-v1.png"
+    },
+    {
+      "direction": "east",
+      "animation": "combat",
+      "file": "east/fatebreaker-combat.png"
     }
   ],
   "inventory_icon": "items/item-pack-01/icons/armor/25-fatebreaker-armor-v1.png"

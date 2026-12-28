@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "birch-yoldas",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "local",
+          "activity": "Dinleniyor."
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "square",
+          "activity": "Düğün hamurunu yoğuruyor."
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Yolcuların çorbasını dağıtıyor."
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "İşini bitirdi. Günün yorgunluğunu atıyor."
+        }
+      ]
+    }
+  ]
+}

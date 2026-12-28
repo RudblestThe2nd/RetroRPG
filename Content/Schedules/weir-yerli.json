@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "weir-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "04-03",
+          "activity": "Bent kulübesinin üst ranzasında uyur"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "pier",
+          "activity": "Sepetleri çeker, balıkları kovaya sayar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "square",
+          "activity": "Kıyıda saz döver, yeni sepet örer"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "04-03",
+          "activity": "Kulübe önünde çorba kaynatır, korkulukta ses bekler"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "birch-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Sapından tutup çorbaya batırmak… Dur, bir deneyeyim. Hem çok güzel hem elim yanmıyor! Bunu yarın sofranın ortasına koyuyorum.",
+      "choices": [
+        {
+          "text": "Afiyet olsun.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Düğünde herkes önce geline baktı. Gelin çöreği çorbaya batırınca altmış tanesi bir anda bitti. Şimdi her düğün için saplı çörek istiyorlar. Merrin kaşık yetiştiremiyor.",
+      "choices": [
+        {
+          "text": "Çocuklar bunu nasıl yapmıştı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Akhuş’ta düğün sofrası nasıl olur?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Güzel fikir, hem özür dilemiş olurlar. Çocuklar, çıkın masanın altından! Kızmayacağım. Birinin ağzı dolu, çoktan yemeye başlamış.",
+      "choices": [
+        {
+          "text": "Kolay gelsin hepinize.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Konuklar çörekleri o kadar sevdi ki saplarını geri getirip teşekkür ettiler. Biri de çocuklara üç küçük önlük dikmiş. Artık mutfağımda üç yardımcım var.",
+      "choices": [
+        {
+          "text": "Çocuklar bunu nasıl yapmıştı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Akhuş’ta düğün sofrası nasıl olur?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin! Ben Pella, köyün aşçısıyım. Sessiz ol, masanın altında üç çocuk saklanıyor. Bugün büyük bir iş karıştırdılar, benim görmediğimi sanıyorlar.",
+      "choices": [
+        {
+          "text": "Çocuklar ne yaptı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Akhuş’ta düğün sofrası nasıl olur?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çörekleri ne yapalım?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Düğün için hazırladığım hamuru Merrin’in küçük kaşıklarına sarıp fırına vermişler. Altmış tane tahta saplı çörek çıktı. Düğün yarın, başka hamurum da kalmadı.",
+      "choices": [
+        {
+          "text": "Akhuş’ta düğün sofrası nasıl olur?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çörekleri ne yapalım?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Her aile bir tabak fazla getirir. O tabak yoldan geçen ilk yabancınındır. Kimse geçmezse içimizden biri dışarı çıkıp yeniden girer. Sofraya oturmamış yabancı kalmasın isteriz.",
+      "choices": [
+        {
+          "text": "Çocuklar ne yaptı?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çörekleri ne yapalım?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Tatları güzel ama düğün sofrasına tahta saplı çörek koyarsam kayınvalide bana bir yıl kızar. Atmaya da kıyamıyorum. Sen olsan ne yapardın?",
+      "choices": [
+        {
+          "text": "Çorbaya batırılsın. İlkini geline ver.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Çocuklar kapıda durup gelen konuklara dağıtsın.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

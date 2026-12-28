@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "port-yerli",
+  "name": "Cora Vael",
+  "race": "half-elf",
+  "settlement": "port",
+  "job": "Kayık izni kâtibi",
+  "goal": "Babasının son bir kez denize çıkmasına razı olacak kadar cesaret bulmak.",
+  "secret": "Babası Sairen’in kayık iznini üç kere kendisi geri çevirdi. Her seferinde başka bir eksik uydurdu.",
+  "voice": "Resmî konuşur, cümlelerine madde numarası verir. Duygulanınca numaraları karıştırır.",
+  "knowledge": "Kayık izinlerini, limanın kayıplarını ve evlilik kayıtlarını bilir. Fenerin ve Naerys’in anlatılarını kayıt değil söylenti diye aktarır.",
+  "sources": [
+    "SettlementCustom.cs port",
+    "SettlementDrawings.cs Altın Liman",
+    "Halklar belgesi, Yarı elfler · Ablasını bekleyen kadın",
+    "Adı ve babası Sairen öneridir. Neris’le aynı kişi değildir."
+  ],
+  "relationships": [
+    {
+      "npcId": "bay-yerli",
+      "name": "Rhogar Ocaklı",
+      "note": "Kayıp listesini ona yollar. Harf hatası yapmasın diye adları iki kere yazar."
+    },
+    {
+      "npcId": "coral-yerli",
+      "name": "Neyra",
+      "note": "Dalış izinlerini hep son gün ister. Cora ona ayrı bir raf açtı."
+    },
+    {
+      "npcId": null,
+      "name": "Sairen",
+      "note": "Elf babası. Yan yana yürüyünce onu Cora’nın oğlu sananlar çıkıyor."
+    }
+  ]
+}

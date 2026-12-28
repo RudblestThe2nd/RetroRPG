@@ -1,0 +1,2321 @@
+{
+  "schemaVersion": 1,
+  "separation": [
+    "Gerçek olay 03 dosyasında trueEvent ve trigger alanındadır. Söylenti metni hiçbir hikâye bayrağı yazmaz.",
+    "Her NPC kendi duyduğu sürümü saklar. Bir köyde aynı olayın iki sürümü birlikte dolaşabilir.",
+    "Oyuncunun kendi gördüğü olay günlükte değişmez. Söylenti ayrı bir satırda “diyorlar” diye görünür."
+  ],
+  "changeTypes": [
+    {
+      "id": "none",
+      "description": "Olay doğru aktarılır, yalnız kısalır."
+    },
+    {
+      "id": "focus",
+      "description": "Olay doğru kalır, vurgu tek kişiye kayar."
+    },
+    {
+      "id": "magnify",
+      "description": "Güç ya da ölçü büyür."
+    },
+    {
+      "id": "number",
+      "description": "Sayı değişir."
+    },
+    {
+      "id": "legend",
+      "description": "Olay masala döner, dinleyen de anlatan da bunu bilir."
+    },
+    {
+      "id": "addMotive",
+      "description": "Olaya kimsenin bilmediği bir niyet eklenir."
+    },
+    {
+      "id": "addCause",
+      "description": "Olaya kanıtsız bir sebep eklenir."
+    },
+    {
+      "id": "falseCause",
+      "description": "Yanlış sebep gerçek gibi anlatılır."
+    },
+    {
+      "id": "falseAccusation",
+      "description": "Suç ilgisiz birine yüklenir."
+    },
+    {
+      "id": "certainty",
+      "description": "“Olabilir” sözü “öyleymiş” olur."
+    },
+    {
+      "id": "omit",
+      "description": "Önemli bir bilgi düşer."
+    },
+    {
+      "id": "simplify",
+      "description": "Ayrıntı kaybolur, anlam kayar."
+    },
+    {
+      "id": "nameChange",
+      "description": "Ad yanlış duyulur ya da aynı adlı başka biriyle karışır."
+    },
+    {
+      "id": "falseWitness",
+      "description": "Anlatan, görmediği hâlde gördüğünü söyler."
+    },
+    {
+      "id": "perspective",
+      "description": "Aynı olay bir tanığın gözünden anlatılır. Yanlış değildir."
+    }
+  ],
+  "distortionRule": {
+    "formula": "chance = distortionChance * channel.distortionFactor / 0.35 * (0.5 + teller.embellishment / 100) * (1.2 - listenerTrustInTeller / 200) * interestFactor",
+    "interestFactor": "Haber türü anlatanın interests listesindeyse 0.8, değilse 1.1. İlgilendiği konuyu daha doğru hatırlar.",
+    "clamp": "Sonuç 0 ile 95 arasında tutulur. Yüzdelik zar bundan küçükse sürüm bir artar.",
+    "limits": [
+      "Bir aktarımda sürüm en çok bir artar.",
+      "Haber türü ne olursa olsun face, letter ve official kanallarında sürüm artmaz.",
+      "Anlatanın skepticism değeri 80 ve üstüyse 2. sürümden sonrasını aktarmaz.",
+      "Tanık her zaman 0. sürümü bilir.",
+      "variationChainId boşsa haber bozulmaz, yalnız unutulur."
+    ],
+    "workedExample": "news-road-bandits, Erlin anlatıyor, Merrin dinliyor, kanal gezgin: 85 * 0.22 / 0.35 * (0.5 + 0.55) * (1.2 - 32 / 200) * 0.8 = 47. Zar 47’nin altındaysa bir sonraki sürüm yayılır."
+  },
+  "correction": [
+    "Oyuncu açıklarsa, tanık anlatırsa ya da corrects alanında bu olayı gösteren yeni bir haber gelirse kişi 0. sürüme döner.",
+    "Düzeltme de haber gibi yürür. Uzaktaki kişi eski söylentiyi anlatmaya bir süre daha devam eder.",
+    "Efsane sürümü düzeltilmek zorunda değildir. accuracy=legend olan metin itibar vermez, suçlama doğurmaz."
+  ],
+  "tellers": [
+    {
+      "npcId": "emine",
+      "style": "Haberi ekmek hesabına çevirir. Kaç kişi, kaç somun diye sorar. Bilmediği sayıyı uydurmaz.",
+      "habit": "askNumber",
+      "sampleEventId": "news-bread-home",
+      "sample": "Üç çuval geldi. İlk tepsi kırk somun, ikincisi otuz dokuz. Kırkıncıyı yolcu yedi, ayakta."
+    },
+    {
+      "npcId": "hanci",
+      "style": "Kaynağın adını korur, sözün başına “diyorlar” koyar. Kimseyi masada yargılamaz.",
+      "habit": "hedge",
+      "sampleEventId": "news-road-bandits",
+      "sample": "Arabacı anlattı, ben eklemedim. İki kişiymişler diyorlar. Gerisi masanın sözü."
+    },
+    {
+      "npcId": "ciftci",
+      "style": "“Olabilir” diye söyler, üçüncü kişide “olmuş” olur. Kendi payını hikâyeden çıkarır.",
+      "habit": "certainty",
+      "sampleEventId": "news-road-bandits",
+      "sample": "İki haydut. Belki dört. Dört olabilir dedim, kimse itiraz etmedi, demek dört."
+    },
+    {
+      "npcId": "tuccar",
+      "style": "Sayıyı yarıya, sonra dörtte bire indirir. Ortada kalan sayı genellikle doğrudur.",
+      "habit": "shrink",
+      "sampleEventId": "news-bread-price",
+      "sample": "Azık iki altın, hadi pazarlıkla iki. İki yani, düşmüyor."
+    },
+    {
+      "npcId": "sifaci",
+      "style": "Hastadan duyduğunu taşımaz. Yalnız yarayı söyler, adı söylemez.",
+      "habit": "namesRemoved",
+      "sampleEventId": "news-six-wounded",
+      "sample": "Altı yara. Kimin olduğunu söylemem. Biri dizinden, biri uykusuzluktan."
+    },
+    {
+      "npcId": "yolcu",
+      "style": "Görmediğini saymaz. Haberi ancak sayısıyla birlikte aktarır.",
+      "habit": "countOnly",
+      "sampleEventId": "news-lost-road-wreck",
+      "sample": "Tekerlek bir. İz bir. Yolun adını soran çok, bilen yok. Fazlasını eklemem."
+    },
+    {
+      "npcId": "windmill-yerli",
+      "style": "Yavaş anlatır. Olayı ayak izine, nala ve yola bağlar.",
+      "habit": "slow",
+      "sampleEventId": "news-titan-fallen",
+      "sample": "Dur hele. Dev yıkılmış. İzi köprü olmuş. Üstünden araba geçer, atın nalı sağlamsa."
+    },
+    {
+      "npcId": "citadel-yerli",
+      "style": "Ağzında iğneyle anlatır, sonunu dinleyene bırakır. Kışladan duyduğunu kışlaya söylemez.",
+      "habit": "unfinished",
+      "sampleEventId": "news-six-wounded",
+      "sample": "Altı kaput, altı delik. Mm. Yedinci deliği sorma, o güve."
+    },
+    {
+      "npcId": "birch-yerli",
+      "style": "Hikâyenin fazlasını yontar, bazen gerekli yeri de gider.",
+      "habit": "trim",
+      "sampleEventId": "news-goose-pension",
+      "sample": "Kaz emekli olmuş, parayı bağışlamış. Baron kısmını kestim, uzun geldi."
+    },
+    {
+      "npcId": "amber-yerli",
+      "style": "Haberin değerini akçeyle söyler. Kızdığı kişiyi pahalı anlatır.",
+      "habit": "price",
+      "sampleEventId": "news-sun-shared",
+      "sample": "Yolu paylaşmışlar. Bu haber yirmi beş akçe eder. Kavga çıksaydı kırk ederdi."
+    },
+    {
+      "npcId": "roots-yerli",
+      "style": "Haberi kimin yaptığını sorar, adı eksikse aktarmaz.",
+      "habit": "needsAuthor",
+      "sampleEventId": "news-bell-watch",
+      "sample": "Çanı onaran ustanın adı Alden. İpi bağlayan Milo. Adı olmayan kısmı anlatmıyorum."
+    },
+    {
+      "npcId": "reeds-yerli",
+      "style": "Mezat gibi anlatır. Her tekrarında sayı bir artar.",
+      "habit": "auction",
+      "sampleEventId": "news-chick-flight",
+      "sample": "Uçan yolcu! Bir kanat gördüler, ben iki dedim, üç diyen? Üç kanat, sattım!"
+    },
+    {
+      "npcId": "port-yerli",
+      "style": "Maddeler. Belgesi olmayanı “beyan” diye ayırır.",
+      "habit": "itemised",
+      "sampleEventId": "news-fishermen-missing",
+      "sample": "Bir, iki kayıp var. İki, ilan var. Üç, “göl konuşuyor” kısmı beyandır, belge değildir."
+    },
+    {
+      "npcId": "salt-yerli",
+      "style": "Haberi aile hikâyesine bağlar. Olay doğru kalır, araya bir deve girer.",
+      "habit": "camel",
+      "sampleEventId": "news-ash-thirteen",
+      "sample": "On üç kişi salla geçmiş. Bizim deve yüzerdi böyle durumda. Yani yüzememişti ama niyetliydi."
+    },
+    {
+      "npcId": "slate-yerli",
+      "style": "Kısaltır. Kötü kısmı da kısaltır, sorun orada.",
+      "habit": "censor",
+      "sampleEventId": "news-miners-missing",
+      "sample": "Üç kişi gecikti. Bu kadar yazdım. Biri öksürüyormuş. Onu da yaz diyorum kendime."
+    },
+    {
+      "npcId": "ash-yerli",
+      "style": "Herkesi doğumuyla tanıtır. Haberde bebek varsa ayrıntı iki katına çıkar.",
+      "habit": "birthStory",
+      "sampleEventId": "news-ash-upper-road",
+      "sample": "Yukarı yoldan gittiler. İçlerinde üç haftalık bebek var, hapşırarak doğmuştu. O sağsa hepsi sağdır."
+    },
+    {
+      "npcId": "glacier-yerli",
+      "style": "Üç beş kelimeyle aktarır. Fısıldadığı için dinleyen yanlış duyabilir.",
+      "habit": "whisper",
+      "sampleEventId": "news-sky-watch",
+      "sample": "Zirvede ateş. Nöbet var. İyi."
+    },
+    {
+      "npcId": "frost-yerli",
+      "style": "Haberi taş gibi yerine oturtur. Oturmazsa uydurma bir tanık bulur.",
+      "habit": "inventedWitness",
+      "sampleEventId": "news-frozen-traveler",
+      "sample": "Bir yolcu bir yolcuyu taşımış. Tanığım var. Bu sefer gerçekten var, sobanın yanında uyuyor."
+    },
+    {
+      "npcId": "lantern-yerli",
+      "style": "Hızlı başlar, kurgusu bitince susar. Haberin sonu çoğu zaman eksik kalır.",
+      "habit": "runsDown",
+      "sampleEventId": "news-lamp-silk",
+      "sample": "Örümcek ışığı gerdi, aynalar döndü, duvar sarı oldu, sonra Tilly… sonrasını… kur, anlatayım."
+    },
+    {
+      "npcId": "weir-yerli",
+      "style": "Korkutucu yerini büyütür, sonra çorba tarifine geçer.",
+      "habit": "scary",
+      "sampleEventId": "news-fishermen-missing",
+      "sample": "İki adam göle seslenmiş. Önce sisi doğrarsın, sonra sesi eklersin, kapağını kapatırsın. Gerisini sorma, gece oluyor."
+    },
+    {
+      "npcId": "coral-yerli",
+      "style": "Uzun susar, sonra hepsini tek nefeste söyler. Kendi taşından söz etmez.",
+      "habit": "oneBreath",
+      "sampleEventId": "news-tomas-silent",
+      "sample": "…Bir adam sesini kızına bırakmış, eve dönmüş, yazıyormuş, bu kadar, fazlası onun."
+    },
+    {
+      "npcId": "bay-yerli",
+      "style": "Adları heceler. Bir ad yanlışsa bütün haberi geri çevirir.",
+      "habit": "spelling",
+      "sampleEventId": "news-baran-rest",
+      "sample": "Ka-el. Dört harf. Yirmi yıl. Doğru yazılınca gitmiş."
+    },
+    {
+      "npcId": "aqueduct-yerli",
+      "style": "Tanığı ve saati söylenmeyen haberi deftere almaz, aktarmaz.",
+      "habit": "witnessRequired",
+      "sampleEventId": "news-sun-shared",
+      "sample": "İki şehir, iki mühür. Saatini sordum, bilmiyorlar. Saati gelene kadar bu haberi deftere almadım."
+    }
+  ],
+  "neverDistorted": [
+    "news-flour-refused",
+    "news-notch-secret",
+    "news-inn-secret",
+    "news-fourteen-secret",
+    "news-lullaby-secret",
+    "news-letters-cut",
+    "news-buhar-secret",
+    "news-halil-secret",
+    "news-rukiye-letter",
+    "news-ayda-letters",
+    "news-sarp-letter",
+    "news-fishers-gift",
+    "news-burned-receipt",
+    "news-goose-receipt",
+    "news-article-17",
+    "news-patrol-silence"
+  ],
+  "chains": [
+    {
+      "id": "chain-survivor-saved",
+      "eventId": "news-survivor-saved",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolcu, enkazın altından bir yaralı çıkarmış.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu devrilen arabayı tek başına kaldırıp adamı kurtarmış.",
+          "change": "magnify",
+          "reliability": 60,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcu bütün kervanı sırtında taşımış.",
+          "change": "legend",
+          "reliability": 20,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-survivor-blamed",
+      "eventId": "news-survivor-blamed",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Enkazda bir adam ölmüş. Yanında yolcu varmış.",
+          "change": "none",
+          "reliability": 70,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Adam ölürken yolcu kesesini almış.",
+          "change": "addMotive",
+          "reliability": 35,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Enkazdaki adamı yolcu öldürmüş.",
+          "change": "falseCause",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-lost-road-wreck",
+      "eventId": "news-lost-road-wreck",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Köyün yanında bir kervan parçalanmış. Hangi yoldan geldiğini kimse bilmiyor.",
+          "change": "none",
+          "reliability": 80,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kervan haritada olmayan bir yoldan gelmiş.",
+          "change": "simplify",
+          "reliability": 60,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Kervan gökten düşmüş.",
+          "change": "legend",
+          "reliability": 15,
+          "accuracy": "legend",
+          "minRetellings": 2
+        },
+        {
+          "version": 3,
+          "text": "Yol kervanı yutmuş, sonra geri çıkarmış.",
+          "change": "legend",
+          "reliability": 5,
+          "accuracy": "legend",
+          "minRetellings": 3
+        }
+      ]
+    },
+    {
+      "id": "chain-bread-home",
+      "eventId": "news-bread-home",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Son un arabası köye dönmüş, Marta fırını açmış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Komutan utanmış, un arabasını köye kendi eliyle itmiş.",
+          "change": "addMotive",
+          "reliability": 40,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-bread-castle",
+      "eventId": "news-bread-castle",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Un köye değil, kaledeki yaralılara gitmiş. Yolcu da onlarla yürümüş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu köyün ununu kaleye satmış.",
+          "change": "addMotive",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcu üç çuval unu bir kışla anahtarına değişmiş.",
+          "change": "falseCause",
+          "reliability": 12,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-bread-both",
+      "eventId": "news-bread-both",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolcu eski değirmende ikinci bir un yükü bulmuş. Hem köy hem kale doymuş.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu terk edilmiş değirmeni bir gecede çalıştırmış.",
+          "change": "magnify",
+          "reliability": 50,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcu suyu una çevirmiş.",
+          "change": "legend",
+          "reliability": 8,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-bread-price",
+      "eventId": "news-bread-price",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yeşilgeçit’te yol azığı iki altına inmiş.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yeşilgeçit’te azığı bedava dağıtıyorlarmış.",
+          "change": "magnify",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-six-wounded",
+      "eventId": "news-six-wounded",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Köprüde altı yaralı asker varmış.",
+          "change": "none",
+          "reliability": 85,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Köprüde on altı yaralı varmış.",
+          "change": "number",
+          "reliability": 45,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Köprüde altmış asker yatıyormuş, un onlara da yetmezmiş.",
+          "change": "number",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-emine-water",
+      "eventId": "news-emine-water",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Marta’nın un çuvalları iki avuç ağır geliyormuş.",
+          "change": "none",
+          "reliability": 60,
+          "accuracy": "misleading",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Marta ağır gelsin diye çuvala su serpiyormuş.",
+          "change": "falseCause",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Marta’nın ekmeği sudan ağırmış, köyü kandırıyormuş.",
+          "change": "certainty",
+          "reliability": 5,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-scale-confessed",
+      "eventId": "news-scale-confessed",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Tovin’in terazisi otuz yıl eksik tartmış. Bunu kendisi söylemiş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Tovin köyü otuz yıldır soyuyormuş, yakalanınca söylemiş.",
+          "change": "addMotive",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-two-handfuls",
+      "eventId": "news-two-handfuls",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Tovin’in çuvallarından iki avuç fazla un çıkıyormuş.",
+          "change": "none",
+          "reliability": 80,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Tovin’in ambarında un geceleri kendi kendine çoğalıyormuş.",
+          "change": "legend",
+          "reliability": 10,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-grind-order",
+      "eventId": "news-grind-order",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Tilda öğütme sırasını değiştirdiğini Marta’ya söylemiş. Dokuz gün un taşıyacakmış.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Tilda dokuz yıl un taşıyacakmış.",
+          "change": "number",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-naz-tray",
+      "eventId": "news-naz-tray",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Tess’in ilk tepsisi yanmış. Vark bir somunu kapısının altına takoz yapmış.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Tess’in ekmekleriyle hanı tamir etmişler.",
+          "change": "magnify",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-inn-door",
+      "eventId": "news-inn-door",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Vark eski kapıyı değiştirmiyormuş. Üstünde köy çocuklarının boy çizgileri varmış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Vark kapıdaki çizgilere bakıp boy vergisi alıyormuş.",
+          "change": "falseCause",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-sarp-calls",
+      "eventId": "news-sarp-calls",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yeşilgeçit’te bir adam her akşam meydanda aynı adı söylüyormuş.",
+          "change": "none",
+          "reliability": 85,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yeşilgeçit’te biri her akşam “Ayva” diye bağırıyormuş.",
+          "change": "nameChange",
+          "reliability": 35,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yeşilgeçit’te akşamları meyve satan bir hayalet varmış.",
+          "change": "legend",
+          "reliability": 5,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-miners-missing",
+      "eventId": "news-miners-missing",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Arduvaz’da üç işçi vardiyadan dönmemiş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Arduvaz’da otuz işçi göçük altında kalmış.",
+          "change": "number",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-fishermen-missing",
+      "eventId": "news-fishermen-missing",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Saz Bentleri’nde iki balıkçı kayıpmış.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Balıkçılar göle seslenmiş, göl de onlara cevap vermiş.",
+          "change": "addCause",
+          "reliability": 40,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Gölde adını söyleyen bir daha görünmüyormuş.",
+          "change": "certainty",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-boncuk",
+      "eventId": "news-boncuk",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yelhisar’da bir at kaybolmuş. Sol nalı eğriymiş.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yelhisar’da üç ayaklı bir at geziyormuş.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-miners-home",
+      "eventId": "news-miners-home",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Arduvaz’daki üç madenci sağ dönmüş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu otuz madenciyi tek başına çıkarmış.",
+          "change": "number",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcu dağı ikiye ayırmış, madenciler yürüyerek çıkmış.",
+          "change": "legend",
+          "reliability": 8,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-miners-share",
+      "eventId": "news-miners-share",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolcu üç madenciyi kurtarmış, ücretini de ailelere bırakmış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu madeni satın alıp madencilere vermiş.",
+          "change": "magnify",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-dipdis-slain",
+      "eventId": "news-dipdis-slain",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Madenin altındaki yaratık ölmüş.",
+          "change": "none",
+          "reliability": 88,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu yaratığın dişini çıplak elle sökmüş.",
+          "change": "magnify",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yaratığın dişinden köprü yapıyorlarmış.",
+          "change": "legend",
+          "reliability": 5,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-goat-komur",
+      "eventId": "news-goat-komur",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Arduvaz’da fren kayışını yiyen keçi, yolcunun peşine takılmış.",
+          "change": "none",
+          "reliability": 75,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Keçi üç madenciyi boynuzuyla çıkarmış.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Keçiyi madene ustabaşı yapmışlar.",
+          "change": "legend",
+          "reliability": 5,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-bell-watch",
+      "eventId": "news-bell-watch",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Saz Bentleri’nde çan onarılmış, Alden çanın başına geçmiş.",
+          "change": "none",
+          "reliability": 93,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu çana bir kez vurup gölü susturmuş.",
+          "change": "magnify",
+          "reliability": 35,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-mill-closed",
+      "eventId": "news-mill-closed",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Alden değirmeni kapatmış, azık pahalanmış.",
+          "change": "none",
+          "reliability": 94,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu unu kendisi satmak için değirmeni kapattırmış.",
+          "change": "addMotive",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-tomas-silent",
+      "eventId": "news-tomas-silent",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Balıkçılardan Milo konuşuyormuş, Tomas ise susmayı seçmiş.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Göl bir adamın sesini almış, geri vermiyormuş.",
+          "change": "simplify",
+          "reliability": 35,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-bell-broken",
+      "eventId": "news-bell-broken",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Göldeki çan kırılmış, balıkçılar geri dönmüş.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu çanı yumruğuyla kırmış.",
+          "change": "magnify",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Çan kırılınca göldeki bütün balıklar konuşmaya başlamış.",
+          "change": "legend",
+          "reliability": 5,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-veyra-road",
+      "eventId": "news-veyra-road",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Göl çekilmiş, altından taş yol çıkmış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Gölün altında koca bir şehir varmış, herkes ev kapıyormuş.",
+          "change": "magnify",
+          "reliability": 12,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-ash-thirteen",
+      "eventId": "news-ash-thirteen",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Lav göle akıtılmış, Kül Yaylası kurtulmuş. Herkes evine dönmüş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "On iki kişilik sala yüz kişi binmiş.",
+          "change": "number",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-titan-fallen",
+      "eventId": "news-titan-fallen",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Taş dev Bentbekçisi yıkılmış. Köylüler üstünden yürüyüp geçmiş.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu deve bir omuz atmış, dev devrilip köprü olmuş.",
+          "change": "magnify",
+          "reliability": 40,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcu artık sabahları devin sırtında geziyormuş.",
+          "change": "legend",
+          "reliability": 5,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-ash-lava",
+      "eventId": "news-ash-lava",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Kül Yaylası lav altında kalmış. İnsanlar karşı kıyıdaymış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kül Yaylası’nda sağ kalan yokmuş.",
+          "change": "certainty",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcu köyü bile bile lava bırakmış.",
+          "change": "falseCause",
+          "reliability": 12,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-ash-upper-road",
+      "eventId": "news-ash-upper-road",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Son sala yetişemeyenler yukarı yoldan kaçmış. Hepsi sağmış.",
+          "change": "none",
+          "reliability": 80,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Sala yetişemeyenlerden haber yokmuş.",
+          "change": "omit",
+          "reliability": 40,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Sala yetişemeyenler ölmüş.",
+          "change": "certainty",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-baran-rest",
+      "eventId": "news-baran-rest",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Buzul’daki dev eski bir kuryeymiş. Adıyla çağrılınca huzur bulup gitmiş.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Buzul’da ölülere mektup dağıtılıyormuş.",
+          "change": "simplify",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-signed-for-giant",
+      "eventId": "news-signed-for-giant",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolcu, köprüdeki devin defterini uydurma bir adla imzalamış. Dev de çekilmiş.",
+          "change": "none",
+          "reliability": 85,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu manastırın defterine sahte imza atmış.",
+          "change": "addMotive",
+          "reliability": 35,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-bridge-forced",
+      "eventId": "news-bridge-forced",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Manastır köprüsündeki dev ölmüş. İçinden yıllardır kayıp olan kurye çıkmış.",
+          "change": "none",
+          "reliability": 88,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu köprüde buzdan bir orduyu yenmiş.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-chick-flight",
+      "eventId": "news-chick-flight",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Ayazçam’da yavru grifon ilk kez uçmuş. Yolcu da yanındaymış.",
+          "change": "none",
+          "reliability": 85,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu grifonun sırtında geçidi aşmış.",
+          "change": "magnify",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcunun kendi kanatları varmış, pelerininin altında saklıyormuş.",
+          "change": "legend",
+          "reliability": 4,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-chick-shelter",
+      "eventId": "news-chick-shelter",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolcu, yavru grifonu sabaha kadar korumuş.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu bir grifon doğurtmuş.",
+          "change": "legend",
+          "reliability": 8,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-mother-driven",
+      "eventId": "news-mother-driven",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Ayazçam’da anne grifon öldürülmüş. Yavrusu Haldor’da kalmış.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu yavruyu annesinden çalmış.",
+          "change": "addMotive",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-borga-bard",
+      "eventId": "news-borga-bard",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Ayazçam sığınağında kötü sesli bir ozan üç gece kalmış.",
+          "change": "none",
+          "reliability": 20,
+          "accuracy": "misleading",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Ayazçam’daki ozanın kırk kıtalık bir türküsü varmış.",
+          "change": "magnify",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "O ozan bizim handa da söylemiş, dinleyen var.",
+          "change": "falseWitness",
+          "reliability": 2,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-lamp-silk",
+      "eventId": "news-lamp-silk",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Fenerli Maden’de ışığı taşıyan bir örümcek usta varmış.",
+          "change": "none",
+          "reliability": 93,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Madende örümcekler güneş ışığını örüp metreyle satıyormuş.",
+          "change": "legend",
+          "reliability": 15,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-broodmother-dead",
+      "eventId": "news-broodmother-dead",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Madendeki büyük örümcek öldürülmüş.",
+          "change": "none",
+          "reliability": 85,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu Nixie’nin ustasını öldürmüş.",
+          "change": "perspective",
+          "reliability": 70,
+          "accuracy": "accurate",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcu Fenerli Maden’de bir ustayı arkadan vurmuş.",
+          "change": "omit",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-rent-refund",
+      "eventId": "news-rent-refund",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Fenerli Maden’de işçiler ödedikleri ışık kirasını geri almış.",
+          "change": "none",
+          "reliability": 94,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Fenerli Maden’de bütün borçlar silinmiş.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-goose-pension",
+      "eventId": "news-goose-pension",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Akhuş’ta köprü kazı Paşa maaşını alıp emekli olmuş.",
+          "change": "none",
+          "reliability": 93,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kaz baronu işten atmış.",
+          "change": "magnify",
+          "reliability": 35,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Akhuş’u artık kaz yönetiyormuş, vergiyi ekmekle alıyormuş.",
+          "change": "legend",
+          "reliability": 10,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-ford-repair",
+      "eventId": "news-ford-repair",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Akhuş köprüsü onarılmış. Eksik parayı baron ödemiş.",
+          "change": "none",
+          "reliability": 94,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Baron köprüyü kendi eliyle onarmış.",
+          "change": "magnify",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-ford-patch",
+      "eventId": "news-ford-patch",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Akhuş köprüsüne yama olarak bir kapı çakmışlar. Geçenler tokmağını çalıyormuş.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Akhuş köprüsünün üstünde bir ev varmış, içinden geçiliyormuş.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-two-emines",
+      "eventId": "news-two-emines",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Akhuş köprüsünde peynirci Marta’nın aşevine götürdüğü peyniri durdurmuşlar.",
+          "change": "none",
+          "reliability": 85,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Akhuş’ta Marta’nın malına el koymuşlar.",
+          "change": "omit",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Fırıncı Marta peynir kaçırırken yakalanmış.",
+          "change": "nameChange",
+          "reliability": 5,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-archive-seen",
+      "eventId": "news-archive-seen",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Arşiv kapısında bir yabancı geri çevrilmiş.",
+          "change": "none",
+          "reliability": 75,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Arşive giren biri duvarın içinde kaybolmuş.",
+          "change": "magnify",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-nine-yards",
+      "eventId": "news-nine-yards",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Kışlada dokuz arşın kumaş eksik çıkmış.",
+          "change": "none",
+          "reliability": 70,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kışladan top top kumaş çalınıyormuş.",
+          "change": "number",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Kumaşı o yeni gelen yolcu çalmış.",
+          "change": "falseAccusation",
+          "reliability": 5,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-purple-gate",
+      "eventId": "news-purple-gate",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Mor bölgenin güney kapısı açılmış. Başına asker koymuşlar.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kapıdan adını unutmuş insanlar çıkıyormuş.",
+          "change": "addCause",
+          "reliability": 40,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Kapıdan geçen kendi evini bir daha bulamıyormuş.",
+          "change": "certainty",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-refugees-names",
+      "eventId": "news-refugees-names",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Güneyden gelen mülteciler adlarını yolda hatırlamış.",
+          "change": "none",
+          "reliability": 88,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu insanlara yeni adlar dağıtıyormuş.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-refugees-passed",
+      "eventId": "news-refugees-passed",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Güneyden adını bilmeyen bir grup insan gelmiş.",
+          "change": "none",
+          "reliability": 85,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu onları görmüş, yardım etmeden geçip gitmiş.",
+          "change": "addMotive",
+          "reliability": 35,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-root-settled",
+      "eventId": "news-root-settled",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Bataklıktaki tapınakta su yeniden temizlenmiş.",
+          "change": "none",
+          "reliability": 88,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Bataklık kurumuş, her yer çimen olmuş.",
+          "change": "magnify",
+          "reliability": 15,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-root-seized",
+      "eventId": "news-root-seized",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Biri bataklıktaki taşın gücünü zorla almış.",
+          "change": "none",
+          "reliability": 88,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Bataklıktaki ağaçlar yolcuyu görünce köklerini çekiyormuş.",
+          "change": "legend",
+          "reliability": 15,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-sky-watch",
+      "eventId": "news-sky-watch",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Zirvede yeniden nöbet tutuluyormuş. Dağ geçidi açıkmış.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Dağ, yol vermek için kenara çekilmiş.",
+          "change": "legend",
+          "reliability": 20,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-sky-guardian",
+      "eventId": "news-sky-guardian",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Zirvedeki taş muhafız yenilmiş.",
+          "change": "none",
+          "reliability": 88,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu dağla dövüşmek istemiş, dağ gelmemiş.",
+          "change": "legend",
+          "reliability": 10,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-sun-shared",
+      "eventId": "news-sun-shared",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Altın Liman ile Kızıl Vaha, Güneş Taşı’nın yolunu paylaşmış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Liman ile Vaha evlenmiş, düğün kırk gün sürecekmiş.",
+          "change": "legend",
+          "reliability": 10,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-sun-port",
+      "eventId": "news-sun-port",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Güneş Taşı’nın yolu Altın Liman’a bağlanmış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu Vaha’yı on beş altına satmış.",
+          "change": "addMotive",
+          "reliability": 40,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-sun-oasis",
+      "eventId": "news-sun-oasis",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Güneş Taşı’nın yolu Kızıl Vaha’ya bağlanmış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Artık limana hiç kervan gelmeyecekmiş.",
+          "change": "certainty",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-sun-stolen",
+      "eventId": "news-sun-stolen",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Gözlemevindeki Güneş Taşı’nın kalbi gece çalınmış.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Güneşi çalmışlar, yarın doğmayacakmış.",
+          "change": "legend",
+          "reliability": 15,
+          "accuracy": "legend",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Hırsız iki şehri de tek başına uyutmuş.",
+          "change": "magnify",
+          "reliability": 12,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-messenger-tended",
+      "eventId": "news-messenger-tended",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolcu, yolda yaralı bir habercinin yarasını sarmış.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu habercinin bütün mektuplarını koşarak kendi dağıtmış.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-frozen-traveler",
+      "eventId": "news-frozen-traveler",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolcu, donmak üzere olan bir gezgini kampa taşımış.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu iki kişiyi ve bir atı sırtında taşımış.",
+          "change": "number",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-road-bandits",
+      "eventId": "news-road-bandits",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolcu yoldaki iki haydudu durdurmuş.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu iki haydudu tek başına yenmiş.",
+          "change": "focus",
+          "reliability": 75,
+          "accuracy": "accurate",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Yolcu koca bir haydut kampını dağıtmış.",
+          "change": "magnify",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 2
+        },
+        {
+          "version": 3,
+          "text": "Yolcu tek başına bir orduyu durdurmuş.",
+          "change": "legend",
+          "reliability": 5,
+          "accuracy": "legend",
+          "minRetellings": 3
+        }
+      ]
+    },
+    {
+      "id": "chain-toll-lifted",
+      "eventId": "news-toll-lifted",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Köprüdeki geçiş ücreti o gün alınmamış.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Artık hiçbir köprüde ücret alınmıyormuş.",
+          "change": "magnify",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-short-pass",
+      "eventId": "news-short-pass",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Kısa dağ geçidi yeniden açılmış.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Dağı ortadan delip yol açmışlar.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-forest-smoke",
+      "eventId": "news-forest-smoke",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Orman yolunda duman varmış.",
+          "change": "none",
+          "reliability": 88,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Orman yanıyormuş, yangın köyün tarlasına geliyormuş.",
+          "change": "magnify",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-grave-dug",
+      "eventId": "news-grave-dug",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Ormandaki isimsiz mezar kazılmış.",
+          "change": "none",
+          "reliability": 70,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Mezardaki ölü kalkıp gitmiş.",
+          "change": "legend",
+          "reliability": 10,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-weir-monster",
+      "eventId": "news-weir-monster",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Saz Bentleri’nde geceleri kapıya iki kez vuran bir şey varmış.",
+          "change": "none",
+          "reliability": 50,
+          "accuracy": "misleading",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Bentlerdeki canavar kapı kadar büyükmüş, dişleri varmış.",
+          "change": "magnify",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        },
+        {
+          "version": 2,
+          "text": "Canavar kapısını yanında taşıyor, sonra ona vuruyormuş.",
+          "change": "legend",
+          "reliability": 3,
+          "accuracy": "legend",
+          "minRetellings": 2
+        }
+      ]
+    },
+    {
+      "id": "chain-erlin-ducks",
+      "eventId": "news-erlin-ducks",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Mezatçı Erlin ilk kez suya girmiş, beline kadar.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Mezatçı Erlin ördeklere yüzme öğretiyormuş.",
+          "change": "simplify",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-umut-knot",
+      "eventId": "news-umut-knot",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Kökiskele’de ödül alan düğümü Liora değil, çırağı Rowan bağlamış.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kökiskele’de köprüyü çocuklar yapıyormuş.",
+          "change": "simplify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-cavide-sister",
+      "eventId": "news-cavide-sister",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Sabine on bir yıl sonra ablası Odette ile barışmış.",
+          "change": "none",
+          "reliability": 93,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "İki kardeş çekiçle dövüşmüş.",
+          "change": "simplify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-name-corrected",
+      "eventId": "news-name-corrected",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Fener Koyu’nda bir ad taşındaki yanlış harf düzeltilmiş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Fener Koyu’nda ölü bir adam geri gelip adını düzeltmiş.",
+          "change": "legend",
+          "reliability": 15,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-market-theft",
+      "eventId": "news-market-theft",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Pazardan bir mal eksilmiş, yolcu görülmüş.",
+          "change": "none",
+          "reliability": 88,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolcu Tovin’in bütün tezgâhını boşaltmış.",
+          "change": "number",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-civilian-killed",
+      "eventId": "news-civilian-killed",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yolda biri öldürülmüş, yapanı gören var.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yolda iki kişi öldürülmüş.",
+          "change": "number",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-rhea-lost",
+      "eventId": "news-rhea-lost",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Kül Yaylası’nın salcısı Rhea, herkesi geçirdikten sonra lavda ölmüş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Rhea hâlâ geceleri salın halatını çekiyormuş.",
+          "change": "legend",
+          "reliability": 8,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-tower-fallen",
+      "eventId": "news-tower-fallen",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Buzul Manastırı’na çığ düşmüş. Çancı Edrik ölmüş.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Buzul Manastırı tamamen kar altında kalmış.",
+          "change": "magnify",
+          "reliability": 25,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-chick-shot",
+      "eventId": "news-chick-shot",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Ayazçam’da avcılar yavru bir grifonu vurmuş.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Avcılar Ayazçam’da ev kadar büyük bir canavarı öldürmüş.",
+          "change": "magnify",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-chick-grounded",
+      "eventId": "news-chick-grounded",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Ayazçam’daki yavru grifon uçamamış, Haldor’un yanında kalmış.",
+          "change": "none",
+          "reliability": 90,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Haldor grifona nöbet tutturuyormuş.",
+          "change": "legend",
+          "reliability": 8,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-lamp-dark",
+      "eventId": "news-lamp-dark",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Fenerli Maden’in aynaları kırılmış. Güneş artık inmiyormuş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Madende güneşi örümcekler yutmuş.",
+          "change": "magnify",
+          "reliability": 20,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-ford-burnt",
+      "eventId": "news-ford-burnt",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Akhuş köprüsü yanmış, köprünün kazı Paşa ölmüş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Kaz köprüyü kendi yakmış, rüşvet istemiş.",
+          "change": "falseCause",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-ford-seized",
+      "eventId": "news-ford-seized",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Akhuş köprüsünü baron almış. Geçiş altı bakırmış.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Baron köprüyü söküp götürmüş.",
+          "change": "magnify",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-alden-dead",
+      "eventId": "news-alden-dead",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Saz Bentleri’nin değirmencisi Alden, çan kulesinde ölmüş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Değirmenci çanın içine girmiş, oradan konuşuyormuş.",
+          "change": "legend",
+          "reliability": 8,
+          "accuracy": "legend",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-milo-silent",
+      "eventId": "news-milo-silent",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Balıkçı Milo’nun sesi çanda kalmış.",
+          "change": "none",
+          "reliability": 92,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Milo sesini kumarda kaybetmiş.",
+          "change": "falseCause",
+          "reliability": 10,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-oven-cold",
+      "eventId": "news-oven-cold",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yeşilgeçit’in fırını sönmüş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Marta köye küsmüş, bir daha ekmek yapmayacakmış.",
+          "change": "falseCause",
+          "reliability": 30,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    },
+    {
+      "id": "chain-purple-bread",
+      "eventId": "news-purple-bread",
+      "versions": [
+        {
+          "version": 0,
+          "text": "Yeşilgeçit’te bozuk undan bir çoban ölmüş.",
+          "change": "none",
+          "reliability": 95,
+          "accuracy": "accurate",
+          "minRetellings": 0
+        },
+        {
+          "version": 1,
+          "text": "Yeşilgeçit’in fırıncısı köyü zehirlemiş.",
+          "change": "falseCause",
+          "reliability": 12,
+          "accuracy": "distorted",
+          "minRetellings": 1
+        }
+      ]
+    }
+  ]
+}

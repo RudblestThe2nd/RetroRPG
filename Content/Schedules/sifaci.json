@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "sifaci",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "healer",
+          "activity": "Son hastanın başında oturur, nefesini sayar"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "place": "healer",
+          "activity": "Sargı kaynatır, sıradaki hastaya bakar"
+        },
+        {
+          "from": 12,
+          "to": 17,
+          "place": "square",
+          "activity": "Dere kıyısından ot toplar, yaşlıları kapıda yoklar"
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "place": "healer",
+          "activity": "Pencereyi aralar, handaki gürültünün bitmesini bekler"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2595 @@
+{
+  "schemaVersion": 1,
+  "scales": {
+    "trust": {
+      "min": -100,
+      "max": 100,
+      "meaning": "Sözüne ve kaynağına ne kadar inanır. Eksi değer şüphedir."
+    },
+    "closeness": {
+      "min": -100,
+      "max": 100,
+      "meaning": "Ne kadar yakın hisseder. Güvenden bağımsızdır, insan sevdiğine güvenmeyebilir."
+    },
+    "fear": {
+      "min": -100,
+      "max": 100,
+      "meaning": "Karşısındakinden ya da ona yakalanmaktan ne kadar çekinir. Eksi değer yanında rahat olduğunu gösterir."
+    }
+  },
+  "rules": [
+    "İlişkiler tek yönlüdür. A’dan B’ye değer B’den A’ya kopyalanmaz.",
+    "Listede olmayan iki kişi birbirini tanımaz. Kayıt eklenmeden haber iletmezler.",
+    "wrongAbout.truth alanı yalnız geliştirici içindir, oyuncuya gösterilmez.",
+    "source=profile olan bağ mevcut NPC dosyasında yazılıdır. socialDesign yeni öneridir.",
+    "otherContacts içindeki kişilerin npcId değeri yoktur. Hepsi mevcut metinlerde adı geçen kişilerdir."
+  ],
+  "people": [
+    {
+      "npcId": "emine",
+      "name": "Marta",
+      "settlement": "greenford",
+      "traits": {
+        "curiosity": 60,
+        "skepticism": 55,
+        "talkativeness": 60,
+        "embellishment": 15,
+        "discretion": 65
+      },
+      "interests": [
+        "questOutcomes",
+        "economicNews",
+        "localGossip"
+      ],
+      "closeFriends": [
+        "hanci",
+        "sifaci"
+      ],
+      "trusts": [
+        "hanci",
+        "sifaci"
+      ],
+      "distrusts": [
+        "ciftci"
+      ],
+      "tradesWith": [
+        "hanci",
+        "ciftci",
+        "tuccar",
+        "sifaci"
+      ],
+      "familyAndPast": [],
+      "canShareSecretsWith": [
+        "hanci"
+      ],
+      "hearsNewsFrom": [
+        "hanci",
+        "tuccar",
+        "sifaci"
+      ],
+      "tellsNewsTo": [
+        "hanci",
+        "tuccar",
+        "sifaci",
+        "yolcu"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Tess",
+          "npcId": null,
+          "note": "Çırağı. Fırına gelen haberin yarısını o taşır.",
+          "ties": [
+            "tells",
+            "hears"
+          ]
+        },
+        {
+          "name": "Greta",
+          "npcId": null,
+          "note": "Komşusu. Marta borcunu gizlice siliyor.",
+          "ties": [
+            "trusted"
+          ]
+        },
+        {
+          "name": "Garrick",
+          "npcId": null,
+          "note": "Kale nöbetçisi. Sabah somunuyla haberi birlikte getirir götürür.",
+          "ties": [
+            "hears",
+            "tells"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "ciftci",
+          "name": "Tilda Karaharman",
+          "belief": "Tilda’nın kendisine kızgın olduğunu sanıyor.",
+          "truth": "Tilda sıra tahtasındaki adları değiştirdi, utancından ters davranıyor.",
+          "correctedByEventId": "news-grind-order"
+        },
+        {
+          "npcId": "tuccar",
+          "name": "Tovin Çeyrek",
+          "belief": "Terazinin hep doğru tarttığını sanıyor.",
+          "truth": "Terazi otuz yıl eksik gösterdi.",
+          "correctedByEventId": "news-scale-confessed"
+        }
+      ]
+    },
+    {
+      "npcId": "hanci",
+      "name": "Vark Kırıkzincir",
+      "settlement": "greenford",
+      "traits": {
+        "curiosity": 70,
+        "skepticism": 45,
+        "talkativeness": 75,
+        "embellishment": 15,
+        "discretion": 70
+      },
+      "interests": [
+        "missingPersons",
+        "localGossip",
+        "goodDeeds"
+      ],
+      "closeFriends": [
+        "emine",
+        "yolcu",
+        "slate-yerli"
+      ],
+      "trusts": [
+        "emine",
+        "ciftci",
+        "sifaci",
+        "yolcu",
+        "slate-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "emine",
+        "tuccar"
+      ],
+      "familyAndPast": [
+        "slate-yerli"
+      ],
+      "canShareSecretsWith": [
+        "emine",
+        "slate-yerli"
+      ],
+      "hearsNewsFrom": [
+        "emine",
+        "tuccar",
+        "ciftci",
+        "sifaci",
+        "yolcu",
+        "slate-yerli"
+      ],
+      "tellsNewsTo": [
+        "emine",
+        "tuccar",
+        "ciftci",
+        "yolcu",
+        "slate-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Elspeth Hanım",
+          "npcId": null,
+          "note": "Hanın sahibi. Dokuz yıldır dönmedi.",
+          "ties": [
+            "past"
+          ]
+        },
+        {
+          "name": "Garrick",
+          "npcId": null,
+          "note": "Kışladan gelen ilk haber çoğu zaman onunla girer.",
+          "ties": [
+            "hears"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "tuccar",
+          "name": "Tovin Çeyrek",
+          "belief": "Tovin’in yalnız kapı satmak istediğini sanıyor.",
+          "truth": "Tovin kendi boy çizgisinin yeni kapıda biraz yukarı yazılmasını da istiyor.",
+          "correctedByEventId": "news-inn-door"
+        }
+      ]
+    },
+    {
+      "npcId": "ciftci",
+      "name": "Tilda Karaharman",
+      "settlement": "greenford",
+      "traits": {
+        "curiosity": 65,
+        "skepticism": 30,
+        "talkativeness": 90,
+        "embellishment": 45,
+        "discretion": 20
+      },
+      "interests": [
+        "tradeDisputes",
+        "localGossip",
+        "falseInformation"
+      ],
+      "closeFriends": [
+        "hanci",
+        "birch-yerli"
+      ],
+      "trusts": [
+        "emine",
+        "hanci",
+        "birch-yerli"
+      ],
+      "distrusts": [
+        "tuccar"
+      ],
+      "tradesWith": [
+        "hanci",
+        "tuccar"
+      ],
+      "familyAndPast": [
+        "birch-yerli"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "hanci",
+        "tuccar",
+        "birch-yerli"
+      ],
+      "tellsNewsTo": [
+        "hanci",
+        "birch-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [],
+      "wrongAbout": [
+        {
+          "npcId": "emine",
+          "name": "Marta",
+          "belief": "Marta’nın çuvala su serptiğini söylüyor.",
+          "truth": "Çuvallar değil, eski terazi yanlıştı.",
+          "correctedByEventId": "news-scale-confessed"
+        }
+      ]
+    },
+    {
+      "npcId": "tuccar",
+      "name": "Tovin Çeyrek",
+      "settlement": "greenford",
+      "traits": {
+        "curiosity": 55,
+        "skepticism": 60,
+        "talkativeness": 65,
+        "embellishment": 20,
+        "discretion": 60
+      },
+      "interests": [
+        "economicNews",
+        "tradeDisputes"
+      ],
+      "closeFriends": [
+        "hanci",
+        "lantern-yerli"
+      ],
+      "trusts": [
+        "emine",
+        "hanci",
+        "ciftci",
+        "lantern-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "emine",
+        "hanci",
+        "ciftci"
+      ],
+      "familyAndPast": [
+        "lantern-yerli"
+      ],
+      "canShareSecretsWith": [
+        "hanci",
+        "lantern-yerli"
+      ],
+      "hearsNewsFrom": [
+        "hanci",
+        "lantern-yerli"
+      ],
+      "tellsNewsTo": [
+        "hanci",
+        "lantern-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [],
+      "wrongAbout": [
+        {
+          "npcId": "hanci",
+          "name": "Vark Kırıkzincir",
+          "belief": "Vark’ın kapı değişikliğine fiyat yüzünden direndiğini sanıyor.",
+          "truth": "Vark çocukların boy çizgilerini koruyor.",
+          "correctedByEventId": "news-inn-door"
+        }
+      ]
+    },
+    {
+      "npcId": "sifaci",
+      "name": "Ilvane",
+      "settlement": "greenford",
+      "traits": {
+        "curiosity": 35,
+        "skepticism": 70,
+        "talkativeness": 20,
+        "embellishment": 0,
+        "discretion": 95
+      },
+      "interests": [
+        "disasters",
+        "goodDeeds"
+      ],
+      "closeFriends": [
+        "emine",
+        "coral-yerli"
+      ],
+      "trusts": [
+        "emine",
+        "hanci",
+        "coral-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "emine"
+      ],
+      "familyAndPast": [
+        "coral-yerli"
+      ],
+      "canShareSecretsWith": [
+        "coral-yerli"
+      ],
+      "hearsNewsFrom": [
+        "emine",
+        "hanci",
+        "yolcu",
+        "coral-yerli"
+      ],
+      "tellsNewsTo": [
+        "emine",
+        "hanci",
+        "coral-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [],
+      "wrongAbout": [
+        {
+          "npcId": "yolcu",
+          "name": "Zarek Zerha",
+          "belief": "Zarek’in uzaktaki bir yakınını çağırdığını sanıyor.",
+          "truth": "Zarek ölü sandığı birinin adını söylüyor. O kişi yaşıyor.",
+          "correctedByEventId": "news-ayda-letters"
+        }
+      ]
+    },
+    {
+      "npcId": "yolcu",
+      "name": "Zarek Zerha",
+      "settlement": "greenford",
+      "traits": {
+        "curiosity": 45,
+        "skepticism": 85,
+        "talkativeness": 30,
+        "embellishment": 0,
+        "discretion": 80
+      },
+      "interests": [
+        "missingPersons",
+        "battleResults",
+        "disasters"
+      ],
+      "closeFriends": [
+        "hanci"
+      ],
+      "trusts": [
+        "emine",
+        "hanci"
+      ],
+      "distrusts": [],
+      "tradesWith": [],
+      "familyAndPast": [
+        "glacier-yerli",
+        "frost-yerli"
+      ],
+      "canShareSecretsWith": [
+        "hanci"
+      ],
+      "hearsNewsFrom": [
+        "emine",
+        "hanci"
+      ],
+      "tellsNewsTo": [],
+      "rivals": [],
+      "otherContacts": [],
+      "wrongAbout": [
+        {
+          "npcId": "glacier-yerli",
+          "name": "Kethri Ruhan",
+          "belief": "Kethri’nin dağda öldüğünü sanıyor.",
+          "truth": "Kethri Buzul Manastırı’nda yaşıyor.",
+          "correctedByEventId": "news-ayda-letters"
+        },
+        {
+          "npcId": "sifaci",
+          "name": "Ilvane",
+          "belief": "Sesiyle Ilvane’yi kızdırdığını sanıyor.",
+          "truth": "Ilvane dinlemek için camını açtı.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "windmill-yerli",
+      "name": "Toran Bakırsap",
+      "settlement": "windmill",
+      "traits": {
+        "curiosity": 50,
+        "skepticism": 50,
+        "talkativeness": 45,
+        "embellishment": 15,
+        "discretion": 55
+      },
+      "interests": [
+        "battleResults",
+        "missingPersons"
+      ],
+      "closeFriends": [
+        "citadel-yerli",
+        "bay-yerli"
+      ],
+      "trusts": [
+        "citadel-yerli",
+        "bay-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "citadel-yerli",
+        "aqueduct-yerli",
+        "bay-yerli"
+      ],
+      "familyAndPast": [
+        "bay-yerli"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "citadel-yerli",
+        "bay-yerli"
+      ],
+      "tellsNewsTo": [
+        "citadel-yerli",
+        "bay-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Drazek",
+          "npcId": null,
+          "note": "Çırağı. Toran ona eğri çiviyi söylemedi.",
+          "ties": [
+            "trusted"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "aqueduct-yerli",
+          "name": "Dorna Suyolu",
+          "belief": "Dorna’nın tanık istemesini güvensizlik sayıyor.",
+          "truth": "Dorna kendi annesine de tanık yazar.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "citadel-yerli",
+      "name": "Agnes Ward",
+      "settlement": "citadel",
+      "traits": {
+        "curiosity": 55,
+        "skepticism": 60,
+        "talkativeness": 45,
+        "embellishment": 5,
+        "discretion": 70
+      },
+      "interests": [
+        "politics",
+        "economicNews"
+      ],
+      "closeFriends": [],
+      "trusts": [],
+      "distrusts": [],
+      "tradesWith": [
+        "windmill-yerli",
+        "port-yerli"
+      ],
+      "familyAndPast": [],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "windmill-yerli",
+        "port-yerli"
+      ],
+      "tellsNewsTo": [
+        "windmill-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Oswin",
+          "npcId": null,
+          "note": "Levazım kâtibi. Eksik dokuz arşını arıyor.",
+          "ties": [
+            "rival",
+            "distrusted"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "port-yerli",
+          "name": "Cora Vael",
+          "belief": "Cora’nın arşınları yanlış yazdığını sanıyor.",
+          "truth": "Kumaş ıslak yolda çekiyor.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "birch-yerli",
+      "name": "Merrin Çıkın",
+      "settlement": "birch",
+      "traits": {
+        "curiosity": 60,
+        "skepticism": 40,
+        "talkativeness": 60,
+        "embellishment": 25,
+        "discretion": 45
+      },
+      "interests": [
+        "localGossip",
+        "missingPersons"
+      ],
+      "closeFriends": [
+        "ciftci"
+      ],
+      "trusts": [
+        "ciftci"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "reeds-yerli"
+      ],
+      "familyAndPast": [
+        "ciftci"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "ciftci",
+        "reeds-yerli"
+      ],
+      "tellsNewsTo": [
+        "ciftci",
+        "reeds-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Hilda Ana",
+          "npcId": null,
+          "note": "Tobbel’in annesi. Merrin yedi yıldır ona yalan kaşık oyuyor.",
+          "ties": [
+            "past"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": null,
+          "name": "Hilda Ana",
+          "belief": "Kadının her baharki kaşığa inandığını sanıyor.",
+          "truth": "İkinci yıl anlamış, Merrin üzülmesin diye geliyor.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "amber-yerli",
+      "name": "Sabine Marr",
+      "settlement": "amber",
+      "traits": {
+        "curiosity": 50,
+        "skepticism": 65,
+        "talkativeness": 60,
+        "embellishment": 20,
+        "discretion": 35
+      },
+      "interests": [
+        "economicNews",
+        "politics",
+        "tradeDisputes"
+      ],
+      "closeFriends": [],
+      "trusts": [],
+      "distrusts": [],
+      "tradesWith": [
+        "salt-yerli",
+        "aqueduct-yerli"
+      ],
+      "familyAndPast": [],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "salt-yerli",
+        "aqueduct-yerli"
+      ],
+      "tellsNewsTo": [
+        "salt-yerli",
+        "aqueduct-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Odette",
+          "npcId": null,
+          "note": "Ablası. On bir yıldır konuşmuyorlar.",
+          "ties": [
+            "family",
+            "rival"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "aqueduct-yerli",
+          "name": "Dorna Suyolu",
+          "belief": "Dorna’nın kendisine daha borçlu olduğunu sanıyor.",
+          "truth": "Dorna da tam tersini biliyor. İki borç birbirine yakın.",
+          "correctedByEventId": null
+        },
+        {
+          "npcId": null,
+          "name": "Odette",
+          "belief": "Ablasının küs olduğunu sanıyor.",
+          "truth": "Odette de kâsenin altına su bırakıyor.",
+          "correctedByEventId": "news-cavide-sister"
+        }
+      ]
+    },
+    {
+      "npcId": "roots-yerli",
+      "name": "Liora Köksaran",
+      "settlement": "roots",
+      "traits": {
+        "curiosity": 40,
+        "skepticism": 60,
+        "talkativeness": 30,
+        "embellishment": 5,
+        "discretion": 75
+      },
+      "interests": [
+        "politics",
+        "localGossip"
+      ],
+      "closeFriends": [
+        "reeds-yerli"
+      ],
+      "trusts": [
+        "reeds-yerli",
+        "weir-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "weir-yerli"
+      ],
+      "familyAndPast": [
+        "reeds-yerli"
+      ],
+      "canShareSecretsWith": [
+        "reeds-yerli"
+      ],
+      "hearsNewsFrom": [
+        "reeds-yerli",
+        "weir-yerli"
+      ],
+      "tellsNewsTo": [
+        "reeds-yerli",
+        "weir-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Rowan",
+          "npcId": null,
+          "note": "Çırağı. Geceleri birlikte çalışıyorlar.",
+          "ties": [
+            "trusted",
+            "secret"
+          ]
+        },
+        {
+          "name": "Elrin",
+          "npcId": null,
+          "note": "Kıdemli usta. Liora ona kızgın ama saygılı.",
+          "ties": [
+            "rival",
+            "past"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "reeds-yerli",
+          "name": "Erlin Sazdamar",
+          "belief": "Erlin’in iş yüzünden gelmediğini sanıyor.",
+          "truth": "Erlin kayığa hiç binmedi, yüzme bilmiyor.",
+          "correctedByEventId": "news-erlin-ducks"
+        }
+      ]
+    },
+    {
+      "npcId": "reeds-yerli",
+      "name": "Erlin Sazdamar",
+      "settlement": "reeds",
+      "traits": {
+        "curiosity": 90,
+        "skepticism": 25,
+        "talkativeness": 95,
+        "embellishment": 55,
+        "discretion": 30
+      },
+      "interests": [
+        "exaggeratedHeroism",
+        "politics",
+        "economicNews"
+      ],
+      "closeFriends": [
+        "roots-yerli"
+      ],
+      "trusts": [
+        "birch-yerli",
+        "roots-yerli",
+        "weir-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "birch-yerli",
+        "weir-yerli"
+      ],
+      "familyAndPast": [
+        "roots-yerli"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "birch-yerli"
+      ],
+      "tellsNewsTo": [
+        "birch-yerli",
+        "roots-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Seliane",
+          "npcId": null,
+          "note": "Kayıkçı. Erlin’in kayığa hiç binmediğini bilen tek kişi.",
+          "ties": [
+            "trusted",
+            "secret",
+            "hears"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": null,
+          "name": "Seliane",
+          "belief": "Her sabahki vuruşun genel çağrı olduğunu sanıyor gibi yapar.",
+          "truth": "Sondaki fazladan vuruş yalnız onun için.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "port-yerli",
+      "name": "Cora Vael",
+      "settlement": "port",
+      "traits": {
+        "curiosity": 45,
+        "skepticism": 90,
+        "talkativeness": 45,
+        "embellishment": 0,
+        "discretion": 75
+      },
+      "interests": [
+        "crimes",
+        "economicNews",
+        "missingPersons"
+      ],
+      "closeFriends": [],
+      "trusts": [
+        "citadel-yerli",
+        "bay-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "citadel-yerli",
+        "bay-yerli",
+        "coral-yerli"
+      ],
+      "familyAndPast": [],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "bay-yerli",
+        "coral-yerli"
+      ],
+      "tellsNewsTo": [
+        "citadel-yerli",
+        "bay-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Sairen",
+          "npcId": null,
+          "note": "Babası. Kayık iznini üç kere geri çevirdi.",
+          "ties": [
+            "family"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "bay-yerli",
+          "name": "Rhogar Ocaklı",
+          "belief": "Gönderdiği adların levhaya doğru geçtiğini sanıyor.",
+          "truth": "Serim’in adı Seril diye kazındı.",
+          "correctedByEventId": "news-name-corrected"
+        }
+      ]
+    },
+    {
+      "npcId": "salt-yerli",
+      "name": "Vashar Sekizyol",
+      "settlement": "salt",
+      "traits": {
+        "curiosity": 75,
+        "skepticism": 40,
+        "talkativeness": 85,
+        "embellishment": 40,
+        "discretion": 35
+      },
+      "interests": [
+        "exaggeratedHeroism",
+        "tradeDisputes",
+        "disasters"
+      ],
+      "closeFriends": [
+        "ash-yerli"
+      ],
+      "trusts": [
+        "amber-yerli",
+        "aqueduct-yerli",
+        "ash-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "amber-yerli",
+        "aqueduct-yerli"
+      ],
+      "familyAndPast": [
+        "ash-yerli"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "amber-yerli",
+        "ash-yerli"
+      ],
+      "tellsNewsTo": [
+        "amber-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Nyra",
+          "npcId": null,
+          "note": "Dokuz yaşındaki kızı. Hikâyenin doğrusunu anlatır.",
+          "ties": [
+            "family",
+            "tells"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "aqueduct-yerli",
+          "name": "Dorna Suyolu",
+          "belief": "Devesinin geçerli bir tanık sayıldığını sanıyor.",
+          "truth": "Dorna onu bir kere yazdı, o gün bugün pişman.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "slate-yerli",
+      "name": "Zorka Taşomuz",
+      "settlement": "slate",
+      "traits": {
+        "curiosity": 45,
+        "skepticism": 70,
+        "talkativeness": 35,
+        "embellishment": 0,
+        "discretion": 50
+      },
+      "interests": [
+        "missingPersons",
+        "goodDeeds",
+        "disasters"
+      ],
+      "closeFriends": [
+        "hanci"
+      ],
+      "trusts": [
+        "hanci"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "lantern-yerli"
+      ],
+      "familyAndPast": [
+        "hanci"
+      ],
+      "canShareSecretsWith": [
+        "hanci"
+      ],
+      "hearsNewsFrom": [
+        "hanci",
+        "lantern-yerli"
+      ],
+      "tellsNewsTo": [
+        "hanci",
+        "lantern-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Borun Dayı",
+          "npcId": null,
+          "note": "Mektuplarını Zorka yazıyor, kısalttığını bilmiyor.",
+          "ties": [
+            "trusted"
+          ]
+        },
+        {
+          "name": "Dagna",
+          "npcId": null,
+          "note": "Borun Dayı’nın karısı. Mektuplarda eksik olanı bilmiyor.",
+          "ties": [
+            "past"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": null,
+          "name": "Dagna",
+          "belief": "Kötü haberi kesince onu koruduğunu sanıyor.",
+          "truth": "Dagna kocasını sağlam bildiği için eve çağırmıyor.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "ash-yerli",
+      "name": "Ivara Közal",
+      "settlement": "ash",
+      "traits": {
+        "curiosity": 80,
+        "skepticism": 40,
+        "talkativeness": 85,
+        "embellishment": 30,
+        "discretion": 40
+      },
+      "interests": [
+        "disasters",
+        "goodDeeds"
+      ],
+      "closeFriends": [
+        "salt-yerli"
+      ],
+      "trusts": [
+        "salt-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [],
+      "familyAndPast": [
+        "salt-yerli"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [],
+      "tellsNewsTo": [
+        "salt-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Vesper",
+          "npcId": null,
+          "note": "Cam ustası, eski dostu.",
+          "ties": [
+            "friend",
+            "hears"
+          ]
+        },
+        {
+          "name": "Vessara ve Rhava",
+          "npcId": null,
+          "note": "İkizler. Hangisinin büyük olduğunu Ivara da bilmiyor.",
+          "ties": [
+            "past"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "salt-yerli",
+          "name": "Vashar Sekizyol",
+          "belief": "Nyra’nın doğduğu gecenin sakin geçtiğini sanıyor.",
+          "truth": "Vashar korkudan on ikinci şişeyi açtı.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "glacier-yerli",
+      "name": "Kethri Ruhan",
+      "settlement": "glacier",
+      "traits": {
+        "curiosity": 40,
+        "skepticism": 70,
+        "talkativeness": 10,
+        "embellishment": 0,
+        "discretion": 85
+      },
+      "interests": [
+        "missingPersons",
+        "questOutcomes"
+      ],
+      "closeFriends": [
+        "frost-yerli"
+      ],
+      "trusts": [
+        "frost-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [],
+      "familyAndPast": [
+        "yolcu",
+        "frost-yerli"
+      ],
+      "canShareSecretsWith": [
+        "frost-yerli"
+      ],
+      "hearsNewsFrom": [],
+      "tellsNewsTo": [
+        "frost-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Bram",
+          "npcId": null,
+          "note": "Manastır fırıncısı. Kethri’nin sesi yerine kapıyı o tıklar.",
+          "ties": [
+            "friend",
+            "hears",
+            "tells"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "yolcu",
+          "name": "Zarek Zerha",
+          "belief": "Zarek’in dağın öte yanına geçip gittiğini sanıyor.",
+          "truth": "Zarek Yeşilgeçit’te her akşam onun adını söylüyor.",
+          "correctedByEventId": "news-ayda-letters"
+        }
+      ]
+    },
+    {
+      "npcId": "frost-yerli",
+      "name": "Borga Taşyolu",
+      "settlement": "frost",
+      "traits": {
+        "curiosity": 60,
+        "skepticism": 45,
+        "talkativeness": 50,
+        "embellishment": 30,
+        "discretion": 50
+      },
+      "interests": [
+        "missingPersons",
+        "battleResults"
+      ],
+      "closeFriends": [
+        "glacier-yerli"
+      ],
+      "trusts": [
+        "yolcu",
+        "glacier-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [],
+      "familyAndPast": [
+        "yolcu",
+        "glacier-yerli"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [],
+      "tellsNewsTo": [],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Haldor",
+          "npcId": null,
+          "note": "Geçit bekçisi. Odunu deftere göre verir.",
+          "ties": [
+            "hears",
+            "trade"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "glacier-yerli",
+          "name": "Kethri Ruhan",
+          "belief": "Kethri’nin kafileyle indiğini sanıyor.",
+          "truth": "Kethri siste geride kaldı.",
+          "correctedByEventId": "news-ayda-letters"
+        }
+      ]
+    },
+    {
+      "npcId": "lantern-yerli",
+      "name": "Brindle Zemberek",
+      "settlement": "lantern",
+      "traits": {
+        "curiosity": 75,
+        "skepticism": 35,
+        "talkativeness": 70,
+        "embellishment": 35,
+        "discretion": 40
+      },
+      "interests": [
+        "localGossip",
+        "questOutcomes"
+      ],
+      "closeFriends": [
+        "tuccar",
+        "slate-yerli"
+      ],
+      "trusts": [
+        "tuccar",
+        "slate-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "slate-yerli"
+      ],
+      "familyAndPast": [
+        "tuccar"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "tuccar",
+        "slate-yerli"
+      ],
+      "tellsNewsTo": [
+        "tuccar",
+        "slate-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Tilly",
+          "npcId": null,
+          "note": "Her hafta aynı kuşu getiren kız.",
+          "ties": [
+            "friend"
+          ]
+        },
+        {
+          "name": "Nixie",
+          "npcId": null,
+          "note": "Aynaların başındaki usta. Madenin haberini o getirir.",
+          "ties": [
+            "hears",
+            "tells"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": null,
+          "name": "Tilly",
+          "belief": "Kuşun dişindeki eğe izini Tilly’nin görmediğini sanıyor.",
+          "truth": "Tilly beş haftadır biliyor.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "weir-yerli",
+      "name": "Nell Reed",
+      "settlement": "weir",
+      "traits": {
+        "curiosity": 65,
+        "skepticism": 40,
+        "talkativeness": 75,
+        "embellishment": 65,
+        "discretion": 45
+      },
+      "interests": [
+        "falseInformation",
+        "disasters",
+        "missingPersons"
+      ],
+      "closeFriends": [],
+      "trusts": [
+        "roots-yerli"
+      ],
+      "distrusts": [
+        "reeds-yerli"
+      ],
+      "tradesWith": [
+        "roots-yerli",
+        "reeds-yerli"
+      ],
+      "familyAndPast": [],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "roots-yerli",
+        "reeds-yerli"
+      ],
+      "tellsNewsTo": [
+        "roots-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Milo",
+          "npcId": null,
+          "note": "Hikâyelere ilk inanmayan çocuk.",
+          "ties": [
+            "friend",
+            "hears"
+          ]
+        },
+        {
+          "name": "Alden",
+          "npcId": null,
+          "note": "Değirmenci. Nell onun gece çarkını duyar, sebebini sormaz.",
+          "ties": [
+            "hears"
+          ]
+        },
+        {
+          "name": "Tomas",
+          "npcId": null,
+          "note": "Kayıp ilanındaki balıkçılardan biri. Eşi Nell’den sepet alır.",
+          "ties": [
+            "past"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": null,
+          "name": "Milo",
+          "belief": "Milo’nun canavara hâlâ inandığını sanıyor.",
+          "truth": "Milo canavarın boyundaki hesabı çoktan yaptı.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "coral-yerli",
+      "name": "Neyra",
+      "settlement": "coral",
+      "traits": {
+        "curiosity": 50,
+        "skepticism": 55,
+        "talkativeness": 35,
+        "embellishment": 5,
+        "discretion": 80
+      },
+      "interests": [
+        "missingPersons",
+        "disasters"
+      ],
+      "closeFriends": [
+        "sifaci"
+      ],
+      "trusts": [
+        "sifaci",
+        "port-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "port-yerli"
+      ],
+      "familyAndPast": [
+        "sifaci"
+      ],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "sifaci",
+        "port-yerli"
+      ],
+      "tellsNewsTo": [
+        "sifaci",
+        "port-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Vaeris",
+          "npcId": null,
+          "note": "İpini tutar. Taşın içini bilir, söylemez.",
+          "ties": [
+            "friend",
+            "trusted",
+            "secret"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "sifaci",
+          "name": "Ilvane",
+          "belief": "Teyzesinin ninniyi izinle söylediğini sanıyor.",
+          "truth": "Ninninin sahibi izni geri aldı.",
+          "correctedByEventId": null
+        }
+      ]
+    },
+    {
+      "npcId": "bay-yerli",
+      "name": "Rhogar Ocaklı",
+      "settlement": "bay",
+      "traits": {
+        "curiosity": 45,
+        "skepticism": 65,
+        "talkativeness": 40,
+        "embellishment": 10,
+        "discretion": 65
+      },
+      "interests": [
+        "missingPersons",
+        "murders"
+      ],
+      "closeFriends": [
+        "windmill-yerli"
+      ],
+      "trusts": [
+        "windmill-yerli",
+        "port-yerli"
+      ],
+      "distrusts": [],
+      "tradesWith": [
+        "windmill-yerli",
+        "port-yerli"
+      ],
+      "familyAndPast": [
+        "windmill-yerli"
+      ],
+      "canShareSecretsWith": [
+        "windmill-yerli"
+      ],
+      "hearsNewsFrom": [
+        "windmill-yerli",
+        "port-yerli"
+      ],
+      "tellsNewsTo": [
+        "windmill-yerli",
+        "port-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Thessa",
+          "npcId": null,
+          "note": "Serim’in annesi. Levhadaki yanlış harfi Rhogar ona söylemedi.",
+          "ties": [
+            "past"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": "port-yerli",
+          "name": "Cora Vael",
+          "belief": "Seril yazısını önce Cora’nın hatası saydı.",
+          "truth": "Cora doğru yazdı, yanlış keskideydi.",
+          "correctedByEventId": "news-name-corrected"
+        }
+      ]
+    },
+    {
+      "npcId": "aqueduct-yerli",
+      "name": "Dorna Suyolu",
+      "settlement": "aqueduct",
+      "traits": {
+        "curiosity": 50,
+        "skepticism": 95,
+        "talkativeness": 40,
+        "embellishment": 0,
+        "discretion": 70
+      },
+      "interests": [
+        "politics",
+        "tradeDisputes",
+        "economicNews"
+      ],
+      "closeFriends": [],
+      "trusts": [
+        "windmill-yerli"
+      ],
+      "distrusts": [
+        "salt-yerli"
+      ],
+      "tradesWith": [
+        "windmill-yerli",
+        "amber-yerli",
+        "salt-yerli"
+      ],
+      "familyAndPast": [],
+      "canShareSecretsWith": [],
+      "hearsNewsFrom": [
+        "amber-yerli",
+        "salt-yerli"
+      ],
+      "tellsNewsTo": [
+        "windmill-yerli",
+        "amber-yerli"
+      ],
+      "rivals": [],
+      "otherContacts": [
+        {
+          "name": "Grimvek",
+          "npcId": null,
+          "note": "Armut ağacının sahibi, kemerin son yapıcısı.",
+          "ties": [
+            "trusted",
+            "secret"
+          ]
+        }
+      ],
+      "wrongAbout": [
+        {
+          "npcId": null,
+          "name": "Komşu ev",
+          "belief": "Buhar satırına kimsenin bakmadığını sanıyor.",
+          "truth": "Komşu ev iki yıldır biliyor ve bekliyor.",
+          "correctedByEventId": null
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "emine__hanci",
+      "fromNpcId": "emine",
+      "toNpcId": "hanci",
+      "trust": 78,
+      "closeness": 72,
+      "fear": -30,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Boş çuvalları onun kilerinde durur. Üç günlük bekleyişini hesap sormadan karşıladı.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "hanci__emine",
+      "fromNpcId": "hanci",
+      "toNpcId": "emine",
+      "trust": 74,
+      "closeness": 70,
+      "fear": -20,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Eski sövede Marta’nın yedi yaşındaki çizgisi var. Köşe masasını ona ayırır.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "emine__ciftci",
+      "fromNpcId": "emine",
+      "toNpcId": "ciftci",
+      "trust": -15,
+      "closeness": 10,
+      "fear": 0,
+      "ties": [
+        "distrusted",
+        "trade"
+      ],
+      "basis": "Çuvalları neden sona kaldı, hâlâ anlamadı. Selamı kısa keser.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "ciftci__emine",
+      "fromNpcId": "ciftci",
+      "toNpcId": "emine",
+      "trust": 48,
+      "closeness": 22,
+      "fear": 35,
+      "ties": [
+        "trusted"
+      ],
+      "basis": "Marta’ya güvenir, asıl kendi yaptığından korkar. O yüzden ters konuşur.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "emine__tuccar",
+      "fromNpcId": "emine",
+      "toNpcId": "tuccar",
+      "trust": 30,
+      "closeness": 25,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "İp ve tuz alır. Terazi konusunda ondan şüphelenmeyi aklına getirmedi.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "tuccar__emine",
+      "fromNpcId": "tuccar",
+      "toNpcId": "emine",
+      "trust": 60,
+      "closeness": 20,
+      "fear": 45,
+      "ties": [
+        "trusted",
+        "trade"
+      ],
+      "basis": "Dürüst olduğunu bilir. Adının neden çıktığını da bildiği için gözüne bakamaz.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "emine__sifaci",
+      "fromNpcId": "emine",
+      "toNpcId": "sifaci",
+      "trust": 62,
+      "closeness": 45,
+      "fear": -10,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Bileğini o sarar, karşılığında un verir.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "sifaci__emine",
+      "fromNpcId": "sifaci",
+      "toNpcId": "emine",
+      "trust": 55,
+      "closeness": 42,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Ağrıyan bileğinden günün kaç tepsi olduğunu anlar.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "emine__yolcu",
+      "fromNpcId": "emine",
+      "toNpcId": "yolcu",
+      "trust": 32,
+      "closeness": 26,
+      "fear": 0,
+      "ties": [
+        "tellsNews"
+      ],
+      "basis": "Kapıda bekleyenleri ikisi de sayar. Bunu birbirlerine geç fark ettiler.",
+      "source": "socialDesign",
+      "roadHours": 0
+    },
+    {
+      "id": "yolcu__emine",
+      "fromNpcId": "yolcu",
+      "toNpcId": "emine",
+      "trust": 42,
+      "closeness": 28,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "hearsFrom"
+      ],
+      "basis": "Kendini saymayı unuttuğunda somunu eline veren kişi.",
+      "source": "socialDesign",
+      "roadHours": 0
+    },
+    {
+      "id": "hanci__tuccar",
+      "fromNpcId": "hanci",
+      "toNpcId": "tuccar",
+      "trust": 35,
+      "closeness": 45,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Kiracısı. Kapı satma işi dışında lafına güvenir.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "tuccar__hanci",
+      "fromNpcId": "tuccar",
+      "toNpcId": "hanci",
+      "trust": 66,
+      "closeness": 50,
+      "fear": 5,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Üst katında yatar. Terazi sırrını söylese ilk ona söylerdi.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "hanci__ciftci",
+      "fromNpcId": "hanci",
+      "toNpcId": "ciftci",
+      "trust": 42,
+      "closeness": 46,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Hasat ekibini masasında toplar, söylediklerinin yarısını ayıklar.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "ciftci__hanci",
+      "fromNpcId": "ciftci",
+      "toNpcId": "hanci",
+      "trust": 52,
+      "closeness": 46,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Her duyduğunu önce onun masasında dener.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "hanci__sifaci",
+      "fromNpcId": "hanci",
+      "toNpcId": "sifaci",
+      "trust": 62,
+      "closeness": 32,
+      "fear": 10,
+      "ties": [
+        "trusted",
+        "hearsFrom"
+      ],
+      "basis": "İskemleyi soracak cesareti bulduğu gün özür dileyip çıktı.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "sifaci__hanci",
+      "fromNpcId": "sifaci",
+      "toNpcId": "hanci",
+      "trust": 50,
+      "closeness": 26,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Gürültüsüne kızar, kapısını çalan ilk kişi odur.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "hanci__yolcu",
+      "fromNpcId": "hanci",
+      "toNpcId": "yolcu",
+      "trust": 70,
+      "closeness": 60,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Bağırmasına izin verir, ballı su hazırlar.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "yolcu__hanci",
+      "fromNpcId": "yolcu",
+      "toNpcId": "hanci",
+      "trust": 74,
+      "closeness": 56,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "canShareSecret",
+        "hearsFrom"
+      ],
+      "basis": "Oda borcunu odunla öder. Adı neden söylediğini bir tek ona yarım anlattı.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "sifaci__yolcu",
+      "fromNpcId": "sifaci",
+      "toNpcId": "yolcu",
+      "trust": 36,
+      "closeness": 34,
+      "fear": 0,
+      "ties": [
+        "hearsFrom"
+      ],
+      "basis": "Camını açık bırakır, sebebini kendine de söylemez.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "yolcu__sifaci",
+      "fromNpcId": "yolcu",
+      "toNpcId": "sifaci",
+      "trust": 28,
+      "closeness": 12,
+      "fear": 15,
+      "ties": [],
+      "basis": "Onu kızdırdığını sanır.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "ciftci__tuccar",
+      "fromNpcId": "ciftci",
+      "toNpcId": "tuccar",
+      "trust": -22,
+      "closeness": 18,
+      "fear": 0,
+      "ties": [
+        "distrusted",
+        "trade",
+        "hearsFrom"
+      ],
+      "basis": "Çuvalının yanında yatacak kadar şüpheli.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "tuccar__ciftci",
+      "fromNpcId": "tuccar",
+      "toNpcId": "ciftci",
+      "trust": 40,
+      "closeness": 12,
+      "fear": 40,
+      "ties": [
+        "trusted",
+        "trade"
+      ],
+      "basis": "En çok ona borçlu. Ambardaki horlama uykusunu kaçırır.",
+      "source": "profile",
+      "roadHours": 0
+    },
+    {
+      "id": "tuccar__yolcu",
+      "fromNpcId": "tuccar",
+      "toNpcId": "yolcu",
+      "trust": 12,
+      "closeness": 6,
+      "fear": 8,
+      "ties": [],
+      "basis": "Aynı katta kalırlar, tek konuşmaları gürültü üstünedir.",
+      "source": "socialDesign",
+      "roadHours": 0
+    },
+    {
+      "id": "ciftci__birch-yerli",
+      "fromNpcId": "ciftci",
+      "toNpcId": "birch-yerli",
+      "trust": 56,
+      "closeness": 62,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Amca oğlu. Dokuzuncu el diye her yaz onu çağırır.",
+      "source": "profile",
+      "roadHours": 42
+    },
+    {
+      "id": "birch-yerli__ciftci",
+      "fromNpcId": "birch-yerli",
+      "toNpcId": "ciftci",
+      "trust": 50,
+      "closeness": 56,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Amca kızı. Mektubunun yarısı hep hasat hesabıdır.",
+      "source": "profile",
+      "roadHours": 42
+    },
+    {
+      "id": "hanci__slate-yerli",
+      "fromNpcId": "hanci",
+      "toNpcId": "slate-yerli",
+      "trust": 76,
+      "closeness": 66,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Teyzesinin kızı. Mektuplarını o düzeltir.",
+      "source": "profile",
+      "roadHours": 58
+    },
+    {
+      "id": "slate-yerli__hanci",
+      "fromNpcId": "slate-yerli",
+      "toNpcId": "hanci",
+      "trust": 64,
+      "closeness": 62,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Selam yazmayı unuttuğu mektupları geri yollar.",
+      "source": "profile",
+      "roadHours": 58
+    },
+    {
+      "id": "tuccar__lantern-yerli",
+      "fromNpcId": "tuccar",
+      "toNpcId": "lantern-yerli",
+      "trust": 70,
+      "closeness": 60,
+      "fear": 12,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Dayısı. İkinci adın kime yazılacağını ilk ona sorar.",
+      "source": "profile",
+      "roadHours": 54
+    },
+    {
+      "id": "lantern-yerli__tuccar",
+      "fromNpcId": "lantern-yerli",
+      "toNpcId": "tuccar",
+      "trust": 55,
+      "closeness": 70,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Yeğeni. Çizimini kırmadan altına ad yazmaz.",
+      "source": "profile",
+      "roadHours": 54
+    },
+    {
+      "id": "sifaci__coral-yerli",
+      "fromNpcId": "sifaci",
+      "toNpcId": "coral-yerli",
+      "trust": 66,
+      "closeness": 60,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Yeğeni. Birinin hatırasını izinle söylemek üstüne mektuplaşırlar.",
+      "source": "profile",
+      "roadHours": 44
+    },
+    {
+      "id": "coral-yerli__sifaci",
+      "fromNpcId": "coral-yerli",
+      "toNpcId": "sifaci",
+      "trust": 55,
+      "closeness": 50,
+      "fear": 5,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Teyzesi. Ninninin izninin kalktığını bilmiyor.",
+      "source": "profile",
+      "roadHours": 44
+    },
+    {
+      "id": "yolcu__glacier-yerli",
+      "fromNpcId": "yolcu",
+      "toNpcId": "glacier-yerli",
+      "trust": 60,
+      "closeness": 72,
+      "fear": 50,
+      "ties": [
+        "familyOrPast"
+      ],
+      "basis": "Yerine “burada” dediği kılavuz. Onu öldü biliyor.",
+      "source": "profile",
+      "roadHours": 47
+    },
+    {
+      "id": "glacier-yerli__yolcu",
+      "fromNpcId": "glacier-yerli",
+      "toNpcId": "yolcu",
+      "trust": 26,
+      "closeness": 46,
+      "fear": 10,
+      "ties": [
+        "familyOrPast"
+      ],
+      "basis": "Adını emanet taşıyor. Affettiğini söylemedi, adını düzgün söylemeye çalışıyor.",
+      "source": "profile",
+      "roadHours": 47
+    },
+    {
+      "id": "yolcu__frost-yerli",
+      "fromNpcId": "yolcu",
+      "toNpcId": "frost-yerli",
+      "trust": 56,
+      "closeness": 36,
+      "fear": 45,
+      "ties": [
+        "familyOrPast"
+      ],
+      "basis": "Geçidi birlikte açtılar. Borga’ya da eksik sayıyı söylemedi.",
+      "source": "profile",
+      "roadHours": 59
+    },
+    {
+      "id": "frost-yerli__yolcu",
+      "fromNpcId": "frost-yerli",
+      "toNpcId": "yolcu",
+      "trust": 45,
+      "closeness": 46,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "familyOrPast"
+      ],
+      "basis": "Son görüşmede gözüne bakmadığını unutmadı.",
+      "source": "profile",
+      "roadHours": 59
+    },
+    {
+      "id": "frost-yerli__glacier-yerli",
+      "fromNpcId": "frost-yerli",
+      "toNpcId": "glacier-yerli",
+      "trust": 66,
+      "closeness": 58,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast"
+      ],
+      "basis": "İşaret taşlarını birlikte diktiler. Kafileyle indi sanıyor.",
+      "source": "profile",
+      "roadHours": 50
+    },
+    {
+      "id": "glacier-yerli__frost-yerli",
+      "fromNpcId": "glacier-yerli",
+      "toNpcId": "frost-yerli",
+      "trust": 60,
+      "closeness": 50,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "canShareSecret",
+        "tellsNews"
+      ],
+      "basis": "Sağ olduğunu ona da haber veremedi.",
+      "source": "profile",
+      "roadHours": 50
+    },
+    {
+      "id": "windmill-yerli__citadel-yerli",
+      "fromNpcId": "windmill-yerli",
+      "toNpcId": "citadel-yerli",
+      "trust": 46,
+      "closeness": 42,
+      "fear": 18,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Önlüğünü yamatır, devriye saatini söyler. Üçüncü yamadan korkar.",
+      "source": "profile",
+      "roadHours": 58
+    },
+    {
+      "id": "citadel-yerli__windmill-yerli",
+      "fromNpcId": "citadel-yerli",
+      "toNpcId": "windmill-yerli",
+      "trust": 32,
+      "closeness": 36,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Kışladan duyduğunu nalbanta söyler, komutana söylemez.",
+      "source": "profile",
+      "roadHours": 58
+    },
+    {
+      "id": "windmill-yerli__aqueduct-yerli",
+      "fromNpcId": "windmill-yerli",
+      "toNpcId": "aqueduct-yerli",
+      "trust": 26,
+      "closeness": 20,
+      "fear": 20,
+      "ties": [
+        "trade"
+      ],
+      "basis": "Parayı tanıksız almak ister. Dorna her seferinde katırını tanık yazar.",
+      "source": "profile",
+      "roadHours": 57
+    },
+    {
+      "id": "aqueduct-yerli__windmill-yerli",
+      "fromNpcId": "aqueduct-yerli",
+      "toNpcId": "windmill-yerli",
+      "trust": 56,
+      "closeness": 30,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "trade",
+        "tellsNews"
+      ],
+      "basis": "Çakıl’ın nalına tek onun elini sürdürür.",
+      "source": "profile",
+      "roadHours": 57
+    },
+    {
+      "id": "windmill-yerli__bay-yerli",
+      "fromNpcId": "windmill-yerli",
+      "toNpcId": "bay-yerli",
+      "trust": 60,
+      "closeness": 46,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "familyOrPast",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Keskilerini döver. Aynı halkın yıl dönümünde ekmek yollar.",
+      "source": "profile",
+      "roadHours": 66
+    },
+    {
+      "id": "bay-yerli__windmill-yerli",
+      "fromNpcId": "bay-yerli",
+      "toNpcId": "windmill-yerli",
+      "trust": 66,
+      "closeness": 50,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "familyOrPast",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Ad kazıyan keskiyi ondan başkasına bileyletmez.",
+      "source": "profile",
+      "roadHours": 66
+    },
+    {
+      "id": "citadel-yerli__port-yerli",
+      "fromNpcId": "citadel-yerli",
+      "toNpcId": "port-yerli",
+      "trust": 24,
+      "closeness": 10,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom"
+      ],
+      "basis": "İplik onun iskelesinden gelir, arşın hesabı hiç tutmaz.",
+      "source": "profile",
+      "roadHours": 39
+    },
+    {
+      "id": "port-yerli__citadel-yerli",
+      "fromNpcId": "port-yerli",
+      "toNpcId": "citadel-yerli",
+      "trust": 42,
+      "closeness": 10,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "trade",
+        "tellsNews"
+      ],
+      "basis": "Yük kâğıdını boş yer bırakmadan dolduran tek müşterisi.",
+      "source": "profile",
+      "roadHours": 39
+    },
+    {
+      "id": "birch-yerli__reeds-yerli",
+      "fromNpcId": "birch-yerli",
+      "toNpcId": "reeds-yerli",
+      "trust": 32,
+      "closeness": 32,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Kepçesini ona satar, fiyatı söylemeye yetişemez.",
+      "source": "profile",
+      "roadHours": 37
+    },
+    {
+      "id": "reeds-yerli__birch-yerli",
+      "fromNpcId": "reeds-yerli",
+      "toNpcId": "birch-yerli",
+      "trust": 48,
+      "closeness": 30,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Kepçeyi ucuza kapatır, dostluk sayar.",
+      "source": "profile",
+      "roadHours": 37
+    },
+    {
+      "id": "amber-yerli__salt-yerli",
+      "fromNpcId": "amber-yerli",
+      "toNpcId": "salt-yerli",
+      "trust": 22,
+      "closeness": 36,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Ödemeyi hikâyeyle başlatmasına kızar, hikâyeyi sonuna kadar dinler.",
+      "source": "profile",
+      "roadHours": 28
+    },
+    {
+      "id": "salt-yerli__amber-yerli",
+      "fromNpcId": "salt-yerli",
+      "toNpcId": "amber-yerli",
+      "trust": 50,
+      "closeness": 38,
+      "fear": 25,
+      "ties": [
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Sakin gününü kollar. Kızdığı gün kâse iki katına çıkar.",
+      "source": "profile",
+      "roadHours": 28
+    },
+    {
+      "id": "amber-yerli__aqueduct-yerli",
+      "fromNpcId": "amber-yerli",
+      "toNpcId": "aqueduct-yerli",
+      "trust": 30,
+      "closeness": 26,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Su saatini ondan öğrenir, borcunu ondan fazla bilir.",
+      "source": "profile",
+      "roadHours": 9
+    },
+    {
+      "id": "aqueduct-yerli__amber-yerli",
+      "fromNpcId": "aqueduct-yerli",
+      "toNpcId": "amber-yerli",
+      "trust": 36,
+      "closeness": 26,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Her görüşmede eski borcu düzeltir.",
+      "source": "profile",
+      "roadHours": 9
+    },
+    {
+      "id": "salt-yerli__aqueduct-yerli",
+      "fromNpcId": "salt-yerli",
+      "toNpcId": "aqueduct-yerli",
+      "trust": 42,
+      "closeness": 30,
+      "fear": 15,
+      "ties": [
+        "trusted",
+        "trade"
+      ],
+      "basis": "Tanık diye devesini gösterir.",
+      "source": "profile",
+      "roadHours": 37
+    },
+    {
+      "id": "aqueduct-yerli__salt-yerli",
+      "fromNpcId": "aqueduct-yerli",
+      "toNpcId": "salt-yerli",
+      "trust": -14,
+      "closeness": 22,
+      "fear": 0,
+      "ties": [
+        "distrusted",
+        "trade",
+        "hearsFrom"
+      ],
+      "basis": "Deveyi bir kere tanık yazdı. Bir daha yazmayacak.",
+      "source": "profile",
+      "roadHours": 37
+    },
+    {
+      "id": "ash-yerli__salt-yerli",
+      "fromNpcId": "ash-yerli",
+      "toNpcId": "salt-yerli",
+      "trust": 46,
+      "closeness": 52,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "tellsNews"
+      ],
+      "basis": "Uzak akrabası. Nyra’nın doğumuna yetişemedi, dokuz yıldır öğüt yazıyor.",
+      "source": "profile",
+      "roadHours": 81
+    },
+    {
+      "id": "salt-yerli__ash-yerli",
+      "fromNpcId": "salt-yerli",
+      "toNpcId": "ash-yerli",
+      "trust": 55,
+      "closeness": 46,
+      "fear": 10,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "hearsFrom"
+      ],
+      "basis": "Mektuplarını sesli okur. O geceyi hiç yazmadı.",
+      "source": "profile",
+      "roadHours": 81
+    },
+    {
+      "id": "bay-yerli__port-yerli",
+      "fromNpcId": "bay-yerli",
+      "toNpcId": "port-yerli",
+      "trust": 42,
+      "closeness": 30,
+      "fear": 20,
+      "ties": [
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Kayıp listesini ondan alır. Yanlış harfte önce onu suçladı.",
+      "source": "profile",
+      "roadHours": 26
+    },
+    {
+      "id": "port-yerli__bay-yerli",
+      "fromNpcId": "port-yerli",
+      "toNpcId": "bay-yerli",
+      "trust": 46,
+      "closeness": 30,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Adları iki kere yazar ki yanlış kazınmasın.",
+      "source": "profile",
+      "roadHours": 26
+    },
+    {
+      "id": "port-yerli__coral-yerli",
+      "fromNpcId": "port-yerli",
+      "toNpcId": "coral-yerli",
+      "trust": 14,
+      "closeness": 32,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom"
+      ],
+      "basis": "Son gün gelen dalgıca ayrı raf açtı. Kızar, rafı kaldırmaz.",
+      "source": "profile",
+      "roadHours": 29
+    },
+    {
+      "id": "coral-yerli__port-yerli",
+      "fromNpcId": "coral-yerli",
+      "toNpcId": "port-yerli",
+      "trust": 45,
+      "closeness": 26,
+      "fear": 15,
+      "ties": [
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Azarı peşin alır, izni sonra.",
+      "source": "profile",
+      "roadHours": 29
+    },
+    {
+      "id": "roots-yerli__reeds-yerli",
+      "fromNpcId": "roots-yerli",
+      "toNpcId": "reeds-yerli",
+      "trust": 50,
+      "closeness": 72,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "canShareSecret",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Kardeşi. Her mektupta köprüye davet eder.",
+      "source": "profile",
+      "roadHours": 54
+    },
+    {
+      "id": "reeds-yerli__roots-yerli",
+      "fromNpcId": "reeds-yerli",
+      "toNpcId": "roots-yerli",
+      "trust": 70,
+      "closeness": 66,
+      "fear": 15,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "familyOrPast",
+        "tellsNews"
+      ],
+      "basis": "Ablası. Neden gelmediğini ona söyleyemedi.",
+      "source": "profile",
+      "roadHours": 54
+    },
+    {
+      "id": "roots-yerli__weir-yerli",
+      "fromNpcId": "roots-yerli",
+      "toNpcId": "weir-yerli",
+      "trust": 46,
+      "closeness": 36,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Saz ipini ondan alır, ıslak düğümü ona öğretir.",
+      "source": "profile",
+      "roadHours": 23
+    },
+    {
+      "id": "weir-yerli__roots-yerli",
+      "fromNpcId": "weir-yerli",
+      "toNpcId": "roots-yerli",
+      "trust": 52,
+      "closeness": 36,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "“Biraz bekle” dediğinde bir mevsim bekler.",
+      "source": "profile",
+      "roadHours": 23
+    },
+    {
+      "id": "weir-yerli__reeds-yerli",
+      "fromNpcId": "weir-yerli",
+      "toNpcId": "reeds-yerli",
+      "trust": -12,
+      "closeness": 16,
+      "fear": 0,
+      "ties": [
+        "distrusted",
+        "trade",
+        "hearsFrom"
+      ],
+      "basis": "Yılan balığının kaça gittiğini öğrenene kadar üçü daha satılır.",
+      "source": "profile",
+      "roadHours": 36
+    },
+    {
+      "id": "reeds-yerli__weir-yerli",
+      "fromNpcId": "reeds-yerli",
+      "toNpcId": "weir-yerli",
+      "trust": 44,
+      "closeness": 20,
+      "fear": 0,
+      "ties": [
+        "trusted",
+        "trade"
+      ],
+      "basis": "Balığı hep taze gelir. Hesabı soracağını bilir, hızlı konuşur.",
+      "source": "profile",
+      "roadHours": 36
+    },
+    {
+      "id": "lantern-yerli__slate-yerli",
+      "fromNpcId": "lantern-yerli",
+      "toNpcId": "slate-yerli",
+      "trust": 52,
+      "closeness": 42,
+      "fear": 0,
+      "ties": [
+        "closeFriend",
+        "trusted",
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Fren yayı müşterisi. Yanına öten kuş koyar.",
+      "source": "profile",
+      "roadHours": 38
+    },
+    {
+      "id": "slate-yerli__lantern-yerli",
+      "fromNpcId": "slate-yerli",
+      "toNpcId": "lantern-yerli",
+      "trust": 34,
+      "closeness": 32,
+      "fear": 0,
+      "ties": [
+        "trade",
+        "hearsFrom",
+        "tellsNews"
+      ],
+      "basis": "Yayı iyi, kuşu gürültülü. İkisini de geri göndermez.",
+      "source": "profile",
+      "roadHours": 38
+    }
+  ]
+}

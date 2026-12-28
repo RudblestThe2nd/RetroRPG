@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "npcId": "hanci",
+  "name": "Vark Kırıkzincir",
+  "race": "half-orc",
+  "settlement": "greenford",
+  "job": "Hancı",
+  "goal": "Tovin’in kapı satmasına yenilmeden hanın eski sövesini yerinde tutmak.",
+  "secret": "Han onun değil. Sahibi Elspeth Hanım dokuz yıl önce iki haftalığına odun almaya gitti. Vark kirayı her ay bir küpe atıyor ve kimseye söylemedi.",
+  "voice": "Cevap vermeden önce karnın aç mı diye sorar. Ücreti hep cümlenin sonunda, neredeyse özür dileyerek söyler.",
+  "knowledge": "Handa anlatılanları ve köprüden dönen nöbetçilerin sözlerini bilir. Kervanı hatırlar, geldiği yolu hatırlayamaz ve sebebini bilmez. Fırının iç hesaplarını Marta’dan ne duyduysa o kadar bilir.",
+  "sources": [
+    "Inn.cs",
+    "InnScreen.cs",
+    "Halklar belgesi, Yarı orklar · Kapının iç yüzü",
+    "Adı, halkı, Elspeth Hanım ve kapı sövesi öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": "emine",
+      "name": "Marta",
+      "note": "Çuvallarını saklar. Eski sövede Marta’nın çocukluk çizgisi de var."
+    },
+    {
+      "npcId": "tuccar",
+      "name": "Tovin Çeyrek",
+      "note": "Handa kiralık odada kalır, her ay yeni kapı satmaya çalışır."
+    },
+    {
+      "npcId": "sifaci",
+      "name": "Ilvane",
+      "note": "Hanın yedinci iskemlesi onda. Akşam gürültüsü yüzünden de atışırlar."
+    },
+    {
+      "npcId": "yolcu",
+      "name": "Zarek Zerha",
+      "note": "Akşamları meydanda bağırmasına izin veren tek kişi."
+    },
+    {
+      "npcId": "slate-yerli",
+      "name": "Zorka Taşomuz",
+      "note": "Teyzesinin kızı. Mektuplaşırlar."
+    },
+    {
+      "npcId": null,
+      "name": "Elspeth Hanım",
+      "note": "Hanın asıl sahibi. Dokuz yıldır dönmedi."
+    }
+  ]
+}

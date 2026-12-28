@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "npcId": "weir-yerli",
+  "entries": [
+    {
+      "node": "ip-gerildi",
+      "when": [
+        "memory:ip-yolu"
+      ]
+    },
+    {
+      "node": "hikaye-kaldi",
+      "when": [
+        "memory:hikaye-dursun"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin. Ben Nell, yılan balığı sepeti örerim. Otur, çorba sıcak. Yalnız hava kararınca suya yaklaşma, orada bir şey var.",
+      "choices": [
+        {
+          "text": "Suda ne var?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu sepetler nasıl çalışıyor?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sepet",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Yalnız çorba içeyim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Geldin mi? İyi, çorba fazla olmuştu. Gündüz geldiğine de sevindim.",
+      "choices": [
+        {
+          "text": "Dün gece yine o sesi duydunuz mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kim",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sepetler dolu mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sepet",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sepet",
+      "dialogue": "Ağzı içe doğru daralır. Balık girer, çıkış yolunu bulamaz. Geçen hafta birine ördek girmiş. Çıkardım, ertesi gün yine oradaydı. Artık orada yaşıyor, bana da her sabah bir yumurta bırakıyor.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kim",
+      "dialogue": "Her gece korkuluğa iki kez vuran bir şey. Önce küçüktü, şimdi kapı boyunda. Dün dişlerini de gördüm. Çocuklara söyledim, akşam olunca kimse kıyıya inmiyor.",
+      "choices": [
+        {
+          "text": "Yerde küçük pençe izleri ve balık kılçığı var.",
+          "when": [
+            "!memory:samur-sirri",
+            "!memory:samur-soruldu"
+          ],
+          "check": {
+            "stat": "wis",
+            "dc": 11
+          },
+          "success": {
+            "next": "samur",
+            "remember": "samur-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "samur-kacti",
+            "remember": "samur-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Yerdeki şu küçük izler kimin?",
+          "when": [
+            "!memory:samur-sirri",
+            "!memory:samur-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "samur-kacti",
+            "remember": "samur-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu gece seninle bekleyip bakayım.",
+          "when": [
+            "memory:samur-soruldu",
+            "!memory:samur-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "samur",
+            "remember": "samur-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kapı boyundaki canavar nasıl?",
+          "when": [
+            "memory:samur-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Dikkat ederim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "samur-kacti",
+      "dialogue": "İzler mi? Kedidir. Kılçığı da ben atmışımdır. Çorban soğuyor, iç hadi.",
+      "choices": [
+        {
+          "text": "İçiyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "samur",
+      "dialogue": "Sessiz ol, geldi. Gördün mü? Bir su samuru. Balığı korkuluğa vurup öldürüyor, ses oradan geliyor. Canavar filan yok. Bunu bir tek ben biliyordum, şimdi sen de biliyorsun.",
+      "choices": [
+        {
+          "text": "O zaman çocukları neden korkutuyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "neden",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sevimli bir hayvanmış.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "neden",
+      "dialogue": "Üç yıl önce bir çocuk karanlıkta suya düştü. Son anda yetiştik. “Suya yaklaşma,” dedim, dinlemediler. “Suda canavar var,” dedim, bir daha hiçbiri inmedi. Yalan söylemeyi sevmiyorum ama işe yaradı.",
+      "choices": [
+        {
+          "text": "Kıyıya ip ger. Samuru da görsünler, neye dikkat edeceklerini öğrensinler.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ip-yol",
+            "remember": "ip-yolu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hikâyeyi sürdür ama biraz hafiflet.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dursun-yol",
+            "remember": "hikaye-dursun",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Seni anlıyorum.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "Dün Milo, “Kapı boyundaysa kulübeye nasıl sığıyor?” diye sordu. Eğiliyor dedim. Yarın başka bir şey soracak. Bu yalanı uzun süre taşıyamam.",
+      "choices": [
+        {
+          "text": "Kıyıya ip ger, samuru da göster.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ip-yol",
+            "remember": "ip-yolu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Hikâyeyi sürdür ama biraz hafiflet.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "dursun-yol",
+            "remember": "hikaye-dursun",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ip-yol",
+      "dialogue": "Doğru söylüyorsun. Kulübeden iskeleye kadar ip gererim, çocuklar tutunarak yürür. Samuru gösterir, suyun nerede derin olduğunu da anlatırım.",
+      "choices": [
+        {
+          "text": "İpi sağlam bağla.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "dursun-yol",
+      "dialogue": "Canavarı küçülteyim, dişlerini de azaltayım. Geceleri uyuyamayan çocuklar var, onu düşünmemiştim.",
+      "choices": [
+        {
+          "text": "Bu bile iyi olur.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "ip-gerildi",
+      "dialogue": "İpi gerdim. Çocuklar artık tutunarak yürüyor. Samuru da gördüler. En küçüğü, “Bu kadarcık mıydı?” dedi. Üç yıldır anlattığım canavar bir anda bitti.",
+      "choices": [
+        {
+          "text": "Şimdi onlara ne anlatıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "simdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Sepetler dolu mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sepet",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "hikaye-kaldi",
+      "dialogue": "Canavar artık küçük ve tek dişli. Çocuklar ona acımaya başladı, korkuluğa pişmiş balık bırakıyorlar. Samur hiç bu kadar iyi beslenmemişti. Suya ise hâlâ yaklaşmıyorlar.",
+      "choices": [
+        {
+          "text": "Yine de kıyıya bir ip ger.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "ip-yol",
+            "remember": "ip-yolu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Şimdi onlara ne anlatıyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "simdi",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "simdi",
+      "dialogue": "Gerçeği. Suyun nerede derinleştiğini, hangi taşın kaydığını, düşerlerse ne yapacaklarını. Canavardan çok bunu dikkatle dinliyorlar. Baştan böyle yapmalıymışım.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

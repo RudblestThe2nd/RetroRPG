@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "npcId": "weir-yoldas",
+  "entries": [
+    {
+      "node": "changed",
+      "when": [
+        "bell:drained"
+      ]
+    },
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "changed",
+      "dialogue": "Su çekildi, balık da kayık da kalmadı. Sepetleri kuru toprağa dizdik, çocuklar üstlerinde oturuyor. Eski yol ortaya çıktı. Ben de hangi işi yapacağımı düşünüyorum.",
+      "choices": [
+        {
+          "text": "Bir yolunu bulursun.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "dialogue": "Doğrusu bu. Kapağı açıyorum. Bak, giderken bir kez daha vurdu. Veda ediyor sanki.",
+      "choices": [
+        {
+          "text": "Güle güle, davulcu.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Bazı akşamlar sazların arasından hâlâ o üçüncü ses geliyor. Artık kimse korkmuyor, kayıkçılar da ona karşılık veriyor.",
+      "choices": [
+        {
+          "text": "Bu vuruşlar ne işe yarıyordu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sepette ne vardı?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Önce kıyı vurur, sonra kayık. Herkes dönünce sepeti getiririm. O zaman istediği kadar vursun.",
+      "choices": [
+        {
+          "text": "Güzel çözüm.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Çocuklar her akşam balığın vuruşunu bekler oldu. Sonunda kaçtı, çok üzüldüler. Şimdi en küçükleri onun yerine davul çalıyor.",
+      "choices": [
+        {
+          "text": "Bu vuruşlar ne işe yarıyordu?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sepette ne vardı?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Korkuluğa vurma lütfen, sesleri sayıyorum. Ben Odel, yılan balığı avlarım. Bu sabah iki kez vurdum, bana üç vuruş geldi. İki olması gerekiyordu.",
+      "choices": [
+        {
+          "text": "Bu vuruşlar ne işe yarıyor?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sepette ne var?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Fazla vuranı ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Siste birbirimizi göremeyiz. Kıyıdaki iki kez vurur, kayıktaki de iki kez karşılık verir. Böylece herkesin döndüğünü anlarız. Üçüncü vuruş ise şu sepetten geliyor.",
+      "choices": [
+        {
+          "text": "Sepette ne var?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Peki onu ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Kocaman bir yılan balığı. Kuyruğunu sepete vurup duruyor. Sesi kayıkçıların işaretine çok benziyor.",
+      "choices": [
+        {
+          "text": "Bu vuruşlar ne işe yarıyor?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Onu ne yapacaksın?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Kayıkçılar fazladan vuruşu duyunca birinin daha suda olduğunu sanıyor ve karanlıkta bekliyorlar. Balığı satmaya da kıyamadım, sesini sevdim. Sence ne yapayım?",
+      "choices": [
+        {
+          "text": "Sazlığa geri bırak.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Sepeti kıyıdan uzak tut, işaretler bitince geri getir.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

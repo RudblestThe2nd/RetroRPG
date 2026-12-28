@@ -23,7 +23,7 @@ public sealed class SwordTechnique() : WeaponTechnique("Kanatan Kesik", "Yüksek
     public override StatusEffect? EffectOnHit(AttackRoll roll) => roll.RawValue >= 17 ? new BleedingEffect() : null;
 }
 
-public sealed class CrushingTechnique() : WeaponTechnique("Zırh Ezme", "Yüksek saldırı zarında hedefin AC değerini düşürür.")
+public sealed class CrushingTechnique() : WeaponTechnique("Zırh Ezme", "Yüksek zarda hedefin AC değerini düşürür.")
 {
     public override StatusEffect? EffectOnHit(AttackRoll roll) => roll.RawValue >= 15 ? new ArmorBreakEffect() : null;
 }

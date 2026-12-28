@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "reactions": [
+    {
+      "npcId": "citadel-yerli",
+      "fear": "Ne istediğini kısa söyle lütfen. Sen buradayken elim titriyor.",
+      "respect": "Gel, ceketindeki söküğü dikeyim. Senden para almam.",
+      "both": "Senden biraz korkuyorum. Yine de ceketini dikerim, iyi iş yaptın."
+    },
+    {
+      "npcId": "citadel-yoldas",
+      "fear": "Depoyu saydım, eksik yok. Bir isteğin varsa yazıp bırak.",
+      "respect": "Senin için sağlam bir askı ayırdım. İki omza da uyar.",
+      "both": "Askerler sana hem selam veriyor hem yol açıyor. Hangisi korkudan, bilmiyorum."
+    },
+    {
+      "npcId": "windmill-yerli",
+      "fear": "Sesini yükseltme. Atlar senden ürküyor, ben de.",
+      "respect": "Gel, otur. Senin için işi bırakırım.",
+      "both": "Senden çekiniyorum. Ama yaptığın işi de gördüm, sağlamdı."
+    },
+    {
+      "npcId": "windmill-yoldas",
+      "fear": "Yavaş yaklaş. Tay sesini duyunca arkama saklandı.",
+      "respect": "Tay seni görünce başını uzattı. Bunu herkese yapmaz.",
+      "both": "Tay senden ürküyor ama gözünü de ayırmıyor. Ben de öyleyim."
+    },
+    {
+      "npcId": "birch-yerli",
+      "fear": "Bıçağı bıraktım, bak. Seninle kavga etmek istemiyorum.",
+      "respect": "Sana bir kaşık oydum. Yola çıkınca kapıya asarım, dönünce alırsın.",
+      "both": "Sert birisin, bunu herkes söylüyor. İşini iyi yaptığını da söylüyorlar."
+    },
+    {
+      "npcId": "birch-yoldas",
+      "fear": "Çorbanı koydum. Ye ve git lütfen, konukları korkutuyorsun.",
+      "respect": "Yerini ayırdım, çorban da sıcak. Bugün benden olsun.",
+      "both": "Sen gelince sıra kısaldı, insanlar çekiniyor. Ben çekinmiyorum, otur."
+    },
+    {
+      "npcId": "amber-yerli",
+      "fear": "Çekicim elimde kalsın. Ne istiyorsan oradan söyle.",
+      "respect": "Hoş geldin! Kâseni getir, bedavaya kalaylarım.",
+      "both": "Öfkelendiğini duydum. İşini yaptığını da duydum. İkisi de doğru herhâlde."
+    },
+    {
+      "npcId": "amber-yoldas",
+      "fear": "Sen gelince sayıyı şaşırdım. Kapının önünde durmasan olur mu?",
+      "respect": "Sana da bir tas su koydum. Sabine usta ilk kez itiraz etmedi.",
+      "both": "Sen girince çekici düşürdüm. Yine de sana bir şey sormak istiyorum."
+    },
+    {
+      "npcId": "port-yerli",
+      "fear": "Lütfen sesinizi alçaltın ve masadan bir adım geride durun.",
+      "respect": "Hoş geldiniz. Sizin için sıra beklemenize gerek yok.",
+      "both": "Sizden çekiniyorum ama size güveniyorum da. Buyurun."
+    },
+    {
+      "npcId": "port-yoldas",
+      "fear": "Biraz uzak dur. Gerekirse suya atlarım, iyi yüzerim.",
+      "respect": "Haritama senin için küçük bir koy çizdim. Orada dalga olmaz.",
+      "both": "Sen gelince tayfa susuyor. Korkuyorlar ama seninle yola da çıkarlar."
+    },
+    {
+      "npcId": "roots-yerli",
+      "fear": "Köprüde sert basma lütfen. Ağaçları da beni de korkutuyorsun.",
+      "respect": "Gel, şu düğümü birlikte atalım. Seni gördüğüme sevindim.",
+      "both": "Sana yaklaşmaya çekiniyorlar. Bana yardım ettiğini ben unutmadım."
+    },
+    {
+      "npcId": "roots-yoldas",
+      "fear": "İpi bırakmıyorum. Bana dokunursan köprünün çanını çalarım.",
+      "respect": "Yeni bir ipim var, rengini sen seç. Düğümü de öğretirim.",
+      "both": "Senden çekiniyorum. Ama zor bir işte yanımda olmanı isterim."
+    },
+    {
+      "npcId": "reeds-yerli",
+      "fear": "Bugün satış yok. Biraz uzakta dur lütfen, iskelenin ucundayım.",
+      "respect": "En iri balığı sana ayırdım! Para istemem, sen iste yeter.",
+      "both": "Senden korkanlar var, sana saygı duyanlar da. Mezatta ikisi de susuyor."
+    },
+    {
+      "npcId": "reeds-yoldas",
+      "fear": "Sen gelince düdüğü çalamadım, nefesim kesildi.",
+      "respect": "Dedemin düdüğünü senin için çaldım. Bütün kayıklar selam verdi.",
+      "both": "Sen geçince herkes susuyor. Dedem geçince de susarlardı."
+    },
+    {
+      "npcId": "salt-yerli",
+      "fear": "Gel ama sakin ol. Nyra içeride, onu korkutma.",
+      "respect": "Gölge de senin, minder de. Nyra hikâyesine seni de koydu.",
+      "both": "Nyra seni anlatırken önce saklanıyor, sonra alkışlıyor."
+    },
+    {
+      "npcId": "salt-yoldas",
+      "fear": "Kervanı senden biraz uzaktan geçireceğim, kusura bakma.",
+      "respect": "Kervanda en öndeki yer senin. Kuyuda ilk suyu da sen içersin.",
+      "both": "Kervandakilerin yarısı senden korkuyor, yarısı seni soruyor. Ortada yürü."
+    },
+    {
+      "npcId": "slate-yerli",
+      "fear": "Bağırınca vagon hızlanmaz. Sakin ol.",
+      "respect": "Vagonda yerin hazır, frenin yanında. Gel.",
+      "both": "Çocuklar senden kaçıyor. Ben kaçmam. İyi iş yaptın."
+    },
+    {
+      "npcId": "slate-yoldas",
+      "fear": "Çizgini çizeceksen al kömürü. Ben şurada beklerim.",
+      "respect": "Tahtaya senin boyunu da çizdik. Kaskını çıkarırsan düzeltirim.",
+      "both": "Senin çizgin en yukarıda. Silmeye kimse cesaret edemedi, istemedi de."
+    },
+    {
+      "npcId": "lantern-yerli",
+      "fear": "Seni görünce tezgâhın altına saklanacaktım, sığmadım.",
+      "respect": "Sana bir kuş yaptım, ötüyor da. Para istemem.",
+      "both": "Senden hem korkuyorum hem seviniyorum. İkisi birden garip oluyor."
+    },
+    {
+      "npcId": "lantern-yoldas",
+      "fear": "Şey… elimdeki tornavida. Kendimi korumak için tutmuyordum, gerçekten!",
+      "respect": "Tam zamanında geldin! Yeni kuşa senin adını vereceğim.",
+      "both": "Sen gelince gerçek kuşlar kaçtı, benim yaptığım kaldı. Ya cesur ya bozuk."
+    },
+    {
+      "npcId": "ash-yerli",
+      "fear": "Yavaş konuş canım, içeride bebekler uyuyor. Onları korkutma.",
+      "respect": "Gel, seni özledim! Otur, bir çay vereyim.",
+      "both": "Senden korkuyorlar canım. Ben korkmam, ben seni iyi tanıdım."
+    },
+    {
+      "npcId": "ash-yoldas",
+      "fear": "Camları kaldırdım. Sana kızmadım, yalnız elim titriyor.",
+      "respect": "Bu camın sesi çok temiz çıktı. Onu senin için ayırdım.",
+      "both": "Cam da ateşten korkar ama ateşsiz olmaz. Sana biraz böyle bakıyorum."
+    },
+    {
+      "npcId": "glacier-yerli",
+      "fear": "Orada dur… lütfen. Sesim bağırmaya yetmez.",
+      "respect": "Geleceğini duydum… Basamağı senin için süpürdüm.",
+      "both": "Seni duyunca önce korktum. Sonra yine de… yolu süpürdüm."
+    },
+    {
+      "npcId": "glacier-yoldas",
+      "fear": "Eldivenimi düşürdüm. Sen uzaklaşınca alırım, acelesi yok.",
+      "respect": "Eldivenine renkli dikiş attım. Karanlıkta solunu şaşırmazsın.",
+      "both": "Ustam, senin yanında sessizce durmayı öğren, dedi. Deniyorum."
+    },
+    {
+      "npcId": "frost-yerli",
+      "fear": "Kapıyı açık bırak lütfen. Yalnız kalmak istemiyorum seninle.",
+      "respect": "Hoş geldin! İkinci tabak hazır, o senin.",
+      "both": "Sert birisin ama sözünü tutuyorsun. Sobanın yanı senin."
+    },
+    {
+      "npcId": "frost-yoldas",
+      "fear": "Sen önden yürü. Arkamda olunca rahat edemiyorum.",
+      "respect": "Yolda sayım yaparken ilk senin adını söyleyeceğim.",
+      "both": "Yanında yürümek kolay değil. Ama çığ düşse ilk seni ararım."
+    },
+    {
+      "npcId": "weir-yerli",
+      "fear": "Çocuklara seni anlattım, hemen uyudular. Biraz fazla korkutmuşum.",
+      "respect": "Çorbanın koyusunu sana ayırdım. Balığın iyi yeri de senin.",
+      "both": "Çocuklar seni canavara karşı tutuyor. Canavar da senden korkuyormuş."
+    },
+    {
+      "npcId": "weir-yoldas",
+      "fear": "Sen gelince balıklar bile dibe indi. Biraz geride dur.",
+      "respect": "Geldiğini duyunca iki kez vurdum. Kıyıdan da selam geldi.",
+      "both": "Balık senden kaçıyor ama çocuklar yanına oturmak istiyor."
+    },
+    {
+      "npcId": "coral-yerli",
+      "fear": "Seni görünce nefesimi tuttum. Biraz uzaklaşırsan rahatlarım.",
+      "respect": "Dalarken ipimi sen tutabilirsin. Bunu herkese söylemem.",
+      "both": "Derin su gibisin. Korkuyorum ama yine de yanına geliyorum."
+    },
+    {
+      "npcId": "coral-yoldas",
+      "fear": "Burada bağırırsanız kayda geçer. Lütfen sakin olun.",
+      "respect": "Tanık olarak adınızı yazmak isterim. Size güveniyorum.",
+      "both": "Hakkınızda hem şikâyet hem teşekkür yazdım. İkisi de doğruydu."
+    },
+    {
+      "npcId": "bay-yerli",
+      "fear": "Yavaş konuş lütfen. Harf yazıyorum, elim kaymasın.",
+      "respect": "Hoş geldin. Bugün senin için yazacak bir taş yok, buna sevindim.",
+      "both": "Adını duyunca elim titriyor. Ama yazsam düzgün yazarım."
+    },
+    {
+      "npcId": "bay-yoldas",
+      "fear": "Işığı açık tuttum. Konuşurken yüzünü görmek istiyorum.",
+      "respect": "Gece gelirsen ışığı iki kez kapatıp açarım. Selamım olsun.",
+      "both": "Işığı sana çevirince balıkçılar önce korktu, sonra yer açtı."
+    },
+    {
+      "npcId": "aqueduct-yerli",
+      "fear": "Bana bağırdığını deftere yazdım. Şimdi sakin konuşalım.",
+      "respect": "Geleceğim dedin, geldin. Sözünü tutan az insan görüyorum.",
+      "both": "Bana bağırdığını da yazdım, sözünü tuttuğunu da. İkisi de doğru."
+    },
+    {
+      "npcId": "aqueduct-yoldas",
+      "fear": "Suyun başında kavga olmaz. İstersen önce sakinleş.",
+      "respect": "Bugün ilk suyu sana ayırdım. Kaz itiraz etti, dinlemedim.",
+      "both": "Köpekler senden kaçtı, kaz kaçmadı. Ben de kaçmayacağım."
+    },
+    {
+      "npcId": "emine",
+      "fear": "Ekmeğini al, git lütfen. Tess senden korkuyor.",
+      "respect": "İlk tepsiden sana ayırdım. Sen her zaman sıcak yersin.",
+      "both": "Sen girince herkes sustu. Olsun, ekmeğin hazır."
+    },
+    {
+      "npcId": "ciftci",
+      "fear": "Bir adım yaklaştın, ben iki adım geri çekildim. Böyle konuşalım.",
+      "respect": "Hasattan ilk payı sana ayırdım. Kimse itiraz etmedi!",
+      "both": "Senden biraz korkuyorum. Yine de hakkını bilirim, gel sofraya otur."
+    },
+    {
+      "npcId": "hanci",
+      "fear": "Çorbanı koyarım. Yalnız kapıyı çarpma, konuklar korkuyor.",
+      "respect": "Bu tas benden. Evet, bu kez gerçekten para istemiyorum.",
+      "both": "Sen gelince yandaki masa boşaldı. Ben buradayım, otur."
+    },
+    {
+      "npcId": "sifaci",
+      "fear": "Biraz geride dur lütfen. Hastalarım sesini duyunca korkuyor.",
+      "respect": "Yorgun görünüyorsun. Otur, biraz dinlen, acelemiz yok.",
+      "both": "Senden korkanlara da baktım, getirdiğin yaralılara da. İkisi de senin."
+    },
+    {
+      "npcId": "tuccar",
+      "fear": "Ne istersen al, sonra konuşuruz. Lütfen, kavga istemiyorum.",
+      "respect": "Senin için tartarken bir tutam fazla koyarım.",
+      "both": "Senden biraz korkuyorum. Yine de tezgâhım sana açık."
+    },
+    {
+      "npcId": "yolcu",
+      "fear": "Kapıya yakın oturuyorum. Kusura bakma, bugün böyle.",
+      "respect": "Otur. Yola çıkarsak ilk senin adını sayarım.",
+      "both": "Sen girince köpek kaçtı ama kapıdan sana bakıyor. Ben de öyle."
+    }
+  ],
+  "rivals": [
+    {
+      "town": "greenford",
+      "enemyId": "war-ogre",
+      "call": "Köprü yolunda iri bir savaşçı seni bekliyor. Adını duymuş, gücünü görmek istiyor."
+    },
+    {
+      "town": "citadel",
+      "enemyId": "storm-brute",
+      "call": "Talim alanının dışında bir dövüşçü çizgi çekmiş. Karşısına seni istiyor."
+    },
+    {
+      "town": "windmill",
+      "enemyId": "storm-brute",
+      "call": "Ovada bir savaşçı kalkanına vuruyor. Atlar huysuz. Seni çağırıyor."
+    },
+    {
+      "town": "amber",
+      "enemyId": "dune-ogre",
+      "call": "Kumulun ardındaki dev, vahada anlatılanlara inanmamış. Denemek istiyor."
+    },
+    {
+      "town": "port",
+      "enemyId": "poison-shaman",
+      "call": "Kumsalda bir şaman ateş yakmış. Tayfalara senin adını sormuş."
+    },
+    {
+      "town": "roots",
+      "enemyId": "ancient-bark-brute",
+      "call": "Eski kabuklu bir dev köprüyü geçmiyor. Yolun ortasında seni bekliyor."
+    },
+    {
+      "town": "birch",
+      "enemyId": "ancient-bark-brute",
+      "call": "Akhuşların arasında bir dev duruyor. Köylüye dokunmamış, seni istemiş."
+    },
+    {
+      "town": "reeds",
+      "enemyId": "swamp-witch",
+      "call": "Sazlığın kıyısında bir cadı oturuyor. Gücünü ölçmek için bir çember çizmiş."
+    },
+    {
+      "town": "salt",
+      "enemyId": "dune-ogre",
+      "call": "Bir dev kervan yolunun kenarına oturmuş. Kervanlara değil, sana bakıyor."
+    },
+    {
+      "town": "slate",
+      "enemyId": "cave-troll",
+      "call": "Eski galeride bir trol rayları büküyor. Senin de bükemeyeceğini söylemiş."
+    },
+    {
+      "town": "lantern",
+      "enemyId": "deep-cultist",
+      "call": "Karanlık galeride biri lambasını söndürmüş. Seni ışıksız dövüşe çağırıyor."
+    },
+    {
+      "town": "ash",
+      "enemyId": "flame-shaman",
+      "call": "Küllerin içinde bir şaman bekliyor. Ateşinin senden güçlü olduğunu söylüyor."
+    },
+    {
+      "town": "glacier",
+      "enemyId": "storm-shaman",
+      "call": "Üst geçitte bir şaman rüzgârı susturmuş. Yalnız seninle konuşacakmış."
+    },
+    {
+      "town": "frost",
+      "enemyId": "armored-ice-troll",
+      "call": "Zırhlı bir trol işaret taşının yanında duruyor. Taşa değil, sana meydan okuyor."
+    },
+    {
+      "town": "weir",
+      "enemyId": "moss-troll",
+      "call": "Bendin dibinden bir trol çıkmış. Balık istememiş, güreş istemiş."
+    },
+    {
+      "town": "coral",
+      "enemyId": "poison-shaman",
+      "call": "Mercanların ötesinde bir şaman bekliyor. Dalgıçlardan seni sormuş."
+    },
+    {
+      "town": "bay",
+      "enemyId": "temple-guardian",
+      "call": "Batık tapınağın muhafızı kıyıya çıkmış. Yalnız güçlü birine yol verirmiş."
+    },
+    {
+      "town": "aqueduct",
+      "enemyId": "dune-ogre",
+      "call": "Kemerin gölgesinde bir dev oturuyor. Onu kaldırabilecek birini bekliyor."
+    }
+  ]
+}

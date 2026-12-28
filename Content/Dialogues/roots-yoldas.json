@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "roots-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Renkli olursa hangi ipin nereden geçtiğini tek başına da görür. Yeşil sarının altından, sonra bir daha. Şu ucu tutar mısın?",
+      "choices": [
+        {
+          "text": "Tuttum.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Karşı kıyıdan renkli bir ip geldi. Çırağım dördüncü düğümü çözmüş, aynısını örüp yollamış. Altına da yazmış. “Beşinciyi ne zaman gönderiyorsun?”",
+      "choices": [
+        {
+          "text": "Düğüm yerine nasıl oturur?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bu işi kimden öğrenmiştin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Bunu hiç düşünmemiştim. O anlatır, ben de hiçbir şey bilmeyen bir çırak gibi dinlerim. Bilerek yanlış yaparım, düzeltsin.",
+      "choices": [
+        {
+          "text": "İyi oynarsın umarım.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Bana düğümü anlattı ve üç yanlışımı buldu. İkisini bilerek yapmıştım. Üçüncüsünü ben de yeni öğrendim.",
+      "choices": [
+        {
+          "text": "Düğüm yerine nasıl oturur?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bu işi kimden öğrenmiştin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Bastığın köprü benden yaşlı ama solundaki düğüm dün atıldı. Ona dokunma, daha yerine oturacak. Ben Sylven, köprünün halatlarını yaparım.",
+      "choices": [
+        {
+          "text": "Düğüm yerine nasıl oturur?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Bu işi kimden öğrendin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çırağına ne kadar zamanda öğreteceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Halatın içinden canlı bir kök geçiriyorum. Kök su alınca şişer ve düğümü sıkar. İlkinde boşluk bırakmayı unuttum. Kök büyüyünce bütün korkuluğu havaya kaldırdı.",
+      "choices": [
+        {
+          "text": "Bu işi kimden öğrendin?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Çırağına ne kadar zamanda öğreteceksin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Liora’dan. Bir kez gösterdi. İkinci kez sorduğumda, “Geçen bahar gösterdim ya,” dedi. Aradan kırk iki yıl geçmişti. Elf ustalar zamanı böyle sayar.",
+      "choices": [
+        {
+          "text": "Düğüm yerine nasıl oturur?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Sen de çırağını o kadar bekletecek misin?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Çırağım yarın karşı kıyıya taşınıyor. Üç düğüm öğrendi, dördüncüsü en zoru. Bir günde öğretemem. Giderken yanında götürsün istiyorum. Nasıl yapayım?",
+      "choices": [
+        {
+          "text": "Her ipi ayrı renkten bir örnek yap, yanına ver.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Düğümü o sana öğretsin. Anlatırken öğrenir.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

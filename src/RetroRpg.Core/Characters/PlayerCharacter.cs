@@ -55,14 +55,51 @@ public sealed class PlayerCharacter : GameEntity, ICombatant
     public Inventory Inventory { get; } = new();
     public EquipmentSet Equipment { get; } = new();
     public StatusEffectCollection StatusEffects { get; } = new();
+    private Injuries? _injuries;
+    public Injuries Injuries => _injuries ??= new(this);
+    public WeaponMastery Mastery { get; } = new();
+    public Favor? Favor { get; internal set; }
+    private int FavorHit => Favor is { Stat: null } favor ? favor.Amount : 0;
     public bool IsAlive => Health > 0;
 
     public Weapon? EquippedWeapon => Equipment.Get(EquipmentSlot.MainHand) as Weapon;
-    public int AttackBonus => CharacterStats.Modifier(Class.UsesDexterity ? Stats.Dexterity : Stats.Strength) +
-        Class.AttackBonus() + (EquippedWeapon?.AttackBonus ?? 0);
+    public int PrimaryModifier => CharacterStats.Modifier(Class.PrimaryAbility switch
+    {
+        "Dexterity" => Stats.Dexterity,
+        "Intelligence" => Stats.Intelligence,
+        "Wisdom" => Stats.Wisdom,
+        "Charisma" => Stats.Charisma,
+        _ => Stats.Strength
+    });
+
+    // Sınıfın eğitim aldığı silahta kendi niteliği, ağır silahta güç geçerlidir.
+    private int WeaponModifier(Weapon? weapon) => weapon?.AssetId switch
+    {
+        "light-crossbow" => CharacterStats.Modifier(Stats.Dexterity),
+        "greatsword" or "warhammer" => CharacterStats.Modifier(Stats.Strength),
+        _ => PrimaryModifier
+    };
+    public int TrainingBonus => TrainingWith(EquippedWeapon);
+    private int TrainingWith(Weapon? weapon) => (Class.Id,weapon?.AssetId) switch
+    {
+        ("sorcerer" or "warlock" or "wizard","dagger") => 3,
+        ("rogue","dagger") => 2,
+        ("bard" or "monk" or "druid" or "cleric","mace") => 1,
+        _ => 0
+    };
+    // Ustalık avantajı ve yara cezası burada, her okumada asıl değerlerin üstüne yeniden hesaplanır.
+    public int AttackBonus => AttackWith(EquippedWeapon);
+    public int AttackWith(Weapon? weapon) => WeaponModifier(weapon) + Class.AttackBonus() + (weapon?.AttackBonus ?? 0) + Mastery.HitWith(weapon) + FavorHit - Injuries.Weapon(weapon);
     public int InitiativeBonus => Stats.InitiativeBonus;
-    public int DamageBonus => Math.Max(0, CharacterStats.Modifier(Stats.Strength) + (EquippedWeapon?.DamageBonus ?? 0));
-    public int DamageDie => Equipment.Get(EquipmentSlot.MainHand) is Weapon weapon ? weapon.DamageDie : 4;
+    public int DamageBonus => DamageWith(EquippedWeapon);
+    public int DamageWith(Weapon? weapon) => Math.Max(0, WeaponModifier(weapon) + TrainingWith(weapon) + (weapon?.DamageBonus ?? 0)) + Mastery.DamageWith(weapon);
+    public int FleeBonus => CharacterStats.Modifier(Stats.Constitution) - Injuries.Flight;
+
+    // Yara eldeki silahı zorluyorsa çantadaki en iyi engelsiz silah. Yoksa çıplak el kalır.
+    public Weapon? SpareWeapon => Inventory.Items.OfType<Weapon>()
+        .Where(x => x.Slot == EquipmentSlot.MainHand && x != EquippedWeapon && Injuries.Weapon(x) == 0)
+        .MaxBy(x => (AttackWith(x) + 10) * (x.DamageDie + 1 + 2 * DamageWith(x)));
+    public int DamageDie => Equipment.Get(EquipmentSlot.MainHand) is Weapon weapon ? weapon.DamageDie : Mastery.FistDie;
 
     // XP mevcut seviyenin içindeki ilerlemeyi taşır. Seviye atlamak canı artırır ve gücü yeniler.
     public int AddExperience(int amount)
@@ -92,6 +129,7 @@ public sealed class PlayerCharacter : GameEntity, ICombatant
     }
 
     public void RestorePowerPoints() => PowerPoints = MaxPowerPoints;
+    public void RestorePowerPoints(int amount) => PowerPoints = Math.Min(MaxPowerPoints, PowerPoints + Math.Max(0, amount));
 
     public void RestoreProgression(int level, int experience, int powerPoints)
     {

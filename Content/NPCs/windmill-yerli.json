@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "windmill-yerli",
+  "name": "Toran Bakırsap",
+  "race": "dragonborn",
+  "settlement": "windmill",
+  "job": "Nalbant",
+  "goal": "Çırağı Drazek’in ilk nalını sağ dönen atın ayağından söküp kapıya asmak.",
+  "secret": "Drazek’in son çivisinin eğri girdiğini gördü ve söylemedi. At on iki gündür dönmedi.",
+  "voice": "İnsanlarla da at sakinleştirir gibi konuşur, sözün başına “Dur hele” koyar. Kötü haberi nal çivisiyle ölçer.",
+  "knowledge": "Atları, kışlanın devriye saatlerini ve köprüde ölen üç yüz Ejderdoğan’ın adlarının ailelerde nasıl saklandığını bilir. Halkının nereden geldiğine dair büyük iddiaları duymuştur, doğrusunu bildiğini söylemez.",
+  "sources": [
+    "SettlementCustom.cs windmill",
+    "SettlementDrawings.cs Yelhisar",
+    "Halklar belgesi, Ejderdoğanlar",
+    "Adı, halkı, Drazek ve Boncuk adlı at öneridir."
+  ],
+  "relationships": [
+    {
+      "npcId": null,
+      "name": "Drazek",
+      "note": "Çırağı. On iki gündür yola bakan pencerenin önünde yemek yiyor."
+    },
+    {
+      "npcId": "citadel-yerli",
+      "name": "Agnes Ward",
+      "note": "Kışlaya kaput diker. Toran’ın önlüğünü iki kere yamadı, üçüncüye yenisini alsın istiyor."
+    },
+    {
+      "npcId": "aqueduct-yerli",
+      "name": "Dorna Suyolu",
+      "note": "Katırını onda nallatır. Borcunu tanık önünde öder, Toran buna alınır."
+    }
+  ]
+}

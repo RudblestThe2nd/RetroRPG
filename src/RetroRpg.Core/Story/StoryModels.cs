@@ -9,7 +9,7 @@ public static class StorySlotCatalog
 
     public static IReadOnlyList<StoryDefinition> Slots { get; } =
     [
-        new(MainStoryId, "Kader Yolları: Göz Kulesi", "Haritadan silinen yolların ve Göz Kulesi'nin hikâyesi.", false),
+        new(MainStoryId, "Kader Yolları", "Bir yol silindiğinde o yolda tanışanlar birbirini unutur. Sen hâlâ hatırlıyorsun.", false),
         new("story-slot-2", "Hikâye II", "Henüz hazır değil.", true),
         new("story-slot-3", "Hikâye III", "Henüz hazır değil.", true)
     ];

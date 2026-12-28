@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "ash-yerli",
+  "name": "Ivara Közal",
+  "race": "tiefling",
+  "settlement": "ash",
+  "job": "Ebe",
+  "goal": "Vessara’yla Rhava’nın kırk yıllık büyüklük kavgasını kendisi ölmeden bitirmek.",
+  "secret": "İkizlerden hangisinin önce doğduğunu bilmiyor. O gece boncuklar yere düştü, mavi boncuğu rastgele birine taktı.",
+  "voice": "Herkesi doğumundan tanıtır. Utanç verici ayrıntıyı en son, en sevecen sesle söyler.",
+  "knowledge": "Yayladaki doğumları ve mavi boncukları bilir. Dağın dumanını okur, lavın ne zaman ineceğini bilmez. Taşınmanın nasıl biteceğini söylemez.",
+  "sources": [
+    "SettlementCustom.cs ash",
+    "AshHighlands.cs camcı Vesper",
+    "Halklar belgesi, Tieflingler",
+    "Adı, ikizler ve boncuk karışıklığı öneridir. Vesper yalnız ilişki notunda geçer."
+  ],
+  "relationships": [
+    {
+      "npcId": null,
+      "name": "Vesper",
+      "note": "Cam ustası. Mavi boncukları o üfler, Ivara da “bu ters doğdu” diye çıraklarını utandırır."
+    },
+    {
+      "npcId": "salt-yerli",
+      "name": "Vashar Sekizyol",
+      "note": "Uzak akrabası. Kızının doğumuna yetişemediği için hâlâ mektupla öğüt yollar."
+    },
+    {
+      "npcId": null,
+      "name": "Vessara ve Rhava",
+      "note": "Kırk yaşındaki ikizler. Büyük olan evi, küçük olan bulaşığı almış."
+    }
+  ]
+}

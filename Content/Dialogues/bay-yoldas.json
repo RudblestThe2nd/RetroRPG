@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "npcId": "bay-yoldas",
+  "entries": [
+    {
+      "node": "first-later",
+      "when": [
+        "memory:first",
+        "next-day"
+      ]
+    },
+    {
+      "node": "first",
+      "when": [
+        "memory:first"
+      ]
+    },
+    {
+      "node": "second-later",
+      "when": [
+        "memory:second",
+        "next-day"
+      ]
+    },
+    {
+      "node": "second",
+      "when": [
+        "memory:second"
+      ]
+    },
+    {
+      "node": "hello",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "dialogue": "Pirinç bir levham var, tam o cama göre. Açık denize ışık gider, koy karanlık kalır. Sen aşağı in, adamın gözüne ışık geliyor mu bak.",
+      "choices": [
+        {
+          "text": "Bakıyorum.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-later",
+      "dialogue": "Adam yelkenini dikti ve evine döndü. Levhayı çıkarmadım, bir menteşe taktım. Artık gece ağ onaran balıkçılar hep o köşeye demirliyor.",
+      "choices": [
+        {
+          "text": "Nefesin neden bu kadar sıcak?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Işığı neden kısmıştın?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "dialogue": "Yedek fenerim var, kapağını kısınca yalnız önünü aydınlatır. Bir çocukla yollarım. Büyük fenere de hiç dokunmam.",
+      "choices": [
+        {
+          "text": "İyi olur.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-later",
+      "dialogue": "Adam feneri geri getirdi. Kapağının içine teşekkür olarak yedek bir iğne dikmiş. Benim pençelerimle o iğneyi çıkarmam bir saat sürdü.",
+      "choices": [
+        {
+          "text": "Nefesin neden bu kadar sıcak?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Işığı neden kısmıştın?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "dialogue": "Hoş geldin. Ben Khorren, feneri ben beklerim. Şu fitili bir parmak kısar mısın? Ben eğilince nefesim camı buğulandırıyor.",
+      "choices": [
+        {
+          "text": "Nefesin neden bu kadar sıcak?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Işığı neden kısıyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Peki ışığı ne yapacağız?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "dialogue": "Ejderdoğanlar öyledir. Kışın işe yarar, camdaki buzu nefesimizle çözeriz. Yazın Rhogar’la ikimizi aynı odaya koymazlar, içerisi fırına dönüyor.",
+      "choices": [
+        {
+          "text": "Işığı neden kısıyorsun?",
+          "when": [],
+          "success": {
+            "next": "custom",
+            "remember": null
+          }
+        },
+        {
+          "text": "Peki ışığı ne yapacağız?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "dialogue": "Koyda küçük bir teknede yaşlı bir adam yırtılan yelkenini dikiyor. Fener her dönüşünde gözünü alıyor ve iğneyi göremiyor. Sabaha yetişmezse evine dönemeyecek.",
+      "choices": [
+        {
+          "text": "Nefesin neden bu kadar sıcak?",
+          "when": [],
+          "success": {
+            "next": "work",
+            "remember": null
+          }
+        },
+        {
+          "text": "Peki ışığı ne yapacağız?",
+          "when": [
+            "!memory:first",
+            "!memory:second"
+          ],
+          "success": {
+            "next": "choice",
+            "remember": null
+          }
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "dialogue": "Ama açıkta iki gemi daha var. Işığı tamamen kısarsam kayalığı göremezler. Adama mı yardım edeyim, gemilere mi? İkisini birden yapmanın bir yolu olmalı.",
+      "choices": [
+        {
+          "text": "Fenerin yalnız koya bakan camını levhayla kapat.",
+          "when": [],
+          "success": {
+            "next": "first",
+            "remember": "first"
+          }
+        },
+        {
+          "text": "Adama kapaklı bir el feneri yolla, fener olduğu gibi yansın.",
+          "when": [],
+          "success": {
+            "next": "second",
+            "remember": "second"
+          }
+        },
+        {
+          "text": "Biraz düşüneyim.",
+          "when": [],
+          "success": {
+            "next": null,
+            "remember": null
+          }
+        }
+      ]
+    }
+  ]
+}

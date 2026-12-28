@@ -5,12 +5,11 @@ using RetroRpg.Core.Items;
 
 namespace RetroRpg.Game.Screens;
 
-// Kimlik, ırk ve sınıftan sonra geçmiş yedi ayrı seçimle kurulur.
-// Hazır 800 x 800 çerçeveler kullanılır; metin ve etkileşim katmanı Türkçe çizilir.
-internal sealed class CharacterCreationScreen : GameScreen
+// Önce ırk seçilir, portreler o ırka göre gelir. Kimlik ve sınıftan sonra geçmiş yedi ayrı seçimle kurulur.
+internal sealed class CharacterCreationScreen : CreationScreen
 {
-    private const string FrameAssetId = "ui.character-creation.wood-red-v1";
-    private static readonly Rectangle Details = new(288, 508, 420, 150);
+    private readonly List<(PixelButton Button,string Image,string Label)> _cards=[];
+    private readonly CharacterCreationDraft? _previous;
     private static readonly System.Globalization.CultureInfo Turkish = new("tr-TR");
 
     private int _step;
@@ -18,28 +17,25 @@ internal sealed class CharacterCreationScreen : GameScreen
     private bool _nameEdited;
     private Gender _gender = Gender.Female;
     private int _portrait = 1;
-    private int _hairStyle = 1;
-    private int _facialStyle;
     private CharacterRace _race = RaceCatalog.All[0];
     private CharacterClass _mainClass = ClassCatalog.Find("fighter");
     private CharacterClass _subclass = ClassCatalog.SubclassesOf("fighter")[0];
     private readonly Dictionary<BackgroundStage, BackgroundStageChoice> _backgroundSelections =
         BackgroundCatalog.DefaultPath().ToDictionary(x => x.Stage);
 
-    private const int FirstBackgroundStep = 3;
+    internal const int RaceStep = 0, IdentityStep = 1, ClassStep = 2, FirstBackgroundStep = 3;
     private static int LastStep => FirstBackgroundStep + BackgroundCatalog.Stages.Count - 1;
     private CharacterBackground Background => BackgroundCatalog.Create(_backgroundSelections.Values);
 
     public CharacterCreationScreen(MainGameForm host, CharacterCreationDraft? draft = null) : base(host)
     {
+        _previous=draft;
         if (draft is not null)
         {
             _name = draft.Name;
             _nameEdited = true;
             _gender = draft.Gender;
             _portrait = draft.PortraitIndex;
-            _hairStyle = draft.HairStyle;
-            _facialStyle = draft.FacialStyle;
             _race = draft.Race;
             _mainClass = ClassCatalog.Find(draft.CharacterClass.Id);
             _subclass = draft.CharacterClass;
@@ -50,94 +46,89 @@ internal sealed class CharacterCreationScreen : GameScreen
         BuildButtons();
     }
 
-    // Ekran görselindeki soldaki beş seçenek düğmesinin yeri.
-    private static Rectangle Option(int index) => new(96, 165 + index * 67, 142, 48);
+    private BackgroundStage Stage => BackgroundCatalog.Stages[_step-FirstBackgroundStep];
 
-    // Önizleme panelindeki 5 x 3 yuvanın yeri.
-    private static Rectangle Slot(int index) => new(297 + index % 5 * 84, 165 + index / 5 * 90, 68, 68);
+    internal void PortraitsForQa(CharacterRace race, Gender gender)
+    {
+        _race=race;
+        _gender=gender;
+        _portrait=race.Id=="human" && gender==Gender.Male ? 7 : 1;
+        _step=IdentityStep;
+        BuildButtons();
+    }
 
     private void BuildButtons()
     {
         ClearButtons();
+        _cards.Clear();
+        BackButton = AddButton(new PixelButton(CreationLayout.Back,_step==0 ? "ANA MENÜ" : "GERİ",()=>GoTo(_step-1)) { Skin=PixelButton.Medium });
+        NextButton = AddButton(new PixelButton(CreationLayout.Next,_step==LastStep ? "PUAN DAĞIT" : "İLERİ",Advance) { Skin=PixelButton.Confirm });
         switch (_step)
         {
-            case 0:
-                AddOption(0, () => { _name = ""; _nameEdited = true; Invalidate(); });
-                AddOption(1, () => { _gender = _gender == Gender.Female ? Gender.Male : Gender.Female; BuildButtons(); });
-                AddOption(2, CycleHair);
-                AddOption(3, CycleFacialStyle);
-                AddOption(4, () => GoTo(1));
-                for (int i = 0; i < CharacterArt.PortraitCount; i++)
+            case IdentityStep:
+                AddButton(new PixelButton(CreationLayout.Name,"",()=>{_name=""; _nameEdited=true; Invalidate();}));
+                foreach(var gender in new[]{Gender.Female,Gender.Male})
                 {
-                    int portrait = i + 1;
-                    AddSlot(i, () => _portrait = portrait, _portrait == portrait,
-                        picture: CharacterArt.PortraitPath(_race.Id, _gender, portrait));
+                    bool woman=gender==Gender.Female;
+                    AddButton(new PixelButton(new(woman?316:526,171,199,50),woman?"KADIN":"ERKEK",()=>{_gender=gender;BuildButtons();})
+                        { Skin=PixelButton.Medium,Selected=_gender==gender });
                 }
-                break;
-            case 1:
-                AddOption(0, () => { }, enabled: false);
-                AddOption(1, () => { }, enabled: false);
-                AddOption(2, () => { }, enabled: false);
-                AddOption(3, () => GoTo(0));
-                AddOption(4, () => GoTo(2));
-                for (int i = 0; i < RaceCatalog.All.Count; i++)
+                for(int i=1;i<=CharacterArt.PortraitCount;i++)
                 {
-                    CharacterRace race = RaceCatalog.All[i];
-                    AddSlot(i, () => _race = race, _race == race, icon: $"ui/assets/icons/races/race-{race.Id}");
+                    int number=i;
+                    Card(i-1,CharacterArt.PortraitPath(_race.Id,_gender,i),"",_portrait==i,()=>_portrait=number);
                 }
-                break;
-            case 2:
-                AddOption(0, () => { }, enabled: false);
-                AddOption(1, CycleSubclass);
-                AddOption(2, () => { }, enabled: false);
-                AddOption(3, () => GoTo(1));
-                AddOption(4, () => GoTo(3));
-                for (int i = 0; i < ClassCatalog.All.Count; i++)
+                AddButton(new PixelButton(new(421,593,199,50),"PORTRE",()=>
                 {
-                    CharacterClass characterClass = ClassCatalog.All[i];
-                    AddSlot(i, () =>
+                    _portrait=_portrait%CharacterArt.PortraitCount+1;
+                    BuildButtons();
+                }){ Skin=PixelButton.Medium });
+                break;
+            case RaceStep:
+                foreach(var race in RaceCatalog.All)
+                    Card(_cards.Count,$"ui/assets/icons/races/race-{race.Id}_normal.png",race.DisplayName,_race.Id==race.Id,()=>_race=race);
+                break;
+            case ClassStep:
+                foreach(var c in ClassCatalog.All)
+                    Card(_cards.Count,$"ui/assets/icons/classes/class-{c.Id}_normal.png",c.DisplayName,_mainClass.Id==c.Id,()=>
                     {
-                        _mainClass = characterClass;
-                        _subclass = ClassCatalog.SubclassesOf(characterClass.Id)[0];
-                    }, _mainClass == characterClass, icon: $"ui/assets/icons/classes/class-{characterClass.Id}");
+                        if(_mainClass.Id==c.Id) return;
+                        _mainClass=c;
+                        _subclass=ClassCatalog.SubclassesOf(c.Id)[0];
+                    });
+                int x=316;
+                foreach(var sub in ClassCatalog.SubclassesOf(_mainClass.Id))
+                {
+                    AddButton(new PixelButton(new(x,516,199,54),sub.SubclassName,()=>{_subclass=sub; BuildButtons();})
+                        { Font=UiTheme.Small,Skin=PixelButton.Medium,Selected=sub.SubclassId==_subclass.SubclassId });
+                    x+=210;
                 }
                 break;
             default:
-                AddOption(0, () => { }, enabled: false);
-                AddOption(1, () => { }, enabled: false);
-                AddOption(2, () => { }, enabled: false);
-                AddOption(3, () => GoTo(_step - 1));
-                AddOption(4, _step == LastStep ? ContinueToAttributes : () => GoTo(_step + 1));
-                BackgroundStage stage = BackgroundCatalog.Stages[_step - FirstBackgroundStep];
-                IReadOnlyList<BackgroundStageChoice> choices = BackgroundCatalog.OptionsFor(stage);
-                for (int i = 0; i < choices.Count; i++)
-                {
-                    BackgroundStageChoice choice = choices[i];
-                    AddSlot(i, () => _backgroundSelections[stage] = choice, _backgroundSelections[stage] == choice,
-                        picture: $"assets/final-production-v5/ui/icons/background/{StageFolder(stage)}/{choice.Id}-v1.png");
-                }
+                foreach(var choice in BackgroundCatalog.OptionsFor(Stage))
+                    Card(_cards.Count,$"assets/final-production-v5/ui/icons/background/{StageFolder(Stage)}/{choice.Id}-v1.png",
+                        choice.DisplayName,_backgroundSelections[Stage].Id==choice.Id,()=>_backgroundSelections[Stage]=choice);
                 break;
         }
         Invalidate();
     }
 
-    private void AddOption(int index, Action onClick, bool enabled = true) =>
-        AddButton(new PixelButton(Option(index), "", onClick) { Enabled = enabled });
-
-    private void AddSlot(int index, Action select, bool selected, string? icon = null, string? picture = null) =>
-        AddButton(new PixelButton(Slot(index), "", () => { select(); BuildButtons(); })
-        {
-            Icon = icon,
-            Picture = picture is null ? null : Images.Get(picture),
-            Selected = selected
-        });
-
-    private void CycleSubclass()
+    private void Card(int index,string image,string label,bool selected,Action select)
     {
-        IReadOnlyList<CharacterClass> subclasses = ClassCatalog.SubclassesOf(_mainClass.Id);
-        int index = subclasses.ToList().FindIndex(x => x.SubclassId == _subclass.SubclassId);
-        _subclass = subclasses[(index + 1) % subclasses.Count];
-        Invalidate();
+        Rectangle area=_step switch
+        {
+            IdentityStep=>new(316+index%4*104,236+index/4*107,96,98),
+            RaceStep or ClassStep=>new(315+index%4*105,166+index/4*105,97,96),
+            _=>new(316+index%2*210,169+index/2*103,199,94)
+        };
+        var button=AddButton(new PixelButton(area,"",()=>{select();BuildButtons();}){Skin=PixelButton.Medium,Selected=selected});
+        _cards.Add((button,image,label));
+    }
+
+    private void Advance()
+    {
+        if (_step==LastStep) ContinueToAttributes();
+        else GoTo(_step+1);
     }
 
     private void GoTo(int step)
@@ -151,25 +142,42 @@ internal sealed class CharacterCreationScreen : GameScreen
         BuildButtons();
     }
 
-    private void ContinueToAttributes()
+    private CharacterCreationDraft CreateDraft()
     {
-        string name = string.IsNullOrWhiteSpace(_name) ? "Gezgin" : _name.Trim();
-        Host.ShowAttributeAllocation(new CharacterCreationDraft(name, _gender, _race, _subclass,
-            Background.Choices, _portrait, _hairStyle, _facialStyle));
+        var draft=new CharacterCreationDraft(_name,_gender,_race,_subclass,Background.Choices,_portrait);
+        if (_previous!=null)
+            for(int i=0;i<6;i++)
+                for(int n=0;n<_previous.AssignedPoints[i];n++) draft.Adjust(i,1);
+        return draft;
     }
 
-    private void CycleHair()
-    {
-        _hairStyle = _hairStyle % CharacterArt.PortraitCount + 1;
-        _portrait = _hairStyle;
-        BuildButtons();
-    }
+    private void ContinueToAttributes() => Host.ShowAttributeAllocation(CreateDraft());
 
-    private void CycleFacialStyle()
+    internal void CheckSelections(Action<string> capture)
     {
-        _facialStyle = (_facialStyle + 1) % 6;
-        _portrait = _portrait % CharacterArt.PortraitCount + 1;
-        BuildButtons();
+        _name = "Şükrü Özgür Eren";
+        foreach (var race in RaceCatalog.All)
+        {
+            _race = race;
+            GoTo(RaceStep);
+            capture("race-" + race.Id);
+        }
+        foreach (var type in ClassCatalog.Subclasses)
+        {
+            _mainClass = ClassCatalog.Find(type.Id);
+            _subclass = type;
+            GoTo(ClassStep);
+            capture("class-" + type.SubclassId);
+        }
+        for (int step = FirstBackgroundStep; step <= LastStep; step++)
+        {
+            GoTo(step);
+            foreach (var card in _cards.ToArray())
+            {
+                card.Button.OnClick();
+                capture(_backgroundSelections[Stage].Id);
+            }
+        }
     }
 
     private static string StageFolder(BackgroundStage stage) => stage switch
@@ -183,22 +191,12 @@ internal sealed class CharacterCreationScreen : GameScreen
         _ => "goal"
     };
 
-    private PlayerCharacter BuildPlayer()
-    {
-        string name = string.IsNullOrWhiteSpace(_name) ? "Gezgin" : _name.Trim();
-        return new PlayerCharacter(name, _gender, _race, _subclass, Background, new CharacterStats());
-    }
-
     public override void HandleKey(Keys key)
     {
-        if (key == Keys.Escape) GoTo(_step - 1);
-        else if (key == Keys.Enter)
+        base.HandleKey(key);
+        if (key == Keys.Back && _step == IdentityStep && _name.Length > 0)
         {
-            if (_step < LastStep) GoTo(_step + 1);
-            else ContinueToAttributes();
-        }
-        else if (key == Keys.Back && _step == 0 && _name.Length > 0)
-        {
+            _nameEdited = true;
             _name = _name[..^1];
             Invalidate();
         }
@@ -206,7 +204,7 @@ internal sealed class CharacterCreationScreen : GameScreen
 
     public override void HandleChar(char character)
     {
-        if (_step != 0 || _name.Length >= 16 || (!char.IsLetterOrDigit(character) && character != ' ')) return;
+        if (_step != IdentityStep || _name.Length >= 16 || (!char.IsLetterOrDigit(character) && character != ' ')) return;
         if (!_nameEdited)
         {
             _name = "";
@@ -218,110 +216,66 @@ internal sealed class CharacterCreationScreen : GameScreen
 
     protected override void Draw(Graphics g)
     {
-        UiTheme.DrawImage(g, Images.Get(AssetPath(FrameAssetId)), CanvasRectangle);
-        DrawTurkishChrome(g);
-        PlayerCharacter player = BuildPlayer();
-        switch (_step)
+        string title=_step switch {RaceStep=>"IRK SEÇİMİ",IdentityStep=>"KARAKTER KİMLİĞİ",ClassStep=>"SINIF VE ALT SINIF",
+            _=>$"GEÇMİŞ · {BackgroundCatalog.StageName(Stage).ToUpper(Turkish)}"};
+        var player=CreationLayout.Preview(CreateDraft());
+        CreationLayout.Frame(g,Images,title,_step,player,_portrait,_step==IdentityStep ? _name+"_" : null);
+        if(_step==IdentityStep)
+            Line(g,$"Portre {_portrait} / {CharacterArt.PortraitCount}",558,30,UiTheme.Body,UiTheme.Gold);
+        if(_step==RaceStep)
         {
-            case 0: DrawIdentity(g, player); break;
-            case 1: DrawRace(g); break;
-            case 2: DrawClass(g, player); break;
-            default: DrawBackground(g, player); break;
+            var bonus=new CharacterStats();
+            _race.ApplyBonuses(bonus);
+            var stats=new[]{("Güç",bonus.Strength),("Çeviklik",bonus.Dexterity),("Dayanıklılık",bonus.Constitution),
+                ("Zekâ",bonus.Intelligence),("Bilgelik",bonus.Wisdom),("Karizma",bonus.Charisma)};
+            Line(g,_race.DisplayName,500,40,UiTheme.Title,UiTheme.Gold);
+            Line(g,string.Join("  ·  ",stats.Where(x=>x.Item2!=10).Select(x=>$"{x.Item1} +{x.Item2-10}")),545,48,UiTheme.Body,UiTheme.Success);
+            Line(g,$"Hareket  {_race.Movement}  ·  {_race.BodyType switch {"short"=>"Kısa","large"=>"İri","slim"=>"İnce","broad"=>"Geniş",_=>"Orta"}} beden",606,37,UiTheme.Body,UiTheme.Text);
         }
-        UiTheme.DrawTextCentered(g, "ENTER: İLERİ   ESC: GERİ", UiTheme.Small, UiTheme.Gold, new Rectangle(220, 735, 360, 30));
+        if(_step==ClassStep)
+        {
+            var power=RetroRpg.Core.Combat.ClassPowerCatalog.For(_subclass);
+            var weapon=player.EquippedWeapon!;
+            Line(g,"ALT SINIF",477,36,UiTheme.Small,UiTheme.Gold);
+            Line(g,$"{power.Name}  ·  {weapon.Name} d{weapon.DamageDie}{player.DamageBonus:+#;-#;''}",576,29,UiTheme.Small,UiTheme.Gold);
+            Line(g,power.Description,604,52,UiTheme.Small,UiTheme.Text);
+        }
+        if(_step>=FirstBackgroundStep)
+        {
+            var choice=_backgroundSelections[Stage];
+            Line(g,choice.DisplayName,488,39,UiTheme.Heading,UiTheme.Gold);
+            Line(g,choice.Description,527,70,UiTheme.Body,UiTheme.Text);
+            Line(g,choice.EffectText,603,42,UiTheme.Body,UiTheme.Success);
+        }
     }
 
-    private void DrawIdentity(Graphics g, PlayerCharacter player)
+    private static void Line(Graphics g,string value,int y,int height,Font font,Color color) =>
+        UiTheme.DrawWrappedCentered(g,value,font,color,new(315,y,412,height));
+
+    protected override void DrawFace(Graphics g, PixelButton target)
     {
-        UiTheme.DrawImage(g, Images.Get(CharacterArt.PortraitPath(_race.Id, _gender, _portrait)), new Rectangle(Details.X, Details.Y + 8, 108, 108));
-        int x = Details.X + 124;
-        UiTheme.DrawText(g, "AD", UiTheme.Small, UiTheme.Muted, x, Details.Y + 8);
-        UiTheme.DrawText(g, _name + "_", UiTheme.Heading, UiTheme.Gold, x, Details.Y + 24);
-        UiTheme.DrawText(g, $"BEDEN  {(_gender == Gender.Female ? "Kadın" : "Erkek")}", UiTheme.Body, UiTheme.Text, x, Details.Y + 60);
-        UiTheme.DrawText(g, $"PORTRE {_portrait}/{CharacterArt.PortraitCount}", UiTheme.Body, UiTheme.Text, x, Details.Y + 84);
-        UiTheme.DrawText(g, $"SAÇ {_hairStyle} · {(_gender == Gender.Male ? "SAKAL" : "YÜZ DETAYI")} {_facialStyle}", UiTheme.Small, UiTheme.Success, x, Details.Y + 104);
-        UiTheme.DrawWrapped(g, "Adını klavyeden yaz.\nBEDEN: değiştir   ONAYLA: devam",
-            UiTheme.Small, UiTheme.Muted, new Rectangle(x, Details.Y + 122, Details.Right - x, 28));
-    }
-
-    private void DrawRace(Graphics g)
-    {
-        var bonus = new CharacterStats();
-        _race.ApplyBonuses(bonus);
-        string bonusText = string.Join("  ", new[]
+        base.DrawFace(g, target);
+        foreach(var (button,path,label) in _cards)
         {
-            ("Güç", bonus.Strength), ("Çeviklik", bonus.Dexterity), ("Dayanıklılık", bonus.Constitution),
-            ("Zekâ", bonus.Intelligence), ("Bilgelik", bonus.Wisdom), ("Karizma", bonus.Charisma)
-        }.Where(x => x.Item2 != 10).Select(x => $"{x.Item1} +{x.Item2 - 10}"));
-
-        UiTheme.DrawText(g, _race.DisplayName.ToUpper(Turkish), UiTheme.Heading, UiTheme.Gold, Details.X, Details.Y + 8);
-        UiTheme.DrawText(g, bonusText, UiTheme.Body, UiTheme.Success, Details.X, Details.Y + 40);
-        UiTheme.DrawText(g, $"Hareket: {_race.Movement}", UiTheme.Small, UiTheme.Text, Details.X, Details.Y + 68);
-        UiTheme.DrawImageFit(g, Images.Get(CharacterArt.PortraitPath(_race.Id, _gender, _portrait)),
-            new Rectangle(Details.Right - 100, Details.Y + 12, 88, 88));
-    }
-
-    private void DrawClass(Graphics g, PlayerCharacter player)
-    {
-        Weapon weapon = ItemCatalog.StartingWeaponFor(_mainClass.Id);
-        UiTheme.DrawText(g, _mainClass.DisplayName.ToUpper(Turkish), UiTheme.Heading, UiTheme.Gold, Details.X, Details.Y + 8);
-        UiTheme.DrawText(g, $"Alt sınıf: {_subclass.SubclassName} (ALT SINIF ile değiştir)", UiTheme.Small, UiTheme.Success, Details.X, Details.Y + 40);
-        UiTheme.DrawText(g, $"Özellik: {_subclass.SubclassFeature}", UiTheme.Small, UiTheme.Text, Details.X, Details.Y + 62);
-        UiTheme.DrawText(g, $"İmza hareketi: {_mainClass.SignatureAction}", UiTheme.Small, UiTheme.Text, Details.X, Details.Y + 84);
-        UiTheme.DrawText(g, $"CAN {player.MaxHealth}   AC {player.ArmorClass}   ATAK +{player.AttackBonus}", UiTheme.Body, UiTheme.Text, Details.X, Details.Y + 112);
-        UiTheme.DrawText(g, $"Silah: {weapon.Name} (d{weapon.DamageDie})", UiTheme.Small, UiTheme.Text, Details.X, Details.Y + 140);
-    }
-
-    private void DrawBackground(Graphics g, PlayerCharacter player)
-    {
-        int stageIndex = _step - FirstBackgroundStep;
-        BackgroundStage stage = BackgroundCatalog.Stages[stageIndex];
-        BackgroundStageChoice choice = _backgroundSelections[stage];
-        UiTheme.DrawText(g, choice.DisplayName.ToUpper(Turkish), UiTheme.Heading, UiTheme.Gold, Details.X, Details.Y + 8);
-        UiTheme.DrawWrapped(g, choice.Description, UiTheme.Small, UiTheme.Text, new Rectangle(Details.X, Details.Y + 36, 320, 42));
-        UiTheme.DrawText(g, choice.EffectText, UiTheme.Small, UiTheme.Success, Details.X, Details.Y + 82);
-        UiTheme.DrawText(g, $"Aşama {stageIndex + 1}/7 · Başlangıç altını: {Background.StartingGold}", UiTheme.Small, UiTheme.Gold, Details.X, Details.Y + 106);
-        UiTheme.DrawText(g, $"{player.Name} · {_race.DisplayName} · {_subclass.SubclassName}", UiTheme.Small, UiTheme.Muted, Details.X, Details.Y + 120);
-        UiTheme.DrawText(g, _step == LastStep ? "İLERİ ile özellik puanlarına geç." : "İLERİ ile sonraki geçmiş aşamasına geç.", UiTheme.Small, UiTheme.Muted, Details.X, Details.Y + 138);
-        UiTheme.DrawImageFit(g, Images.Get(CharacterArt.PortraitPath(_race.Id, _gender, _portrait)),
-            new Rectangle(Details.Right - 100, Details.Y + 12, 88, 88));
-    }
-
-    private void DrawTurkishChrome(Graphics g)
-    {
-        string title;
-        string[] labels;
-        if (_step == 0)
-        {
-            title = "KARAKTER KİMLİĞİ";
-            labels = ["AD", "BEDEN", "SAÇ", _gender == Gender.Male ? "SAKAL" : "YÜZ DETAYI", "ONAYLA"];
-        }
-        else if (_step == 1)
-        {
-            title = "IRK SEÇİMİ";
-            labels = ["", "", "", "GERİ", "İLERİ"];
-        }
-        else if (_step == 2)
-        {
-            title = "SINIF VE ALT SINIF";
-            labels = ["", "ALT SINIF", "", "GERİ", "İLERİ"];
-        }
-        else
-        {
-            BackgroundStage stage = BackgroundCatalog.Stages[_step - FirstBackgroundStep];
-            title = $"GEÇMİŞ · {BackgroundCatalog.StageName(stage).ToUpper(Turkish)}";
-            labels = ["", "", "", "GERİ", "İLERİ"];
-        }
-
-        UiTheme.DrawTextCentered(g, title, UiTheme.Title, UiTheme.Gold, new Rectangle(175, 36, 450, 42));
-        UiTheme.DrawTextCentered(g, "SEÇENEKLER", UiTheme.Body, UiTheme.Gold, new Rectangle(88, 118, 160, 30));
-        UiTheme.DrawTextCentered(g, "ÖNİZLEME", UiTheme.Body, UiTheme.Gold, new Rectangle(284, 118, 430, 30));
-        UiTheme.DrawTextCentered(g, "AYRINTILAR", UiTheme.Body, UiTheme.Gold, new Rectangle(284, 468, 430, 30));
-
-        for (int i = 0; i < labels.Length; i++)
-        {
-            UiTheme.DrawTextCentered(g, labels[i], UiTheme.Body, UiTheme.Text, Option(i));
+            if (button != target) continue;
+            var box=button.Bounds;
+            var picture=Images.Get(path);
+            if(_step==IdentityStep) UiTheme.DrawImageFit(g,picture,Rectangle.Inflate(box,-6,-6),trimEdges:true);
+            else
+            {
+                bool wide=_step>=FirstBackgroundStep;
+                var icon=wide ? new Rectangle(box.X+8,box.Y+15,60,64) : new Rectangle(box.X+19,box.Y+5,59,58);
+                var caption=wide ? new Rectangle(box.X+69,box.Y+4,124,86) : new Rectangle(box.X+2,box.Y+62,93,30);
+                UiTheme.DrawImageFit(g,picture,icon,trimEdges:!wide);
+                UiTheme.DrawWrappedCentered(g,label,UiTheme.Small,button.Selected?CreationLayout.Ivory:UiTheme.Text,caption);
+            }
+            if(button.Selected)
+            {
+                using var pen=new Pen(UiTheme.Gold,2);
+                g.DrawRectangle(pen,Rectangle.Inflate(box,-2,-2));
+                int x=box.Right-10,y=box.Top+10;
+                g.FillPolygon(Brushes.Gold,new Point[]{new(x,y-6),new(x+6,y),new(x,y+6),new(x-6,y)});
+            }
         }
     }
-
 }

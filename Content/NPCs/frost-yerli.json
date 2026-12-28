@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "frost-yerli",
+  "name": "Borga Taşyolu",
+  "race": "dwarf",
+  "settlement": "frost",
+  "job": "Yol taşçısı",
+  "goal": "Tamir ettiği sığınağın sobasını başka bir yolcunun da yaktığını görmek.",
+  "secret": "Güzden beri sığınağa kimse gelmedi. Borga, odun payı kesilmesin diye deftere uydurma yolcular yazıyor.",
+  "voice": "Yargılarını taş üstünden verir, “oturmuş” ya da “oturmamış” der. Saydığı her şeye tanık ister.",
+  "knowledge": "Taş işaretleri, sığınağı ve yol defterini bilir. Voss evinin içini ve Çığ’ın annesiyle işinin sonucunu bilmez. Kethri’nin kafileyle indiğini sanır, çünkü Zarek ona öyle söyledi.",
+  "sources": [
+    "SettlementCustom.cs frost",
+    "RegionalDetails.cs 08-17",
+    "Halklar belgesi, Cüceler · Suyun duyulduğu yer",
+    "Adı, halkı ve uydurma yolcu defteri öneridir. Bekçi Haldor mevcut kişidir."
+  ],
+  "relationships": [
+    {
+      "npcId": "yolcu",
+      "name": "Zarek Zerha",
+      "note": "Geçidi birlikte açtılar. Son görüşmelerinde gözüne bakmamıştı."
+    },
+    {
+      "npcId": "glacier-yerli",
+      "name": "Kethri Ruhan",
+      "note": "İşaret taşlarını onunla dikti. Kafileyle indiğini sanıyor."
+    },
+    {
+      "npcId": null,
+      "name": "Haldor",
+      "note": "Geçit bekçisi. Odun payını defterdeki yolcu sayısına göre verir."
+    }
+  ]
+}

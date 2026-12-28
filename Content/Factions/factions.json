@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "id": "merchants",
+      "name": "Kervan Loncası",
+      "seat": "salt",
+      "from": 6,
+      "to": 20,
+      "rep": "Vashar Sekizyol",
+      "npcId": "salt-yerli",
+      "art": "",
+      "secret": false,
+      "hint": "",
+      "history": "Savaştan sonra her sınıra bir gümrük kuruldu. Aynı çuval beş kapıda beş kez tartıldı, her seferinde eksik çıktı. Kervancılar da ortak bir tartı ve ortak bir defter kullanmaya karar verdi.",
+      "aim": "Yolların açık, tartıların doğru, borçların yazılı olması.",
+      "values": "Verilen söz tutulur. Yük kime gidiyorsa ona teslim edilir.",
+      "oath": "Emanet yüke dokunmayacağım. Tartıda hile yapmayacağım.",
+      "rival": "thieves",
+      "rivalText": "Sönük Fener, loncanın mallarını kaçıran gizli bir gruptur. Loncaya göre çalınan her çuval bir ailenin kışlık yiyeceğidir.",
+      "clash": "thieves",
+      "require": "Tuz Yolu’nda aranmıyor olmalısın.",
+      "ranks": [
+        {
+          "name": "Kantar Çırağı",
+          "perk": "Fiyat tahtası: temel malların nerede ucuz olduğunu görürsün."
+        },
+        {
+          "name": "Lonca Üyesi",
+          "perk": "Lonca payı: tezgâhlarda %5 indirim. Ortaklık indirimin de varsa ikisi toplanmaz, büyük olan uygulanır."
+        },
+        {
+          "name": "Mühür Sahibi",
+          "perk": "Kefil senedi: cezaya itiraz ederken attığın zar her yerde 3 kolaylaşır."
+        }
+      ],
+      "texts": {
+        "greet": "“Hoş geldin. Ben Vashar, Kervan Loncası’nın buradaki temsilcisiyim. Tüccarların yükünü güvenle yerine ulaştırırız. Aramıza girmek istersen önce sana küçük bir iş veririm.”",
+        "entry": "“Altın Liman gümrüğünde lonca mühürlü bir sandığımız bekliyor. Bu kâğıdı göster, imzala, sandığı bana getir. Karşılığı 12 altın. Mührünü kırma, kırık gelirse 6 altın veririm.”",
+        "wait": "“Gişe sabah altıdan akşam sekize kadar açık.”",
+        "carry": "“Omzundaki bizim sandık mı? Ver bakalım, ağır görünüyor.”",
+        "lost": "“Sandık gümrükten çıkmış ama bana gelmedi. Kim aldı, bilmiyorum. Yine de sana iş verebilirim. On iki saat yük taşırsan seni loncaya alırım.”",
+        "entered": "“Artık lonca çırağısın, hoş geldin. Tahtadaki fiyatlara istediğin zaman bakabilirsin.”",
+        "trial": "“Üç ortak aynı kervana altı, dört ve iki yük koydu. Fırtınada üç yük kayboldu, kimin olduğu belli değil. Zararı aralarında nasıl paylaştırırsın?”",
+        "wrong": "“Böyle paylaştırırsan ortaklardan biri bir daha bizimle yola çıkmaz. Biraz düşün, yarın yeniden dene.”",
+        "right": "“Doğru. Herkes koyduğu yük kadar zarara katılır, kimse ötekine kızmaz. Artık yemin edebilirsin.”",
+        "oath": "“Yeminimiz kısa. Sana emanet edilen yüke dokunmayacaksın, tartıda hile yapmayacaksın. Hazırsan söyle.”",
+        "member": "“Senden bir konuda karar vermeni istiyorum. Ben de ne yapacağımı bilemedim.”",
+        "verdict": "Lonca, kuyudan su alan kervanlar için yeni bir ücret hazırlamış. Yüz develi de tek develi de aynı parayı ödeyecek. Zengin için önemsiz, tek devesi olan için bir haftalık ekmek parası. Üç kişi imzalamış, dördüncü imza senin.",
+        "done": "“Hoş geldin. Mührü iyi taşıyorsun. Bir derdin olursa buradayım.”",
+        "expelled": "“Loncadan çıkarıldın. Adını defterden silmedim ama üstüne bir çizgi çektim.”"
+      }
+    },
+    {
+      "id": "thieves",
+      "name": "Sönük Fener",
+      "seat": "port",
+      "from": 20,
+      "to": 6,
+      "rep": "Fenerci",
+      "npcId": "",
+      "art": "characters/guild-portraits-v1/thieves.png",
+      "secret": true,
+      "hint": "İskelenin ucunda yanmayan bir fener asılı. Altında biri bekliyor.",
+      "history": "Savaş yıllarında kâğıdı olmayan aileler sınırı gece geçerdi. İskeledeki fener sönükse yol güvenli demekti. Savaş bitti ama sınırda hâlâ kâğıt soruluyor.",
+      "aim": "Kâğıdı olmayana yol, parası olmayana ilaç bulmak. Karşılığında kendi payını da alır.",
+      "values": "Ekmek ve ilaç çalınmaz. Kimsenin adı ele verilmez. Borçlar başkasına anlatılmaz.",
+      "oath": "Ekmek ve ilaç çalmayacağım. Kimsenin adını vermeyeceğim.",
+      "rival": "merchants",
+      "rivalText": "Kervan Loncası sandıklara mühür vurup satar. Sönük Fener, o sandığı bekleyip de parası yetmeyenleri düşünür.",
+      "clash": "merchants",
+      "require": "Gece gel ve yüzünü ört.",
+      "ranks": [
+        {
+          "name": "Rıhtım Kulağı",
+          "perk": "Haber ağı: suçlarının nerede duyulduğunu uzaktan öğrenirsin."
+        },
+        {
+          "name": "Fitilsiz",
+          "perk": "Gizli tezgâh: çalıntı malını değerinin dörtte biri yerine üçte birine satarsın. Kimse nereden geldiğini sormaz."
+        },
+        {
+          "name": "Fener Tutan",
+          "perk": "Gece yolu: kaçarken ve yüzünü gizlerken attığın zar her yerde 3 kolaylaşır."
+        }
+      ],
+      "texts": {
+        "greet": "“Yüzünü örtmüşsün, iyi. Benim adımı da sorma, yüzüme de bakma. İş için geldiysen konuşuruz.”",
+        "entry": "“Gümrükte loncanın mühürlü bir sandığı var. Satacaklar ama içindekine ihtiyacı olanların parası yetmiyor. Al, bu fenerin altına getir. Karşılığı 8 altın. Seni görürlerse suç sana yazılır, onu da bil.”",
+        "wait": "“Sandık hâlâ gümrükte. Onu bekleyenler var.”",
+        "carry": "“Sandığı almışsın. Yavaş koy, içinde cam var.”",
+        "lost": "“Sandık loncaya gitmiş. Olsun, başka bir iş var. Altı saat iskeleyi gözle, gelip geçeni bana anlat. Seni yine alırız.”",
+        "entered": "“Artık bizdensin. Burada gördüğün yüzleri ve duyduğun adları kimseye söylemezsin. İlk kuralımız bu.”",
+        "trial": "“Çalmak kolaydır. Ben senin vazgeçebildiğini görmek istiyorum. Birinden bir şey al, sonra kimse fark etmeden yerine koy. Kimse seni görmesin. Bunu yaparsan sana güvenirim.”",
+        "wrong": "“Daha geri koymamışsın ya da biri seni görmüş. İkisi de olmaz.”",
+        "right": "“Aldın ve kimse görmeden geri koydun. Çoğu kişi aldığını bırakamaz. Artık yemin edebilirsin.”",
+        "oath": "“Üç kuralımız var. Ekmek çalma, ilaç çalma, kimsenin adını verme. Kabul ediyorsan söyle.”",
+        "member": "“Savaştan beri sınırdan geçirdiğimiz herkesin adı bir listede yazılıymış. Böyle bir liste hiç tutulmamalıydı.”",
+        "verdict": "Liste yüzyıllardır tutulmuş. Adı yazılanların torunları bugün hâlâ bu limanda yaşıyor. Gruptan biri listeyi liman kâtipliğine satmak istiyor. Liste şimdi senin elinde.",
+        "done": "“Fener artık sana emanet. Sönük kaldıkça yol açık demektir.”",
+        "expelled": "“Seni tanımıyorum. Burada fener de yok. Git.”"
+      }
+    },
+    {
+      "id": "mercs",
+      "name": "Boş Kın Bölüğü",
+      "seat": "windmill",
+      "from": 6,
+      "to": 20,
+      "rep": "Bölük kâtibi",
+      "npcId": "",
+      "art": "characters/guild-portraits-v1/mercs.png",
+      "secret": false,
+      "hint": "",
+      "history": "Savaş bitince iki ordu da askerlerini evine gönderdi. Dönecek evi olmayanlar parayla koruma işi yapmaya başladı. Bölüğün ilk sözleşmesinde iki ordunun üniformasından da birer parça dikilidir.",
+      "aim": "Paralı askerin işini sözleşmeyle sınırlamak. Parası ödenmeyen askerin hayduda dönüştüğünü bilirler.",
+      "values": "Sözleşme herkesin önünde okunur. Silahsıza saldırılmaz. Hiçbir ülkenin ordusuna katılınmaz.",
+      "oath": "Okumadığım sözleşmeyi imzalamayacağım. Silahsıza el kaldırmayacağım.",
+      "rival": "drakmor",
+      "rivalText": "Kurtçenesi, parayla dövüşenin bir gün yanlış tarafta kalacağını söyler. Bölük de ülkesi için dövüşenin maaşını hep geç aldığını söyler.",
+      "clash": "",
+      "require": "Kuşanılmış bir silahın olmalı.",
+      "ranks": [
+        {
+          "name": "Nöbetçi",
+          "perk": "Nöbet eğitimi: kampta nöbet tutarak uyuman 10 yerine 9 saat sürer."
+        },
+        {
+          "name": "Sözleşmeli",
+          "perk": "Haftalık iş: yedi günde bir, 12 altın veren bir yol temizliği."
+        },
+        {
+          "name": "Kın Taşıyan",
+          "perk": "Bölük işareti: haydutlar kampına yaklaşmaz."
+        }
+      ],
+      "texts": {
+        "greet": "“Hoş geldin. Burası Boş Kın Bölüğü. Parayla koruma işi yaparız ama her işi almayız. Silahın varsa sana da bir iş verebilirim.”",
+        "entry": "“Yelhisar’ın güneyinde bir haydut yolu kesmiş, arabalar geçemiyor. Yolu açarsan 15 altın veririm. Dövüşerek mi, konuşarak mı, sana kalmış.”",
+        "site": "Yolun ortasında devrilmiş bir araba var. Arkasından omzunda baltayla biri çıkıyor. Arabanın onun olmadığı belli.",
+        "cleared": "“Yol açılmış. Senden önce iki arabacı gelip haber verdi. Eline sağlık.”",
+        "wait": "“Yol hâlâ kapalı. Arabacılar her gün gelip soruyor.”",
+        "entered": "“Sözleşmeyi imzaladın, artık bölüktensin. Nöbet listesine adını da yazdım.”",
+        "trial": "“Bizim işin çoğu beklemektir. Yolda bir gece kamp kur, uykunu bölüp nöbet tut. Sabah gel, gece ne olduğunu anlat.”",
+        "wrong": "“Çok dinlenmiş görünüyorsun. Nöbet tutan böyle görünmez. Bir gece daha dene.”",
+        "right": "“Hiçbir şey olmadı, değil mi? Nöbetlerin çoğu böyle geçer, zor olan da budur. Artık yemin edebilirsin.”",
+        "oath": "“Sözleşmeyi yüksek sesle oku, herkes duysun. Sonra imzala.”",
+        "member": "“Aynı gece, aynı yol için iki ayrı iş geldi. İkisini birden kabul edemeyiz.”",
+        "verdict": "Bir ambar sahibi tahılını Yelhisar’a götürmek istiyor. Yoldaki köyler ise o tahılın kendilerinden vergi diye alındığını söylüyor, arabayı durduracaklar. İkisi de bölükten koruma istiyor. Kâtip iki sözleşmeyi önüne koyuyor.",
+        "done": "“Hoş geldin. Bu hafta kimse silah çekmedi. Biz buna iyi hafta deriz.”",
+        "expelled": "“Sözleşmeni bozdun. Adını listeden çıkardım.”"
+      }
+    },
+    {
+      "id": "academy",
+      "name": "Mekharis Akademisi",
+      "seat": "citadel",
+      "from": 8,
+      "to": 18,
+      "rep": "Mekharis okutmanı",
+      "npcId": "",
+      "art": "characters/guild-portraits-v1/academy.png",
+      "secret": false,
+      "hint": "",
+      "history": "Savaşın bir kışında bir büyücü öldü. Şehri koruyan büyülü kubbeyi yalnız o çalıştırabiliyordu, kubbe söndü. Mekharis o günden beri her bilgiyi iki kez yazar.",
+      "aim": "Hiçbir bilginin tek bir kişiyle birlikte kaybolmaması.",
+      "values": "Ölçmeden söyleme. Bildiğini yaz. Yanlışını da kaydet.",
+      "oath": "Bildiğimi iki kez yazacağım. Yanlışımı saklamayacağım.",
+      "rival": "hunters",
+      "rivalText": "Avcılar buldukları izleri gizler ya da satar. Akademi, her izin ölçülüp kaydedilmesini ister.",
+      "clash": "",
+      "require": "Zekân en az 12 ise ya da okumuşluğun varsa sınavsız girersin. Yoksa 4 altın ödersin ya da 6 saat kopya yazarsın.",
+      "ranks": [
+        {
+          "name": "Dinleyici",
+          "perk": "Harita odası: bilinen bütün yerleşimlerin çevresi haritanda açılır."
+        },
+        {
+          "name": "Nüshacı",
+          "perk": "Ders: haftada bir kez, 4 saatte 12 TP. En çok beş ders."
+        },
+        {
+          "name": "Okutman",
+          "perk": "Son ders: Zekân kalıcı olarak 1 artar."
+        }
+      ],
+      "texts": {
+        "greet": "“Hoş geldin. Burada her bilgiyi önce ölçer, sonra iki kez yazarız. Biri kaybolursa öteki kalsın diye. Öğrenmek istersen yerin var.”",
+        "entry": "“Taş Köprü’de ve Un Değirmeni’nde bu çubuğun gölgesini ölç. İkisini de günün aynı saatinde yap, ayrı günler olabilir. Gölgelere bakıp iki yerin arasını hesaplayacağım.”",
+        "site": "Çubuğu toprağa dikiyorsun. Gölgesi {0} karış.",
+        "wait": "“Bana iki ölçüm lazım. Tek ölçümle hesap yapamam.”",
+        "mismatch": "“Gölgeler tutmuyor, çünkü ayrı saatlerde ölçmüşsün. Birini, ötekini ölçtüğün saatte yeniden ölç.”",
+        "entered": "“Ölçümlerin tuttu. İki yerin arası dört bin adım çıktı, hem de yürümeden öğrendik. Harita odası artık sana açık.”",
+        "trial": "“Bu ilaç tarifinin tek kopyası var. Okuyup aklında tut. Sonra kâğıdı alacağım, sen yazacaksın. Sırasını karıştırırsan ilaç hastaya zarar verir.”",
+        "wrong": "“Sırasını karıştırdın. Bunu bir hastaya verseydik ölürdü. Yarın gel, başka bir tarifle yeniden deneyelim.”",
+        "right": "“Kelimesi kelimesine doğru. Artık bu tarifin iki kopyası var. Yemin edebilirsin.”",
+        "oath": "“Yemini iki kez okuyacaksın. Burada her şeyi iki kez yaparız.”",
+        "member": "“Yaşlı bir usta, ateş düşüren bir şurup yapıyor. Tarifini kimseye vermiyor. Hasta olduğunu duydum.”",
+        "verdict": "Usta tarifi sonunda sana söyledi ama kimseye anlatmayacağına söz verdirdi. Bir hafta sonra öldü. Yeşilgeçit’te o şurubu bekleyen hastalar var. Tarifi bilen tek kişi artık sensin.",
+        "done": "“Hoş geldin. Defterin bıraktığın yerde duruyor.”",
+        "expelled": "“Akademiden çıkarıldın. Kaydını silmedik. Başkası aynı yanlışı yapmasın diye onları da saklarız.”"
+      }
+    },
+    {
+      "id": "hunters",
+      "name": "Yedi Gün Avcıları",
+      "seat": "frost",
+      "from": 6,
+      "to": 20,
+      "rep": "İz ustası",
+      "npcId": "",
+      "art": "characters/guild-portraits-v1/hunters.png",
+      "secret": false,
+      "hint": "",
+      "history": "Eskiden gökyüzünün yedi gün boyunca kızıl kaldığı anlatılır. Avcılar bunun ne kadarının doğru olduğunu araştırır. Kaç ejderha kaldığını onlar da bilmez, bildiğini söyleyene de inanmazlar.",
+      "aim": "Bulunan izin neye ait olduğunu öğrenmek ve yanlış haberle köyleri korkutmamak.",
+      "values": "Görmediğini söyleme. Yavruya ok atma. İnsanların korkusundan para kazanma.",
+      "oath": "Görmediğim şeyi görmüş gibi anlatmayacağım. Yavru hayvana ok atmayacağım.",
+      "rival": "academy",
+      "rivalText": "Akademi her izi deftere yazmak ister. Avcılar, yeri yazılan izin kısa sürede meraklıyla dolduğunu söyler.",
+      "clash": "",
+      "require": "Dağda ya da karda en az bir gece kamp kurmuş olmalısın.",
+      "ranks": [
+        {
+          "name": "İz Süren",
+          "perk": "İz okuma: haritadaki karşılaşma zarına +2."
+        },
+        {
+          "name": "Avcı",
+          "perk": "Koku bilgisi: kampına hayvan gelme ihtimali yarıya iner."
+        },
+        {
+          "name": "Yedinci Gün",
+          "perk": "Yedi Gün Kancası: +1 AC veren bir aksesuar. Bir kez verilir."
+        }
+      ],
+      "texts": {
+        "greet": "“Biz ejderha izi ararız. Bulduklarımızın çoğu başka bir şey çıkar. Dağda ya da karda bir gece geçirdiysen ve gözüne güveniyorsan sana iş veririm.”",
+        "entry": "“Batı yamacında bir çoban yanmış otlar bulmuş. Köylüler ejderha sanıyor, geceleri uyuyamıyorlar. Git, izlere bak, bana ne gördüğünü anlat. Tahminini değil, gördüğünü.”",
+        "site": "Yamaçta on adım genişliğinde yanmış bir yer var. Çevresindeki kar erimemiş. Tam ortasında ikiye yarılmış bir çam duruyor.",
+        "wait": "“En az iki işarete bakmadan bana bir şey söyleme.”",
+        "wrong": "“İzler bunu göstermiyor. Sen öyle olduğunu düşünmüşsün. Köye yanlış haber veremem. Bir gün dinlen, yine gel.”",
+        "entered": "“Evet, yıldırım düşmüş. Köylülere söyledim, artık rahat uyuyorlar. Ejderha çıkmayınca üzüldün ama doğruyu söyledin. Hoş geldin.”",
+        "trial": "“Doğu sırtında bir kartal yuvası var. Kartalın boynunda gümüş bir halka olduğu anlatılıyor. Git, bekle, doğru mu öğren. Yayını yanına al. Ok atıp atmayacağına orada karar ver.”",
+        "nest": "Yuvanın karşısında yere uzandın. Rüzgâr sana doğru esiyor, kartal kokunu almaz. Yuvada bir şey kıpırdıyor.",
+        "right": "“Halka yokmuş, yavrusu varmış. Sen de ok atmadan bekledin. Çoğu kişi bana ölü kuşla gelir. Artık yemin edebilirsin.”",
+        "oath": "“Görmediğin bir şeyi görmüş gibi anlatmayacaksın. Kolay sanırsın ama en çok bozulan yemin budur.”",
+        "member": "“Bir çoban şunu getirdi. Avuç içi kadar, hâlâ sıcak. Taş değil. Bence bir ejderha pulu.”",
+        "verdict": "Pul gerçek. Çoban onu nerede bulduğunu hatırlamıyor. Avcılar bir arama seferi kurmak istiyor. Akademi pulu ölçmek istiyor. Bir yol daha var, onu kimsenin bulamayacağı bir yere gömmek.",
+        "done": "“Hoş geldin. Bu hafta üç haber geldi. İkisi bacadan çıkan duman, biri de çok büyük bir inekmiş.”",
+        "expelled": "“Sana artık güvenemiyorum. Bizim işte bir yanlış söz, bütün bir köyü gece dışarıda bekletir.”"
+      }
+    },
+    {
+      "id": "imperials",
+      "name": "On Bir Sandalye",
+      "seat": "reeds",
+      "from": 18,
+      "to": 24,
+      "rep": "Mühür bekçisi",
+      "npcId": "",
+      "art": "characters/guild-portraits-v1/imperials.png",
+      "secret": true,
+      "hint": "Mezat bitmiş ama salonun ışığı yanıyor. İçeride on bir sandalye halka şeklinde dizilmiş.",
+      "history": "Eski Aurelian İmparatorluğu’nda on bir halkın her birinin bir oyu vardı. Meclisin sandalyelerinin savaşta yakıldığı söylenir. Hareketi kuranların çoğu, sonuna kadar imparatorun yanında savaşan insan askerlerin torunudur.",
+      "aim": "İmparatoru değil, meclisi geri getirmek. On bir halkın birbirine danışmadan savaşa giremediği bir düzen kurmak.",
+      "values": "Kimse bir halkın adına tek başına konuşmaz. Eski imparatorluğun hataları da açıkça konuşulur.",
+      "oath": "Hiçbir halkı ötekinden üstün tutmayacağım. Toplantının yerini kimseye söylemeyeceğim.",
+      "rival": "drakmor",
+      "rivalText": "Hareketin bir bölümü Drakmor’u hâlâ imparatorluğun eyaleti sayar. Drakmor ise kendi ülkesi olduğunu söyler.",
+      "clash": "drakmor",
+      "require": "Akşam gel. Sazlık’ta aranmıyor olmalısın.",
+      "ranks": [
+        {
+          "name": "Mektup Taşıyan",
+          "perk": "Mektup ağı: on sekiz yerdeki itibarını, korkunu ve saygını tek sayfada görürsün."
+        },
+        {
+          "name": "Sandalye Sahibi",
+          "perk": "Güvenli ev: Sazlık’ta 8 saat bedava ve tam dinlenme. Aranırken de kullanabilirsin."
+        },
+        {
+          "name": "Mühür Okuyan",
+          "perk": "Eski mühür: nöbetçileri ikna ederken attığın zar her yerde 3 kolaylaşır."
+        }
+      ],
+      "texts": {
+        "greet": "“Hoş geldin. Önce şunu söyleyeyim, biz yeni bir imparator istemiyoruz. On bir halkın yeniden aynı masada oturmasını istiyoruz. İlgini çekiyorsa kal.”",
+        "entry": "“İki davet mektubumuz var. Biri Akhuş’taki kaşıkçı Merrin’e, biri Yeşilgeçit’teki Zarek’e. İstemeyeni zorlama, mektubu geri getir. Hayır da bir cevaptır.”",
+        "birch": "Merrin mektubu açıp okuyor. “Dedem o mecliste oturmuş. Boyu kısa olduğu için ayakları yere değmezmiş,” diyor. “Önüme bir tabure koyarlarsa gelirim.”",
+        "greenford": "Zarek zarfı açmıyor. “Halkımın orada bir sandalyesi vardı. Konuşurduk, dönüp bakan olmazdı. Bir daha oturmam o masaya. Mektubu geri götür.”",
+        "wait": "“İki mektup da hâlâ sende.”",
+        "entered": "“Merrin geliyor, Zarek gelmiyor. İkisini de yazdım. Zarek’in nedenini daha büyük yazdım, çünkü önce onu düzeltmemiz gerek.”",
+        "doored": "“Zarek istemediği hâlde mektubu kapısına bırakmışsın. Sabah onu başkası bulmuş, Kızılburç’taki nöbetçilere kadar gitmiş. Bir daha istemeyene zorla bırakma.”",
+        "trial": "“Bu akşam kapalı toplantımız var. Sana üç zor soru soracaklar. Hepsini ikna etmen gerekmiyor. Onları dinlediğini göster, yeter.”",
+        "wrong": "“Güzel konuştun ama soruları geçiştirdin. Kimse dinlendiğini hissetmedi. Yarın akşam yeniden toplanırız.”",
+        "right": "“Sana en çok itiraz eden kişi sonunda sandalyesini masaya yaklaştırdı. Onu dinlediğini anladı. Artık yemin edebilirsin.”",
+        "oath": "“Yeminini ayakta edeceksin. Buradaki herkes seni görsün.”",
+        "member": "“Bizden birileri bir harita çizmiş. Güzel olmuş ama üstünde büyük bir sorun var.”",
+        "verdict": "Harita, imparatorluğun eski sınırlarını gösteriyor. Bugün ayrı bir ülke olan Drakmor’un yerinde yalnız “Batı Eyaleti” yazıyor. Harita bütün yerleşimlere gönderilecek. Altında on imza var, on birincisini senden istiyorlar.",
+        "done": "“Hoş geldin. Gelmediğin günlerde sandalyenin tozunu ben alıyorum.”",
+        "expelled": "“Burası mezat salonu, balık satarız. Başka bir şey bilmiyorum. İyi akşamlar.”"
+      }
+    },
+    {
+      "id": "drakmor",
+      "name": "Kurtçenesi Bölüğü",
+      "seat": "slate",
+      "from": 6,
+      "to": 20,
+      "rep": "Kurtçenesi çavuşu",
+      "npcId": "",
+      "art": "characters/guild-portraits-v1/drakmor.png",
+      "secret": false,
+      "hint": "",
+      "history": "Drakmor’da hükümdarı dokuz klan seçer, taht babadan oğula geçmez. Kurtçenesi bu ülkenin sınır izcileridir. İlk kral tahtını kendi isteğiyle bıraktı. O günden beri ordu bir kişinin öfkesi için savaşa gitmez.",
+      "aim": "Sınırı korumak ama geçmemek. Drakmor’un başka bir ülkenin eyaleti ya da kiralık ordusu olmasına izin vermemek.",
+      "values": "Kimsenin önünde diz çökülmez. Diz çökene de vurulmaz. Kan davası yasaktır.",
+      "oath": "Sınırın iki yanında da doğruyu söyleyeceğim. Kendi öfkem için kimseyi savaşa sokmayacağım.",
+      "rival": "imperials",
+      "rivalText": "On Bir Sandalye’nin haritasında Drakmor’un adı yazmaz. Kurtçenesi bunu bir tehdit olarak görür.",
+      "clash": "imperials",
+      "require": "Güreşebilmek için canının en az yarısı dolu olmalı.",
+      "ranks": [
+        {
+          "name": "Çember Misafiri",
+          "perk": "Bölük sofrası: günde bir kez bedava yemek, +8 CAN."
+        },
+        {
+          "name": "Yol Kardeşi",
+          "perk": "Kurt dişi: birini tehdit ederken gücün 1 artar."
+        },
+        {
+          "name": "Sınır Bilen",
+          "perk": "Sınır işareti: birini tehdit ederken gücün toplam 2 artar."
+        }
+      ],
+      "texts": {
+        "greet": "“Hoş geldin. Kurtçenesi’nin çavuşuyum. Aramıza girmek için Drakmorlu olman gerekmiyor. Önce benimle güreş, seni tanıyayım.”",
+        "entry": "“Güreşte beni iyi izle. Omzum düşerse yana kay. Soluğumu tutarsam geri çekil. Gözüm ayağına inerse içeri gir. Üç denemenin ikisini kazanırsan aramıza girersin.”",
+        "wait": "“Hazır olunca çembere gir.”",
+        "lostRing": "“Olmadı. Neye bakacağını söylemiştim, unuttun. Biraz dinlen, yine gel.”",
+        "entered": "“Beni iyi izledin. Aramıza hoş geldin. Sofraya otur, karnını doyur. Sonra sınırdan konuşuruz.”",
+        "trial": "“Maden galerisinin ağzında sınır taşımız var. Bir yanı Khardum, öteki yanı Drakmor. Yerinden oynatıldığını duydum. Git, bak, düzelt. Orada bizden biri sana karşı çıkabilir, onu da sen çöz.”",
+        "site": "Sınır taşı yirmi adım içeri taşınmış, izi hâlâ taze. Yanında genç bir Drakmorlu duruyor. “Taş kendisi yürüdü,” diyor. Yalan söylediği belli. “Kimsenin önünde diz çökmeyeceğiz. Sen de karışma, geç git.”",
+        "moved": "Genç artık karşı çıkmıyor. Taş hâlâ yanlış yerde.",
+        "wrong": "“Taşı yerine koymuşsun, bu iyi. Ama o gence el kaldırmışsın, bu kötü. Bizde bağırana vurulmaz. Sınavı yarım geçtin sayıyorum.”",
+        "right": "“Taş yerinde, gence de bir şey olmamış. İkisini birden yapmak zordur. Artık yemin edebilirsin.”",
+        "oath": "“Bu yeminle Drakmorlu olmazsın, bizim yol arkadaşımız olursun. İstediğin zaman da ayrılabilirsin.”",
+        "member": "“Sınır taşı için rapor yazmam gerek. Onu kimin oynattığını ikimiz de biliyoruz. Ne yazacağımı bilmiyorum.”",
+        "verdict": "Taşı Drakmorlu köylüler oynatmış, kışın hayvanlarına yirmi adım daha otlak kalsın diye. Khardum öğrenirse para ister. Suçu Kızılburç’a atmak kolay, herkes inanır. Çavuş kalemi sana uzatıyor.",
+        "done": "“Hoş geldin. Bu hafta sınırda kimse kavga etmedi. Otur, bir çorba iç.”",
+        "expelled": "“Artık bizden değilsin. Yolunu kesmem ama sofrada yerin yok.”"
+      }
+    }
+  ],
+  "objections": [
+    {
+      "text": "“Eski sarayda soy belgesi olmayan çocuğu kapıdan çevirirlerdi. Geri getirmek istediğiniz düzen bu mu?”",
+      "good": "Haklısınız. O kapıyı değil, meclisi geri istiyoruz.",
+      "bad": [
+        "O bir istisnaydı. İmparatorluk büyük işler yaptı.",
+        "Şimdi bunu konuşmanın sırası değil."
+      ]
+    },
+    {
+      "text": "“Eskiden en kalabalık halkın da bir oyu vardı, en küçüğün de. Kalabalıklar buna kızdı, savaş çıktı. Yine aynısı olmaz mı?”",
+      "good": "İki meclis olsun. Birinde nüfus sayılsın, ötekinde her halkın bir oyu olsun.",
+      "bad": [
+        "Kalabalık olanlar beklesin. Yirmi yıl, belki otuz.",
+        "Savaş oy yüzünden değil, sabırsızlık yüzünden çıktı."
+      ]
+    },
+    {
+      "text": "“Drakmor bu masada nereye oturacak?”",
+      "good": "Davet edersek konuk olarak oturur. Onların kendi ülkesi var.",
+      "bad": [
+        "Eski haritada yeri belli, oraya otursun.",
+        "Önce silahlarını kapıda bıraksınlar."
+      ]
+    }
+  ],
+  "formulas": [
+    "Kök, Su, Taş, Su, Köz",
+    "Tuz, Köz, Kök, Köz, Taş",
+    "Su, Kök, Kök, Tuz, Taş",
+    "Köz, Taş, Su, Tuz, Su"
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "npcProposals": [
+    {
+      "id": "living-npc-osric-pell",
+      "status": "proposal",
+      "name": "Osric Pell",
+      "race": "human",
+      "settlementKey": "greenford",
+      "job": "Alacak toplayıcısı",
+      "goal": "Başkasının borcunu kendi emekliliğine çevirmek.",
+      "secret": "Hanın küpünü bir gece susayıp kilere indiğinde gördü.",
+      "voice": "Kibar konuşur, her cümlede bir fiyat gizler.",
+      "knowledge": "Handaki küpü bilir. Elspeth Hanım’ın nerede olduğunu bilmez.",
+      "relationships": [
+        {
+          "npcId": "hanci",
+          "note": "Dokuz yıllık kirayı ondan istiyor."
+        }
+      ],
+      "questIds": [
+        "living-rent-in-the-jar"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-saelith-orne",
+      "status": "proposal",
+      "name": "Saelith Orne",
+      "race": "elf",
+      "settlementKey": "roots",
+      "job": "Köprü kökü gişecisi",
+      "goal": "Yirmi yıl sonraki dalın bakım parasını bugünden toplamak.",
+      "secret": "Bazen parası olmayanı arkasını dönüp geçirir.",
+      "voice": "Yavaş konuşur, sikkelerin yüzünü yorumlar.",
+      "knowledge": "Köprü köklerinin bakımını bilir.",
+      "relationships": [
+        {
+          "npcId": "roots-yerli",
+          "note": "Liora ona kestane der."
+        }
+      ],
+      "questIds": [
+        "living-two-tollbooths"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-fenwick-dindle",
+      "status": "proposal",
+      "name": "Fenwick Dindle",
+      "race": "gnome",
+      "settlementKey": "roots",
+      "job": "Karşı ağırlık gişecisi",
+      "goal": "Köprünün yayını kırılmadan değiştirmek.",
+      "secret": "Gişesinin kapısı içeriden de kilitleniyor, bunu düzeltemedi.",
+      "voice": "Aksilikleri başarı gibi anlatır.",
+      "knowledge": "Köprünün karşı ağırlık düzenini bilir.",
+      "relationships": [
+        {
+          "npcId": "roots-yerli",
+          "note": "Liora ona çam der."
+        }
+      ],
+      "questIds": [
+        "living-two-tollbooths"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-murga-dath",
+      "status": "proposal",
+      "name": "Murga Dath",
+      "race": "half-orc",
+      "settlementKey": "slate",
+      "job": "Drakmorlu ocak tüccarı",
+      "goal": "Ocağına nasıl yaşlanılacağını bilen madenciler götürmek.",
+      "secret": "Babası Arduvaz’da çalışmış, aileyi üç günde evden çıkarmışlar.",
+      "voice": "Kısa sorar, cevabı ayakta bekler.",
+      "knowledge": "Drakmor ocaklarındaki işi ve kış yolunu bilir. Siyasi kararları bilmez.",
+      "relationships": [
+        {
+          "npcId": "slate-yerli",
+          "note": "Sözleşmeyi Zorka’ya okutuyor."
+        }
+      ],
+      "questIds": [
+        "living-two-payrolls"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-corvane-hask",
+      "status": "proposal",
+      "name": "Corvane Hask",
+      "race": "human",
+      "settlementKey": "port",
+      "job": "Tek ayakkabı kaçakçısı",
+      "goal": "Kırk çocuğun ayağına harç ödemeden ayakkabı giydirmek.",
+      "secret": "Çocuklardan ikisi kendi yeğeni.",
+      "voice": "Yakalandığında bile balıktan söz eder.",
+      "knowledge": "Liman tarifesindeki boşlukları ve Sazlık iskelesini bilir.",
+      "relationships": [
+        {
+          "npcId": "port-yerli",
+          "note": "Tarifeyi ondan iyi okuduğunu düşünür."
+        }
+      ],
+      "questIds": [
+        "living-left-shoe-crate"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-tikka-brasswhistle",
+      "status": "proposal",
+      "name": "Tikka Brasswhistle",
+      "race": "gnome",
+      "settlementKey": "lantern",
+      "job": "Kalıp oymacısı",
+      "goal": "Ödenmeyen kalıbının parasını almak, adını bir işin altına yazmak.",
+      "secret": "Sahte fişlere imza diye fazladan bir diş oyuyor.",
+      "voice": "Kısa cevap verir, eliyle düzeltir.",
+      "knowledge": "Işık fişi kalıplarını bilir. Fişlerin satıldığını bilmez.",
+      "relationships": [
+        {
+          "npcId": "lantern-yerli",
+          "note": "Brindle onun daha iyi oyduğunu kabul eder, sesi yavaşlayarak."
+        }
+      ],
+      "questIds": [
+        "living-false-lamp-slips"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-wren-sallow",
+      "status": "proposal",
+      "name": "Wren Sallow",
+      "race": "half-elf",
+      "settlementKey": "weir",
+      "job": "Gece kayıkçısı",
+      "goal": "Bent köylerinin hastalarını sabahı beklemeden şifacıya götürmek.",
+      "secret": "Küreklerinden biri kısa, yenisine para ayırmıyor.",
+      "voice": "Fısıldar. Gündüz de.",
+      "knowledge": "Dar geçidi, gece akıntısını ve hasta evlerini bilir.",
+      "relationships": [
+        {
+          "npcId": "weir-yerli",
+          "note": "Nell kıyıya minder bırakır, kimin için olduğunu söylemez."
+        }
+      ],
+      "questIds": [
+        "living-cut-nets"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-maelis",
+      "status": "proposal",
+      "name": "Rahibe Maelis",
+      "race": "human",
+      "settlementKey": "glacier",
+      "job": "Gezgin Nymera rahibesi",
+      "goal": "Sandalyesini her şifahanede bir hastaya oturtmak.",
+      "secret": "Kendisi hastayken kimseye söylemez.",
+      "voice": "Soruyu sorar, cevabı nabızdan dinler.",
+      "knowledge": "Nymera şifahanelerinin usulünü bilir.",
+      "relationships": [
+        {
+          "npcId": "glacier-yerli",
+          "note": "Kethri’nin sesini sormadı, sandalyeyi gösterdi."
+        }
+      ],
+      "questIds": [
+        "living-who-takes-the-chair"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-marrow-quill",
+      "status": "proposal",
+      "name": "Marrow Quill",
+      "race": "half-elf",
+      "settlementKey": "bay",
+      "job": "Emekli koy kılavuzu",
+      "goal": "Kum yürürken gemileri yürütmek.",
+      "secret": "Emekli maaşıyla şamandıraya bez alıyor.",
+      "voice": "Şamandırayla da insanla da aynı tonda konuşur.",
+      "knowledge": "Koyun dibini, kumun yönünü ve limana yazdığı dört mektubu bilir.",
+      "relationships": [
+        {
+          "npcId": "bay-yerli",
+          "note": "Rhogar taşın üstündeki sayıyı ona kazımıştı."
+        }
+      ],
+      "questIds": [
+        "living-wandering-buoy"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-ilario-penn",
+      "status": "proposal",
+      "name": "Ilario Penn",
+      "race": "half-elf",
+      "settlementKey": "coral",
+      "job": "Batık yağmacısı",
+      "goal": "Annesinin yüzüğünü bulduğu gemiden bir daha çıkamamaktan kurtulmak.",
+      "secret": "Annesi kayıp yolculardan biriydi.",
+      "voice": "Suçunu itiraf ederken başka bir suçla böler.",
+      "knowledge": "Batığın odalarını bilir. Geminin neden battığını bilmez.",
+      "relationships": [
+        {
+          "npcId": "coral-yerli",
+          "note": "Neyra onu her yıl aynı saatte görür, başını çevirir."
+        }
+      ],
+      "questIds": [
+        "living-six-hours-of-tide"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-joss-arden",
+      "status": "proposal",
+      "name": "Joss Arden",
+      "race": "human",
+      "settlementKey": "frost",
+      "job": "Kaçak kervan muhafızı",
+      "goal": "Bıraktığı üç kişinin ailesinin yüzüne bakabilmek.",
+      "secret": "Çatışmada öldü sanılmış, düzeltmemiş.",
+      "voice": "İzin istemeden oturmaz.",
+      "knowledge": "Kervan baskınını, sığınağı ve defterdeki yolcu adını bilir.",
+      "relationships": [
+        {
+          "npcId": "frost-yerli",
+          "note": "Uydurma yolcularından birinin adıyla yaşıyor."
+        },
+        {
+          "npcId": "glacier-yerli",
+          "note": "Kethri onu yolda buldu, adını sormadı."
+        }
+      ],
+      "questIds": [
+        "living-man-in-the-ledger"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-thaeron-mossway",
+      "status": "proposal",
+      "name": "Thaeron Mossway",
+      "race": "elf",
+      "settlementKey": "roots",
+      "job": "Ot yetiştiricisi",
+      "goal": "Elli şişe panzehiri bir mevsimde tamamlamak.",
+      "secret": "Suyu çevirdiğinde kırk evi önceden saymıştı.",
+      "voice": "Her kaygıyı sayıyla karşılar.",
+      "knowledge": "Acı kökün hızlı yetiştirilmesini ve derenin eski yolunu bilir.",
+      "relationships": [
+        {
+          "npcId": "roots-yerli",
+          "note": "Liora onun hızlı büyüttüğü her şeyi ayıplar."
+        }
+      ],
+      "questIds": [
+        "living-muddy-feet"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-aldous-merrin",
+      "status": "proposal",
+      "name": "Aldous Merrin",
+      "race": "human",
+      "settlementKey": "citadel",
+      "job": "Demir tüccarı",
+      "goal": "Savaş kimde kalırsa kalsın demirin kendisinde kalması.",
+      "secret": "Kırmızı defterini kendisi bile yalnız gece açar.",
+      "voice": "Kibarlığı tabak tabak servis eder.",
+      "knowledge": "İki ordunun siparişini ve kervan yollarını bilir. Ana hikâyenin sırlarını bilmez.",
+      "relationships": [
+        {
+          "npcId": "citadel-yerli",
+          "note": "Agnes’e iki renkten dört ceket diktirdi."
+        }
+      ],
+      "questIds": [
+        "living-four-course-war"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-urzha-keld",
+      "status": "proposal",
+      "name": "Urzha Keld",
+      "race": "orc",
+      "settlementKey": "windmill",
+      "job": "Kharzug elçisi",
+      "goal": "Halkının yazılı sözünü ve kışlık otlağını almak.",
+      "secret": "Kendi klanından ikisi sandalyeyi istemiyor.",
+      "voice": "Kısa cümle kurar, sonunu karşısındakine bırakır.",
+      "knowledge": "Kharzug’un çağrı anlatısını ve sürü yollarını bilir. Kızılburç arşivini görmedi.",
+      "relationships": [
+        {
+          "npcId": "windmill-yerli",
+          "note": "Toran atlarını parasız nalladı."
+        }
+      ],
+      "questIds": [
+        "living-twelfth-chair"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-halvard-grehn",
+      "status": "proposal",
+      "name": "Halvard Grehn",
+      "race": "human",
+      "settlementKey": "windmill",
+      "job": "Eski muhafız komutanı",
+      "goal": "Dokuz aylık ücreti kuruşuna kadar almak, fazlasını almamak.",
+      "secret": "Ölen yirmi muhafızın ailesine kendi payını yolluyor.",
+      "voice": "Hesap tutar gibi konuşur.",
+      "knowledge": "Muhafız düzenini ve kervan yollarını bilir.",
+      "relationships": [
+        {
+          "npcId": "windmill-yerli",
+          "note": "Atlarının nalını Toran çaktı."
+        }
+      ],
+      "questIds": [
+        "living-unpaid-guards"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Mevcut warband-khan görseli yalnız savaş için referanstır."
+    },
+    {
+      "id": "living-npc-ysmere-talloch",
+      "status": "proposal",
+      "name": "Ysmere Talloch",
+      "race": "elf",
+      "settlementKey": "bay",
+      "job": "Emekli ot toplayıcısı",
+      "goal": "Orkidenin sırrını ölmeden birine doğru anlatmak.",
+      "secret": "Bir arkadaşı onu kurtarmak için fenerini bilerek yaktı.",
+      "voice": "Ölmesine bile söylenir.",
+      "knowledge": "Orkidenin huylarını ve adanın yolunu bilir.",
+      "relationships": [
+        {
+          "npcId": "bay-yerli",
+          "note": "Rhogar onun için bir taş hazırladı, adını sormaya cesaret edemedi."
+        }
+      ],
+      "questIds": [
+        "living-once-a-year-bloom"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-caldris-venn",
+      "status": "proposal",
+      "name": "Caldris Venn",
+      "race": "half-elf",
+      "settlementKey": "port",
+      "job": "Eski posta taşıyıcısı",
+      "goal": "On bir evin aylığını kesilmekten korumak.",
+      "secret": "Çantasında yıllardır teslim edemediği gerçek ölüm haberleri var.",
+      "voice": "Herkese ‘siz’ der, develere de.",
+      "knowledge": "Madenci ailelerini, maaş kurallarını ve kırmızı ipliği bilir.",
+      "relationships": [
+        {
+          "npcId": "port-yerli",
+          "note": "Cora onu ‘muhabir’ diye kaydetti."
+        },
+        {
+          "npcId": "slate-yerli",
+          "note": "Zorka’nın sildiğini o ekliyor."
+        }
+      ],
+      "questIds": [
+        "living-red-thread-letters"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    },
+    {
+      "id": "living-npc-crispin-loame",
+      "status": "proposal",
+      "name": "Crispin Loame",
+      "race": "human",
+      "settlementKey": "greenford",
+      "job": "Arsa simsarı",
+      "goal": "Kervan yolunu köyün içinden geçirmek.",
+      "secret": "Yolun parasını köyün değil kendisinin alacağını söylemiyor.",
+      "voice": "Ciddi işi yanlış kişiye, tam ciddiyetle anlatır.",
+      "knowledge": "Yol genişletme planını bilir.",
+      "relationships": [
+        {
+          "npcId": "hanci",
+          "note": "Vark’ın odasında kalıyor, borcu birikiyor."
+        }
+      ],
+      "questIds": [
+        "living-house-left-to-a-donkey"
+      ],
+      "fallbackNpcId": null,
+      "artNote": "Portre yok. İlk sürümde yalnız adı gösterilebilir."
+    }
+  ],
+  "enemyProposals": [
+    {
+      "id": "living-enemy-halvard-grehn",
+      "status": "proposal",
+      "name": "Halvard Grehn",
+      "visualAssetId": "boss.plains.warband-khan",
+      "traits": "Armed, Shield, Large",
+      "idleArtRef": "characters/boss-sprites-v2/plains-warband-khan-idle-v1.png",
+      "attackArtRef": "characters/boss-sprites-v2/plains-warband-khan-attack-v1.png",
+      "biome": "plains",
+      "healthBase": 14,
+      "healthPerLevel": 1,
+      "healthCap": 22,
+      "armorClass": 11,
+      "classId": "fighter",
+      "ability": "Saf Düzeni: her üçüncü turda kalkanı kaldırır, bir sonraki vuruşu yarıya iner.",
+      "rewardGold": 20,
+      "note": "Mevcut warband-khan görselini kullanır. İkinci ana boss savaşı 24 can, 11 zırh ve iki aşamadır; bu savaş en çok 22 can, 11 zırh ve tek aşamadır ve üç ordugâh ayrılınca can %60’a kadar düşer."
+    },
+    {
+      "id": "living-enemy-blood-orchid",
+      "status": "proposal",
+      "name": "Kan Orkidesi",
+      "visualAssetId": "boss.tropical.blood-orchid-queen",
+      "traits": "Large",
+      "idleArtRef": "characters/boss-sprites-v2/tropical-blood-orchid-queen-idle-v1.png",
+      "attackArtRef": "characters/boss-sprites-v2/tropical-blood-orchid-queen-attack-v1.png",
+      "biome": "tropical",
+      "healthBase": 15,
+      "healthPerLevel": 1,
+      "healthCap": 22,
+      "armorClass": 11,
+      "classId": "fighter",
+      "ability": "Kök Sarma: ilk turda oyuncu kaçamaz, ikinci turdan sonra çözülür.",
+      "rewardGold": 0,
+      "note": "Mevcut blood-orchid-queen görselini kullanır. Rüzgâr, ışık ve yemle zayıflar. Tek aşamalıdır."
+    }
+  ],
+  "placeProposals": [
+    {
+      "id": "living-place-dry-fold",
+      "status": "proposal",
+      "name": "Kuru Ağıl",
+      "anchorSettlementKey": "windmill",
+      "hoursFromAnchor": 9,
+      "biome": "plains",
+      "description": "Ovanın kuzeyinde, çatısının yarısı uçmuş eski bir ağıl.",
+      "artRef": "assets/final-production-v5/scenes/encounters/non-combat/13-abandoned-hunter-camp-v1.png"
+    },
+    {
+      "id": "living-place-shell-hollow",
+      "status": "proposal",
+      "name": "Kabuklu Çukur",
+      "anchorSettlementKey": "aqueduct",
+      "hoursFromAnchor": 11,
+      "biome": "desert",
+      "description": "Eski bir denizin dibi. Yürüdükçe kabuklar çatırdar.",
+      "artRef": "assets/final-production-v5/scenes/encounters/non-combat/46-fossil-field-v1.png"
+    },
+    {
+      "id": "living-place-ceiling-stair",
+      "status": "proposal",
+      "name": "Tavandaki Merdiven",
+      "anchorSettlementKey": "slate",
+      "hoursFromAnchor": 2,
+      "biome": "underground",
+      "description": "Terk edilmiş galeride, taş tavana dayanan kırk iki basamak.",
+      "artRef": "assets/final-production-v5/scenes/encounters/non-combat/36-abandoned-mine-elevator-v1.png"
+    },
+    {
+      "id": "living-place-moving-bar",
+      "status": "proposal",
+      "name": "Gezen Kumluk",
+      "anchorSettlementKey": "bay",
+      "hoursFromAnchor": 2,
+      "biome": "tropical",
+      "description": "Koyun ağzında, haritanın deniz dediği yerde duran sığ kum.",
+      "artRef": "assets/final-production-v5/scenes/encounters/non-combat/28-tidal-cave-v1.png"
+    },
+    {
+      "id": "living-place-mirror-floor",
+      "status": "proposal",
+      "name": "Aynaların Arkasındaki Kat",
+      "anchorSettlementKey": "lantern",
+      "hoursFromAnchor": 1,
+      "biome": "underground",
+      "description": "Eski ayna düzeninin sakladığı kat. Sıralar hâlâ yerinde.",
+      "artRef": "assets/final-production-v6/rooms/05/ayna-bg.png"
+    },
+    {
+      "id": "living-place-tide-wreck",
+      "status": "proposal",
+      "name": "Kum Üstündeki Gemi",
+      "anchorSettlementKey": "coral",
+      "hoursFromAnchor": 1,
+      "biome": "tropical",
+      "description": "Yılda bir altı saat görünen yan yatmış yolcu gemisi.",
+      "artRef": "assets/final-production-v6/rooms/06/kamara-bg.png"
+    },
+    {
+      "id": "living-place-stone-shelter",
+      "status": "proposal",
+      "name": "Borga’nın Sığınağı",
+      "anchorSettlementKey": "frost",
+      "hoursFromAnchor": 3,
+      "biome": "snow",
+      "description": "Geçidin altında, sobası her gece hazır taş bir oda.",
+      "artRef": "assets/final-production-v6/rooms/05/kizak-bg.png"
+    },
+    {
+      "id": "living-place-hidden-bed",
+      "status": "proposal",
+      "name": "Kamış Arkası",
+      "anchorSettlementKey": "roots",
+      "hoursFromAnchor": 4,
+      "biome": "swamp",
+      "description": "Çevrilmiş derenin beslediği gizli ot yatağı.",
+      "artRef": "assets/final-production-v6/rooms/07/bahce-bg.png"
+    },
+    {
+      "id": "living-place-merrin-house",
+      "status": "proposal",
+      "name": "Merrin’in Evi",
+      "anchorSettlementKey": "citadel",
+      "hoursFromAnchor": 1,
+      "biome": "plains",
+      "description": "Demir tüccarının on kişilik masası olan geniş evi.",
+      "artRef": "assets/final-production-v6/rooms/07/konak-bg.png"
+    },
+    {
+      "id": "living-place-three-fires",
+      "status": "proposal",
+      "name": "Üç Ateş Ordugâhı",
+      "anchorSettlementKey": "windmill",
+      "hoursFromAnchor": 14,
+      "biome": "plains",
+      "description": "Ovada birbirinden bir at koşumu uzakta yanan üç ateş.",
+      "artRef": "assets/final-production-v6/rooms/03/cadir-bg.png"
+    },
+    {
+      "id": "living-place-orchid-isle",
+      "status": "proposal",
+      "name": "Orkide Adası",
+      "anchorSettlementKey": "bay",
+      "hoursFromAnchor": 3,
+      "biome": "tropical",
+      "description": "Kurbağaların fısıldadığı küçük ada.",
+      "artRef": "assets/final-production-v5/scenes/encounters/non-combat/20-hidden-grove-v1.png"
+    }
+  ]
+}

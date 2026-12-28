@@ -1,0 +1,264 @@
+Yerel başlangıç durumu 21 Aralık 2026
+HEAD
+76ab03c305adb76c088ff36bf9c75c575393c0bb
+Git durum özeti
+## main...origin/main
+ M Content/manifests/asset-catalog-v1.json
+ M DEVELOPER_GUIDE.md
+ M DEVIR.md
+ M README.md
+ M assets/final-production-v6/equipment/wearables/story/fatebreaker/manifest.json
+ M src/RetroRpg.Core/Characters/EnemyCatalog.cs
+ M src/RetroRpg.Core/Characters/PlayerCharacter.cs
+ M src/RetroRpg.Core/Combat/CombatService.cs
+ M src/RetroRpg.Core/Combat/DiceRoll.cs
+ M src/RetroRpg.Core/Game/GameSession.cs
+ M src/RetroRpg.Core/Items/Item.cs
+ M src/RetroRpg.Core/Items/ItemCatalog.cs
+ M src/RetroRpg.Core/Items/LootGenerator.cs
+ M src/RetroRpg.Core/Items/ShopCatalog.cs
+ M src/RetroRpg.Core/Persistence/SaveModels.cs
+ M src/RetroRpg.Core/RetroRpg.Core.csproj
+ M src/RetroRpg.Core/Story/CinematicLibrary.cs
+ M src/RetroRpg.Core/Story/Quest.cs
+ M src/RetroRpg.Core/Story/StoryCatalog.cs
+ M src/RetroRpg.Core/Story/StoryDirector.cs
+ M src/RetroRpg.Core/Story/StoryEvent.cs
+ M src/RetroRpg.Core/World/HexMap.cs
+ M src/RetroRpg.Core/World/HexTile.cs
+ M src/RetroRpg.Core/World/WorldLocation.cs
+ M src/RetroRpg.Game/CharacterArt.cs
+ M src/RetroRpg.Game/CombatAudio.cs
+ M src/RetroRpg.Game/GameMusic.cs
+ M src/RetroRpg.Game/MainGameForm.cs
+ M src/RetroRpg.Game/PixelButton.cs
+ M src/RetroRpg.Game/Program.cs
+ M src/RetroRpg.Game/RollingD20.cs
+ M src/RetroRpg.Game/Screens/AttributeAllocationScreen.cs
+ M src/RetroRpg.Game/Screens/CampScreen.cs
+ M src/RetroRpg.Game/Screens/CharacterCreationScreen.cs
+ M src/RetroRpg.Game/Screens/CharacterRecordScreen.cs
+ M src/RetroRpg.Game/Screens/CharacterSummaryScreen.cs
+ M src/RetroRpg.Game/Screens/CombatScreen.Animation.cs
+ M src/RetroRpg.Game/Screens/CombatScreen.Formation.cs
+ M src/RetroRpg.Game/Screens/CombatScreen.cs
+ M src/RetroRpg.Game/Screens/DeathScreen.cs
+ M src/RetroRpg.Game/Screens/EncounterScreen.cs
+ M src/RetroRpg.Game/Screens/EndingScreen.cs
+ M src/RetroRpg.Game/Screens/GameScreen.cs
+ M src/RetroRpg.Game/Screens/InnScreen.cs
+ M src/RetroRpg.Game/Screens/InventoryScreen.cs
+ M src/RetroRpg.Game/Screens/JournalScreen.cs
+ M src/RetroRpg.Game/Screens/LocationScreen.cs
+ M src/RetroRpg.Game/Screens/MapScreen.cs
+ M src/RetroRpg.Game/Screens/SettingsScreen.cs
+ M src/RetroRpg.Game/Screens/ShopScreen.cs
+ M src/RetroRpg.Game/Screens/StorySceneScreen.cs
+ M src/RetroRpg.Game/Screens/StorySelectionScreen.cs
+ M src/RetroRpg.Game/UiImages.cs
+ M src/RetroRpg.Game/UiTheme.cs
+ M tests/RetroRpg.Tests/Program.cs
+?? assets/final-production-v6/equipment/wearables/story/fatebreaker/east/
+?? assets/final-production-v6/story/cinematics/ash-highlands/
+?? assets/final-production-v6/story/cinematics/birch-ford/
+?? assets/final-production-v6/story/cinematics/final-boss/pixel/
+?? assets/final-production-v6/story/cinematics/flour-cart/
+?? assets/final-production-v6/story/cinematics/frostpine-pass/
+?? assets/final-production-v6/story/cinematics/glacier-monastery/
+?? assets/final-production-v6/story/cinematics/lantern-spur/
+?? assets/final-production-v6/story/cinematics/main-story/pixel/
+?? assets/final-production-v6/story/cinematics/saz-bentleri/
+?? assets/final-production-v6/story/cinematics/slate-mines/
+?? assets/final-production-v6/story/cinematics/story-pillars.png
+?? assets/final-production-v6/ui/
+?? characters/combat-poses-v1/
+?? characters/map-pawns/
+?? devir/
+?? documents/EVRENIN_HIKAYESI.md
+?? documents/GOREVLER_VE_ITIBAR.md
+?? documents/HIKAYE_VE_SINEMATIKLER.md
+?? documents/OYUNCUNUN_HIKAYESI_VE_KISISEL_GOREVLER.md
+?? documents/SINEMATIKLER_VE_SANAT_YONETIMI.md
+?? documents/YAN_GOREVLER_VE_AILE_HIKAYELERI.md
+?? maps/hex/trail-surfaces.png
+?? maps/hex/world-map-continent-hd.png
+?? maps/hex/world-map-continent.png
+?? scenes/biomes/eye-tower-gate.png
+?? src/RetroRpg.Core/Story/AshHighlands.cs
+?? src/RetroRpg.Core/Story/AshRoutes.cs
+?? src/RetroRpg.Core/Story/BellQuest.cs
+?? src/RetroRpg.Core/Story/BirchFord.cs
+?? src/RetroRpg.Core/Story/FlourCartQuest.cs
+?? src/RetroRpg.Core/Story/FrostpinePass.cs
+?? src/RetroRpg.Core/Story/GlacierMonastery.cs
+?? src/RetroRpg.Core/Story/LanternSpur.cs
+?? src/RetroRpg.Core/Story/MineBells.cs
+?? src/RetroRpg.Core/Story/MirrorBoard.cs
+?? src/RetroRpg.Core/Story/PostDesk.cs
+?? src/RetroRpg.Core/Story/SlateMines.cs
+?? src/RetroRpg.Core/Story/SledRun.cs
+?? src/RetroRpg.Core/World/FrontierRegion.cs
+?? src/RetroRpg.Core/World/RoadNetwork.cs
+?? src/RetroRpg.Core/World/RoadWalk.cs
+?? src/RetroRpg.Core/World/Roads.txt
+?? src/RetroRpg.Game/CombatOutfit.cs
+?? src/RetroRpg.Game/FlourCartFilm.cs
+?? src/RetroRpg.Game/InjuredPose.cs
+?? src/RetroRpg.Game/RollingDamageDie.cs
+?? src/RetroRpg.Game/Screens/AshRouteScreen.cs
+?? src/RetroRpg.Game/Screens/CombatScreen.Bag.cs
+?? src/RetroRpg.Game/Screens/CreationLayout.cs
+?? src/RetroRpg.Game/Screens/CreationScreen.cs
+?? src/RetroRpg.Game/Screens/CreationStats.cs
+?? src/RetroRpg.Game/Screens/MineBellScreen.cs
+?? src/RetroRpg.Game/Screens/MirrorScreen.cs
+?? src/RetroRpg.Game/Screens/PostDeskScreen.cs
+?? src/RetroRpg.Game/Screens/SledScreen.cs
+?? src/RetroRpg.Game/Screens/StoryReelScreen.cs
+?? tests/RetroRpg.Tests/BalanceReport.cs
+?? tools/pack_bell.py
+Kaynak dosyaları
+src\RetroRpg.Core\Assets\AssetCatalog.cs
+src\RetroRpg.Core\Assets\DefaultAssetCatalog.cs
+src\RetroRpg.Core\Characters\BarbarianClass.cs
+src\RetroRpg.Core\Characters\BardClass.cs
+src\RetroRpg.Core\Characters\BiomeEnemyNpc.cs
+src\RetroRpg.Core\Characters\CharacterBackground.cs
+src\RetroRpg.Core\Characters\CharacterClass.cs
+src\RetroRpg.Core\Characters\CharacterRace.cs
+src\RetroRpg.Core\Characters\CharacterStats.cs
+src\RetroRpg.Core\Characters\ClassCatalog.cs
+src\RetroRpg.Core\Characters\ClericClass.cs
+src\RetroRpg.Core\Characters\DruidClass.cs
+src\RetroRpg.Core\Characters\EnemyCatalog.cs
+src\RetroRpg.Core\Characters\EnemyNpc.cs
+src\RetroRpg.Core\Characters\FighterClass.cs
+src\RetroRpg.Core\Characters\FriendlyNpc.cs
+src\RetroRpg.Core\Characters\MainBossNpc.cs
+src\RetroRpg.Core\Characters\MiniBossNpc.cs
+src\RetroRpg.Core\Characters\MonkClass.cs
+src\RetroRpg.Core\Characters\Npc.cs
+src\RetroRpg.Core\Characters\PaladinClass.cs
+src\RetroRpg.Core\Characters\PlayerCharacter.cs
+src\RetroRpg.Core\Characters\RangerClass.cs
+src\RetroRpg.Core\Characters\RogueClass.cs
+src\RetroRpg.Core\Characters\SorcererClass.cs
+src\RetroRpg.Core\Characters\WarlockClass.cs
+src\RetroRpg.Core\Characters\WizardClass.cs
+src\RetroRpg.Core\Combat\ClassPower.cs
+src\RetroRpg.Core\Combat\CombatService.cs
+src\RetroRpg.Core\Combat\DiceRoll.cs
+src\RetroRpg.Core\Combat\DiceRoller.cs
+src\RetroRpg.Core\Combat\EnemyBehavior.cs
+src\RetroRpg.Core\Combat\ICombatant.cs
+src\RetroRpg.Core\Combat\StatusEffect.cs
+src\RetroRpg.Core\Common\GameEnums.cs
+src\RetroRpg.Core\Content\ContentDefinitionLoader.cs
+src\RetroRpg.Core\Entities\GameEntity.cs
+src\RetroRpg.Core\Entities\WorldObject.cs
+src\RetroRpg.Core\Game\GameSession.cs
+src\RetroRpg.Core\Items\Inventory.cs
+src\RetroRpg.Core\Items\Item.cs
+src\RetroRpg.Core\Items\ItemCatalog.cs
+src\RetroRpg.Core\Items\LegendaryArmor.cs
+src\RetroRpg.Core\Items\LootGenerator.cs
+src\RetroRpg.Core\Items\ShopCatalog.cs
+src\RetroRpg.Core\Items\WeaponTechnique.cs
+src\RetroRpg.Core\Persistence\ItemSaveMapper.cs
+src\RetroRpg.Core\Persistence\SaveGameService.cs
+src\RetroRpg.Core\Persistence\SaveModels.cs
+src\RetroRpg.Core\Rendering\CharacterAtlasRuntime.cs
+src\RetroRpg.Core\Rendering\EquipmentAnchorCatalog.cs
+src\RetroRpg.Core\Rendering\HexTilesetCatalog.cs
+src\RetroRpg.Core\Scenes\SceneNode.cs
+src\RetroRpg.Core\Story\AshHighlands.cs
+src\RetroRpg.Core\Story\AshRoutes.cs
+src\RetroRpg.Core\Story\BellQuest.cs
+src\RetroRpg.Core\Story\BirchFord.cs
+src\RetroRpg.Core\Story\CinematicLibrary.cs
+src\RetroRpg.Core\Story\EndingRules.cs
+src\RetroRpg.Core\Story\FlourCartQuest.cs
+src\RetroRpg.Core\Story\FrostpinePass.cs
+src\RetroRpg.Core\Story\GlacierMonastery.cs
+src\RetroRpg.Core\Story\LanternSpur.cs
+src\RetroRpg.Core\Story\MineBells.cs
+src\RetroRpg.Core\Story\MirrorBoard.cs
+src\RetroRpg.Core\Story\PostDesk.cs
+src\RetroRpg.Core\Story\Quest.cs
+src\RetroRpg.Core\Story\RememberedPerson.cs
+src\RetroRpg.Core\Story\SlateMines.cs
+src\RetroRpg.Core\Story\SledRun.cs
+src\RetroRpg.Core\Story\StoryCatalog.cs
+src\RetroRpg.Core\Story\StoryConsequence.cs
+src\RetroRpg.Core\Story\StoryDirector.cs
+src\RetroRpg.Core\Story\StoryEvent.cs
+src\RetroRpg.Core\Story\StoryModels.cs
+src\RetroRpg.Core\Story\StoryProgress.cs
+src\RetroRpg.Core\World\EncounterChoice.cs
+src\RetroRpg.Core\World\FrontierRegion.cs
+src\RetroRpg.Core\World\HexCoordinate.cs
+src\RetroRpg.Core\World\HexMap.cs
+src\RetroRpg.Core\World\HexTile.cs
+src\RetroRpg.Core\World\RoadNetwork.cs
+src\RetroRpg.Core\World\RoadWalk.cs
+src\RetroRpg.Core\World\SocialAccess.cs
+src\RetroRpg.Core\World\WorldEncounter.cs
+src\RetroRpg.Core\World\WorldLocation.cs
+src\RetroRpg.Game\BattleWounds.cs
+src\RetroRpg.Game\CharacterArt.cs
+src\RetroRpg.Game\CombatAudio.cs
+src\RetroRpg.Game\CombatOutfit.cs
+src\RetroRpg.Game\FlourCartFilm.cs
+src\RetroRpg.Game\GameAmbience.cs
+src\RetroRpg.Game\GameDesignRootLocator.cs
+src\RetroRpg.Game\GameMusic.cs
+src\RetroRpg.Game\GlobalUsings.cs
+src\RetroRpg.Game\InjuredPose.cs
+src\RetroRpg.Game\MainGameForm.cs
+src\RetroRpg.Game\PixelButton.cs
+src\RetroRpg.Game\Program.cs
+src\RetroRpg.Game\RollingD20.cs
+src\RetroRpg.Game\RollingDamageDie.cs
+src\RetroRpg.Game\Screens\AshRouteScreen.cs
+src\RetroRpg.Game\Screens\AttributeAllocationScreen.cs
+src\RetroRpg.Game\Screens\CampScreen.cs
+src\RetroRpg.Game\Screens\CharacterCreationDraft.cs
+src\RetroRpg.Game\Screens\CharacterCreationScreen.cs
+src\RetroRpg.Game\Screens\CharacterRecordScreen.cs
+src\RetroRpg.Game\Screens\CharacterSummaryScreen.cs
+src\RetroRpg.Game\Screens\CombatScreen.Animation.cs
+src\RetroRpg.Game\Screens\CombatScreen.Bag.cs
+src\RetroRpg.Game\Screens\CombatScreen.cs
+src\RetroRpg.Game\Screens\CombatScreen.Formation.cs
+src\RetroRpg.Game\Screens\CreationLayout.cs
+src\RetroRpg.Game\Screens\CreationScreen.cs
+src\RetroRpg.Game\Screens\CreationStats.cs
+src\RetroRpg.Game\Screens\DeathScreen.cs
+src\RetroRpg.Game\Screens\EncounterScreen.cs
+src\RetroRpg.Game\Screens\EndingScreen.cs
+src\RetroRpg.Game\Screens\GameScreen.cs
+src\RetroRpg.Game\Screens\GuardDialogueScreen.cs
+src\RetroRpg.Game\Screens\InnScreen.cs
+src\RetroRpg.Game\Screens\InventoryScreen.cs
+src\RetroRpg.Game\Screens\JournalScreen.cs
+src\RetroRpg.Game\Screens\LocationScreen.cs
+src\RetroRpg.Game\Screens\MainMenuScreen.cs
+src\RetroRpg.Game\Screens\MapScreen.cs
+src\RetroRpg.Game\Screens\MineBellScreen.cs
+src\RetroRpg.Game\Screens\MirrorScreen.cs
+src\RetroRpg.Game\Screens\PostDeskScreen.cs
+src\RetroRpg.Game\Screens\SettingsScreen.cs
+src\RetroRpg.Game\Screens\ShopScreen.cs
+src\RetroRpg.Game\Screens\SledScreen.cs
+src\RetroRpg.Game\Screens\StoryReelScreen.cs
+src\RetroRpg.Game\Screens\StorySceneScreen.cs
+src\RetroRpg.Game\Screens\StorySelectionScreen.cs
+src\RetroRpg.Game\UiImages.cs
+src\RetroRpg.Game\UiTheme.cs
+src\RetroRpg.Game\WeaponGrip.cs
+tests\RetroRpg.Tests\BalanceReport.cs
+tests\RetroRpg.Tests\Program.cs
+tools\RetroRpg.AtlasTool\AlphaRegionDetector.cs
+tools\RetroRpg.AtlasTool\AtlasManifest.cs
+tools\RetroRpg.AtlasTool\CharacterAtlasBuilder.cs
+tools\RetroRpg.AtlasTool\Program.cs

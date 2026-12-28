@@ -1,6 +1,8 @@
+using RetroRpg.Core.Characters;
 using RetroRpg.Core.Game;
 using RetroRpg.Core.Items;
 using RetroRpg.Core.World;
+using RetroRpg.Core.Story;
 
 namespace RetroRpg.Game.Screens;
 
@@ -11,6 +13,7 @@ internal sealed class LocationScreen : GameScreen
     private readonly List<PixelButton> _serviceButtons = [];
     private string _scene;
     private string _message;
+    private bool _shutters;
 
     public LocationScreen(MainGameForm host, GameSession session, WorldLocation location,
         LocationService? openedService = null, string? initialMessage = null) : base(host)
@@ -28,6 +31,17 @@ internal sealed class LocationScreen : GameScreen
         }
         AddButton(new PixelButton(new Rectangle(590, 738, 165, 48), "HARİTAYA DÖN", () => Host.ShowMap()) { Skin = PixelButton.Medium });
         AddButton(new PixelButton(new Rectangle(45, 738, 165, 48), "DIŞARI ÇIK", ResetExterior) { Skin = PixelButton.Medium });
+        if (location.LocationId == BirchFord.Region.Settlement!.LocationId && session.CurrentHex == BirchFord.Bridge &&
+            StoryDirector.EventOnSearch(session,session.CurrentHex) is StoryEvent duty)
+        {
+            _message = "Paşa köprüde seni bekliyor. Nöbete kaldığın yerden dönebilirsin.";
+            AddButton(new PixelButton(new Rectangle(590,618,165,48),"NÖBETE DÖN",()=>Host.ShowStory(duty))
+                { Skin = PixelButton.Medium });
+        }
+        if (location.LocationId == "greenford" && (FlourCartQuest.BreadAvailable(session) || FlourCartQuest.BakeryClosed(session)))
+            AddButton(new PixelButton(new Rectangle(225, 738, 165, 48), "FIRIN", OpenBakery) { Skin = PixelButton.Medium });
+        if (RoomAtlas.Sites.Any(site => site.Hex == session.CurrentHex && site.Rooms.Any(r => r.Open(session.Story))))
+            AddButton(new PixelButton(new Rectangle(405,738,165,48),"MEKÂNLAR", () => Host.ShowRooms()) { Skin = PixelButton.Medium });
         if (openedService is LocationService initialService)
         {
             _scene = ServiceScene(initialService);
@@ -38,6 +52,7 @@ internal sealed class LocationScreen : GameScreen
 
     private void Open(LocationService service)
     {
+        _shutters = false;
         _scene = ServiceScene(service);
         var player = _session.Player;
         switch (service)
@@ -51,17 +66,21 @@ internal sealed class LocationScreen : GameScreen
                 return;
             case LocationService.Healer:
             case LocationService.Temple:
-                if (Spend(4)) { player.Heal(8); _message = "Tedavi oldun. +8 CAN"; }
+                // Önce yara, sonra can. Her basış tek işlemdir.
+                if (NextWound is { } wound) Healer.Treat(_session, wound.Part, out _message);
+                else Healer.Heal(_session, out _message);
+                for (int i = 0; i < _serviceButtons.Count; i++) _serviceButtons[i].Text = Label(_location.Services[i]);
                 break;
             case LocationService.Barracks:
             case LocationService.WarRoom:
-                if (!_session.Flags.ContainsKey($"access:{_location.LocationId}:{service}"))
+                bool sponsored = FlourCartQuest.SponsoredAccess(_session, _location.LocationId, service);
+                if (!sponsored && !_session.Flags.ContainsKey($"access:{_location.LocationId}:{service}"))
                 {
                     Host.ShowGuardDialogue(_location, service);
                     return;
                 }
                 _session.Flags[$"location:{_location.LocationId}:{service}"] = "visited";
-                _message = service == LocationService.Barracks
+                _message = sponsored ? "Nöbetçi seni tanıdı. Komutanın kefaletiyle kışlaya girdin." : service == LocationService.Barracks
                     ? "İzinle kışlaya girdin; askerlerden bölge bilgisi aldın."
                     : "İzinle savaş odasına girdin; harekât haritasını inceledin.";
                 break;
@@ -77,28 +96,34 @@ internal sealed class LocationScreen : GameScreen
         Invalidate();
     }
 
-    private bool Spend(int amount)
+    // Düğmede yazan bedel, basınca ödenen bedeldir.
+    private Injury? NextWound => _session.Player.Injuries.All.OrderByDescending(x => x.Level).FirstOrDefault(x => _session.Player.Gold >= Healer.Cost(x));
+    private string CareLabel(string place) => NextWound is { } wound
+        ? $"{place} · {wound.Region.ToUpper(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))} {Healer.Cost(wound)}" : $"{place} · {Healer.Price}";
+
+    private void OpenBakery()
     {
-        if (_session.Player.Gold < amount) { _message = $"Bunun için {amount} altın gerekiyor."; return false; }
-        _session.Player.Gold -= amount;
-        return true;
+        if (GreenfordDay.Selling(_session)) { Host.ShowShop(_location, LocationService.Market, bakery: true); return; }
+        _shutters = true;
+        _message = FlourCartQuest.BreadAvailable(_session) ? "Fırın tezgâhı 06.00–18.00 arasında açık." : "Marta'nın kepenkleri kapalı. Son un arabası kaleye gitti.";
+        Invalidate();
     }
 
-    private void ResetExterior() { _scene = _location.SceneAsset; _message = _location.Description; Invalidate(); }
+    private void ResetExterior() { _shutters = false; _scene = _location.SceneAsset; _message = _location.Description; Invalidate(); }
 
-    private static string Label(LocationService service) => service switch
+    private string Label(LocationService service) => service switch
     {
         LocationService.Inn => "HAN",
         LocationService.Market => "PAZAR",
         LocationService.Blacksmith => "DEMİRCİ",
-        LocationService.Healer => "ŞİFACI · 4",
-        LocationService.Temple => "TAPINAK · 4",
+        LocationService.Healer => CareLabel("ŞİFACI"),
+        LocationService.Temple => CareLabel("TAPINAK"),
         LocationService.Barracks => "KIŞLA",
         LocationService.WarRoom => "SAVAŞ ODASI",
         _ => "ZİNDAN"
     };
 
-    private static string ServiceScene(LocationService service) => $"assets/final-production-v5/scenes/settlements/{service switch
+    internal static string ServiceScene(LocationService service) => $"assets/final-production-v5/scenes/settlements/{service switch
     {
         LocationService.Inn => "04-inn-tavern-interior-v1.png",
         LocationService.Market => "05-market-merchant-v1.png",
@@ -112,7 +137,8 @@ internal sealed class LocationScreen : GameScreen
 
     protected override void Draw(Graphics g)
     {
-        UiTheme.DrawImage(g, Images.Get(_scene), CanvasRectangle);
+        if (_shutters) FlourCartFilm.DrawCell(g, Images.Get($"{FlourCartQuest.FilmFolder}/shutters.png"), 3, CanvasRectangle);
+        else UiTheme.DrawImage(g, Images.Get(_scene), CanvasRectangle);
         UiTheme.DrawPanel(g, Images, PanelStyle.GoldFrame, new Rectangle(28, 18, 744, 88));
         UiTheme.DrawText(g, $"{_location.KindName} · {_location.Name}", UiTheme.Title, UiTheme.Gold, 52, 30);
         UiTheme.DrawText(g, $"ALTIN {_session.Player.Gold}", UiTheme.Body, UiTheme.Text, 610, 52);

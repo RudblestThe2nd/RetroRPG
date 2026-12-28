@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "towns": [
+    {
+      "town": "greenford",
+      "seat": "Nöbetçi Garrick",
+      "custom": "Yeşilgeçit’te önce çalınan mal geri verilir, sonra ceza konuşulur.",
+      "finePercent": 100,
+      "returnPercent": 40,
+      "testimonies": 1,
+      "duty": 0,
+      "bribe": false,
+      "bribeLine": "Garrick altını almadı. “Bunu herkese anlatırım,” dedi.",
+      "hearing": false,
+      "cell": "Kale yolundaki nöbet kulübesi",
+      "labour": "Köy ambarında çuval taşı",
+      "home": {
+        "owner": "tuccar",
+        "room": "07-02",
+        "name": "Tovin’in ambarı",
+        "lockDc": 13,
+        "loot": "Pirinç Kantar Topuzu",
+        "value": 14
+      }
+    },
+    {
+      "town": "citadel",
+      "seat": "Kale kışlası",
+      "custom": "Kızılburç’ta her suç deftere yazılır. Kışla cezada indirim yapmaz.",
+      "finePercent": 150,
+      "returnPercent": 70,
+      "testimonies": 1,
+      "duty": 8,
+      "bribe": false,
+      "bribeLine": "Nöbetçi altını almadı, rüşvet teklif ettiğini de deftere yazdı.",
+      "hearing": false,
+      "cell": "Kale zindanı",
+      "labour": "Avluda kaput sandığı taşı",
+      "home": {
+        "owner": "citadel-yerli",
+        "room": "08-01",
+        "name": "Dikim evi",
+        "lockDc": 14,
+        "loot": "Gümüş Yüksük",
+        "value": 16
+      }
+    },
+    {
+      "town": "windmill",
+      "seat": "Yedinci Alay",
+      "custom": "Yelhisar’da kaçmayıp konuşanı dinlerler.",
+      "finePercent": 110,
+      "returnPercent": 60,
+      "testimonies": 1,
+      "duty": 2,
+      "bribe": true,
+      "bribeLine": "",
+      "hearing": false,
+      "cell": "Alayın saman deposu",
+      "labour": "Ahırdaki yemlikleri temizle",
+      "home": {
+        "owner": "windmill-yoldas",
+        "room": "local",
+        "name": "Seyis odası",
+        "lockDc": 12,
+        "loot": "Boyalı Koşum Tokası",
+        "value": 12
+      }
+    },
+    {
+      "town": "amber",
+      "seat": "Divan kâtibi",
+      "custom": "Vaha’da ceza su sırasından kesilir. Çaldığını geri veren sırasını da geri alır.",
+      "finePercent": 110,
+      "returnPercent": 50,
+      "testimonies": 1,
+      "duty": 0,
+      "bribe": false,
+      "bribeLine": "Kâtip altını geri itti. “Bu, sıradaki ailenin suyuna karışamaz,” dedi.",
+      "hearing": false,
+      "cell": "Divanın serin mahzeni",
+      "labour": "Çeşmeden kervanlara su taşı",
+      "home": {
+        "owner": "amber-yerli",
+        "room": "06-11",
+        "name": "Bakırcının evi",
+        "lockDc": 13,
+        "loot": "Kalaylı Bakır Tas",
+        "value": 15
+      }
+    },
+    {
+      "town": "port",
+      "seat": "Liman kâtipliği",
+      "custom": "Altın Liman’da her borç yazılır. Ödenince kayıt kapanır, bir daha sorulmaz.",
+      "finePercent": 120,
+      "returnPercent": 50,
+      "testimonies": 1,
+      "duty": 4,
+      "bribe": true,
+      "bribeLine": "",
+      "hearing": false,
+      "cell": "Gümrük deposu",
+      "labour": "Rıhtımda sandık diz",
+      "home": {
+        "owner": "port-yoldas",
+        "room": "local",
+        "name": "Kılavuz kulübesi",
+        "lockDc": 13,
+        "loot": "Pirinç Pergel",
+        "value": 18
+      }
+    },
+    {
+      "town": "roots",
+      "seat": "Düğüm meclisi",
+      "custom": "Kökiskele’de en ağır suç, birinin evine izinsiz girmektir.",
+      "finePercent": 120,
+      "returnPercent": 30,
+      "testimonies": 1,
+      "duty": 2,
+      "bribe": false,
+      "bribeLine": "Meclis altını almadı, kesene koyup ağzını düğümledi.",
+      "hearing": false,
+      "cell": "Halat ambarı",
+      "labour": "Köprü iplerini yeniden ger",
+      "home": {
+        "owner": "roots-yoldas",
+        "room": "local",
+        "name": "Halatçı sandığı",
+        "lockDc": 12,
+        "loot": "Örme Köprü İpi",
+        "value": 10
+      },
+      "homePercent": 200
+    },
+    {
+      "town": "birch",
+      "seat": "Köprü nöbeti",
+      "custom": "Akhuş’ta ceza köprüde konuşulur. Köprü kazı Paşa da orada durur.",
+      "finePercent": 80,
+      "returnPercent": 40,
+      "testimonies": 1,
+      "duty": -4,
+      "bribe": false,
+      "bribeLine": "Paşa altını gagasına aldı, sonra tükürdü. Kabul etmedi.",
+      "hearing": false,
+      "cell": "Köprü altındaki kulübe",
+      "labour": "Handaki kaşık tahtalarını zımparala",
+      "home": {
+        "owner": "birch-yerli",
+        "room": "08-04",
+        "name": "Oyma tezgâhı",
+        "lockDc": 11,
+        "loot": "Cilalı Huş Kaşığı",
+        "value": 9
+      }
+    },
+    {
+      "town": "reeds",
+      "seat": "Mezat başı",
+      "custom": "Sazlık’ta en çok yalana kızarlar. Suçunu söyleyene kolaylık gösterilir.",
+      "finePercent": 80,
+      "returnPercent": 30,
+      "testimonies": 1,
+      "duty": 0,
+      "bribe": false,
+      "bribeLine": "Mezat başı altını üç kez saydı, sonra geri verdi.",
+      "hearing": false,
+      "cell": "Kurutma barakası",
+      "labour": "Yırtık ağları onar",
+      "home": {
+        "owner": "reeds-yoldas",
+        "room": "local",
+        "name": "Balıkçı barakası",
+        "lockDc": 11,
+        "loot": "Kemik Ağ İğnesi",
+        "value": 10
+      }
+    },
+    {
+      "town": "salt",
+      "seat": "Kervansaray kâhyası",
+      "custom": "Tuz Yolu’nda kimse susuz bırakılmaz. Hırsıza da önce su verilir, sonra hesap sorulur.",
+      "finePercent": 100,
+      "returnPercent": 50,
+      "testimonies": 1,
+      "duty": -6,
+      "bribe": true,
+      "bribeLine": "",
+      "hearing": false,
+      "cell": "Kuyunun yanındaki kiler",
+      "labour": "Kuyudan kervanlara su çek",
+      "home": {
+        "owner": "salt-yoldas",
+        "room": "local",
+        "name": "Kervan denkleri",
+        "lockDc": 12,
+        "loot": "Baharat Kutusu",
+        "value": 17
+      }
+    },
+    {
+      "town": "slate",
+      "seat": "Dokuz Klan salonu",
+      "custom": "Arduvaz’da kimse tek tanıkla suçlanmaz. İkinci tanık aranır.",
+      "finePercent": 100,
+      "returnPercent": 50,
+      "testimonies": 2,
+      "duty": 0,
+      "bribe": false,
+      "bribeLine": "Salondakiler masaya bir kez vurdu. Bu, hayır demektir.",
+      "hearing": true,
+      "cell": "Boş vagon odası",
+      "labour": "Raylardan kömür kürü",
+      "home": {
+        "owner": "slate-yerli",
+        "room": "06-16",
+        "name": "Frenci odası",
+        "lockDc": 14,
+        "loot": "Kurşun Mühür Kalıbı",
+        "value": 13
+      }
+    },
+    {
+      "town": "lantern",
+      "seat": "Lamba loncası",
+      "custom": "Fenerli Maden’de neden yaptığını anlatanın cezası hafifler.",
+      "finePercent": 90,
+      "returnPercent": 40,
+      "testimonies": 1,
+      "duty": 0,
+      "bribe": false,
+      "bribeLine": "Lonca ustası altını eline geri koydu. Kabul etmedi.",
+      "hearing": true,
+      "cell": "Söndürülmüş fener odası",
+      "labour": "Dişlileri yağla ve diz",
+      "home": {
+        "owner": "lantern-yerli",
+        "room": "08-07",
+        "name": "Oyuncakçı dükkânı",
+        "lockDc": 15,
+        "loot": "Kurmalı Kuş",
+        "value": 16
+      }
+    },
+    {
+      "town": "ash",
+      "seat": "Ocak başı",
+      "custom": "Kül Yaylası’nda komşusundan çalana uzun süre kimse yardım etmez.",
+      "finePercent": 100,
+      "returnPercent": 40,
+      "testimonies": 1,
+      "duty": 0,
+      "bribe": false,
+      "bribeLine": "Ocak başı altını almadı. Maşayla tutup geri verdi.",
+      "hearing": false,
+      "cell": "Soğuk fırın",
+      "labour": "Cam ocağına kül taşı",
+      "home": {
+        "owner": "ash-yoldas",
+        "room": "local",
+        "name": "Cam ocağı",
+        "lockDc": 12,
+        "loot": "Kobalt Cam Külçesi",
+        "value": 14
+      }
+    },
+    {
+      "town": "glacier",
+      "seat": "Kapı keşişi",
+      "custom": "Buzul Manastırı’nda suç herkesin önünde söylenir. İtiraf edeni kimse susturmaz.",
+      "finePercent": 70,
+      "returnPercent": 30,
+      "testimonies": 1,
+      "duty": -8,
+      "bribe": false,
+      "bribeLine": "Keşiş altına bakmadı, kesenin üstüne biraz kar koydu.",
+      "hearing": true,
+      "cell": "Sessiz hücre",
+      "labour": "Basamaklardaki karı süpür",
+      "home": {
+        "owner": "glacier-yoldas",
+        "room": "local",
+        "name": "Çırak hücresi",
+        "lockDc": 12,
+        "loot": "Mektup Bıçağı",
+        "value": 12
+      }
+    },
+    {
+      "town": "frost",
+      "seat": "Geçit kılavuzları",
+      "custom": "Ayazçam’da cezanı odun taşıyarak ödersin.",
+      "finePercent": 90,
+      "returnPercent": 40,
+      "testimonies": 1,
+      "duty": 2,
+      "bribe": false,
+      "bribeLine": "Kılavuz altını almadı. “Bununla soba yanmaz,” dedi.",
+      "hearing": false,
+      "cell": "Geçit sığınağı",
+      "labour": "Sığınağa odun taşı",
+      "home": {
+        "owner": "frost-yerli",
+        "room": "08-17",
+        "name": "Taşçı kulübesi",
+        "lockDc": 14,
+        "loot": "Taşçı Şakulü",
+        "value": 13
+      }
+    },
+    {
+      "town": "weir",
+      "seat": "Bent nöbeti",
+      "custom": "Saz Bentleri’nde gece kimsenin adı söylenmez. Tanık, korkuluğa vurarak haber verir.",
+      "finePercent": 90,
+      "returnPercent": 40,
+      "testimonies": 1,
+      "duty": -2,
+      "bribe": false,
+      "bribeLine": "Nöbetçi korkuluğa bir kez vurdu. Bu, hayır demektir.",
+      "hearing": false,
+      "cell": "Bent bekçisinin odası",
+      "labour": "Sepetleri sudan çek",
+      "home": {
+        "owner": "weir-yerli",
+        "room": "04-03",
+        "name": "Sepetçi evi",
+        "lockDc": 12,
+        "loot": "Sedef Saplı Bıçak",
+        "value": 12
+      }
+    },
+    {
+      "town": "coral",
+      "seat": "Rıhtım loncası",
+      "custom": "Mercan Köprüleri’nde hesap kapanmadan kimse köyden ayrılmaz.",
+      "finePercent": 120,
+      "returnPercent": 50,
+      "testimonies": 1,
+      "duty": 4,
+      "bribe": true,
+      "bribeLine": "",
+      "hearing": false,
+      "cell": "Halat mahzeni",
+      "labour": "Dalgıç iplerini tuzdan arındır",
+      "home": {
+        "owner": "coral-yerli",
+        "room": "local",
+        "name": "Dalgıç odası",
+        "lockDc": 14,
+        "loot": "Kararmış İnci",
+        "value": 20
+      }
+    },
+    {
+      "town": "bay",
+      "seat": "Fener bekçiliği",
+      "custom": "Fener Koyu’nda birini suçlamadan önce iki kez sorarlar.",
+      "finePercent": 100,
+      "returnPercent": 40,
+      "testimonies": 2,
+      "duty": 0,
+      "bribe": false,
+      "bribeLine": "Bekçi altını almadı, sana geri itti.",
+      "hearing": false,
+      "cell": "Fenerin alt odası",
+      "labour": "Şapeldeki levhaları temizle",
+      "home": {
+        "owner": "bay-yerli",
+        "room": "local",
+        "name": "Oymacı atölyesi",
+        "lockDc": 13,
+        "loot": "Oyma Kalemi",
+        "value": 12
+      }
+    },
+    {
+      "town": "aqueduct",
+      "seat": "İki defter evi",
+      "custom": "Kızıl Su Kemeri’nde iki defter tutulur. İkisi aynı şeyi yazmadan kimse suçlanmaz.",
+      "finePercent": 100,
+      "returnPercent": 50,
+      "testimonies": 2,
+      "duty": 0,
+      "bribe": false,
+      "bribeLine": "İki kâtip altını ayrı ayrı saydı. İkisi de geri verdi.",
+      "hearing": false,
+      "cell": "Kuru su odası",
+      "labour": "Kemerden taş ayıkla",
+      "home": {
+        "owner": "aqueduct-yoldas",
+        "room": "local",
+        "name": "Defter odası",
+        "lockDc": 13,
+        "loot": "Pirinç Su Tartısı",
+        "value": 15
+      }
+    }
+  ],
+  "people": [
+    {
+      "npcId": "amber-yerli",
+      "saw": "Tezgâhtan bir şey aldığını gördüm. Hiç saklama."
+    },
+    {
+      "npcId": "amber-yoldas",
+      "saw": "Kâseleri sayıyordum. Bir tane eksildi ve yanında sen vardın.",
+      "attention": 50,
+      "talk": 60,
+      "discretion": 40
+    },
+    {
+      "npcId": "aqueduct-yerli",
+      "saw": "Uzaktan gördüm, sendin. Eminim."
+    },
+    {
+      "npcId": "aqueduct-yoldas",
+      "saw": "Eksileni deftere yazdım. Adını daha yazmadım. Önce sana soruyorum.",
+      "attention": 65,
+      "talk": 40,
+      "discretion": 65
+    },
+    {
+      "npcId": "ash-yerli",
+      "saw": "Ah canım, elini gördüm. Neden istemedin de aldın?"
+    },
+    {
+      "npcId": "ash-yoldas",
+      "saw": "Camda yansıdın. Bakmak istememiştim ama gördüm.",
+      "attention": 50,
+      "talk": 45,
+      "discretion": 55
+    },
+    {
+      "npcId": "bay-yerli",
+      "saw": "Gördüm. Kimseye söylemedim. Daha söylemedim."
+    },
+    {
+      "npcId": "bay-yoldas",
+      "saw": "Lambayı oraya çevirdim, sen oradaydın. Yanlış görmedim.",
+      "attention": 75,
+      "talk": 45,
+      "discretion": 55
+    },
+    {
+      "npcId": "birch-yerli",
+      "saw": "Sen alırken göz göze geldik. İkimiz de biliyoruz."
+    },
+    {
+      "npcId": "birch-yoldas",
+      "saw": "Aç mıydın? Sorsaydın yemek verirdim. Almana gerek yoktu.",
+      "attention": 55,
+      "talk": 65,
+      "discretion": 40
+    },
+    {
+      "npcId": "ciftci",
+      "saw": "Bir avuç aldın, gördüm! Az da olsa gördüm!"
+    },
+    {
+      "npcId": "citadel-yerli",
+      "saw": "İğneme bakıyordum ama seni de gördüm. Aldığını biliyorum."
+    },
+    {
+      "npcId": "citadel-yoldas",
+      "saw": "Listede bir eksik var. O sırada yanında sen vardın.",
+      "attention": 65,
+      "talk": 40,
+      "discretion": 60
+    },
+    {
+      "npcId": "coral-yerli",
+      "saw": "Gördüm. Söylesem mi bilemedim. Sen söylesen daha iyi olur."
+    },
+    {
+      "npcId": "coral-yoldas",
+      "saw": "Eksileni kayda geçirdim. Kimin aldığını sizden duymak isterim.",
+      "attention": 70,
+      "talk": 45,
+      "discretion": 65
+    },
+    {
+      "npcId": "emine",
+      "saw": "Tepsiyi çıkarırken aldığını gördüm. Az kalsın ekmekleri düşürüyordum."
+    },
+    {
+      "npcId": "frost-yerli",
+      "saw": "Aldığını gördüm. Doğru değildi. Geri koyarsan konuşuruz."
+    },
+    {
+      "npcId": "frost-yoldas",
+      "saw": "Ben iz süren biriyim. Buradaki ayak izleri senin.",
+      "attention": 75,
+      "talk": 35,
+      "discretion": 60
+    },
+    {
+      "npcId": "glacier-yerli",
+      "saw": "Gördüm… Neden aldığını sen anlat. Ben bağıramam."
+    },
+    {
+      "npcId": "glacier-yoldas",
+      "saw": "Eldivenimi ararken seni gördüm. Onu aldığını biliyorum.",
+      "attention": 55,
+      "talk": 40,
+      "discretion": 60
+    },
+    {
+      "npcId": "hanci",
+      "saw": "Aç mıydın? Çorba isteseydin verirdim. Almana gerek yoktu."
+    },
+    {
+      "npcId": "lantern-yerli",
+      "saw": "Aldığını gördüm! Neden aldın, anlat, belki ben sana yaparım."
+    },
+    {
+      "npcId": "lantern-yoldas",
+      "saw": "Bir şey eksilse hemen fark ederim. Bunu da fark ettim.",
+      "attention": 60,
+      "talk": 65,
+      "discretion": 35
+    },
+    {
+      "npcId": "port-yerli",
+      "saw": "Sizi gördüm, saatini de yazdım. Neden aldığınızı siz anlatın."
+    },
+    {
+      "npcId": "port-yoldas",
+      "saw": "İskeleden her yer görünür. Seni de gördüm.",
+      "attention": 60,
+      "talk": 55,
+      "discretion": 50
+    },
+    {
+      "npcId": "reeds-yerli",
+      "saw": "Gördüm! Merak etme, daha kimseye söylemedim. Ama geri ver."
+    },
+    {
+      "npcId": "reeds-yoldas",
+      "saw": "Suya vuran gölgeni gördüm. Alırken sendin.",
+      "attention": 55,
+      "talk": 45,
+      "discretion": 60
+    },
+    {
+      "npcId": "roots-yerli",
+      "saw": "Elindekini gördüm. O senin değil. Geri bırak lütfen."
+    },
+    {
+      "npcId": "roots-yoldas",
+      "saw": "Çektiğin ip bir çana bağlıydı. Çalınca seni gördüm.",
+      "attention": 60,
+      "talk": 35,
+      "discretion": 65
+    },
+    {
+      "npcId": "salt-yerli",
+      "saw": "Aldığını gördüm. İsteseydin verirdim, sen almayı seçtin."
+    },
+    {
+      "npcId": "salt-yoldas",
+      "saw": "Develer başını çevirdi, ben de baktım. Sendin.",
+      "attention": 60,
+      "talk": 55,
+      "discretion": 45
+    },
+    {
+      "npcId": "sifaci",
+      "saw": "Uzun uzun baktım. Yanılmadım, sendin."
+    },
+    {
+      "npcId": "slate-yerli",
+      "saw": "Gördüm. Geri koy. Kimse duymasın."
+    },
+    {
+      "npcId": "slate-yoldas",
+      "saw": "Elinde kömür karası var, aldığın yerden bulaşmış.",
+      "attention": 50,
+      "talk": 50,
+      "discretion": 50
+    },
+    {
+      "npcId": "tuccar",
+      "saw": "Terazinin yanından bir şey aldın. Elini gördüm, lütfen geri ver."
+    },
+    {
+      "npcId": "weir-yerli",
+      "saw": "Tezgâhtan bir şey eksildi, sen de telaşlandın. Gördüm yani."
+    },
+    {
+      "npcId": "weir-yoldas",
+      "saw": "Sepet hafifledi, senin çantan ağırlaştı. Gördüm.",
+      "attention": 55,
+      "talk": 45,
+      "discretion": 55
+    },
+    {
+      "npcId": "windmill-yerli",
+      "saw": "Atlar görmedi ama ben gördüm. Aldığını geri koy."
+    },
+    {
+      "npcId": "windmill-yoldas",
+      "saw": "Tay bir şeye baktı, ben de baktım. Orada sen vardın.",
+      "attention": 60,
+      "talk": 40,
+      "discretion": 60
+    },
+    {
+      "npcId": "yolcu",
+      "saw": "Aldığını gördüm. Bağırmadım. Önce sen konuş istedim."
+    }
+  ]
+}

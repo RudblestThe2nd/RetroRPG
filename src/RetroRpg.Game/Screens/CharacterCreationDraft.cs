@@ -11,9 +11,7 @@ internal sealed class CharacterCreationDraft(
     CharacterRace race,
     CharacterClass characterClass,
     IReadOnlyList<BackgroundStageChoice> backgroundChoices,
-    int portraitIndex,
-    int hairStyle = 1,
-    int facialStyle = 0)
+    int portraitIndex)
 {
     private readonly int[] _points = new int[6];
 
@@ -24,8 +22,6 @@ internal sealed class CharacterCreationDraft(
     public IReadOnlyList<BackgroundStageChoice> BackgroundChoices { get; } = backgroundChoices.ToArray();
     public CharacterBackground Background => BackgroundCatalog.Create(BackgroundChoices);
     public int PortraitIndex { get; } = portraitIndex;
-    public int HairStyle { get; } = hairStyle;
-    public int FacialStyle { get; } = facialStyle;
     public int PointsRemaining => 3 - _points.Sum();
     public IReadOnlyList<int> AssignedPoints => _points;
 

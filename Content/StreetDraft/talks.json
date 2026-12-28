@@ -1,0 +1,2103 @@
+[
+  {
+    "town": "windmill",
+    "id": "windmill-dur-hele",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "windmill-yoldas",
+        "text": "Usta, tay dün kendi kendine ahıra döndü."
+      },
+      {
+        "npc": "windmill-yerli",
+        "text": "Kapıyı kim açtı?"
+      },
+      {
+        "npc": "windmill-yoldas",
+        "text": "Kendi açtı. Dişiyle."
+      },
+      {
+        "npc": "windmill-yerli",
+        "text": "O zaman ahırı o yönetsin, biz dinlenelim."
+      }
+    ]
+  },
+  {
+    "town": "windmill",
+    "id": "windmill-uc-vurus",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "windmill-yoldas",
+        "text": "Kapını üç kez çaldım, neden açmadın?"
+      },
+      {
+        "npc": "windmill-yerli",
+        "text": "Müşteri sandım. Yorgundum, saklandım."
+      },
+      {
+        "npc": "windmill-yoldas",
+        "text": "Peki ya gerçekten müşteri olsaydı?"
+      },
+      {
+        "npc": "windmill-yerli",
+        "text": "O da yorulup giderdi. Sen gitmedin."
+      }
+    ]
+  },
+  {
+    "town": "windmill",
+    "id": "windmill-ruzgar-yemi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "windmill-yoldas",
+        "text": "Rüzgâr bizim samanı komşuya uçurmuş."
+      },
+      {
+        "npc": "windmill-yerli",
+        "text": "Git, geri iste."
+      },
+      {
+        "npc": "windmill-yoldas",
+        "text": "İstedim. Atı yemiş, atı verdi."
+      },
+      {
+        "npc": "windmill-yerli",
+        "text": "Şimdi hem samansız kaldık hem iki atımız var."
+      }
+    ]
+  },
+  {
+    "town": "windmill",
+    "id": "windmill-avucluk",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "windmill-yerli",
+        "text": "Tay deri avuçluğunu yine mi yedi?"
+      },
+      {
+        "npc": "windmill-yoldas",
+        "text": "Kenarını yedi. Elime dokunmadı."
+      },
+      {
+        "npc": "windmill-yerli",
+        "text": "İyi deriden dikmiştim, tadı da iyiymiş."
+      },
+      {
+        "npc": "windmill-yoldas",
+        "text": "Bir dahakini kötü deriden dik, ne olur."
+      }
+    ]
+  },
+  {
+    "town": "windmill",
+    "id": "windmill-ninni",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "windmill-yerli",
+        "text": "Mırıldandın, tay ayakta uyudu."
+      },
+      {
+        "npc": "windmill-yoldas",
+        "text": "İyi değil mi, rahat nallarsın."
+      },
+      {
+        "npc": "windmill-yerli",
+        "text": "Ben de uyumuşum. Çekiç ayağıma düştü."
+      },
+      {
+        "npc": "windmill-yoldas",
+        "text": "Bundan sonra yalnız taya söylerim."
+      }
+    ]
+  },
+  {
+    "town": "citadel",
+    "id": "citadel-igne",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "citadel-yoldas",
+        "text": "Agnes, şu kâğıdı imzalar mısın?"
+      },
+      {
+        "npc": "citadel-yerli",
+        "text": "Hı hı."
+      },
+      {
+        "npc": "citadel-yoldas",
+        "text": "Bu evet mi?"
+      },
+      {
+        "npc": "citadel-yerli",
+        "text": "Hayır. Ağzımda iğne vardı."
+      }
+    ]
+  },
+  {
+    "town": "citadel",
+    "id": "citadel-dusuk-omuz",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "citadel-yerli",
+        "text": "Bir omzun düşük. Defteri hep solda taşıyorsun."
+      },
+      {
+        "npc": "citadel-yoldas",
+        "text": "Sağıma ne koyayım?"
+      },
+      {
+        "npc": "citadel-yerli",
+        "text": "Ekmek koy."
+      },
+      {
+        "npc": "citadel-yoldas",
+        "text": "Yedikçe yine eğrilirim ama."
+      }
+    ]
+  },
+  {
+    "town": "citadel",
+    "id": "citadel-dede-kaputu",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "citadel-yoldas",
+        "text": "Dedemin asker kaputu bana kısa geldi."
+      },
+      {
+        "npc": "citadel-yerli",
+        "text": "Deden uzun boyluydu diye anlatırdın."
+      },
+      {
+        "npc": "citadel-yoldas",
+        "text": "Annem öyle anlatırdı."
+      },
+      {
+        "npc": "citadel-yerli",
+        "text": "Annene söyleme. Eteğini uzatırım, kimse bilmez."
+      }
+    ]
+  },
+  {
+    "town": "citadel",
+    "id": "citadel-aski-tokasi",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "citadel-yerli",
+        "text": "Kalkan askısını düzelttim. Kolunu kaldır."
+      },
+      {
+        "npc": "citadel-yoldas",
+        "text": "Hangisini?"
+      },
+      {
+        "npc": "citadel-yerli",
+        "text": "Çorbayı hangisiyle içiyorsan onu."
+      },
+      {
+        "npc": "citadel-yoldas",
+        "text": "İkisiyle de. Kışlada çorba çabuk biter."
+      }
+    ]
+  },
+  {
+    "town": "citadel",
+    "id": "citadel-kirmizi-serit",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "citadel-yerli",
+        "text": "Alay deposu kırmızı kumaşını arıyor."
+      },
+      {
+        "npc": "citadel-yoldas",
+        "text": "“Askerlerin omzunda,” diye yazdım."
+      },
+      {
+        "npc": "citadel-yerli",
+        "text": "Kızmadılar mı?"
+      },
+      {
+        "npc": "citadel-yoldas",
+        "text": "Kızdılar. Ama askerler dik yürüyor artık."
+      }
+    ]
+  },
+  {
+    "town": "birch",
+    "id": "birch-kisa-kepce",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "birch-yoldas",
+        "text": "Kepçenin sapı kısa, elim yanıyor."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "Uzun yapsam tencereye düşersin."
+      },
+      {
+        "npc": "birch-yoldas",
+        "text": "İskemleye çıkıyorum, öyle yetişiyorum."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "O zaman iskemleni uzatayım."
+      }
+    ]
+  },
+  {
+    "town": "birch",
+    "id": "birch-borek-payi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "birch-yoldas",
+        "text": "Bıçak sende, böreği sen böl."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "Bölen en son seçer, öyle değil mi?"
+      },
+      {
+        "npc": "birch-yoldas",
+        "text": "Öyle."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "O zaman sen böl."
+      }
+    ]
+  },
+  {
+    "town": "birch",
+    "id": "birch-fazla-tabak",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "birch-yoldas",
+        "text": "Yolcu gelir diye bir tabak fazla koydum."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "Gelen olmazsa ben yiyeyim."
+      },
+      {
+        "npc": "birch-yoldas",
+        "text": "Dün de öyle demiştin."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "Dün de gelen olmamıştı."
+      }
+    ]
+  },
+  {
+    "town": "birch",
+    "id": "birch-gelinin-kasiklari",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "birch-yerli",
+        "text": "Gelin yirmi dört kısa kaşık istedi."
+      },
+      {
+        "npc": "birch-yoldas",
+        "text": "Saplı çöreğimi çok sevmiş."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "İnşallah kaşıkları da yemez."
+      },
+      {
+        "npc": "birch-yoldas",
+        "text": "Yerse tuzunu ben ayarlarım."
+      }
+    ]
+  },
+  {
+    "town": "birch",
+    "id": "birch-kucuk-ascilar",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "birch-yoldas",
+        "text": "Küçük aşçılar önlükleriyle uyuyormuş."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "En küçüğü ilk çöreğini bana verdi."
+      },
+      {
+        "npc": "birch-yoldas",
+        "text": "Bana vermedi! Ona ben öğrettim."
+      },
+      {
+        "npc": "birch-yerli",
+        "text": "Yarısını sana ayırdım. Kızma."
+      }
+    ]
+  },
+  {
+    "town": "amber",
+    "id": "amber-pahali-cirak",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "amber-yerli",
+        "text": "Neris, kolunu düşürme! Kırk akçe ceza."
+      },
+      {
+        "npc": "amber-yoldas",
+        "text": "Usta, ben çırağım, müşteri değilim."
+      },
+      {
+        "npc": "amber-yerli",
+        "text": "Alışkanlık. Peki, otuz olsun."
+      },
+      {
+        "npc": "amber-yoldas",
+        "text": "Pazarlık edersek sıfıra iner mi?"
+      }
+    ]
+  },
+  {
+    "town": "amber",
+    "id": "amber-sessiz-kase",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "amber-yoldas",
+        "text": "Bir müşteri kâseler çok ses çıkarıyor dedi."
+      },
+      {
+        "npc": "amber-yerli",
+        "text": "Sessizini isteyen tahta kâse alsın."
+      },
+      {
+        "npc": "amber-yoldas",
+        "text": "Ben de ona Akhuş’u tarif ettim."
+      },
+      {
+        "npc": "amber-yerli",
+        "text": "Müşteriyi başkasına mı yolladın?"
+      }
+    ]
+  },
+  {
+    "town": "amber",
+    "id": "amber-ters-mercimek",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "amber-yoldas",
+        "text": "Kâseni ters çevirdim usta, âdetimiz öyle."
+      },
+      {
+        "npc": "amber-yerli",
+        "text": "İçinde mercimek vardı."
+      },
+      {
+        "npc": "amber-yoldas",
+        "text": "Hâlâ var. Şimdi altında."
+      },
+      {
+        "npc": "amber-yerli",
+        "text": "Bir kaşık getir. Birlikte yiyelim."
+      }
+    ]
+  },
+  {
+    "town": "amber",
+    "id": "amber-iki-vurus",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "amber-yerli",
+        "text": "Tasa iki kez vuruldu, küçük kardeş gelmiş."
+      },
+      {
+        "npc": "amber-yoldas",
+        "text": "O tas değildi usta, kapıydı."
+      },
+      {
+        "npc": "amber-yerli",
+        "text": "Kapıyı da mı iki kez çalıyorlar artık?"
+      },
+      {
+        "npc": "amber-yoldas",
+        "text": "Herkes öğrendi. Sen öğrettin sayılır."
+      }
+    ]
+  },
+  {
+    "town": "amber",
+    "id": "amber-iki-tas",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "amber-yerli",
+        "text": "Üç aile daha iki tas istiyor."
+      },
+      {
+        "npc": "amber-yoldas",
+        "text": "Pay aynı usta, yalnız tas iki oluyor."
+      },
+      {
+        "npc": "amber-yerli",
+        "text": "Tası ben yapıyorum ama."
+      },
+      {
+        "npc": "amber-yoldas",
+        "text": "Kardeşler kavga etmiyor. Ona say."
+      }
+    ]
+  },
+  {
+    "town": "roots",
+    "id": "roots-acele-ip",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "roots-yoldas",
+        "text": "Bu ipi ne zamana istiyorsun?"
+      },
+      {
+        "npc": "roots-yerli",
+        "text": "Acelesi yok, elli yıl içinde bitsin."
+      },
+      {
+        "npc": "roots-yoldas",
+        "text": "Beni sıkıştırıyorsun, Liora."
+      },
+      {
+        "npc": "roots-yerli",
+        "text": "Peki, altmış olsun."
+      }
+    ]
+  },
+  {
+    "town": "roots",
+    "id": "roots-kokten-ozur",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "roots-yerli",
+        "text": "Köprüde zıplayan çocuk özür diledi mi?"
+      },
+      {
+        "npc": "roots-yoldas",
+        "text": "Diledi. Yanlış ağaçtan ama."
+      },
+      {
+        "npc": "roots-yerli",
+        "text": "Olsun, ağaçlar birbirine söyler."
+      },
+      {
+        "npc": "roots-yoldas",
+        "text": "Söyler. On yıla kadar duyulur."
+      }
+    ]
+  },
+  {
+    "town": "roots",
+    "id": "roots-sogut",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "roots-yoldas",
+        "text": "Bana söğüt demişsin. Kızayım mı?"
+      },
+      {
+        "npc": "roots-yerli",
+        "text": "Kızma. Söğüt eğilir ama kırılmaz."
+      },
+      {
+        "npc": "roots-yoldas",
+        "text": "Yüz yıl önce de kütük demiştin."
+      },
+      {
+        "npc": "roots-yerli",
+        "text": "O zaman ipimi ıslak bırakmıştın."
+      }
+    ]
+  },
+  {
+    "town": "roots",
+    "id": "roots-renkli-dugum",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "roots-yerli",
+        "text": "Renkli ipten bana da ayırdın mı?"
+      },
+      {
+        "npc": "roots-yoldas",
+        "text": "Ayırdım. Sarısı az, çırak çok seviyor."
+      },
+      {
+        "npc": "roots-yerli",
+        "text": "Kaç yıldır yaptığım düğümü ilk kez gördüm."
+      },
+      {
+        "npc": "roots-yoldas",
+        "text": "Ben de. Meğer çok güzelmiş."
+      }
+    ]
+  },
+  {
+    "town": "roots",
+    "id": "roots-ucuncu-yanlis",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "roots-yerli",
+        "text": "Çırağın sana üç yanlışını söylemiş."
+      },
+      {
+        "npc": "roots-yoldas",
+        "text": "İkisini bilerek yapmıştım."
+      },
+      {
+        "npc": "roots-yerli",
+        "text": "Üçüncüyü ben de yıllardır yapıyorum."
+      },
+      {
+        "npc": "roots-yoldas",
+        "text": "O zaman yanlış değil, usul olmuş."
+      }
+    ]
+  },
+  {
+    "town": "reeds",
+    "id": "reeds-oynayan-kas",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "reeds-yerli",
+        "text": "Bir sudak, sattım gitti!"
+      },
+      {
+        "npc": "reeds-yoldas",
+        "text": "Kime sattın? Kimse el kaldırmadı."
+      },
+      {
+        "npc": "reeds-yerli",
+        "text": "Sana. Kaşını kaldırdın."
+      },
+      {
+        "npc": "reeds-yoldas",
+        "text": "O balığı ben tuttum, Erlin."
+      }
+    ]
+  },
+  {
+    "town": "reeds",
+    "id": "reeds-kacan-balik",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "reeds-yoldas",
+        "text": "Ağ yırtılmış, balık kaçmış."
+      },
+      {
+        "npc": "reeds-yerli",
+        "text": "Kaçan balık yarı fiyatına!"
+      },
+      {
+        "npc": "reeds-yoldas",
+        "text": "Kaçan balığı kim alır?"
+      },
+      {
+        "npc": "reeds-yerli",
+        "text": "Kimse. Ama hiç şikâyet eden olmaz."
+      }
+    ]
+  },
+  {
+    "town": "reeds",
+    "id": "reeds-kurek-sesi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "reeds-yoldas",
+        "text": "Siste beni kürek sesimden nasıl tanıyorsun?"
+      },
+      {
+        "npc": "reeds-yerli",
+        "text": "Her üç kürekte bir esniyorsun."
+      },
+      {
+        "npc": "reeds-yoldas",
+        "text": "Esnemiyorum."
+      },
+      {
+        "npc": "reeds-yerli",
+        "text": "Bak, şimdi de esnedin."
+      }
+    ]
+  },
+  {
+    "town": "reeds",
+    "id": "reeds-uzun-nota",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "reeds-yerli",
+        "text": "Sen o düdüğü çalınca sayıyı şaşırıyorum."
+      },
+      {
+        "npc": "reeds-yoldas",
+        "text": "Fark ettim. Üç balığı iki saydın."
+      },
+      {
+        "npc": "reeds-yerli",
+        "text": "Deden çalınca da böyle olurdum."
+      },
+      {
+        "npc": "reeds-yoldas",
+        "text": "O zaman her sabah çalayım."
+      }
+    ]
+  },
+  {
+    "town": "reeds",
+    "id": "reeds-sekizinci-kayik",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "reeds-yerli",
+        "text": "Sen çağırınca yedi kayık birden geliyor!"
+      },
+      {
+        "npc": "reeds-yoldas",
+        "text": "Dedemin düdüğünü unutmamışlar."
+      },
+      {
+        "npc": "reeds-yerli",
+        "text": "Sekizincisi gelirse nereye bağlayacağız?"
+      },
+      {
+        "npc": "reeds-yoldas",
+        "text": "Kendi kayığını biraz çek."
+      }
+    ]
+  },
+  {
+    "town": "port",
+    "id": "port-dorduncu-madde",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "port-yerli",
+        "text": "Adın, işin, imzan lazım."
+      },
+      {
+        "npc": "port-yoldas",
+        "text": "Cora, beni her gün görüyorsun."
+      },
+      {
+        "npc": "port-yerli",
+        "text": "Her gün de imza alıyorum."
+      },
+      {
+        "npc": "port-yoldas",
+        "text": "Bari yanına bir çay yaz."
+      }
+    ]
+  },
+  {
+    "town": "port",
+    "id": "port-karabatak",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "port-yoldas",
+        "text": "Çatıdaki karabatağa bakıp dümen kırdım."
+      },
+      {
+        "npc": "port-yerli",
+        "text": "Sonra ne oldu?"
+      },
+      {
+        "npc": "port-yoldas",
+        "text": "Karabatak uçtu, biz karaya oturduk."
+      },
+      {
+        "npc": "port-yerli",
+        "text": "Kaydına “kuş yüzünden” yazmam."
+      }
+    ]
+  },
+  {
+    "town": "port",
+    "id": "port-pirinc-civi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "port-yoldas",
+        "text": "Pirinç çivimi iskeleye çakacaktım."
+      },
+      {
+        "npc": "port-yerli",
+        "text": "Önce yerini yazman gerek."
+      },
+      {
+        "npc": "port-yoldas",
+        "text": "Elimden kaydı, suya düştü."
+      },
+      {
+        "npc": "port-yerli",
+        "text": "O zaman derinliğini de yaz."
+      }
+    ]
+  },
+  {
+    "town": "port",
+    "id": "port-tasit-hanesi",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "port-yerli",
+        "text": "Kaydını düzelttim. Artık kayık değilsin."
+      },
+      {
+        "npc": "port-yoldas",
+        "text": "Yazık. Kışın beni karaya çekerdiniz."
+      },
+      {
+        "npc": "port-yerli",
+        "text": "Altını kazımak da bize kalırdı."
+      },
+      {
+        "npc": "port-yoldas",
+        "text": "Gerek yok, ben kendim yıkanıyorum."
+      }
+    ]
+  },
+  {
+    "town": "port",
+    "id": "port-duvardaki-rota",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "port-yerli",
+        "text": "Çizdiğin yolu duvara astım. Soran azaldı."
+      },
+      {
+        "npc": "port-yoldas",
+        "text": "Benim koya biri balık resmi çizmiş."
+      },
+      {
+        "npc": "port-yerli",
+        "text": "Onu ben çizdim. Boş kalmasın dedim."
+      },
+      {
+        "npc": "port-yoldas",
+        "text": "Güzel olmuş. Kalsın."
+      }
+    ]
+  },
+  {
+    "town": "salt",
+    "id": "salt-babaanne",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "salt-yoldas",
+        "text": "Bu tuz kalıbı kaç okka, Vashar?"
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "Babaannem bir gün tuz tartarken…"
+      },
+      {
+        "npc": "salt-yoldas",
+        "text": "Okka Vashar, deve bekliyor."
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "O da dinlesin. Hikâyede deve var."
+      }
+    ]
+  },
+  {
+    "town": "salt",
+    "id": "salt-pazarlik",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "salt-yoldas",
+        "text": "Torbası üç akçe mi? Pahalı."
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "Haklısın, iki olsun."
+      },
+      {
+        "npc": "salt-yoldas",
+        "text": "İkiye verirsen zarar edersin."
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "Onda da haklısın. Üç olsun."
+      }
+    ]
+  },
+  {
+    "town": "salt",
+    "id": "salt-asili-heybe",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "salt-yoldas",
+        "text": "Boynuzuma yine heybe asmışsın."
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "Kusura bakma, kapı kancası sandım."
+      },
+      {
+        "npc": "salt-yoldas",
+        "text": "İçinde ne var?"
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "Senin yol yemeğin. Geçen sefer unutmuştun."
+      }
+    ]
+  },
+  {
+    "town": "salt",
+    "id": "salt-kucuk-sucu",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "salt-yerli",
+        "text": "Küçük sucu bana üç tas su içirdi."
+      },
+      {
+        "npc": "salt-yoldas",
+        "text": "Bana da çok tuz yiyorsun dedi."
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "Bu kervanın başı kim artık?"
+      },
+      {
+        "npc": "salt-yoldas",
+        "text": "O. Suyu o dağıtıyor."
+      }
+    ]
+  },
+  {
+    "town": "salt",
+    "id": "salt-sondan-sulama",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "salt-yoldas",
+        "text": "Suyu sondan dağıtınca öndekiler sustu."
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "Arkada kaç kişi olduğunu ilk kez gördüler."
+      },
+      {
+        "npc": "salt-yoldas",
+        "text": "Son deve artık öne geçmek istemiyor."
+      },
+      {
+        "npc": "salt-yerli",
+        "text": "Akıllı deve. İlk su onun."
+      }
+    ]
+  },
+  {
+    "town": "slate",
+    "id": "slate-selam-dur",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "slate-yoldas",
+        "text": "Selam Zorka."
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Selam."
+      },
+      {
+        "npc": "slate-yoldas",
+        "text": "Bugün çok konuştun."
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Evet. Yoruldum."
+      }
+    ]
+  },
+  {
+    "town": "slate",
+    "id": "slate-tavuk-postasi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "slate-yerli",
+        "text": "Çantandan ses geliyor."
+      },
+      {
+        "npc": "slate-yoldas",
+        "text": "İçinde tavuk var. Adresi de yazılı."
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Tavuk mektup değil."
+      },
+      {
+        "npc": "slate-yoldas",
+        "text": "Ayağında mektup var ama."
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Tamam. Götür."
+      }
+    ]
+  },
+  {
+    "town": "slate",
+    "id": "slate-omuz-cizgisi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "slate-yoldas",
+        "text": "Bak bakayım, boyum uzamış mı?"
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Hayır. Omzun genişlemiş."
+      },
+      {
+        "npc": "slate-yoldas",
+        "text": "Çantayı taşımaktan."
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Yan dur. Onu da çizelim."
+      }
+    ]
+  },
+  {
+    "town": "slate",
+    "id": "slate-komur-izi",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "slate-yoldas",
+        "text": "Fren kulübesinde de boy çizgileri var."
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Kopyalarken kömür bulaştı. Silmedim."
+      },
+      {
+        "npc": "slate-yoldas",
+        "text": "Bir de küçücük bir çizgi var, yeni mi?"
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Elf çocuğunun. Yavaş büyüyor."
+      }
+    ]
+  },
+  {
+    "town": "slate",
+    "id": "slate-kaskli-olcu",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "slate-yoldas",
+        "text": "Kaskıyla ölçülen çocuk itiraz ediyor."
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "Kask çıkınca çizgi iner."
+      },
+      {
+        "npc": "slate-yoldas",
+        "text": "“Kask da benim,” diyor."
+      },
+      {
+        "npc": "slate-yerli",
+        "text": "İki çizgi at. Biri kaskın."
+      }
+    ]
+  },
+  {
+    "town": "ash",
+    "id": "ash-esneyen-usta",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "ash-yerli",
+        "text": "Rhez, ocağın başında uyuyakaldın."
+      },
+      {
+        "npc": "ash-yoldas",
+        "text": "Bunu müşterilere de anlatmışsın."
+      },
+      {
+        "npc": "ash-yerli",
+        "text": "Anlattım. Adam senin yerine utandı."
+      },
+      {
+        "npc": "ash-yoldas",
+        "text": "Bardağını da unuttu, geri gelecek."
+      }
+    ]
+  },
+  {
+    "town": "ash",
+    "id": "ash-tencere",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "ash-yoldas",
+        "text": "Bu bardağın camında hava kalmış."
+      },
+      {
+        "npc": "ash-yerli",
+        "text": "Ne kadar üfledin?"
+      },
+      {
+        "npc": "ash-yoldas",
+        "text": "Bir bebek uyutacak kadar."
+      },
+      {
+        "npc": "ash-yerli",
+        "text": "Bana da biraz üfle. Geceleri uyuyamıyorum."
+      }
+    ]
+  },
+  {
+    "town": "ash",
+    "id": "ash-nefes-tut",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "ash-yoldas",
+        "text": "Cam üflerken bana soru sorma."
+      },
+      {
+        "npc": "ash-yerli",
+        "text": "Ben de doğumda öyle derim. Dinlemezler."
+      },
+      {
+        "npc": "ash-yoldas",
+        "text": "Anneler mi?"
+      },
+      {
+        "npc": "ash-yerli",
+        "text": "Babalar. Annelerin işi çok."
+      }
+    ]
+  },
+  {
+    "town": "ash",
+    "id": "ash-ayni-tikirti",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "ash-yerli",
+        "text": "Boncuk ses verince iki bebek birden baktı."
+      },
+      {
+        "npc": "ash-yoldas",
+        "text": "Sen de baktın, gördüm."
+      },
+      {
+        "npc": "ash-yerli",
+        "text": "Ebeyim ben, her sese bakarım."
+      },
+      {
+        "npc": "ash-yoldas",
+        "text": "O zaman sana da bir boncuk yapayım."
+      }
+    ]
+  },
+  {
+    "town": "ash",
+    "id": "ash-besik-ipi",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "ash-yerli",
+        "text": "Anneleri iki beşiği ayağıyla sallıyor artık."
+      },
+      {
+        "npc": "ash-yoldas",
+        "text": "Elleri boş kaldı mı?"
+      },
+      {
+        "npc": "ash-yerli",
+        "text": "Kaldı. İlk işi bana çorba koymak oldu."
+      },
+      {
+        "npc": "ash-yoldas",
+        "text": "O ip en çok sana yaramış, Ivara."
+      }
+    ]
+  },
+  {
+    "town": "glacier",
+    "id": "glacier-dort-tik",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "glacier-yoldas",
+        "text": "Dört ses duydum. Bir işaret mi?"
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "Hayır. Süpürgem düştü."
+      },
+      {
+        "npc": "glacier-yoldas",
+        "text": "Ben yeni işaret sanıp ezberledim."
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "Ezberle… sık düşüyor."
+      }
+    ]
+  },
+  {
+    "town": "glacier",
+    "id": "glacier-susma-talimi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "glacier-yoldas",
+        "text": "Ustam bana üç gün konuşma dedi."
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "Kaçıncı gündesin?"
+      },
+      {
+        "npc": "glacier-yoldas",
+        "text": "Birinci. Yeni başladım."
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "İyi dayandın…"
+      }
+    ]
+  },
+  {
+    "town": "glacier",
+    "id": "glacier-ilik-talimi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "glacier-yoldas",
+        "text": "Gözüm kapalı düğme ilikliyorum artık."
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "İlikledin… benim hırkama."
+      },
+      {
+        "npc": "glacier-yoldas",
+        "text": "O yüzden mi hep yanımdasın?"
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "Çözmedim. Sıcaktı."
+      }
+    ]
+  },
+  {
+    "town": "glacier",
+    "id": "glacier-ters-eldiven",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "glacier-yoldas",
+        "text": "Eldivenin hâlâ çam kokuyor mu?"
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "Kokuyor. Kokusu içeride kaldı."
+      },
+      {
+        "npc": "glacier-yoldas",
+        "text": "Benimki hâlâ parmağımı acıtıyor."
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "Ters giymemişsin. Çevir."
+      }
+    ]
+  },
+  {
+    "town": "glacier",
+    "id": "glacier-iki-kisi-odun",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "glacier-yerli",
+        "text": "Odunu taşırken sen arkama geç."
+      },
+      {
+        "npc": "glacier-yoldas",
+        "text": "Olur. Basamakları ben söylerim."
+      },
+      {
+        "npc": "glacier-yerli",
+        "text": "Geçen sefer duvarı söylemedin."
+      },
+      {
+        "npc": "glacier-yoldas",
+        "text": "Duvar basamak değildi ki."
+      }
+    ]
+  },
+  {
+    "town": "frost",
+    "id": "frost-oturan-tas",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "frost-yerli",
+        "text": "Diktiğim taş yerine oturdu."
+      },
+      {
+        "npc": "frost-yoldas",
+        "text": "Taş oturdu, sen hâlâ ayaktasın."
+      },
+      {
+        "npc": "frost-yerli",
+        "text": "Ben oturursam taşa kim bakacak?"
+      },
+      {
+        "npc": "frost-yoldas",
+        "text": "Ben bakarım. Otur artık, Borga."
+      }
+    ]
+  },
+  {
+    "town": "frost",
+    "id": "frost-islak-tanik",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "frost-yoldas",
+        "text": "Çizmemin teki su alıyor."
+      },
+      {
+        "npc": "frost-yerli",
+        "text": "Emin misin?"
+      },
+      {
+        "npc": "frost-yoldas",
+        "text": "Çorabıma sor."
+      },
+      {
+        "npc": "frost-yerli",
+        "text": "Çıkar, sobanın yanına koy. İkisini de."
+      }
+    ]
+  },
+  {
+    "town": "frost",
+    "id": "frost-kar-kokusu",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "frost-yoldas",
+        "text": "Burnuma kar kokusu geliyor."
+      },
+      {
+        "npc": "frost-yerli",
+        "text": "Geçen sefer de öyle dedin, lahana çıktı."
+      },
+      {
+        "npc": "frost-yoldas",
+        "text": "Dağda burun yanılabilir."
+      },
+      {
+        "npc": "frost-yerli",
+        "text": "Mide yanılmaz ama. Kaşığını getir."
+      }
+    ]
+  },
+  {
+    "town": "frost",
+    "id": "frost-bakir-halka",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "frost-yerli",
+        "text": "Kızının baltasına senin izini de kazıdım."
+      },
+      {
+        "npc": "frost-yoldas",
+        "text": "Halkayı kimin bıraktığını sordu mu?"
+      },
+      {
+        "npc": "frost-yerli",
+        "text": "Sormadı. Baktı, güldü."
+      },
+      {
+        "npc": "frost-yoldas",
+        "text": "Bana da güldü. Demek anladı."
+      }
+    ]
+  },
+  {
+    "town": "frost",
+    "id": "frost-ikinci-sira",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "frost-yerli",
+        "text": "Defterde adını ikinci sıraya yazmışsın."
+      },
+      {
+        "npc": "frost-yoldas",
+        "text": "Birinci sırada kızım var."
+      },
+      {
+        "npc": "frost-yerli",
+        "text": "Yolda seni de sayıyor mu?"
+      },
+      {
+        "npc": "frost-yoldas",
+        "text": "Her dönemeçte. Kaybolamıyorum."
+      }
+    ]
+  },
+  {
+    "town": "lantern",
+    "id": "lantern-artan-vida",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "lantern-yoldas",
+        "text": "Bu vida nereden arttı, Brindle?"
+      },
+      {
+        "npc": "lantern-yerli",
+        "text": "Bilmiyorum ama saat yine çalışıyor."
+      },
+      {
+        "npc": "lantern-yoldas",
+        "text": "Geri gidiyor."
+      },
+      {
+        "npc": "lantern-yerli",
+        "text": "O zaman vidayı geri koyalım."
+      }
+    ]
+  },
+  {
+    "town": "lantern",
+    "id": "lantern-ucan-onluk",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "lantern-yoldas",
+        "text": "Cebimde yay açıldı, önlük tavana uçtu."
+      },
+      {
+        "npc": "lantern-yerli",
+        "text": "Harika! Ne kadar hızlı uçtu?"
+      },
+      {
+        "npc": "lantern-yoldas",
+        "text": "Bilmiyorum. Önlük üstümdeydi."
+      },
+      {
+        "npc": "lantern-yerli",
+        "text": "Bir daha dene, bu sefer ben ölçerim."
+      }
+    ]
+  },
+  {
+    "town": "lantern",
+    "id": "lantern-ikinci-ad",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "lantern-yoldas",
+        "text": "Benim çizimimle mi yaptın bu kuşu?"
+      },
+      {
+        "npc": "lantern-yerli",
+        "text": "Evet, tam çizdiğin gibi. Sonra kırıldı."
+      },
+      {
+        "npc": "lantern-yoldas",
+        "text": "Neden kırıldı?"
+      },
+      {
+        "npc": "lantern-yerli",
+        "text": "Tam çizdiğin gibi kırıldı."
+      }
+    ]
+  },
+  {
+    "town": "lantern",
+    "id": "lantern-omuzdaki-kus",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "lantern-yerli",
+        "text": "Kuşun omzuma kondu, çok sevindim."
+      },
+      {
+        "npc": "lantern-yoldas",
+        "text": "Artık yavaş iniyor."
+      },
+      {
+        "npc": "lantern-yerli",
+        "text": "Sökmek istedim, çocuklar elime vurdu."
+      },
+      {
+        "npc": "lantern-yoldas",
+        "text": "İyi yapmışlar. Kuş dinleniyordu."
+      }
+    ]
+  },
+  {
+    "town": "lantern",
+    "id": "lantern-tunekteki-kuslar",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "lantern-yerli",
+        "text": "Tünekte dört kuş var, hangisi seninki?"
+      },
+      {
+        "npc": "lantern-yoldas",
+        "text": "Pirinç olan. Ötekiler yem istiyor."
+      },
+      {
+        "npc": "lantern-yerli",
+        "text": "Ben hepsinin önüne yağ koydum."
+      },
+      {
+        "npc": "lantern-yoldas",
+        "text": "Ondan mı o kadar tatlı ötüyorlar?"
+      }
+    ]
+  },
+  {
+    "town": "weir",
+    "id": "weir-corba-tarifi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "weir-yoldas",
+        "text": "O güzel çorbayı nasıl yapıyorsun, Nell?"
+      },
+      {
+        "npc": "weir-yerli",
+        "text": "Önce başını kesersin, sonra derisini soyarsın."
+      },
+      {
+        "npc": "weir-yoldas",
+        "text": "Balığın mı?"
+      },
+      {
+        "npc": "weir-yerli",
+        "text": "Soğanın. Sen ne sandın?"
+      }
+    ]
+  },
+  {
+    "town": "weir",
+    "id": "weir-orulen-eldiven",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "weir-yerli",
+        "text": "Bu hasırın kenarını sen mi ördün?"
+      },
+      {
+        "npc": "weir-yoldas",
+        "text": "Ben ördüm. Sağlam, değil mi?"
+      },
+      {
+        "npc": "weir-yerli",
+        "text": "Çok sağlam. Eldivenini de örmüşsün içine."
+      },
+      {
+        "npc": "weir-yoldas",
+        "text": "Sen övünce söyleyemedim."
+      }
+    ]
+  },
+  {
+    "town": "weir",
+    "id": "weir-ordek-kirasi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "weir-yoldas",
+        "text": "Senin ördek bana bağırdı."
+      },
+      {
+        "npc": "weir-yerli",
+        "text": "Ona kira mı sordun?"
+      },
+      {
+        "npc": "weir-yoldas",
+        "text": "Evet. Yumurta borcu var demiştin ya."
+      },
+      {
+        "npc": "weir-yerli",
+        "text": "Önce hatırını sor. Kirayı sonra."
+      }
+    ]
+  },
+  {
+    "town": "weir",
+    "id": "weir-davulcu-gitti",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "weir-yerli",
+        "text": "O balık senin sepetin sazını inceltmiş."
+      },
+      {
+        "npc": "weir-yoldas",
+        "text": "Durmadan vuruyordu zavallı."
+      },
+      {
+        "npc": "weir-yerli",
+        "text": "Sepeti geri aldım, yeniden örüyorum."
+      },
+      {
+        "npc": "weir-yoldas",
+        "text": "Geniş ör. Belki yine gelir."
+      }
+    ]
+  },
+  {
+    "town": "weir",
+    "id": "weir-ucuncu-vurus",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "weir-yerli",
+        "text": "Çocuklar en sağlam sepetimi davul yaptı."
+      },
+      {
+        "npc": "weir-yoldas",
+        "text": "Güzel çalıyorlar ama."
+      },
+      {
+        "npc": "weir-yerli",
+        "text": "O sepetle soğan taşıyordum."
+      },
+      {
+        "npc": "weir-yoldas",
+        "text": "Ondan mı çalarken ağlıyorlar?"
+      }
+    ]
+  },
+  {
+    "town": "coral",
+    "id": "coral-bozulan-nefes",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "coral-yoldas",
+        "text": "Kaça kadar saydın? Deftere yazacağım."
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "Yüz kırktaydım. Sen sordun, kaybettim."
+      },
+      {
+        "npc": "coral-yoldas",
+        "text": "Kaybedilenleri de yazıyorum."
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "O zaman orada birinci benim."
+      }
+    ]
+  },
+  {
+    "town": "coral",
+    "id": "coral-islak-el",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "coral-yoldas",
+        "text": "Harfleri kabarttım. Parmağınla oku."
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "“Islak elle dokunma,” yazmışsın."
+      },
+      {
+        "npc": "coral-yoldas",
+        "text": "Elin ıslak mı?"
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "Dalgıcım Nyssara. Hep ıslak."
+      }
+    ]
+  },
+  {
+    "town": "coral",
+    "id": "coral-sandik-agirligi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "coral-yoldas",
+        "text": "Çıkardığın sandık kaç okka?"
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "Suda hafifti, karada ayağıma düştü."
+      },
+      {
+        "npc": "coral-yoldas",
+        "text": "Hangisini yazayım?"
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "Karadakini. Ayağım da şahit."
+      }
+    ]
+  },
+  {
+    "town": "coral",
+    "id": "coral-isikli-pencere",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "coral-yoldas",
+        "text": "Pencerenin derinliğini yine ölçelim."
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "Bu dördüncü. Balıklar bizi tanıdı artık."
+      },
+      {
+        "npc": "coral-yoldas",
+        "text": "Yeni dalgıçlar o pencereye güveniyor."
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "Haklısın. Ver ipi, beşinciyi de ölçelim."
+      }
+    ]
+  },
+  {
+    "town": "coral",
+    "id": "coral-yuzen-kandil",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "coral-yoldas",
+        "text": "Işık kaydını kapattım. Dinle."
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "“Yüzerek gitti.” Aynen öyle oldu."
+      },
+      {
+        "npc": "coral-yoldas",
+        "text": "Ağırlığını yazamadım."
+      },
+      {
+        "npc": "coral-yerli",
+        "text": "Boş kalsın. Denizanası tartılmaz."
+      }
+    ]
+  },
+  {
+    "town": "bay",
+    "id": "bay-buhar-selami",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "bay-yoldas",
+        "text": "Nefesimi tutarak selam vermeyi denedim."
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Olmaz öyle."
+      },
+      {
+        "npc": "bay-yoldas",
+        "text": "Olmadı. Selam yerine buhar çıktı."
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Gördüm. Ben selam diye aldım."
+      }
+    ]
+  },
+  {
+    "town": "bay",
+    "id": "bay-sikisan-kuyruk",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "bay-yoldas",
+        "text": "Kuyruğum yine merdivene sıkıştı, gülme."
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Gülmüyorum. Kaçıncı basamak?"
+      },
+      {
+        "npc": "bay-yoldas",
+        "text": "Üçüncü. Sen olsan ne yapardın?"
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Beklerdim. Sen gelir, gülerdin."
+      }
+    ]
+  },
+  {
+    "town": "bay",
+    "id": "bay-kralice-kasesi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "bay-yoldas",
+        "text": "Denizciler küpeşteye yine kâse koymuş."
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Batık Kraliçe’ye bırakıyorlar."
+      },
+      {
+        "npc": "bay-yoldas",
+        "text": "Bir martı içti, sonra bana baktı."
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Tuz istiyordur."
+      }
+    ]
+  },
+  {
+    "town": "bay",
+    "id": "bay-kendi-golgesi",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "bay-yerli",
+        "text": "Fenere kapak taktın, gölgemi gördüm."
+      },
+      {
+        "npc": "bay-yoldas",
+        "text": "İlk defa mı? Nasılmış?"
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Kuyruğum çok uzunmuş."
+      },
+      {
+        "npc": "bay-yoldas",
+        "text": "Ben biliyordum. Üstüne çok bastım."
+      }
+    ]
+  },
+  {
+    "town": "bay",
+    "id": "bay-kapaktaki-igne",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "bay-yoldas",
+        "text": "Fenerin kapağında hâlâ iğne duruyor."
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Çıkar o zaman."
+      },
+      {
+        "npc": "bay-yoldas",
+        "text": "Bu pençeyle mi? Sen dene."
+      },
+      {
+        "npc": "bay-yerli",
+        "text": "Bende de aynı pençe var. Dursun."
+      }
+    ]
+  },
+  {
+    "town": "aqueduct",
+    "id": "aqueduct-islak-imza",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Geleceğim dedim, geldim. Katır da şahit."
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "Onu da mı imza attırdın?"
+      },
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Attırdım. Kâğıt biraz ıslak."
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "Yalamış. Ben bunu deftere yazamam."
+      }
+    ]
+  },
+  {
+    "town": "aqueduct",
+    "id": "aqueduct-sesli-sayma",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Yüz yedi, yüz sekiz…"
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "İçinden say Dorna, ben de sayıyorum."
+      },
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Sen kaçtaydın?"
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "Yüz dokuz. Hayır, o seninki!"
+      }
+    ]
+  },
+  {
+    "town": "aqueduct",
+    "id": "aqueduct-kus-defteri",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "Sana küstüm. Deftere de yazdım."
+      },
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Öteki defterde de yazıyor mu?"
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "Yazmıyor."
+      },
+      {
+        "npc": "aqueduct-yerli",
+        "text": "İki defter tutmazsa geçmez. Otur."
+      }
+    ]
+  },
+  {
+    "town": "aqueduct",
+    "id": "aqueduct-kizgin-kaz",
+    "when": "first",
+    "lines": [
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Suluğa baktım, kaz beni ısırdı."
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "Suluğu mu koruyordu?"
+      },
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Galiba. Katırı da ısırdı."
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "O zaman kaza bekçi diye yazayım."
+      }
+    ]
+  },
+  {
+    "town": "aqueduct",
+    "id": "aqueduct-kucuk-olcucu",
+    "when": "second",
+    "lines": [
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Küçük ölçücü kovamı tarttı. İki tas eksik."
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "Hani kırk yıldır tam getiriyordun?"
+      },
+      {
+        "npc": "aqueduct-yerli",
+        "text": "Kırk yıldır öyle sanıyordum."
+      },
+      {
+        "npc": "aqueduct-yoldas",
+        "text": "Katır yolda içmiş olmasın?"
+      }
+    ]
+  },
+  {
+    "town": "greenford",
+    "id": "greenford-dokuz-elma",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "ciftci",
+        "text": "Dokuz elma var, biz sekiz kişiyiz."
+      },
+      {
+        "npc": "emine",
+        "text": "Biri bana düşer öyleyse."
+      },
+      {
+        "npc": "ciftci",
+        "text": "O zaman dokuz kişi oluruz."
+      },
+      {
+        "npc": "emine",
+        "text": "Tam denk geliyor işte. Uzat elmayı."
+      }
+    ]
+  },
+  {
+    "town": "greenford",
+    "id": "greenford-delik-cep",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "emine",
+        "text": "Geçtiğin yere tohum dökülüyor."
+      },
+      {
+        "npc": "ciftci",
+        "text": "Cebim delik. Yürüdükçe ekiyorum."
+      },
+      {
+        "npc": "emine",
+        "text": "Kapımın önünde buğday çıkmış."
+      },
+      {
+        "npc": "ciftci",
+        "text": "Dokunma ona! Hasatta gelir biçerim."
+      }
+    ]
+  },
+  {
+    "town": "greenford",
+    "id": "greenford-fener-sayimi",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "yolcu",
+        "text": "Bu fenerlerden kaç tane var?"
+      },
+      {
+        "npc": "tuccar",
+        "text": "Üç. Birini alırsan iki."
+      },
+      {
+        "npc": "yolcu",
+        "text": "Almazsam?"
+      },
+      {
+        "npc": "tuccar",
+        "text": "O zaman üçünü de ben seyrederim. Al birini."
+      }
+    ]
+  },
+  {
+    "town": "greenford",
+    "id": "greenford-yirmi-kulac",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "tuccar",
+        "text": "Bu ip yirmi kulaç, belki on dokuz."
+      },
+      {
+        "npc": "yolcu",
+        "text": "Dağda o bir kulacı çok ararsın."
+      },
+      {
+        "npc": "tuccar",
+        "text": "O zaman on dokuz fiyatına vereyim."
+      },
+      {
+        "npc": "yolcu",
+        "text": "Önce ölçelim, sonra konuşalım."
+      }
+    ]
+  },
+  {
+    "town": "greenford",
+    "id": "greenford-dort-nefes",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "emine",
+        "text": "Başım ağrıyor, Ilvane."
+      },
+      {
+        "npc": "sifaci",
+        "text": "Yavaş yavaş dört derin nefes al."
+      },
+      {
+        "npc": "emine",
+        "text": "Alana kadar çayım soğudu."
+      },
+      {
+        "npc": "sifaci",
+        "text": "Başın hâlâ ağrıyor mu?"
+      },
+      {
+        "npc": "emine",
+        "text": "Unuttum onu. Çayı ısıtalım."
+      }
+    ]
+  },
+  {
+    "town": "greenford",
+    "id": "greenford-bos-iskemle",
+    "when": "daily",
+    "lines": [
+      {
+        "npc": "emine",
+        "text": "Senin boş iskemle neden hep boş?"
+      },
+      {
+        "npc": "sifaci",
+        "text": "Yorulan otursun diye."
+      },
+      {
+        "npc": "emine",
+        "text": "Sen hiç oturmuyorsun."
+      },
+      {
+        "npc": "sifaci",
+        "text": "Ben oturursam hastalar ayakta kalır."
+      }
+    ]
+  }
+]

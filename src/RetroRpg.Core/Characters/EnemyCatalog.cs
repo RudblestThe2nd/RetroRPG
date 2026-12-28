@@ -7,7 +7,12 @@ using RetroRpg.Core.Items;
 
 namespace RetroRpg.Core.Characters;
 
-public sealed record EnemyDefinition(string Id, Biome Biome, string Name, string Tier, string? ClassId = null, int SpriteVersion = 1);
+public sealed record EnemyDefinition(string Id, Biome Biome, string Name, string Tier, string? ClassId = null, int SpriteVersion = 1)
+{
+    public string? IdleArt { get; init; }
+    public string? AttackArt { get; init; }
+    public EnemyTraits Traits { get; init; }
+}
 public sealed record EnemyDefinitionDocument(string Version, string SpriteRoot, string TokenRoot, IReadOnlyList<EnemyDefinition> Enemies);
 
 // Content/definitions/enemies-v1.json içindeki 120 biyom düşmanını okur ve savaşa hazır EnemyNpc üretir.
@@ -27,9 +32,18 @@ public sealed class EnemyCatalog
         return new EnemyCatalog(document);
     }
 
-    // Merkezden uzaklaştıkça daha güçlü düşman çıkar. Aynı hex her zaman aynı düşmanı verir.
-    public EnemyDefinition PickEncounter(Biome biome, int distanceFromStart, int seed)
+    public static int GroupSize(Biome biome, int distance, int seed, int level)
     {
+        bool dangerous = biome == Biome.Corrupted;
+        if (distance < 3 || seed % 3 == 0 || (!dangerous && level < 3)) return 1;
+        if (distance >= 5 && seed % 2 == 0 && (dangerous || level >= 5)) return 3;
+        return 2;
+    }
+
+    // İlk iki seviyede uzak bölgelerde de tek düşmanla karşılaşılır. Mor bölge istisnadır.
+    public EnemyDefinition PickEncounter(Biome biome, int distanceFromStart, int seed, int level)
+    {
+        if (level < 3 && biome != Biome.Corrupted) distanceFromStart = Math.Min(3, distanceFromStart);
         string[] tiers = distanceFromStart switch
         {
             <= 2 => ["common"],
@@ -43,6 +57,7 @@ public sealed class EnemyCatalog
 
     public string SpritePath(EnemyDefinition enemy, string pose)
     {
+        if (enemy.IdleArt is string idle) return pose == "attack" ? enemy.AttackArt ?? idle : idle;
         string biome = enemy.Biome.ToString().ToLowerInvariant();
         return $"{_document.SpriteRoot}/{biome}/sprites/{enemy.Id}/{biome}-{enemy.Id}-{pose}-v{enemy.SpriteVersion}.png";
     }
@@ -67,7 +82,8 @@ public sealed class EnemyCatalog
         return new BiomeEnemyNpc(enemy.Name, visualAssetId, health, armorClass, characterClass, gold, enemy.Biome)
         {
             Weapon = new Weapon("natural-attack", "Doğal Saldırı", 0, 0, damageDie),
-            Behavior = EnemyBehaviorCatalog.For(enemy)
+            Behavior = EnemyBehaviorCatalog.For(enemy),
+            Traits = enemy.Traits
         };
     }
 }

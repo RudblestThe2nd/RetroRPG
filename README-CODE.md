@@ -55,8 +55,8 @@ Bu sade aile hem kalıtımı görünür tutar hem savaş ekranını sınıflarda
 - `Combat/EnemyBehavior.cs`: düşmanın canı, turu, sınıfı ve biyomuna göre saldırma, korunma, kaçma veya durum büyüsü kullanma kararı.
 - `Items/WeaponTechnique.cs`: hançer, kılıç, ezici, ağır ve menzilli silahların ortak kalıtımla ayrılan teknikleri.
 - `Items/LootGenerator.cs`: sıradan, sıra dışı, nadir, destansı ve efsanevi ganimet üretimi. Nadirlik ve geliştirme bonusu kayıt dosyasında korunur.
-- `GameMusic.cs`: dışarıdan ses dosyası gerektirmeyen, çalışma zamanında önbelleğe üretilen döngüsel retro müzikler.
-- `GameAmbience.cs`: biyom, yerleşim, han, kamp ve ölüm için müzikten bağımsız düşük sesli rüzgâr, su, ateş ve uğultu döngüleri.
+- `GameMusic.cs`: ekrana, bölgeye ve şehre uyan gerçek müzik parçasını çalar.
+- `GameAmbience.cs`: yerin gerçek ses kaydını müzikten bağımsız çalar. Hangi yerde hangi saatte ne duyulacağı `PlaceSounds.cs`, kesintisiz döngü `SoundLayer.cs` içindedir.
 
 Yeni durum veya davranış eklerken mevcut taban sınıftan tek bir küçük alt sınıf türet. Kararı `CombatScreen` içine yeni bir uzun `if` zinciri olarak gömme; katalogdaki eşleştirmeyi genişlet.
 

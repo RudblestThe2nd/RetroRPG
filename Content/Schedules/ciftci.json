@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "ciftci",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 5,
+          "place": "07-02",
+          "activity": "Çuvallarının üstünde yatar, Tovin’in anahtar sesini dinler"
+        },
+        {
+          "from": 5,
+          "to": 12,
+          "place": "square",
+          "activity": "Tarla yolunun başında başakları yoklar"
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "place": "market",
+          "activity": "Pazar tezgâhının yanında ırgat arar"
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "place": "inn",
+          "activity": "Hasat için adam toplar, bir tabağı dokuza böler"
+        }
+      ]
+    }
+  ]
+}

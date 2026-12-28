@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "npcId": "lantern-yerli",
+  "entries": [
+    {
+      "node": "cirak",
+      "when": [
+        "memory:cirak-al"
+      ]
+    },
+    {
+      "node": "saglam",
+      "when": [
+        "memory:saglam-dis"
+      ]
+    },
+    {
+      "node": "yine",
+      "when": [
+        "seen"
+      ]
+    },
+    {
+      "node": "selam",
+      "when": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "selam",
+      "dialogue": "Hoş geldin! Ben Brindle, oyuncak yaparım, kırılanı da onarırım. Para istemem ama bir şartım var. Nasıl kırıldığını anlatacaksın.",
+      "choices": [
+        {
+          "text": "Neden nasıl kırıldığını soruyorsun?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sebep",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tezgâhtaki tahta kuş kimin?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kus",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kırık bir şeyim yok.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "yine",
+      "dialogue": "Yine geldin! Bir şey mi kırdın? Kırmadıysan da otur, çay koyayım. Bugün gelen giden yok.",
+      "choices": [
+        {
+          "text": "Kuş yine tezgâhta.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "kus",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Duyduğun en güzel kırılma hikâyesi neydi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sebep",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sebep",
+      "dialogue": "Çünkü çocuk oyuncağı anlatırken evini anlatır. Biri, “Kardeşim ağlıyordu, sussun diye attım,” dedi. Bir başkası küreği damdan atmış, uçar sanmış. Ona küçük bir kanat takıp geri verdim.",
+      "choices": [
+        {
+          "text": "Bu kuşun hikâyesi neymiş?",
+          "when": [
+            "!memory:cirak-al",
+            "!memory:saglam-dis"
+          ],
+          "check": null,
+          "success": {
+            "next": "kus",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kürek uçtu mu?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "kus",
+      "dialogue": "Tilly’nin, bir madencinin kızı. Her hafta aynı kuşu getirir, her hafta aynı çark kırık. Bir keresinde köpek ısırmış, bir keresinde kaz. Köpekleri yok. Olsun, onarırım, haftaya yine getirir.",
+      "choices": [
+        {
+          "text": "Aynı çark her hafta kırılmaz. Onu sen ince yapmışsın.",
+          "when": [
+            "!memory:dis-sirri",
+            "!memory:dis-soruldu"
+          ],
+          "check": {
+            "stat": "int",
+            "dc": 12
+          },
+          "success": {
+            "next": "sir",
+            "remember": "dis-sirri",
+            "action": null
+          },
+          "failure": {
+            "next": "sir-kacti",
+            "remember": "dis-soruldu",
+            "action": null
+          }
+        },
+        {
+          "text": "Bu çark neden hep aynı yerden kırılıyor?",
+          "when": [
+            "!memory:dis-sirri",
+            "!memory:dis-soruldu"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir-kacti",
+            "remember": "dis-soruldu",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kuş hiç bozulmasa Tilly yine gelir miydi?",
+          "when": [
+            "memory:dis-soruldu",
+            "!memory:dis-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "sir",
+            "remember": "dis-sirri",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Bu hafta hangi çarkı taktın?",
+          "when": [
+            "memory:dis-sirri"
+          ],
+          "check": null,
+          "success": {
+            "next": "karar",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Kaz da mı ısırmış?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir-kacti",
+      "dialogue": "Tahtadandır! Burası nemli, tahta şişer. Sen oymacılıktan anlar mısın? Anlamıyorsan bu konuyu geçelim.",
+      "choices": [
+        {
+          "text": "Anlamam, geçelim.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "sir",
+      "dialogue": "Çarkı bilerek ince bırakıyorum. İlkinde yanlışlıkla olmuştu. Tilly oturdu, bir saat konuştu. Bu atölyede on yıldır kimse oturup konuşmamıştı. Kuş bozulmazsa bir daha gelmez diye korkuyorum.",
+      "choices": [
+        {
+          "text": "Sağlam çark tak ve ona, “Yine gel,” de.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "saglam-yol",
+            "remember": "saglam-dis",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Ona bir tabure koy, işi öğret.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "cirak-yol",
+            "remember": "cirak-al",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Belki o da biliyordur.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "karar",
+      "dialogue": "İki çark yaptım, biri sağlam, biri ince. İkisi de cebimde. Akşam olunca hangisini takacağıma karar veremiyorum ve yatıyorum.",
+      "choices": [
+        {
+          "text": "Sağlam olanı tak.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "saglam-yol",
+            "remember": "saglam-dis",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Tilly’ye oymayı öğret, çarkı kendisi seçsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "cirak-yol",
+            "remember": "cirak-al",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "saglam-yol",
+      "dialogue": "Sağlam olanı takarsam kuş yüz yıl bozulmaz. Tilly de bir daha gelmeyebilir. Ama onu kandırarak yanımda tutmak… Haklısın. Kapıdan çıkarken, “Yine gel,” diyeceğim.",
+      "choices": [
+        {
+          "text": "Gelecektir.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cirak-yol",
+      "dialogue": "Ona göre küçük bir törpü yaparım. Alçak bir tabure de gerek. Ne çok işim çıktı! Uzun zamandır böyle güzel telaşlanmamıştım.",
+      "choices": [
+        {
+          "text": "Kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "saglam",
+      "dialogue": "Sağlam çarkı taktım. Tilly ertesi hafta yine geldi, elinde kırık bir şey yoktu. “Bu hafta hiçbir şey kırılmadı, ondan geldim,” dedi. Üç saat oturdu.",
+      "choices": [
+        {
+          "text": "Artık ona bir tabure koy, işi öğret.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "cirak-yol",
+            "remember": "cirak-al",
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Duyduğun en güzel kırılma hikâyesi neydi?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "sebep",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "cirak",
+      "dialogue": "Tilly artık çırağım. İlk gün ince çarkı buldu ve, “Bunu sen yapmışsın,” dedi. Beş haftadır biliyormuş. Kuşu da kendisi kırıyormuş, ben üzülmeyeyim diye. İkimiz de aynı şeyden korkmuşuz.",
+      "choices": [
+        {
+          "text": "Kuşun altındaki iki ad kimin?",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": "hangi-ad",
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        },
+        {
+          "text": "İkinize de kolay gelsin.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "id": "hangi-ad",
+      "dialogue": "Tilly’nin ve benim. Bizde bir işi iki kişi yaparsa iki ad yazılır, fikri bulan önce gelir. Onunkini öne yazdım. Kuşu kırma fikri ondan çıktı.",
+      "choices": [
+        {
+          "text": "Görüşürüz.",
+          "when": [],
+          "check": null,
+          "success": {
+            "next": null,
+            "remember": null,
+            "action": null
+          },
+          "failure": null
+        }
+      ]
+    }
+  ]
+}

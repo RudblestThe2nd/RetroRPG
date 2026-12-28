@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "npcId": "frost-yerli",
+  "plans": [
+    {
+      "when": [],
+      "slots": [
+        {
+          "from": 0,
+          "to": 6,
+          "place": "08-17",
+          "activity": "Sığınağın kapısına yakın yatakta uyur"
+        },
+        {
+          "from": 6,
+          "to": 13,
+          "place": "square",
+          "activity": "Patikada devrilen işaret taşlarını diker"
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "place": "05-12",
+          "activity": "Bekçi kulübesinde yolcu defterini Haldor’a okur"
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "place": "08-17",
+          "activity": "Sobayı yakar, ikinci tabağı da koyar"
+        }
+      ]
+    }
+  ]
+}
