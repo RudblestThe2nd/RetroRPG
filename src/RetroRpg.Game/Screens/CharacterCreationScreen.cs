@@ -57,8 +57,11 @@ internal sealed class CharacterCreationScreen : CreationScreen
         BuildButtons();
     }
 
+    private int FaceCount => CharacterArt.CountFor(_race.Id,_gender);
+
     private void BuildButtons()
     {
+        if (_portrait > FaceCount) _portrait = 1;
         ClearButtons();
         _cards.Clear();
         BackButton = AddButton(new PixelButton(CreationLayout.Back,_step==0 ? "ANA MENÜ" : "GERİ",()=>GoTo(_step-1)) { Skin=PixelButton.Medium });
@@ -73,14 +76,14 @@ internal sealed class CharacterCreationScreen : CreationScreen
                     AddButton(new PixelButton(new(woman?316:526,171,199,50),woman?"KADIN":"ERKEK",()=>{_gender=gender;BuildButtons();})
                         { Skin=PixelButton.Medium,Selected=_gender==gender });
                 }
-                for(int i=1;i<=CharacterArt.PortraitCount;i++)
+                for(int i=1;i<=FaceCount;i++)
                 {
                     int number=i;
                     Card(i-1,CharacterArt.PortraitPath(_race.Id,_gender,i),"",_portrait==i,()=>_portrait=number);
                 }
                 AddButton(new PixelButton(new(421,593,199,50),"PORTRE",()=>
                 {
-                    _portrait=_portrait%CharacterArt.PortraitCount+1;
+                    _portrait=_portrait%FaceCount+1;
                     BuildButtons();
                 }){ Skin=PixelButton.Medium });
                 break;
@@ -117,6 +120,7 @@ internal sealed class CharacterCreationScreen : CreationScreen
     {
         Rectangle area=_step switch
         {
+            IdentityStep when index == 12 => new(316,556,96,98),
             IdentityStep=>new(316+index%4*104,236+index/4*107,96,98),
             RaceStep or ClassStep=>new(315+index%4*105,166+index/4*105,97,96),
             _=>new(316+index%2*210,169+index/2*103,199,94)
@@ -221,7 +225,7 @@ internal sealed class CharacterCreationScreen : CreationScreen
         var player=CreationLayout.Preview(CreateDraft());
         CreationLayout.Frame(g,Images,title,_step,player,_portrait,_step==IdentityStep ? _name+"_" : null);
         if(_step==IdentityStep)
-            Line(g,$"Portre {_portrait} / {CharacterArt.PortraitCount}",558,30,UiTheme.Body,UiTheme.Gold);
+            Line(g,$"Portre {_portrait} / {FaceCount}",558,30,UiTheme.Body,UiTheme.Gold);
         if(_step==RaceStep)
         {
             var bonus=new CharacterStats();

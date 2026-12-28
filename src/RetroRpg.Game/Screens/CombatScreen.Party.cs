@@ -288,8 +288,17 @@ internal sealed partial class CombatScreen
             if (!body.IsAlive) frame = CharacterArt.FramePath(Host, body.Race.Id, body.Gender, CharacterAnimation.Death, Direction.East, CharacterArt.FrameCount(Host, body.Race.Id, body.Gender, CharacterAnimation.Death, Direction.East) - 1);
             else if (body.DefenseBonus > 0) { frame = CharacterArt.FramePath(Host, body.Race.Id, body.Gender, CharacterAnimation.Defend, Direction.East); armed = false; }
             else frame = CharacterArt.FramePath(Host, body.Race.Id, body.Gender, armed ? CharacterAnimation.Attack : CharacterAnimation.Idle, armed ? grip.Direction : Direction.East, armed ? grip.Frame : 0);
-            Image? sprite = side == 0 && body.Equipment.Get(EquipmentSlot.StoryLayer) is Core.Items.FatebreakerArmor
-                ? Images.ArmoredBody(frame, armed && grip.Direction == Direction.South) : CompanionArt.Body(Images, who, frame);
+            Image? sprite = null;
+            if (side == 0)
+            {
+                var move = !body.IsAlive ? FighterMove.Down : body.DefenseBonus > 0 ? FighterMove.Guard : FighterMove.Ready;
+                if (Images.Fighter(FighterLook.From(body, _session.PortraitIndex), move, out var handGrip) is { } fighter)
+                {
+                    sprite = fighter;
+                    grip = handGrip;
+                }
+            }
+            sprite ??= CompanionArt.Body(Images, who, frame);
             if (body.IsAlive && wounds.Stage > 0 && sprite is Bitmap action)
             {
                 var wounded = Images.InjuredAction(action, wounds.Stage, 1, body.DefenseBonus > 0);

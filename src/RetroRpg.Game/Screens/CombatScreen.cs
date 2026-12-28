@@ -896,9 +896,29 @@ internal sealed partial class CombatScreen : GameScreen
         defender.Offset(dodge);
         if (evading) frame = DodgeFrame(bodyId, elapsed);
         bool armored = Player.Equipment.Get(EquipmentSlot.StoryLayer) is FatebreakerArmor;
-        var playerSprite = armored ? Images.ArmoredBody(frame, holding && !evading && grip.Direction == Direction.South)
+        Image? playerSprite = null;
+        Image? OriginalFrame() => armored ? Images.ArmoredBody(frame, holding && !evading && grip.Direction == Direction.South)
             : Skin(frame);
-        if (evading && playerSprite is Bitmap dodgeBody)
+        if (_side == 0)
+        {
+            var look = FighterLook.From(Hero, _session.PortraitIndex);
+            if (swinging && Shooting) look = look with { Weapon = "light-crossbow", Skill = Hero.Mastery.Rank(WeaponFamilyCatalog.Crossbow) };
+            var move = falling ? FighterMove.Down : evading ? FighterMove.Dodge : pose switch
+            {
+                CharacterAnimation.Cast => FighterMove.Cast,
+                CharacterAnimation.UseItem => FighterMove.Drink,
+                CharacterAnimation.Defend => FighterMove.Guard,
+                CharacterAnimation.Attack => FighterPose.Attack(elapsed, look.Skill),
+                _ => FighterMove.Ready
+            };
+            if (Images.Fighter(look, move, out var handGrip) is { } fighter)
+            {
+                playerSprite = fighter;
+                grip = handGrip;
+            }
+        }
+        playerSprite ??= OriginalFrame();
+        if (_side != 0 && evading && playerSprite is Bitmap dodgeBody)
         {
             var bounds = DodgeBounds(dodgeBody);
             grip = new(0, bounds.Left + bounds.Width * 67 / 100, bounds.Top + bounds.Height * 39 / 100);
@@ -947,7 +967,7 @@ internal sealed partial class CombatScreen : GameScreen
             }
         }
         DrawDodgeTrail(g, defender, dodge);
-        UiTheme.DrawPixelatedSprite(g, playerSprite, playerRect, armored || evading ? 2 : 3, falling ? default : playerWounds);
+        UiTheme.DrawPixelatedSprite(g, playerSprite, playerRect, _side == 0 || armored || evading ? 2 : 3, falling ? default : playerWounds);
         var enemyBody = enemyRect;
         if ((!_members[FocusSlot].Fled || _beat == CombatBeat.Retreat) && (_enemy.IsAlive || _deathTicks < 0))
         {
@@ -1001,7 +1021,8 @@ internal sealed partial class CombatScreen : GameScreen
         if (wounds.Stage > 0 && sprite is Bitmap action)
             sprite = Images.InjuredAction(action,wounds.Stage,-1,guard || evading).Frame;
         if (_battle is not null && sprite is not null && !evading) area = FitBottom(sprite, area);
-        UiTheme.DrawPixelatedSprite(g, sprite, area, 3, wounds);
+        bool vaelor = _battle?.EnemySprite.Contains("/vaelor/", StringComparison.OrdinalIgnoreCase) == true;
+        UiTheme.DrawPixelatedSprite(g, sprite, area, vaelor ? 2 : 3, wounds);
         return area;
     }
 

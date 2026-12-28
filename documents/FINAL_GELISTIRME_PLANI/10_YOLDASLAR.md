@@ -112,3 +112,5 @@ Oyuncu en fazla iki etkin yoldaşla dolaşabilsin. Her biri geçmişi, sınırla
 - Bağımsız kabul sonucu — 28 Aralık 2026. Yoldaş katılımı, ayrılık, kişisel görevler, defter, ekip büyüklüğü ve dört epilog için otomatik testler geçti. --companions 400 görüntü üretti. Teknik denetim geçti. Son kabul için 00 dosyasındaki elle oynama kontrolleri bekleniyor. Release derlemesi hatasız ve uyarısız. 409/409 test geçti. Yerel denetim çıktıları `qa/kapanis-test` altında. Görseller örnekleme ile incelendi.
 
 Sonraki adım [ana plandaki son kabul](00_ANA_PLAN.md).
+
+28 Aralık 2026 — Teknik kabul tamamlandı. Önceki yoldaş denetimi ve son savaşın ardından dört ayrı kayıtla final doğrulaması ana planda kayıtlı. Son savaş tek karakterle oynatıldı. Bu koşuda yoldaşlı savaş tekrarlanmadı.

@@ -15,6 +15,30 @@ internal static class Program
     private static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
+        if (args.Length == 2 && args[0] == "--fighter-qa")
+        {
+            FighterChecks.Run(args[1]);
+            CombatAudio.SuppressPlayback = true;
+            using var form = new MainGameForm(Path.Combine(args[1], "qa-saves"), true) { Opacity = 0, ShowInTaskbar = false };
+            form.Show();
+            var hero = new PlayerCharacter("Gezgin", Gender.Male, RaceCatalog.Find("human"), ClassCatalog.FindSubclass("champion"),
+                BackgroundCatalog.Create(BackgroundCatalog.DefaultPath()), new CharacterStats());
+            hero.AddExperience(10000);
+            var blade = new Weapon("greatsword","Büyük Kılıç",0,4,12);
+            hero.Equipment.Equip(blade, blade.Slot);
+            hero.Equipment.Equip(new FatebreakerArmor(),EquipmentSlot.StoryLayer);
+            var session = new GameSession(hero) { PortraitIndex = 7 };
+            form.UseSessionForQa(session);
+            session.PlaceAt(HexMap.EyeTower);
+            form.ShowStory(StoryCatalog.Find("vaelor-final-fight")!);
+            Capture(form,args[1],"vaelor-07");
+            hero.Equipment.Unequip(EquipmentSlot.MainHand);
+            foreach (var family in WeaponFamilyCatalog.All)
+                hero.Mastery.Add(family, WeaponMastery.Highest);
+            ((CombatScreen)form.CurrentScreen!).CaptureWeaponMotion(name => Capture(form,args[1],"usta-"+name));
+            if (form.Images.Missing.Count > 0) throw new InvalidDataException(string.Join(", ",form.Images.Missing));
+            return;
+        }
         // Ekran denetimleri aynı sakin havada koşar. --weather kendi havasını kurar.
         WorldWeather.Still = args.Length == 2;
         if (args.Length == 2 && args[0] == "--creation-qa")

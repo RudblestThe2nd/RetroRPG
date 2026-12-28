@@ -394,6 +394,9 @@ internal sealed partial class CombatScreen
         int age = FeedbackDuration - _feedbackTicks;
         int dx = enemy.X + enemy.Width / 2 - (player.X + player.Width / 2);
         int dy = enemy.Y + enemy.Height / 2 - (player.Y + player.Height / 2);
+        var strike = _side == 0
+            ? FighterPose.For(FighterLook.From(Hero, _session.PortraitIndex), FighterMove.Strike).Grip
+            : WeaponGrip.ForBody(Player.Race.Id,Player.Gender).Strike;
         int reach = Math.Max(75,BladeLength(WeaponId)+52);
         bool melee = !Casting && !Shooting;
         if (melee && _feedbackFromPlayer)
@@ -405,7 +408,7 @@ internal sealed partial class CombatScreen
                 var bounds = DodgeBounds(foe);
                 span = bounds.Width * enemy.Width / foe.Width;
             }
-            int hand = WeaponGrip.ForBody(Player.Race.Id,Player.Gender).Strike.X-128;
+            int hand = strike.X-128;
             int edge = Math.Clamp(span/4,18,57);
             reach = hand + edge + BladeLength(WeaponId) - 6;
             if (WeaponId == "") reach += 36;
@@ -416,7 +419,7 @@ internal sealed partial class CombatScreen
         int climb = melee ? dy * percent / 100 : 0;
         if (_feedbackFromPlayer && melee)
         {
-            int lowering = Math.Clamp(132 - WeaponGrip.ForBody(Player.Race.Id,Player.Gender).Strike.Y,0,45);
+            int lowering = Math.Clamp(132 - strike.Y,0,45);
             int bend = Math.Max(0,lowering - BladeLength(WeaponId)/3) * Math.Max(0,percent)/100;
             player.Y += bend;
             player.Height -= bend;
@@ -577,8 +580,8 @@ internal sealed partial class CombatScreen
             support.Offset((int)(Math.Cos(angle) * along), (int)(Math.Sin(angle) * along) + (along > 0 ? 4 : 0));
             Point elbow = new(hand.X - 21, hand.Y + 14);
             Color skin = body!.GetPixel(pose.X, pose.Y);
-            using var outline = new Pen(Color.FromArgb(skin.R / 2, skin.G / 2, skin.B / 2), 9);
-            using var forearm = new Pen(Color.FromArgb(skin.R * 4 / 5, skin.G * 4 / 5, skin.B * 4 / 5), 6);
+            using var outline = new Pen(Color.FromArgb(skin.R / 2, skin.G / 2, skin.B / 2), _side == 0 ? 14 : 9);
+            using var forearm = new Pen(Color.FromArgb(skin.R * 4 / 5, skin.G * 4 / 5, skin.B * 4 / 5), _side == 0 ? 10 : 6);
             g.DrawLine(outline, elbow, support);
             g.DrawLine(forearm, elbow, support);
         }

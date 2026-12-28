@@ -116,7 +116,9 @@ internal sealed class EndingScreen : GameScreen
     {
         string background = _chosen is not null
             ? Host.Cinematics.FramesFor(_chosen.Scene)[0]
-            : Host.Cinematics.Get("fate-lens-v1").Frames[^1];
+            : _fate is null
+                ? "assets/final-production-v6/story/cinematics/main-story/pixel/07-fate-lens-v1/vaelor-kneeling.png"
+                : "assets/final-production-v6/story/cinematics/main-story/pixel/07-fate-lens-v1/roads-choice.png";
         if (_friendsPage) { DrawFriends(g, background); return; }
         Rectangle box = _chosen is null ? TextBox : new Rectangle(16, 540, 768, 252);
         UiTheme.DrawStoryPicture(g,Images,background,box.Top);

@@ -102,6 +102,17 @@ internal sealed class UiImages : IDisposable
         return CursorFromBitmap(bitmap, bounds.Left, bounds.Top);
     }
 
+    private readonly Dictionary<(FighterLook, FighterPose), Bitmap> _fighters = [];
+
+    internal Bitmap? Fighter(FighterLook look, FighterMove move, out GripPose grip)
+    {
+        FighterPose pose = FighterPose.For(look, move);
+        grip = pose.Grip;
+        if (_fighters.TryGetValue((look,pose), out var cached)) return cached;
+        if (Get(look.Face) is not Bitmap source) return null;
+        return _fighters[(look,pose)] = PortraitFighter.Render(source,look,pose);
+    }
+
     public Image? ArmoredBody(string frame, bool front)
     {
         string plate = front ? CombatOutfit.Front : CombatOutfit.Side;
@@ -217,6 +228,8 @@ internal sealed class UiImages : IDisposable
 
     public void Dispose()
     {
+        foreach (var fighter in _fighters.Values) fighter.Dispose();
+        _fighters.Clear();
         foreach (var item in _injured.Values) item.Frame.Dispose();
         _injured.Clear();
         foreach (var loading in _loading.Values) loading.ContinueWith(x => x.Result?.Dispose());

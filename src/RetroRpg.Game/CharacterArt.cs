@@ -12,6 +12,8 @@ internal static class CharacterArt
     public static string CampFrame(string raceId, Gender gender, bool sleeping) =>
         $"characters/camp-poses-v1/{raceId}-{gender.ToString().ToLowerInvariant()}-{(sleeping ? "sleep" : "sit")}.png";
     public const int PortraitCount = 12;
+    public static int CountFor(string raceId, Gender gender) =>
+        raceId == "human" && gender == Gender.Male ? 13 : PortraitCount;
     private static readonly Dictionary<string, CharacterAtlasRuntime?> Runtimes = [];
     public const string WoundFolder = "characters/wounded-poses-v1";
     public static string InjuredFrame(string bodyId, int stage) => $"{WoundFolder}/{bodyId}-injured-{stage}.png";
@@ -19,7 +21,7 @@ internal static class CharacterArt
     // Kısa süre denenen bir seçimden kalmış büyük sayılar ilk portreyi gösterir.
     public static string PortraitPath(string raceId, Gender gender, int index)
     {
-        if (index is < 1 or > PortraitCount) index = 1;
+        if (index < 1 || index > CountFor(raceId, gender)) index = 1;
         return $"characters/portraits-v2/{raceId}-{gender.ToString().ToLowerInvariant()}-{index:00}.png";
     }
 
